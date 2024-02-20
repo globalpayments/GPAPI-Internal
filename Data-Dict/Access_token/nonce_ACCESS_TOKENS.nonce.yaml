@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 9k8g5ca0c250z
+description: A unique random value used to create the secret. The integrator must ensure this is unique and different for every request to create an access token.
+minLength: 1
+maxLength: 50
+example: random_string

@@ -1,0 +1,6 @@
+title: referrer_url_Links.referrer_url
+x-stoplight:
+  id: ao0fyjxcythce
+type: string
+description: The URL where your link will originate from.
+example: 'http://www.myURL.com'

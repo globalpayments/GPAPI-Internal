@@ -1,0 +1,12 @@
+type: string
+x-stoplight:
+  id: 4mk1ylcnooi22
+description: The type of action executed for the Link.
+example: LINK_CREATE
+enum:
+  - LINK_CREATE
+  - LINK_EDIT
+  - LINK_SINGLE
+  - LINK_LIST
+minLength: 1
+maxLength: 50

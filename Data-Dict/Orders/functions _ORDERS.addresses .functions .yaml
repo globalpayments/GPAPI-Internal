@@ -1,0 +1,13 @@
+type: string
+x-stoplight:
+  id: i59kae2jcblz4
+description: |
+  Describes the functions that an address can have.
+         * BUSINESS - The business address of the merchant.
+         * SHIPPING - The address product is sent to. 
+example: SHIPPING
+enum:
+  - SHIPPING
+  - BUSINESS
+minLength: 1
+maxLength: 50

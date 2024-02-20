@@ -1,0 +1,2 @@
+type: string
+description: The documents content to be uploaded in base64 format.

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 10vkqfs12g7ka
+description: Indicates the specific action taken.
+example: VERIFY
+enum:
+  - VERIFY

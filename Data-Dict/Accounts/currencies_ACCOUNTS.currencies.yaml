@@ -1,0 +1,10 @@
+type: array
+x-stoplight:
+  id: 3xj5774bz00os
+description: An array of currencies configured for this account. Currencies are represented in ISO 4217 alpha code. standard
+items:
+  type: string
+  enum:
+    - ISO 4217 alpha codes
+  x-stoplight:
+    id: 5w6bzwdquutyj

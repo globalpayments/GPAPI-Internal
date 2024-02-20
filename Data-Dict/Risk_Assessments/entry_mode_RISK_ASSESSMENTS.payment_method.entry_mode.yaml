@@ -1,0 +1,18 @@
+type: string
+x-stoplight:
+  id: ba75ph1f3meiu
+description: Indicates how the payment method information was obtained by the Merchant for this transaction
+example: MOTO
+enum:
+  - MOTO
+  - ECOM
+  - IN_APP
+  - CHIP
+  - SWIPE
+  - MANUAL
+  - PHONE
+  - MAIL
+  - CONTACTLESS_CHIP
+  - CONTACTLESS_SWIPE
+minLength: 1
+maxLength: 50

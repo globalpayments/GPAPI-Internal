@@ -1,0 +1,6 @@
+title: bank_transfer_month_to_date_processed_percentage_ACCOUNTS.payment_processing_statistics.bank_transfer_month_to_date_processed_percentage
+x-stoplight:
+  id: 02dwmsdcsgnuo
+type: string
+description: 'The total bank transfer transaction percentage processed in the current calendar month. '
+example: "10.00"

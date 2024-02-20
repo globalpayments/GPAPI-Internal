@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: nncaqjqbaz8dn
+description: The version range supported by the Directory Server (Card Scheme).
+minLength: 1
+maxLength: 50

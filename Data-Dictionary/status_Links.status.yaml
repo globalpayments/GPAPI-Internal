@@ -1,0 +1,12 @@
+title: status_Links.status
+x-stoplight:
+  id: tdmgxzck4mns3
+type: string
+description: Indicates where a link is in its lifecycle.
+enum:
+  - ACTIVE
+  - INACTIVE
+  - CLOSED
+  - EXPIRED
+  - PAID
+example: ACTIVE

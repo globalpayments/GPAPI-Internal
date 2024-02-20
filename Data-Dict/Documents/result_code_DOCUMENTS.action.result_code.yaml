@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 61fmrah3iou56
+description: The result code of the initiating action that this notification reatles to.
+example: SUCCESS

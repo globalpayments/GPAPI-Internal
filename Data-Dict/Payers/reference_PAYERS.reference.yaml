@@ -1,0 +1,7 @@
+title: reference_PAYERS.reference
+x-stoplight:
+  id: qbh1q6p7r6ooa
+type: string
+description: This is a label set by the integrator to identify the Payer
+examples:
+  - payer-123

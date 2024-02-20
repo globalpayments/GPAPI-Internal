@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: vc7nxo99g1tum
+description: Data object that represents the raw data received from another platform.

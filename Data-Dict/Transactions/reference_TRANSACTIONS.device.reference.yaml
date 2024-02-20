@@ -1,0 +1,4 @@
+type: string
+description: The integrator submitted reference or identifer for the device.
+minLength: 1
+maxLength: 50

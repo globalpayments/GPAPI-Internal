@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 0uv2a2m0b0t5b
+description: The legal business name of the merchant being boarded.
+example: Merchant XYZ Inc
+minLength: 1
+maxLength: 255

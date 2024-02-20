@@ -1,0 +1,11 @@
+type: string
+x-stoplight:
+  id: f5tflzas9qtmy
+description: |
+  Indicates what is the authentication value format used.
+      * `PAREQ`
+      * `CREQ`
+example: CREQ
+enum:
+  - PAREQ
+  - CREQ

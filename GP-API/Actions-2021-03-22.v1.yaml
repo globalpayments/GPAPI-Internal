@@ -1,0 +1,342 @@
+openapi: 3.0.3
+x-stoplight:
+  id: 1wgfe81iyuhqc
+info:
+  title: Actions
+  description: Actions represent request and response messages sent to GP API.
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Get a list of Actions
+    description: Get a list of Actions using criteria passed in the query string. Page through the result set to access all records.
+  - name: Get a Single Action
+    description: Get the details of a single action using its unique id.
+paths:
+  /actions:
+    get:
+      operationId: getActionList
+      tags:
+        - Get a list of Actions
+      summary: Get a list of Actions using criteria passed in the query string. Page through the result set to access all records.
+      description: Get a list of Actions using criteria passed in the query string. Page through the result set to access all records.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - name: page
+          in: query
+          schema:
+            $ref: ../Data-Dict/page.paging.page.yaml
+        - name: page_size
+          in: query
+          schema:
+            $ref: ../Data-Dict/page_size.paging.page_size.yaml
+        - name: order
+          in: query
+          schema:
+            $ref: ../Data-Dict/order.paging.order.yaml
+        - name: order_by
+          in: query
+          schema:
+            $ref: ../Data-Dict/order_by.paging.order_by.yaml
+        - name: id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Actions/id_ACTIONS.id.yaml
+        - name: type
+          in: query
+          schema:
+            $ref: ../Data-Dict/Actions/type_ACTIONS.type.yaml
+        - name: resource
+          in: query
+          example: TRANSACTIONS
+          schema:
+            $ref: ../Data-Dict/Actions/resource_ACTIONS.resource.yaml
+        - name: resource_status
+          in: query
+          schema:
+            $ref: ../Data-Dict/Actions/resource_status_ACTIONS.resource_status.yaml
+        - name: resource_id
+          in: query
+          description: The Id of a specific resource linked to the action.
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/action.resource_id
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/from_time_created.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/to_time_created.yaml
+        - name: merchant_name
+          in: query
+          schema:
+            $ref: ../Data-Dict/Actions/merchant_name_ACTIONS.merchant_name.yaml
+        - name: account_name
+          in: query
+          schema:
+            $ref: ../Data-Dict/Actions/account_name_ACTIONS.account_name.yaml
+        - name: app_name
+          in: query
+          schema:
+            $ref: ../Data-Dict/Actions/app_name_ACTIONS.app_name.yaml
+        - name: version
+          in: query
+          schema:
+            $ref: ../Data-Dict/Actions/version_ACTIONS.version.yaml
+        - name: response_code
+          in: query
+          schema:
+            $ref: ../Data-Dict/Actions/response_code_ACTIONS.response_code.yaml
+        - name: http_code
+          in: query
+          schema:
+            $ref: ../Data-Dict/Actions/http_response_code_ACTIONS.http_response_code.yaml
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/actions_list'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/actions/{id}':
+    get:
+      operationId: getActionSingle
+      tags:
+        - Get a Single Action
+      summary: Get the details of a single action using its unique id.
+      description: Get the details of a single action using its unique id.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ../Data-Dict/Actions/id_ACTIONS.id.yaml
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Verison
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/action_single'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+components:
+  schemas:
+    actions_list:
+      type: object
+      x-stoplight:
+        id: 31j7aq8qve6h7
+      properties:
+        total_record_count:
+          $ref: ../Data-Dict/total_record_count.yaml
+        current_page_size:
+          $ref: ../Data-Dict/current_page_size.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Actions/merchant_id_ACTIONS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Actions/merchant_name_ACTIONS.merchant_name.yaml
+        filter:
+          type: object
+          properties:
+            from_time_created:
+              $ref: ../Data-Dict/from_time_created.yaml
+            to_time_created:
+              $ref: ../Data-Dict/to_time_created.yaml
+        paging:
+          $ref: ../Schemas/Paging.yaml
+        actions:
+          type: array
+          description: A list of action records.
+          items:
+            $ref: '#/components/schemas/actions_list_single'
+        action:
+          type: object
+          x-stoplight:
+            id: 8kccvhhqblle1
+          properties:
+            id:
+              $ref: ../Data-Dict/Actions/id_ACTIONS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Actions/type_ACTIONS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Actions/time_created_ACTIONS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Actions/result_code_ACTIONS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Actions/app_id_ACTIONS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Actions/app_name_ACTIONS.action.app_name.yaml
+    actions_list_single:
+      type: object
+      x-stoplight:
+        id: yuhcgg4kr2y7q
+      properties:
+        id:
+          $ref: ../Data-Dict/Actions/id_ACTIONS.id.yaml
+        type:
+          $ref: ../Data-Dict/Actions/type_ACTIONS.type.yaml
+        time_created:
+          $ref: ../Data-Dict/Actions/time_created_ACTIONS.time_created.yaml
+        resource:
+          $ref: ../Data-Dict/Actions/resource_ACTIONS.resource.yaml
+        resource_id:
+          $ref: ../Data-Dict/Actions/resource_id_ACTIONS.resource_id.yaml
+        resource_status:
+          $ref: ../Data-Dict/Actions/resource_status_ACTIONS.resource_status.yaml
+        version:
+          $ref: ../Data-Dict/Actions/version_ACTIONS.version.yaml
+        http_response_code:
+          $ref: ../Data-Dict/Actions/http_response_code_ACTIONS.http_response_code.yaml
+        response_code:
+          $ref: ../Data-Dict/Actions/response_code_ACTIONS.response_code.yaml
+        app_id:
+          $ref: ../Data-Dict/Actions/app_id_ACTIONS.app_id.yaml
+        app_name:
+          $ref: ../Data-Dict/Actions/app_name_ACTIONS.app_name.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Actions/merchant_name_ACTIONS.merchant_name.yaml
+        account_name:
+          $ref: ../Data-Dict/Actions/account_name_ACTIONS.account_name.yaml
+    action_single:
+      type: object
+      x-stoplight:
+        id: h2ku0mwvthdhw
+      properties:
+        id:
+          $ref: ../Data-Dict/Actions/id_ACTIONS.id.yaml
+        type:
+          $ref: ../Data-Dict/Actions/type_ACTIONS.type.yaml
+        time_created:
+          $ref: ../Data-Dict/Actions/time_created_ACTIONS.time_created.yaml
+        resource:
+          $ref: ../Data-Dict/Actions/resource_ACTIONS.resource.yaml
+        resource_id:
+          $ref: ../Data-Dict/Actions/resource_id_ACTIONS.resource_id.yaml
+        resource_parent_id:
+          $ref: ../Data-Dict/Actions/resource_parent_id_ACTIONS.resource_parent_id.yaml
+        resource_status:
+          $ref: ../Data-Dict/Actions/resource_status_ACTIONS.resource_status.yaml
+        resource_request_url:
+          $ref: ../Data-Dict/Actions/resource_request_url_ACTIONS.resource_request_url.yaml
+        version:
+          $ref: ../Data-Dict/Actions/version_ACTIONS.version.yaml
+        http_response_code:
+          $ref: ../Data-Dict/Actions/http_response_code_ACTIONS.http_response_code.yaml
+        response_code:
+          $ref: ../Data-Dict/Actions/response_code_ACTIONS.response_code.yaml
+        response_detailed_code:
+          $ref: ../Data-Dict/Actions/response_detailed_code_ACTIONS.response_detailed_code.yaml
+        response_detailed_message:
+          $ref: ../Data-Dict/Actions/response_detailed_message_ACTIONS.response_detailed_message.yaml
+        app_id:
+          $ref: ../Data-Dict/Actions/app_id_ACTIONS.app_id.yaml
+        app_name:
+          $ref: ../Data-Dict/Actions/app_name_ACTIONS.app_name.yaml
+        email:
+          $ref: ../Data-Dict/Actions/email_ACTIONS.email.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Actions/merchant_id_ACTIONS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Actions/merchant_name_ACTIONS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Actions/account_id_ACTIONS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Actions/account_name_ACTIONS.account_name.yaml
+        source_location:
+          $ref: ../Data-Dict/Actions/source_location_ACTIONS.source_location.yaml
+        destination_location:
+          $ref: ../Data-Dict/Actions/destination_location_ACTIONS.destination_location.yaml
+        message_received:
+          $ref: ../Data-Dict/Actions/message_received_ACTIONS.message_received.yaml
+        message_sent:
+          $ref: ../Data-Dict/Actions/message_sent_ACTIONS.message_sent.yaml
+        metrics:
+          $ref: ../Data-Dict/Actions/metrics_ACTIONS.metrics.yaml
+        total_time_milliseconds:
+          $ref: ../Data-Dict/Actions/total_time_milliseconds_ACTIONS.total_time_milliseconds.yaml
+        total_time_downstream_milliseconds:
+          $ref: ../Data-Dict/Actions/total_time_downstreams_milliseconds_ACTIONS.total_time_downstreams_milliseconds.yaml
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Actions/id_ACTIONS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Actions/type_ACTIONS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Actions/time_created_ACTIONS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Actions/result_code_ACTIONS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Actions/app_id_ACTIONS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Actions/app_name_ACTIONS.action.app_name.yaml
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []

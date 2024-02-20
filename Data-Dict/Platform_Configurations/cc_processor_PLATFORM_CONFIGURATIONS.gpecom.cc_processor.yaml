@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 7o41pfu1ns4lf
+description: The currency conversion processor used for this platform configuration.
+example: FEXCO

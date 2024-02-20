@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 0ykl67o57jhnh
+description: The url of the page requesting the page.
+example: 'https://developer.globalpay.com/'

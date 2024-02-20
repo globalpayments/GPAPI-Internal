@@ -1,0 +1,4 @@
+type: string
+description: Indicates the version of the application being used on the device
+minLength: 1
+maxLength: 50

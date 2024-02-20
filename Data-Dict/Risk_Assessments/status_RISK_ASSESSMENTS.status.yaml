@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: ze6li3ghxogky
+description: Indicates where the risk assessment is in its lifecycle.
+example: ACCEPTED
+enum:
+  - ACCEPTED
+  - REJECTED
+  - CHALLENGE
+  - PENDING_REVIEW

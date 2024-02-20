@@ -1,0 +1,10 @@
+type: array
+x-stoplight:
+  id: ccwx9qmj2m9pr
+description: The gpecom currencies tha are available to use when communicating with GPECOM.
+items:
+  type: string
+  enum:
+    - null
+  x-stoplight:
+    id: rrq5myt3sz2cp

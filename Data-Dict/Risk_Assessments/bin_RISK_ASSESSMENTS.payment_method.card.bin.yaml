@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: v0x4ep62hdjwh
+description: Contains the fist 6 digits of the card

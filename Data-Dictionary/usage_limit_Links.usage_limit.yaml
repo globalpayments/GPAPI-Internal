@@ -1,0 +1,6 @@
+title: usage_limit_Links.usage_limit
+x-stoplight:
+  id: os6fvqckavvmp
+type: string
+description: The number of the times that the link can be used or paid.
+example: '5'

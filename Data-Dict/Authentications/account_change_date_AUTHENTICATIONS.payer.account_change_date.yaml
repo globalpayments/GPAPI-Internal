@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: rjq1st09w8mq6
+description: 'Date the customer''''s account with the merchant was last changed. For example, if the billing or shipping details changed, new payment account or new users added.'

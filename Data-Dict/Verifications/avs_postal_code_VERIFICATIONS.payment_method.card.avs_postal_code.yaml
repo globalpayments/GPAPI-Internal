@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: s2ql18yc17waf
+description: Postal code of the address associated with the card.
+example: TGX562

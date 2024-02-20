@@ -1,0 +1,4 @@
+type: number
+x-stoplight:
+  id: yg7rlkfmdzgs8
+description: Number of transactions (successful and abandoned) for this customer account with the merchant in the previous year.

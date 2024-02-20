@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: uy4j8qkh54ku9
+description: Exact content of the HTTP user-agent header sent by the browser.
+maxLength: 2048

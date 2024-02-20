@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: qc42kdz8z6gsv
+description: Indicates the specific action taken.
+example: FUNDS
+enum:
+  - FUNDS
+minLength: 1
+maxLength: 50

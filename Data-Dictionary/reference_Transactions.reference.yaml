@@ -1,0 +1,8 @@
+title: reference_Transactions.reference
+x-stoplight:
+  id: xnpwlaww806pd
+type: string
+description: Merchant defined field to reference the transaction.
+minLength: 8
+maxLength: 50
+example: TRANS-20180114123459878

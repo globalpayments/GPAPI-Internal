@@ -1,0 +1,4 @@
+type: string
+description: The version of encryption being used.
+minLength: 1
+maxLength: 50

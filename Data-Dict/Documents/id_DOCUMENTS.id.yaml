@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: oncgy4zmfol73
+description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to
+example: DOC_34uTXDOO6KXgFO7I2ojADxH4KfrCz5
+minLength: 1
+maxLength: 50

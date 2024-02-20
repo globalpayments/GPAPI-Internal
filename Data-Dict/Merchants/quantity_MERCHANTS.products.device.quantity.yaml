@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: tslayn7ewyiz3
+description: This is the number of devices being requested.
+example: 1

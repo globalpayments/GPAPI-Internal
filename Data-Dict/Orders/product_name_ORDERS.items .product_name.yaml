@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: p62r4ycdupbig
+description: Unique human understandable label used to uniquely reference a product on the Global Payments system.
+example: Card Present transaction processing on Device A920

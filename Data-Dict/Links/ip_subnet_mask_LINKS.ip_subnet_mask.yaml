@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: vkwxp6v7zeof4
+description: The IP address of the device requesting the page.
+example: 255.255.255.0

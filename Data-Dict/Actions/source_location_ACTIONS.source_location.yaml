@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: oam0l9rrab9y4
+description: This indicates the IP address of the source or origin of the action.

@@ -1,0 +1,17 @@
+type: string
+x-stoplight:
+  id: wy2cdtrk49kfk
+description: |
+  Method used by the customer previously to authenticate.
+      * `FRICTIONLESS_AUTHENTICATION`
+      * `CHALLENGE_OCCURRED`
+      * `AVS_VERIFIED`
+      * `OTHER_ISSUER_METHOD`
+example: FRICTIONLESS_AUTHENTICATION
+enum:
+  - FRICTIONLESS_AUTHENTICATION
+  - CHALLENGE_OCCURRED
+  - AVS_VERIFIED
+  - OTHER_ISSUER_METHOD
+minLength: 1
+maxLength: 50

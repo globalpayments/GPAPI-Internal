@@ -1,0 +1,8 @@
+type: string
+description: >
+  The result code of the action.
+    * `SUCCESS` - Indicates the action was executed as expected and the action successful.
+    * `DECLINED ` - Indicates the action was executed as expected  but the action was unsuccesful.
+    * `PENDING ` - Indicates the action was executed as expected and the final result is not yet known.
+    * `ERROR` -  Indicates the action was not executed as there is an error.
+example: SUCCESS

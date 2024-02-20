@@ -1,0 +1,74 @@
+openapi: 3.0.0
+x-stoplight:
+  id: ldrljv2dxfz58
+info:
+  title: Parameters
+  version: '1.0'
+servers:
+  - url: 'http://localhost:3000'
+paths: {}
+components:
+  schemas: {}
+  parameters:
+    Accept:
+      name: Accept
+      in: header
+      required: false
+      schema:
+        type: string
+        default: application/json
+      description: Indicates the expected format of the message response.
+    Authorization:
+      name: Authorization
+      in: header
+      schema:
+        type: string
+        example: Bearer G3FA4TuYGCBiCWs4YpzrALGCYXZJ
+        default: Bearer G3FA4TuYGCBiCWs4YpzrALGCYXZJ
+      description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+      required: true
+    Content-type:
+      name: Content-type
+      in: header
+      required: true
+      schema:
+        type: string
+        default: application/json
+        example: application/json
+      description: Format of the message body.
+    Content-Encoding:
+      name: Content-Encoding
+      in: header
+      required: false
+      schema:
+        type: string
+        default: gzip
+        example: gzip
+      description: Indicates the message compression algorithm
+    X-GP-Idempotency:
+      name: X-GP-Idempotency
+      in: header
+      required: false
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 50
+      description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+    X-GP-Signature:
+      name: X-GP-Signature
+      in: header
+      required: false
+      schema:
+        type: string
+      description: 'The signature of the notification message to the merchant''s URL endpoint. Use this value to validate that the notification came from Global Payments. It is calculated as follows:  When ipresent n the query string is:     When present in the message body:'
+    X-GP-Version:
+      name: X-GP-Version
+      in: header
+      required: true
+      schema:
+        type: string
+        default: '2021-03-22'
+        example: '2021-03-22'
+        minLength: 1
+        maxLength: 50
+      description: The version of the API to execute the request.

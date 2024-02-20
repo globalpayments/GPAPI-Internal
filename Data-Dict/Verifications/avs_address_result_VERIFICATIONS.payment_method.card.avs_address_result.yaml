@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: 9i5mddlqyuy3e
+description: The result of the AVS address check.
+example: MATCHED
+enum:
+  - MATCHED
+  - NOT_MATCHED
+  - NOT_CHECKED

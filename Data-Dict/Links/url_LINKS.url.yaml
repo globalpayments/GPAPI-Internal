@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 6cd3lldi1ybp5
+description: The url that can be used as a redirect or within an iframe to perform the function indicated.
+example: 'https://il01merchantportals.propay.com/ProPayCard/Index?authToken=91e981e3-ec11-418c-bf80-2b828c8a5b0f&accountnum=718575797'

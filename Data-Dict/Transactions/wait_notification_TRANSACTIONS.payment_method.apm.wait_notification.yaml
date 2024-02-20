@@ -1,0 +1,8 @@
+type: string
+description: Indicates to instruct the payer to wait for an update at the time the transaction is being executed or that an update will be given later.
+example: 1
+enum:
+  - 0
+  - 1
+minLength: 1
+maxLength: 50

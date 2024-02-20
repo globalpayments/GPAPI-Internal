@@ -1,0 +1,520 @@
+openapi: 3.0.3
+x-stoplight:
+  id: d9lfvk6kis8fu
+info:
+  title: Currency Conversions
+  description: 'Currency Conversions represent the conversion, or attempt to convert, a Transaction amount to the equivalent amount in the currency of the Payer. This is referred to as DCC for Dynamic Currency Conversion'
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Convert Transaction Amount
+    description: Request the conversion of a Sale or Refund Transaction amount to the equivalent amount in the currency of the Payer.
+  - name: DCC BIN Range List Download
+    description: Download a list of BIN ranges that support Dynamic Currency Conversion (DCC)
+paths:
+  /currency-conversions:
+    post:
+      operationId: requestDCC
+      tags:
+        - Convert Transaction Amount
+      summary: Request the conversion of a Sale or Refund Transaction amount to the equivalent amount in the currency of the Payer.
+      description: Request the conversion of a Sale or Refund Transaction amount to the equivalent amount in the currency of the Payer.
+      parameters:
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/header_Authorization
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/header_X-GP-Idempotency
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/header_X-GP-Version
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/header_Content-Type
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/create_request'
+            examples:
+              DCC Rate Available:
+                $ref: ./models/examples.v1.yaml#/components/examples/DCC_Available
+              DCC Rate Not Available:
+                $ref: ./models/examples.v1.yaml#/components/examples/DCC_Not_Available
+        required: true
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/create_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+    parameters: []
+  /currency-conversions/dcc-bin-ranges:
+    get:
+      summary: Download a list of Dynamic Currency Conversion (DCC) BIN ranges.
+      operationId: Download-DCC-BIN-Ranges-List
+      responses:
+        '200':
+          $ref: '#/components/responses/DCC-BIN-Ranges-Download-Response'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+        '501':
+          $ref: '#/components/responses/501'
+      description: Download a list of BIN ranges that support Dynamic Currency Conversion (DCC). The list can be filtered solely based on the merchant's base currency or the list of payer currencies the merchant supports. The list can be stored locally on the device so a presented card number can be checked to determine if DCC is supported before performing an actual DCC Rate Lookup request.
+      parameters:
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/header_Authorization
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/header_X-GP-Version
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/header_Accept
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_account_name
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_account_id
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_country
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_merchant_currency
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_payer_currency
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_from_time_received
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_last_index
+      tags:
+        - BIN Range List Download
+    parameters: []
+components:
+  schemas:
+    create_request:
+      required:
+        - account_name
+        - amount
+        - channel
+        - country
+        - currency
+        - payment_method
+        - reference
+      type: object
+      properties:
+        account_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/dcc.account_name
+        transaction_type:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.type
+        channel:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.channel
+        country:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/country
+        amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        currency:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency
+        reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.reference
+        payment_method:
+          $ref: '#/components/schemas/payment_method_request'
+      x-stoplight:
+        id: rusf0mht2yf1a
+    create_response:
+      type: object
+      properties:
+        id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.id
+        time_created:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/time_created
+        model:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency_conversion.model
+        status:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency_conversion.status
+        country:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/country
+        transaction_type:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.type
+        channel:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.channel
+        amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        currency:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency
+        minor_units:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/minor_units
+        formatted_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/formatted_amount
+        exchange_rate:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency_conversion.exchange_rate
+        payer_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency_conversion.payer_amount
+        payer_currency:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency_conversion.payer_currency
+        margin_rate_percentage:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency_conversion.margin_rate_percentage
+        exchange_rate_source:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency_conversion.exchange_rate_source
+        exchange_rate_time_created:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency_conversion.exchange_rate_time_created
+        commission_percentage:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency_conversion.commission_percentage
+        merchant_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_id
+        merchant_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_name
+        account_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_id
+        account_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_name
+        reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.reference
+        payment_method:
+          $ref: '#/components/schemas/payment_method_response'
+        action:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
+      x-stoplight:
+        id: nrwg12bd3izej
+    payment_method_request:
+      type: object
+      properties:
+        entry_mode:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.entry_mode
+        card:
+          $ref: '#/components/schemas/card_request'
+      x-stoplight:
+        id: 3kxlcwfeqn03b
+    payment_method_response:
+      type: object
+      properties:
+        result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.result
+        message:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.message
+        entry_mode:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.entry_mode
+        card:
+          $ref: '#/components/schemas/card_response'
+      x-stoplight:
+        id: d04pdp39aknjx
+    card_request:
+      type: object
+      properties:
+        number:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.number
+        expiry_month:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.expiry_month
+        expiry_year:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.expiry_year
+      x-stoplight:
+        id: w3junq4sxav1r
+    card_response:
+      type: object
+      properties:
+        masked_number_last4:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.masked_number_last4
+        brand:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand
+      x-stoplight:
+        id: ovzdzcipd50c2
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  examples: {}
+  responses:
+    '400':
+      description: ''
+      content:
+        application/json:
+          schema:
+            $ref: ./models/errors.yaml#/components/schemas/objRequestInvalid_400
+    '401':
+      description: ''
+      content:
+        application/json:
+          schema:
+            $ref: ./models/errors.yaml#/components/schemas/AuthenticationInvalid_401
+    '403':
+      description: ''
+      content:
+        application/json:
+          schema:
+            $ref: ./models/errors.yaml#/components/schemas/NotAuthorized_403
+    '404':
+      description: ''
+      content:
+        application/json:
+          schema:
+            $ref: ./models/errors.yaml#/components/schemas/NotFound_404
+    '500':
+      description: ''
+      content:
+        application/json:
+          schema:
+            $ref: ./models/errors.yaml#/components/schemas/ServerError_500
+    '501':
+      description: ''
+      content:
+        application/json:
+          schema:
+            $ref: ./models/errors.yaml#/components/schemas/UnknownServerError_501
+    DCC-BIN-Ranges-Download-Response:
+      description: ''
+      content:
+        application/json:
+          schema:
+            description: ''
+            type: object
+            properties:
+              merchant_id:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_id
+              merchant_name:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_name
+              account_id:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_id
+              account_name:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_name
+              paging:
+                type: object
+                description: Standard paging is not supported for this request type.
+                properties:
+                  is_last_page:
+                    $ref: ./models/data_dictionary.v1.yaml#/components/schemas/is_last_page
+                  current_index:
+                    $ref: ./models/data_dictionary.v1.yaml#/components/schemas/current_index
+                  current_page_size:
+                    $ref: ./models/data_dictionary.v1.yaml#/components/schemas/pagination.current_page_size
+              filter:
+                type: object
+                properties:
+                  country:
+                    $ref: ./models/data_dictionary.v1.yaml#/components/schemas/country
+                  merchant_currency:
+                    $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_currency-dcc_bin_ranges
+                  payer_currency:
+                    $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payer_currency-dcc_bin_ranges
+              dcc_bin_ranges:
+                type: array
+                uniqueItems: true
+                minItems: 1
+                items:
+                  type: object
+                  properties:
+                    low_prefix_number:
+                      $ref: ./models/data_dictionary.v1.yaml#/components/schemas/low_prefix_number
+                    high_prefix_number:
+                      $ref: ./models/data_dictionary.v1.yaml#/components/schemas/high_prefix_number
+                    status:
+                      $ref: ./models/data_dictionary.v1.yaml#/components/schemas/status-dcc_bin_ranges
+              action:
+                type: object
+                properties:
+                  id:
+                    $ref: ./models/data_dictionary.v1.yaml#/components/schemas/action.id
+                  type:
+                    $ref: ./models/data_dictionary.v1.yaml#/components/schemas/action.type
+                  time_created:
+                    $ref: ./models/data_dictionary.v1.yaml#/components/schemas/time_created
+                  result_code:
+                    $ref: ./models/data_dictionary.v1.yaml#/components/schemas/result_code
+                  app_id:
+                    $ref: ./models/data_dictionary.v1.yaml#/components/schemas/app_id
+                  app_name:
+                    $ref: ./models/data_dictionary.v1.yaml#/components/schemas/app_name
+          examples:
+            Merchant Currency Only:
+              value:
+                time_retrieved: '2022-04-11'
+                merchant_id: MER_c4c0df11039c48a9b63701adeaa296c3
+                merchant_name: Sandbox_merchant_2
+                account_id: TRA_d9eea42b1f30482cae161c732d837ed6
+                account_name: Transaction_Processing
+                filter:
+                  country: GB
+                  merchant_currency: GBP
+                paging:
+                  is_last_page: 'NO'
+                  current_index: 20
+                  current_page_size: 20
+                dcc_bin_ranges:
+                  - low_prefix_number: '2222420010'
+                    high_prefix_number: '2222420269'
+                    status: ACTIVE
+                  - low_prefix_number: '2222650010'
+                    high_prefix_number: '2222650129'
+                    status: ACTIVE
+                  - low_prefix_number: '2222670010'
+                    high_prefix_number: '2222670129'
+                    status: ACTIVE
+                  - low_prefix_number: '2222680130'
+                    high_prefix_number: '2222740129'
+                    status: ACTIVE
+                  - low_prefix_number: '2222750130'
+                    high_prefix_number: '2222760159'
+                    status: ACTIVE
+                  - low_prefix_number: '2222780010'
+                    high_prefix_number: '2222780159'
+                    status: ACTIVE
+                  - low_prefix_number: '2222820010'
+                    high_prefix_number: '2222840129'
+                    status: ACTIVE
+                  - low_prefix_number: '2222860010'
+                    high_prefix_number: '2222870129'
+                    status: ACTIVE
+                  - low_prefix_number: '2223290010'
+                    high_prefix_number: '2223290159'
+                    status: ACTIVE
+                  - low_prefix_number: '2223330010'
+                    high_prefix_number: '2223340129'
+                    status: ACTIVE
+                  - low_prefix_number: '2223360010'
+                    high_prefix_number: '2223360129'
+                    status: ACTIVE
+                  - low_prefix_number: '2223400010'
+                    high_prefix_number: '2223400129'
+                    status: ACTIVE
+                  - low_prefix_number: '2223420010'
+                    high_prefix_number: '2223420129'
+                    status: ACTIVE
+                  - low_prefix_number: '2223440010'
+                    high_prefix_number: '2223460129'
+                    status: ACTIVE
+                  - low_prefix_number: '2223590300'
+                    high_prefix_number: '2223590300'
+                    status: ACTIVE
+                  - low_prefix_number: '2223600089'
+                    high_prefix_number: '2223600089'
+                    status: ACTIVE
+                  - low_prefix_number: '2226789800'
+                    high_prefix_number: '2226789999'
+                    status: ACTIVE
+                  - low_prefix_number: '2233160010'
+                    high_prefix_number: '2233160019'
+                    status: ACTIVE
+                  - low_prefix_number: '2308270002'
+                    high_prefix_number: '2308270009'
+                    status: ACTIVE
+                  - low_prefix_number: '2720020100'
+                    high_prefix_number: '2720022099'
+                    status: ACTIVE
+                action:
+                  id: ACT_Kq7jZogQ5mRsY4yvwXguw3iizKGUdI
+                  type: DCC_BIN_RANGE_LIST
+                  time_created: '2022-04-11T17:48:14.215Z'
+                  result_code: SUCCESS
+                  app_id: Cu7y0m3XmoACrLohnRyDHVgRS4sC7hS5
+                  app_name: DCCPP
+            Payer Currency:
+              value:
+                time_retrieved: '2022-04-11'
+                merchant_id: MER_c4c0df11039c48a9b63701adeaa296c3
+                merchant_name: Sandbox_merchant_2
+                account_id: TRA_d9eea42b1f30482cae161c732d837ed6
+                account_name: Transaction_Processing
+                filter:
+                  country: US
+                  merchant_currency: USD
+                  payer_currency:
+                    - EUR
+                    - GBP
+                paging:
+                  is_last_page: 'NO'
+                  current_index: 20
+                  current_page_size: 20
+                dcc_bin_ranges:
+                  - low_prefix_number: '2222420010'
+                    high_prefix_number: '2222420269'
+                    status: ACTIVE
+                  - low_prefix_number: '2222650010'
+                    high_prefix_number: '2222650129'
+                    status: ACTIVE
+                  - low_prefix_number: '2222670010'
+                    high_prefix_number: '2222670129'
+                    status: ACTIVE
+                  - low_prefix_number: '2222680130'
+                    high_prefix_number: '2222740129'
+                    status: ACTIVE
+                  - low_prefix_number: '2222750130'
+                    high_prefix_number: '2222760159'
+                    status: ACTIVE
+                  - low_prefix_number: '2222780010'
+                    high_prefix_number: '2222780159'
+                    status: ACTIVE
+                  - low_prefix_number: '2222820010'
+                    high_prefix_number: '2222840129'
+                    status: ACTIVE
+                  - low_prefix_number: '2222860010'
+                    high_prefix_number: '2222870129'
+                    status: ACTIVE
+                  - low_prefix_number: '2223290010'
+                    high_prefix_number: '2223290159'
+                    status: ACTIVE
+                  - low_prefix_number: '2223330010'
+                    high_prefix_number: '2223340129'
+                    status: ACTIVE
+                  - low_prefix_number: '2223360010'
+                    high_prefix_number: '2223360129'
+                    status: ACTIVE
+                  - low_prefix_number: '2223400010'
+                    high_prefix_number: '2223400129'
+                    status: ACTIVE
+                  - low_prefix_number: '2223420010'
+                    high_prefix_number: '2223420129'
+                    status: ACTIVE
+                  - low_prefix_number: '2223440010'
+                    high_prefix_number: '2223460129'
+                    status: ACTIVE
+                  - low_prefix_number: '2223590300'
+                    high_prefix_number: '2223590300'
+                    status: ACTIVE
+                  - low_prefix_number: '2223600089'
+                    high_prefix_number: '2223600089'
+                    status: ACTIVE
+                  - low_prefix_number: '2226789800'
+                    high_prefix_number: '2226789999'
+                    status: ACTIVE
+                  - low_prefix_number: '2233160010'
+                    high_prefix_number: '2233160019'
+                    status: ACTIVE
+                  - low_prefix_number: '2308270002'
+                    high_prefix_number: '2308270009'
+                    status: ACTIVE
+                  - low_prefix_number: '2720020100'
+                    high_prefix_number: '2720022099'
+                    status: ACTIVE
+                action:
+                  id: ACT_Kq7jZogQ5mRsY4yvwXguw3iizKGUdI
+                  type: DCC_BIN_RANGE_LIST
+                  time_created: '2022-04-11T17:48:14.215Z'
+                  result_code: SUCCESS
+                  app_id: Cu7y0m3XmoACrLohnRyDHVgRS4sC7hS5
+                  app_name: DCCPP
+security:
+  - bearerAuth: []

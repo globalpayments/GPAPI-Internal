@@ -1,0 +1,5 @@
+type: number
+x-stoplight:
+  id: ztcr1dqx08z8l
+description: The total number of records returned on the current page. If current_page_size is less than the page_size using in the querystring then this is the final page for that search.
+example: 564

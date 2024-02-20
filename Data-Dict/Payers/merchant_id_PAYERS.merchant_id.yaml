@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: s9hli1mlrw140
+description: A unique identifier for the merchant account set by Global Payments.
+example: MER_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+minLength: 1
+maxLength: 50

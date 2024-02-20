@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: snd4sqqt3sawi
+description: Indicates whether the account customer name matches the shipping address name.

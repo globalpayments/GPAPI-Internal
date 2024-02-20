@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: sty5lipx8ttea
+description: The result of the action executed.
+example: SUCCESS
+enum:
+  - SUCCESS
+  - DECLINED

@@ -1,0 +1,10 @@
+type: string
+description: Indicates the degree the merchant is funded for the transaction.
+example: RECEIVED
+enum:
+  - NOT_EXPECTED
+  - RECEIVED
+  - WAITING
+  - MISSING
+minLength: 1
+maxLength: 50

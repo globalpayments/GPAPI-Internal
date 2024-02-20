@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: fa6ut26sc97b2
+description: The HTTP response message for the action.

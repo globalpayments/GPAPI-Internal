@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: guy212njg0tbw
+description: The result code of the CVV check from the card issuer.
+maxLength: 50

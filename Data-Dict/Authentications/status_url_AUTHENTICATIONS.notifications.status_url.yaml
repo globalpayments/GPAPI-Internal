@@ -1,0 +1,5 @@
+title: status_url_AUTHENTICATIONS.notifications.status_url
+x-stoplight:
+  id: kvpjwk4s4drk8
+type: string
+description: Indicates to Global Payments where the merchant wants to receive notifications of certain status events that occur on the Global Payments system.

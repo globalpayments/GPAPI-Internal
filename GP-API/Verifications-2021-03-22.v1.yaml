@@ -1,0 +1,245 @@
+openapi: 3.0.3
+x-stoplight:
+  id: jez0oms89mdj3
+info:
+  title: Verifications
+  description: Verifications represent the validation of a payment method to ensure it can be used in the creation of a Transaction.
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Verify
+    description: Verify a payment method to ensure it can be used to create a Transaction at a later time.
+paths:
+  /verifications:
+    post:
+      operationId: createVerification
+      tags:
+        - Verify
+      description: Verify a payment method to ensure it can be used to create a Transaction at a later time.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/create_request'
+            examples:
+              Verify a Card:
+                value:
+                  account_name: Transaction_Processing
+                  channel: CNP
+                  currency: USD
+                  reference: MY_TRANS_REF_12345
+                  country: US
+                  payment_method:
+                    name: James Mason
+                    entry_mode: ECOM
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '05'
+                      expiry_year: '25'
+        required: true
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/create_response'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      summary: Verify
+components:
+  schemas:
+    create_request:
+      type: object
+      properties:
+        account_name:
+          $ref: ../Data-Dict/Verifications/account_name_VERIFICATIONS.account_name.yaml
+        channel:
+          $ref: ../Data-Dict/Verifications/channel_VERIFICATIONS.channel.yaml
+        currency:
+          $ref: ../Data-Dict/Verifications/currency_VERIFICATIONS.currency.yaml
+        reference:
+          $ref: ../Data-Dict/Verifications/reference_VERIFICATIONS.reference.yaml
+        country:
+          $ref: ../Data-Dict/Verifications/country_VERIFICATIONS.country.yaml
+        payment_method:
+          type: object
+          x-stoplight:
+            id: js2yebd2t41a4
+          properties:
+            id:
+              $ref: ../Data-Dict/Verifications/id_VERIFICATIONS.payment_method.id.yaml
+            first_name:
+              $ref: ../Data-Dict/Verifications/first_name_VERIFICATIONS.payment_method.first_name.yaml
+            last_name:
+              $ref: ../Data-Dict/Verifications/last_name_VERIFICATIONS.payment_method.last_name.yaml
+            name:
+              $ref: ../Data-Dict/Verifications/name_VERIFICATIONS.payment_method.name.yaml
+            entry_mode:
+              $ref: ../Data-Dict/Verifications/entry_mode_VERIFICATIONS.payment_method.entry_mode.yaml
+            fingerprint_mode:
+              $ref: ../Data-Dict/Verifications/fingerprint_mode_VERIFICATIONS.payment_method.fingerprint_mode.yaml
+            encryption:
+              x-stoplight:
+                id: 7el1zav5babyq
+              type: object
+              properties:
+                method:
+                  $ref: ../Data-Dict/Verifications/method_VERIFICATIONS.payment_method.encryption.method.yaml
+                version:
+                  $ref: ../Data-Dict/Verifications/version_VERIFICATIONS.payment_method.encryption.version.yaml
+                info:
+                  $ref: ../Data-Dict/Verifications/info_VERIFICATIONS.payment_method.encryption.info.yaml
+            card:
+              type: object
+              x-stoplight:
+                id: 2z8t4fpf7gc49
+              properties:
+                number:
+                  $ref: ../Data-Dict/Verifications/number_VERIFICATIONS.payment_method.card.number.yaml
+                expiry_month:
+                  $ref: ../Data-Dict/Verifications/expirity_month_VERIFICATIONS.payment_method.card.expirity_month.yaml
+                expiry_year:
+                  $ref: ../Data-Dict/Verifications/expiry_year_VERIFICATIONS.payment_method.card.expiry_year.yaml
+                track:
+                  $ref: ../Data-Dict/Verifications/track_VERIFICATIONS.payment_method.card.track.yaml
+                cvv:
+                  $ref: ../Data-Dict/Verifications/cvv_VERIFICATIONS.payment_method.card.cvv.yaml
+                cvv_indicator:
+                  $ref: ../Data-Dict/Verifications/cvv_indicator_VERIFICATIONS.payment_method.card.cvv_indicator.yaml
+                avs_address:
+                  $ref: ../Data-Dict/Verifications/avs_address_VERIFICATIONS.payment_method.card.avs_address.yaml
+                avs_postal_code:
+                  $ref: ../Data-Dict/Verifications/avs_postal_code_VERIFICATIONS.payment_method.card.avs_postal_code.yaml
+      required:
+        - account_name
+        - channel
+        - currency
+        - reference
+        - country
+      x-stoplight:
+        id: 5bqalmvxmnerz
+    create_response:
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Verifications/id_VERIFICATIONS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Verifications/time_created_VERIFICATIONS.time_created.yaml
+        status:
+          $ref: ../Data-Dict/Verifications/status_VERIFICATIONS.status.yaml
+        channel:
+          $ref: ../Data-Dict/Verifications/channel_VERIFICATIONS.channel.yaml
+        currency:
+          $ref: ../Data-Dict/Verifications/currency_VERIFICATIONS.currency.yaml
+        country:
+          $ref: ../Data-Dict/Verifications/country_VERIFICATIONS.country.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Verifications/merchant_id_VERIFICATIONS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Verifications/merchant_name_VERIFICATIONS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Verifications/account_id_VERIFICATIONS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Verifications/account_name_VERIFICATIONS.account_name.yaml
+        reference:
+          $ref: ../Data-Dict/Verifications/reference_VERIFICATIONS.reference.yaml
+        payment_method:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Verifications/id_VERIFICATIONS.payment_method.id.yaml
+            result:
+              $ref: ../Data-Dict/Verifications/result_VERIFICATIONS.payment_method.result.yaml
+            message:
+              $ref: ../Data-Dict/Verifications/message_VERIFICATIONS.payment_method.message.yaml
+            entry_mode:
+              $ref: ../Data-Dict/Verifications/entry_mode_VERIFICATIONS.payment_method.entry_mode.yaml
+            fingerprint_presence_indicator:
+              $ref: ../Data-Dict/Verifications/fingerprint_presence_indicator_VERIFICATIONS.payment_method.fingerprint_presence_indicator.yaml
+            fingerprint:
+              $ref: ../Data-Dict/Verifications/fingerprint_VERIFICATIONS.payment_method.fingerprint.yaml
+            card:
+              type: object
+              x-stoplight:
+                id: 24hu2oq2srkmi
+              properties:
+                masked_number_last4:
+                  $ref: ../Data-Dict/Verifications/masked_number_last4_VERIFICATIONS.payment_method.card.masked_number_last4.yaml
+                brand:
+                  $ref: ../Data-Dict/Verifications/brand_VERIFICATIONS.payment_method.card.brand.yaml
+                brand_reference:
+                  $ref: ../Data-Dict/Verifications/brand_reference_VERIFICATIONS.payment_method.card.brand_reference.yaml
+                cvv_result:
+                  $ref: ../Data-Dict/Verifications/cvv_result_VERIFICATIONS.payment_method.card.cvv_result.yaml
+                avs_address_result:
+                  $ref: ../Data-Dict/Verifications/avs_address_result_VERIFICATIONS.payment_method.card.avs_address_result.yaml
+                avs_postal_code_result:
+                  $ref: ../Data-Dict/Verifications/avs_postal_code_result_VERIFICATIONS.payment_method.card.avs_postal_code_result.yaml
+                avs_action:
+                  $ref: ../Data-Dict/Verifications/avs_action_VERIFICATIONS.payment_method.card.avs_action.yaml
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Verifications/id_VERIFICATIONS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Verifications/type_VERIFICATIONS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Verifications/time_created_VERIFICATIONS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Verifications/result_code_VERIFICATIONS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Verifications/app_id_VERIFICATIONS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Verifications/app_name_VERIFICATIONS.action.app_name.yaml
+      x-stoplight:
+        id: 2b7abl21nva1w
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []

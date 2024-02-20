@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: pfmvz61mhop80
+description: Unique identifier for the document on the Global Payments system
+example: DOC_lskdnfosdfjsdfsdf23dasd
+minLength: 1
+maxLength: 50

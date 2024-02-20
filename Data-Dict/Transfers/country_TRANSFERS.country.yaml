@@ -1,0 +1,9 @@
+title: country_TRANSFERS.country
+x-stoplight:
+  id: 9yx8s4q0d6p5c
+type: string
+minLength: 1
+maxLength: 255
+examples:
+  - US
+description: The country in ISO-3166-1(alpha-2 code) format.

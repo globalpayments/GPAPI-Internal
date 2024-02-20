@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 3k2zux2pz5s89
+description: 'A unique identifier that is used to identify and reference an instance fo this resource. This id is used when actioning a specific merchant. Begins with the three letters, MER.'
+example: MER_A6A1EC44522F96630ABEA17A

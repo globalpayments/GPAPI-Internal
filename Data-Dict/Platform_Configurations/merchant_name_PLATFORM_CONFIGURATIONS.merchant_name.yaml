@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: ej0gzz94wdvfm
+description: A meaningful label for the merchant that better indientifes the merchant.
+example: ABC INDUSTRIES

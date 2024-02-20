@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: x6hns2w88czqh
+description: A unique identifier for the merchant set by Global Payments.
+example: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz

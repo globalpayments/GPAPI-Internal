@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 2ipxikuag3ody
+description: Result code from the card issuer.
+maxLength: 50

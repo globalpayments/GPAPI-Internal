@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: ajrjowtksptyt
+description: A understandable name associated with an account.
+example: North American Website
+minLength: 1
+maxLength: 50

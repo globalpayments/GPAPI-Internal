@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: yni1c14ptiyz1
+description: Merchant defined field to reference the risk assessment resource.
+minLength: 8
+maxLength: 50

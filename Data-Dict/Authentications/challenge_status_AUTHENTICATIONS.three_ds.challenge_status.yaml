@@ -1,0 +1,15 @@
+type: string
+x-stoplight:
+  id: d0ijv6ys1ea6q
+description: |
+  Indicates whether a challenge is required due to local/regional mandates or another variable.
+    * `MANDATED`
+    * `NOT_MANDATED`
+    * `UNKNOWN`
+example: MANDATED
+enum:
+  - MANDATED
+  - NOT_MANDATED
+  - UNKNOWN
+minLength: 1
+maxLength: 50

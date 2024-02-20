@@ -1,0 +1,13 @@
+type: string
+x-stoplight:
+  id: ld9zzstam30lr
+description: |
+  Indicates whether the account customer name matches the shipping address name.
+      * `YES`
+      * `NO`
+example: 'YES'
+enum:
+  - 'YES'
+  - 'NO'
+minLength: 1
+maxLength: 50

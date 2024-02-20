@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 7lre5hshgmeb0
+description: The maximum permitted transactional amount for card transactions. Represented as the lowest denomination of the currency (i.e. $1.00= 100).
+example: "500000"

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: p5ey6vp0mh3qu
+description: The amount that should be credited or debited. It is always represented in the lowest denomiation of the related currency.
+example: 100
+minLength: 1
+maxLength: 50

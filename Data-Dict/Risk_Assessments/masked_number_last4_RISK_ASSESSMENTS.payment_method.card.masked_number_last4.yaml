@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: zetyp1xa1id3w
+description: Masked card number with last 4 digits.
+example: XXXXXXX7025
+minLength: 12
+maxLength: 50

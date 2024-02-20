@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: sls61a3t0dsec
+format: date-time
+description: |
+  The start time to search for in a range, using time_last_updated value.

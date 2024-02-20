@@ -1,0 +1,5 @@
+type: number
+x-stoplight:
+  id: qdn1ok43owipq
+description: The total number of Credit card transactions for this brand.
+example: 123

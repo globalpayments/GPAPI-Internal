@@ -1,0 +1,11 @@
+type: string
+description: |
+  Indicates the type of physical device.
+    * `TERMINAL` - A device used to prompt the payer to enter their payment method credentials to process a transaction.
+example: TERMINAL
+enum:
+  - TERMINAL
+  - MOBILE_PHONE
+  - POS
+minLength: 1
+maxLength: 50

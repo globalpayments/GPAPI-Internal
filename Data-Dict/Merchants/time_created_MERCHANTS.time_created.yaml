@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: xoht8ldb1joit
+description: Global Payments time indicating when the object was created in ISO-8601 format. format date-time.
+format: date-time
+examples:
+  - '2019-08-24T14:15:22Z'

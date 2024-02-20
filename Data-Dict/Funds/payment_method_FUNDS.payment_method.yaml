@@ -1,0 +1,14 @@
+type: string
+x-stoplight:
+  id: 31xcmc616odya
+description: |
+  The payment method available to create transactions with. 
+  * `BANK_TRANSFER` - Indicates to transfer funds to or from the connected payout bank account. 
+
+   * `CARD` - Indicates to transfer funds to the "Funds Payout Card."
+example: BANK_TRANSFER
+enum:
+  - BANK_TRANSFER
+  - CARD
+minLength: 1
+maxLength: 50

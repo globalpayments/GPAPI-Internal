@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: 8bw0zkonpkypw
+description: GP API specific label that indicates the type resource an instance is.
+example: TRANSFER
+enum:
+  - TRANSFER
+  - REVERSAL

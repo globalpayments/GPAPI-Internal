@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: q31dgb2o810vs
+description: The currency of the merchant amount in ISO-4217(alpha-3)
+example: USD
+minLength: 3
+maxLength: 3

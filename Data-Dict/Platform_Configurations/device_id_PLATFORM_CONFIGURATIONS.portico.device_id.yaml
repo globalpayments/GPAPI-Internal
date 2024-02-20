@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: rywt6bvrwyawe
+description: The portico device_id used to identify a merchant's device or point of integration.

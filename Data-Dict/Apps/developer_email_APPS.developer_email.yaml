@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: rms0pfc1j515a
+description: Email registered with the application that was used to access this token
+example: james.mason@example.com
+minLength: 1
+maxLength: 50

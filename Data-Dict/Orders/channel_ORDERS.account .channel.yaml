@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: n2q3xpynex131
+description: |
+  The channel or processing methodology by which the merchant can process payments. 
+   * `CP` - indicates that the account created is intended for card present transactions. 
+example: CP
+enum:
+  - CP

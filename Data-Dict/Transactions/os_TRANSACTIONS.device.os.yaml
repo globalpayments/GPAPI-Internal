@@ -1,0 +1,11 @@
+type: string
+description: |
+  Indicates the operating system on the device
+        * `ANDROID` 
+        * `IOS`
+example: ANDROID
+enum:
+  - ANDROID
+  - IOS
+minLength: 1
+maxLength: 50

@@ -1,0 +1,7 @@
+type: string
+description: The currency of the discount_amount in ISO-4217(alpha-3)
+example: USD
+enum:
+  - null
+minLength: 3
+maxLength: 3

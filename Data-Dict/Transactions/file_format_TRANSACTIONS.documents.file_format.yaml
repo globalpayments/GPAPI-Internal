@@ -1,0 +1,15 @@
+type: string
+description: This is the format of the file being uploaded.
+example: PDF
+enum:
+  - TIF
+  - TIFF
+  - PDF
+  - BMP
+  - JPEG
+  - GIF
+  - PNG
+  - DOC
+  - DOCX
+minLength: 1
+maxLength: 50

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: uavld1wwa3lk2
+description: A understandable name to more easily identify and describe an instance of a platform_configuration..
+example: PARTNER_L2_345345345

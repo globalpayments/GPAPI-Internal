@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: nwp89f6yg4ue7
+description: Whether the browser can execute Java.
+example: 'YES'
+enum:
+  - 'YES'
+  - 'NO'

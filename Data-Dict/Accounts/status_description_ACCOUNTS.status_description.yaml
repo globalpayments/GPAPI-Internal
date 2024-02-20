@@ -1,0 +1,6 @@
+title: status_description_ACCOUNTS.status_description
+x-stoplight:
+  id: eorrm2x48mrbj
+type: string
+description: 'A further desctiption of the status of a account. '
+example: Account Update Successful

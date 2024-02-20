@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 7mrzu8npg27sa
+description: Indicates to Global Payments where the merchant wants to receive notifications of certain events that occur on the Global Payments system.
+example: 'https://www.example.com/notifications/return'
+minLength: 1
+maxLength: 255

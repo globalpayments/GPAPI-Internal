@@ -1,0 +1,5 @@
+type: array
+description: Describes the types of charges associated with a transaction.
+example: RESTAURANT
+items:
+  type: string

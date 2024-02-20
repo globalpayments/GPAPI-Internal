@@ -1,0 +1,10 @@
+type: array
+description: Indocates the allowed entry modes for a specific transaction.
+example: CHIP
+items:
+  type: string
+  enum:
+    - CHIP
+    - CONTACTLESS
+    - MANUAL
+    - SWIPE

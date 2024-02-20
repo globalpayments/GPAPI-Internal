@@ -1,0 +1,6 @@
+type: string
+description: > 
+  The overall status of the app.
+    * `ACTIVE` - The entity is ACTIVE and can be used.
+    * `INACTIVE` - The entity is INACTIVE and cannot be used.
+example:  ACTIVE

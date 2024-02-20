@@ -1,0 +1,12 @@
+type: string
+x-stoplight:
+  id: loyvkvkkr6fc3
+description: |
+  Card Verification Value Indicator sent by the Merchant indicating the CVV availability.
+  ILLEGIBLE - indicates the cvv is present but cannot be read. NOT_PRESENT - indicates the cvv is not present on the card. PRESENT - indicates the cvv is present.
+example: PRESENT
+enum:
+  - ILLEGIBLE
+  - NOT_PRESENT
+  - PRESENT
+maxLength: 50

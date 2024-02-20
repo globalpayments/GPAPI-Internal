@@ -1,0 +1,14 @@
+type: string
+description: Indicates what industry the merchant belongs to.
+example: OTHER
+default: OTHER
+enum:
+  - HOTEL
+  - AIRLINE
+  - RETAIL
+  - TOP_UP
+  - PLAYER
+  - CD_KEY
+  - OTHER
+minLength: 1
+maxLength: 50

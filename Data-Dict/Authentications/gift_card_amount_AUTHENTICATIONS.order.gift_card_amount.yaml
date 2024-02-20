@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 2vrdm0zlj96gg
+description: The amount of the gift card.
+minLength: 1
+maxLength: 50

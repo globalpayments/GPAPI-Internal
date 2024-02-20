@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 8i4vxlndxh9zk
+description: A meaningful label for the merchant account set by Global Payments.
+example: funds_management
+minLength: 1
+maxLength: 50

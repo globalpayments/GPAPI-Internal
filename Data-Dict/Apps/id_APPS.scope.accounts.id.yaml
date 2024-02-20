@@ -1,0 +1,15 @@
+type: string
+description: >
+  A unique identifier that is used to identify and reference an instance of this resource. It can begin with one of the following the three letters combinations. Each one representing a different account type and capability.
+
+  TRA - Transaction Processing
+  TKA - Tokenization
+  DIA - Dispute Management
+  DAA - Data Services
+  MMA - Merchant Management
+  FPA - File Processing
+  FMA - Funds Management
+  RAA - Risk Assessment
+example: TRA_be83259a-455e-4ce6-a53a-6d5d31c79d41
+minLength: 1
+maxLength: 50

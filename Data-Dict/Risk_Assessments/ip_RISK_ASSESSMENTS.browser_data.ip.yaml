@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 2mhdmuxek9ok1
+description: 'IP address returned by the browser. IPv4 and IPv6 accepted. Allowed characters are [a-fA-F0-9:]'

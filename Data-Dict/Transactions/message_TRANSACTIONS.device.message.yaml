@@ -1,0 +1,4 @@
+type: string
+description: The result message when executing an action on the device. For example synching the device.
+minLength: 1
+maxLength: 50

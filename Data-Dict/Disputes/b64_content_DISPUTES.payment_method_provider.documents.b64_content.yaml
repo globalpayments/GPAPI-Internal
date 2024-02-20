@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: url91lf0ri383
+description: The document represented as a base64 encoded string.
+example: R0lGODlhigPCAXAAACwAAAAAigPCAYf
+minLength: 1
+maxLength: 1000

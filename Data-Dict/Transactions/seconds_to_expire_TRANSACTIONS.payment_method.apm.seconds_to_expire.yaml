@@ -1,0 +1,2 @@
+type: number
+description: The time in seconds that the QR Code or redirect url is valid for.

@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 15qomu4qrh6jq
+description: Indicates the version of 3DS.

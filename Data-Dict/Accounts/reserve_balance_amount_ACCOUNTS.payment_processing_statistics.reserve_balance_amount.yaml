@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: iem8l9vf04qon
+description: The account balance that has been set aside as a reserve.  The reserve balance may not be transfered or paid out.  Represented as the lowest denomination of the currency (i.e. $1.00= 100).
+example: "1000000"

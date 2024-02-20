@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 216b36gt668t9
+description: A reference for the batch from the host.

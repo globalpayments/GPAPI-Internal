@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: spa6l2swtrpps
+description: The card number.
+example: 4111111111111111
+maxLength: 50

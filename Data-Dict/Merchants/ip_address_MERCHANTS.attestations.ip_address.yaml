@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: xifq9luwcz1p6
+description: The IP address of the device that was used to agree to the attestation (name).
+example: 162.72.72.18

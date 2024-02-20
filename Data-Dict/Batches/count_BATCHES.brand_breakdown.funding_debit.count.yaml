@@ -1,0 +1,5 @@
+type: number
+x-stoplight:
+  id: wa87n2jzelnkr
+description: The total number of Debit card transactions for this brand.
+example: 123

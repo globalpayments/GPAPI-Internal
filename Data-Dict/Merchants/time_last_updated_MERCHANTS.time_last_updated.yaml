@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: exjj91z76xe0m
+description: The date and time the resource object was last changed.
+format: date-time
+examples:
+  - '2019-08-24T14:15:22Z'

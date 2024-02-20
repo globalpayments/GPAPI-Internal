@@ -1,0 +1,19 @@
+type: string
+x-stoplight:
+  id: 2goiyvtoo7cxm
+description: |
+  Length of time the customer has had an account with the merchant.
+      * `NO_ACCOUNT`
+      * `THIS_TRANSACTION`
+      * `LESS_THAN_THIRTY_DAYS`
+      * `THIRTY_TO_SIXTY_DAYS`
+      * `MORE_THEN_SIXTY_DAYS`
+example: NO_ACCOUNT
+enum:
+  - NO_ACCOUNT
+  - THIS_TRANSACTION
+  - LESS_THAN_THIRTY_DAYS
+  - THIRTY_TO_SIXTY_DAYS.
+  - MORE_THEN_SIXTY_DAYS
+minLength: 1
+maxLength: 50

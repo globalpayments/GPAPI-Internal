@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: h6cu0iclk4x1z
+description: |
+  A unique identifier that is used to identify and reference an instance of this resource. It can begin with one of the following the three letters combinations. Each one representing a different account type and capability.
+  TRA - Transaction Processing TKA - Tokenization DIA - Dispute Management DAA - Data Services MMA - Merchant Management FPA - File Processing FMA - Funds Management RAA - Risk Assessment
+example: FMA_02ca6d0284b743449a28aadfb702c71c
+examples:
+  - FMA_02ca6d0284b743449a28aadfb702c71c

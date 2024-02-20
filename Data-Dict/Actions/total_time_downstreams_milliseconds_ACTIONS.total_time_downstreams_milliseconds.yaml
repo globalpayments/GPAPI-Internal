@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: v1i92eveqrpeh
+description: The time in milliseconds it took the downstream platform to complete the action.

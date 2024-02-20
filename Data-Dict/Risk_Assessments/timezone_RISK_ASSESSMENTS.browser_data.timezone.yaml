@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 2d0od2rke7ef3
+description: 'Time difference between UTC time and the customer''s browser local time, in minutes.'
+enum:
+  - null
+maxLength: 5

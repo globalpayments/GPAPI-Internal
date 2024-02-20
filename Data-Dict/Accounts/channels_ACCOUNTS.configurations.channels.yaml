@@ -1,0 +1,12 @@
+type: array
+x-stoplight:
+  id: vh337oik5w3yk
+description: An array of transaction channels configured for this routing logic.
+example: CNP
+items:
+  type: string
+  enum:
+    - CP
+    - CNP
+  x-stoplight:
+    id: qa08lnqrf3ay3

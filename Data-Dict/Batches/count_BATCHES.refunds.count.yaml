@@ -1,0 +1,5 @@
+type: number
+x-stoplight:
+  id: rwumch2nb736l
+description: The total number of Refund transactions.
+example: 123

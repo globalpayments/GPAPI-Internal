@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 5a3oveqogboxo
+description: |
+  Indicates where a batch is in its life cycle. *`OPEN` - Batch is open and can accept more transactions.
+  *`CLOSED` - Batch is closed and cannot accept more transactions.
+example: OPEN

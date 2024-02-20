@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 2webzikjhr2g8
+description: The result from the risk assessment service.

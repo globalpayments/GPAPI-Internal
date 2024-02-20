@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: wmzbk85spp8nu
+description: A further desctiption of the status of a merchant.
+example: Merchant Boarding in progress
+maxLength: 50

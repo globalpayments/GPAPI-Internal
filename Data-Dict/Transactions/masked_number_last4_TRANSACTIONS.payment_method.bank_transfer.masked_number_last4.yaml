@@ -1,0 +1,2 @@
+type: string
+description: The last 4 characters of the local reference for a bank account number.

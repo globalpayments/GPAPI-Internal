@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: pp5vl4k2xa2fq
+description: 'The direction of the ordering of the entire list, ASC or DESC'
+example: ASC
+enum:
+  - ASC
+  - DESC

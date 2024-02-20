@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: 4na4hu65iuj1b
+description: The encryption method used when sending encrypted card data to Global Payments.
+example: KTB
+enum:
+  - KTB
+  - KSN
+minLength: 1
+maxLength: 50

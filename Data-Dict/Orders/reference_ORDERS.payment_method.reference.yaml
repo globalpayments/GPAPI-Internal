@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 2iwaxybz643et
+description: Merchant defined field to reference the payment method.
+example: 123456
+maxLength: 50

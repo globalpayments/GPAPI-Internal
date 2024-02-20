@@ -1,0 +1,4 @@
+type: string
+description: 'A reference that uniquely identifies the merchant point of integration, like a device or website.'
+minLength: 1
+maxLength: 50

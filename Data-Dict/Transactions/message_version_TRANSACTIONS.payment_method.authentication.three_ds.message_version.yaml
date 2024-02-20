@@ -1,0 +1,5 @@
+type: string
+description: Indicates the version of 3D Secure used.
+minLength: 1
+maxLength: 50
+example: 1.0.0

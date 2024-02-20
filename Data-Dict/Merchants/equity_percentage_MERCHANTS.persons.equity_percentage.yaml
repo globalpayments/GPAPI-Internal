@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: uzh48lhi6glk2
+description: The equity percentage the person owns of the business that is applying to Global Payments for payment processing services.
+example: "50"
+minLength: 1
+maxLength: 3

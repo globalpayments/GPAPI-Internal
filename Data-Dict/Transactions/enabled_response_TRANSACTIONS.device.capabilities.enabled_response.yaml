@@ -1,0 +1,12 @@
+type: array
+description: Describes the data the device can process when it receives a response for a card authorization.
+example: AVS
+items:
+  type: string
+  enum:
+    - AVS
+    - CVV
+    - BRAND_REFERENCE
+    - MASKED_NUMBER_LAST4
+minLength: 1
+maxLength: 50

@@ -1,0 +1,8 @@
+title: id_Actions.id
+x-stoplight:
+  id: q4ri2g067xcft
+type: string
+description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to.
+example: ACT_tdXGc8Jz0BDqtQSNhkDAgeJZF7OqCM
+minLength: 1
+maxLength: 50

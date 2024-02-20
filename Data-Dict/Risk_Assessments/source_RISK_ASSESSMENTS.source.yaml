@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: 5lfvrkd5lmxtt
+description: Indicates the type of channel used to initiate the transaction.
+example: BROWSER
+enum:
+  - BROWSER
+  - MERCHANT_INITIATED
+  - MOBILE_SDK

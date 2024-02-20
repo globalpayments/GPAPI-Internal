@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: vdtulj7up8r3l
+description: 'The masked card account number, showing the first 6 and the last 4 digits'

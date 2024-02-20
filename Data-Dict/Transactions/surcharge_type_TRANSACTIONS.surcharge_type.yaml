@@ -1,0 +1,10 @@
+title: surcharge_type_TRANSACTIONS.surcharge_type
+x-stoplight:
+  id: dmip2dcs0iurr
+enum:
+  - DEBIT
+  - CREDIT
+description: This indicates whether the surcharge is a DEBIT or CREDIT to the merchant
+examples:
+  - DEBIT
+example: DEBIT

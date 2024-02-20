@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 02bt3q440o3uq
+description: The number of the times that the link can be used or paid.
+example: 5

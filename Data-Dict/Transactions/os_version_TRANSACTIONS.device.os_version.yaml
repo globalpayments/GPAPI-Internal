@@ -1,0 +1,4 @@
+type: string
+description: Indicates the operating system version on the device
+minLength: 1
+maxLength: 50

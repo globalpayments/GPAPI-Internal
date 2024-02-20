@@ -1,0 +1,6 @@
+title: batch_id_Transactions.batch_id
+x-stoplight:
+  id: fmwh7c021o8ur
+type: string
+description: A Global Payments created reference that uniquely identifies the batch.
+maxLength: 50

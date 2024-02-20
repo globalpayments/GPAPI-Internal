@@ -1,0 +1,5 @@
+type: string
+description: A code indicating the reason for the dispute.
+example: FRAUD|NON_DELIVERY|GOODS_BROKEN
+enum:
+  - FRAUD

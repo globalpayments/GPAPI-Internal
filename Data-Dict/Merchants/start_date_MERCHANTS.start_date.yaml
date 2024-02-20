@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: n9j2g4yazqpwx
+description: This is the creation date of the merchant.
+example: '1980-01-01'
+minLength: 10
+maxLength: 100

@@ -1,0 +1,5 @@
+type: number
+x-stoplight:
+  id: q703a2i7gvk06
+description: 'The total number of records across all pages for the search filter. When searching for a collection of resoures, this is returned on the first page only and when the date range is a month or less.'
+example: 1000

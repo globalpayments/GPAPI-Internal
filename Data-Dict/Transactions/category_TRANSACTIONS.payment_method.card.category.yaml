@@ -1,0 +1,10 @@
+type: string
+description: Indicates the card category that the card falls into
+example: BUSINESS
+enum:
+ - BUSINESS
+ - CORPORATE
+ - PURCHASING
+ - B2B
+minLength: 1
+maxLength: 50

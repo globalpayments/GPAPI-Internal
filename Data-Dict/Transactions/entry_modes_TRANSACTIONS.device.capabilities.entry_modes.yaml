@@ -1,0 +1,13 @@
+type: array
+description: Describes the entry mode capabilities a device has.
+example: CHIP
+items:
+  type: string
+  enum:
+    - CHIP
+    - CONTACTLESS
+    - MANUAL
+    - SWIPE
+    - CONTACTLESS_SWIPE
+minLength: 1
+maxLength: 50

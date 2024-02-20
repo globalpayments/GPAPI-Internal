@@ -1,0 +1,4 @@
+type: string
+description: AVS Postal result code from the card provider (issuer) .
+minLength: 1
+maxLength: 50

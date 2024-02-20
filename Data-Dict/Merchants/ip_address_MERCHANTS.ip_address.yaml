@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: m66zldvwgmuha
+description: The IP the merchant signed up from.

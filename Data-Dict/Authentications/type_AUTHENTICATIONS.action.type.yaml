@@ -1,0 +1,11 @@
+type: string
+x-stoplight:
+  id: 37dva11812wmi
+description: Indicates the specific action taken.
+example: CHECK_AVAILABILITY
+enum:
+  - INITIATE
+  - GET_CHALLENGE_RESULT
+  - CHECK_AVAILABILITY
+minLength: 1
+maxLength: 50

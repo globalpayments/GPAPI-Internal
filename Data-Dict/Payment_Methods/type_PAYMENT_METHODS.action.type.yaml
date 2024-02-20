@@ -1,0 +1,11 @@
+type: string
+x-stoplight:
+  id: 45a5n747jrejp
+description: Indicates the specific action taken.
+example: PAYMENT_METHOD_CREATE
+enum:
+  - PAYMENT_METHOD_CREATE
+  - PAYMENT_METHOD_SINGLE
+  - PAYMENT_METHOD_EDIT
+  - PAYMENT_METHOD_LIST
+  - PAYMENT_METHOD_DELETE

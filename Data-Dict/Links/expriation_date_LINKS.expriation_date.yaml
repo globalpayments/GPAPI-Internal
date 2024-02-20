@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: djjyf0120r1kp
+description: Indicates the date and time after which the link can no longer be used or paid.
+example: '2025-12-20T23:59:59Z'

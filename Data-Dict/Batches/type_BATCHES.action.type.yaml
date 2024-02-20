@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: el4j5t4gkewxy
+description: Indicates the specific action taken.
+example: BATCH_SINGLE
+enum:
+  - BATCH_SINGLE
+  - CLOSE

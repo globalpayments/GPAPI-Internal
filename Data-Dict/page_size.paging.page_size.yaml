@@ -1,0 +1,8 @@
+type: number
+x-stoplight:
+  id: c4xjzukdboxq1
+description: The total number of records to return in a single page for a list.
+example: 5
+minLength: 1
+maxLength: 1000
+default: 5

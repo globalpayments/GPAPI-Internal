@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: ck0euqx3jfrsu
+description: The date of birth of the payer
+example: '2021-01-31'
+format: date-time
+maxLength: 100

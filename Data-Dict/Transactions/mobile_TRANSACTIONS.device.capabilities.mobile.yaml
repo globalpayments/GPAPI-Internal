@@ -1,0 +1,10 @@
+type: array
+description: Describes the mobile features a device has.
+example: INTEGRATED_CARD_READER
+items:
+  type: string
+  enum:
+    - INTEGRATED_CARD_READER
+    - SEPARATE_CARD_READER
+minLength: 1
+maxLength: 50

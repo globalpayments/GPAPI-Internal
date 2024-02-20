@@ -1,0 +1,9 @@
+type: array
+x-stoplight:
+  id: 2u3hgdae6dpxz
+description: A list of merchants associated with the merchant management account.
+example: MER_03ac2a0a462b40d6a104db68792e8f0e
+items:
+  type: string
+  x-stoplight:
+    id: cj4pqa3g4cg37

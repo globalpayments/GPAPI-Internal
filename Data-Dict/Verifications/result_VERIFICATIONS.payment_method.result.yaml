@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: l9riabmq2c4gh
+description: Result code from the payment method provider

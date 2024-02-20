@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: wmbja98uhncat
+description: Indicates whether the shipping address matches the billing address.

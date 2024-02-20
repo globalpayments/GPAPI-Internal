@@ -1,0 +1,13 @@
+title: function_Links.function
+x-stoplight:
+  id: 64q9oytjzq570
+type: string
+description: Describes the function of the link that will be created.
+enum:
+  - REQUEST_PREPAID_CARD
+  - ACTIVATE_PREPAID_CARD
+  - LOST_PREPAID_CARD
+  - UPDATE_PREPAID_CARD_PIN
+  - REISSUE_PREPAID_CARD
+  - PREPAID_CARD_INDEX
+example: REQUEST_PREPAID_CARD

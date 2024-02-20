@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: fydehgdmm9lyf
+description: Total width of the customer's screen in pixels.
+minLength: 1
+maxLength: 50

@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: z099h2chk03kh
+description: Indicates the specific action taken.
+example: DEPOSIT_SINGLE
+enum:
+  - DEPOSIT_SINGLE
+  - DEPOSIT_LIST

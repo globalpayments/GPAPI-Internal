@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: jziwve9kw1vj8
+format: date-time
+description: |
+  The end time to search for in a range, using time_last_updated value

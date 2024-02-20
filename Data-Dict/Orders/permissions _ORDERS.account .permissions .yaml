@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 2vn5ol634h6kk
+description: The list of the permissions the account has or will have once created.
+example: TRN_POST_Authorize
+enum:
+  - TRN_POST_Authorize

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: jyexef20lwcji
+description: The total amount of the order.
+example: USD
+minLength: 3
+maxLength: 3

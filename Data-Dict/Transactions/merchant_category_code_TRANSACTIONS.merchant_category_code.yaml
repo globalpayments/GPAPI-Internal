@@ -1,0 +1,4 @@
+type: string
+description: A four-digit number used to classify the merchant into an industry or market segment.
+minLength: 1
+maxLength: 50

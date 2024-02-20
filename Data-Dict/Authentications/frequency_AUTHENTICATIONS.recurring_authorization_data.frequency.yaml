@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: vtj1whj40tr5w
+description: The minimum number of days between recurring authorizations.
+minLength: 1
+maxLength: 50

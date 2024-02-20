@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: 01pjrjnr42iv5
+description: Indicates the delivery timeframe for the order.
+example: ELECTRONIC_DELIVERY
+enum:
+  - ELECTRONIC_DELIVERY
+  - SAME_DAY
+  - OVERNIGHT
+  - TWO_DAYS_OR_MORE

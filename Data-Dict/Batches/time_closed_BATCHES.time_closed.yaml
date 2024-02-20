@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 58bji9hekjonn
+description: Global Payments generated time indicating when the batch was closed
+example: '2021-05-03T21:23:39.718Z'

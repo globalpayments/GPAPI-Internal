@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: b7tjpiessnra1
+description: The resource the action is directly related to.

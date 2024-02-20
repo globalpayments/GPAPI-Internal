@@ -1,0 +1,10 @@
+type: array
+x-stoplight:
+  id: 9dkpkkp6qa6gn
+description: An array of countries configured for this account. Countries are represented in ISO-3166-1(alpha-2 code) standard.
+items:
+  type: string
+  enum:
+    - ISO-3166-1(alpha-2 code)
+  x-stoplight:
+    id: unj6mu3d39sif

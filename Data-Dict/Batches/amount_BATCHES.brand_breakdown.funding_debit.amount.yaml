@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: cd5ca89b7ak12
+description: The total amount of Debit card transactions for this brand.
+example: 120

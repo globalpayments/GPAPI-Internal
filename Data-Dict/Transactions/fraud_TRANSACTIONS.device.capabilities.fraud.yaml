@@ -1,0 +1,9 @@
+type: array
+description: Describes the instruction a device can indicate to the clerk in the case of fraud.
+example: PICK_UP_CARD
+items:
+  type: string
+  enum:
+    - PICK_UP_CARD
+minLength: 1
+maxLength: 50

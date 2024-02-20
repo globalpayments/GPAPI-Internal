@@ -1,0 +1,9 @@
+title: currency_TRANSFERS.currency
+x-stoplight:
+  id: 3j6kqkpgtl69f
+type: string
+description: The currency of the amount in ISO-4217(alpha-3)
+minLength: 3
+maxLength: 3
+examples:
+  - USD

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: cvjkp1122j1ku
+description: The merchant identifier of the account that received the transfer.
+example: MER_880c34767b184d5e82b10e767201e648

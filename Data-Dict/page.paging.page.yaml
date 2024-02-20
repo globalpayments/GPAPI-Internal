@@ -1,0 +1,8 @@
+type: number
+x-stoplight:
+  id: f3yalmtk1ht36
+description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+minLength: 1
+maxLength: 1000
+default: 1
+example: 1

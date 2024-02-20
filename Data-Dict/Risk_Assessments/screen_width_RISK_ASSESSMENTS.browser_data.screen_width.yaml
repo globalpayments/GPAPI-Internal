@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: kac9ndwu6hw96
+description: Total width of the customer's screen in pixels.

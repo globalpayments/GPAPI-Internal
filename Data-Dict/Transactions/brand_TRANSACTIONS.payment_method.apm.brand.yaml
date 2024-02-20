@@ -1,0 +1,6 @@
+type: string
+description: A string used to identify the payment method brand being used to execute this transaction.
+enum:
+  - null
+minLength: 1
+maxLength: 50

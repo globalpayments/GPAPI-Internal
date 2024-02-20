@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: ylgopm2jdmftp
+description: A reference for the device that created the batch
+minLength: 1
+maxLength: 50

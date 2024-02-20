@@ -1,0 +1,11 @@
+type: string
+x-stoplight:
+  id: mkit9hx9o9z4b
+description: Indicated where the dispute is in the lifecycle.
+example: UNDER_REVIEW
+enum:
+  - UNDER_REVIEW
+  - WITH_MERCHANT
+  - CLOSED
+minLength: 1
+maxLength: 50

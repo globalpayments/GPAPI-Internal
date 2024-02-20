@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 2543ws3pogk4e
+description: A unique identifier for the merchant account set by Global Payments.
+example: TRA_86920f927028745yt34d077d88beb29b
+minLength: 1
+maxLength: 50

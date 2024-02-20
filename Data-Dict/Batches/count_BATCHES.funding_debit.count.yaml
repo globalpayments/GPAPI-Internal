@@ -1,0 +1,5 @@
+type: number
+x-stoplight:
+  id: xnv3sujftimhl
+description: The total number of Debit card transactions.
+example: 123

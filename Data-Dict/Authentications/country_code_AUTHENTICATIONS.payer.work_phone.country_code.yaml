@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: z4rvp20ro3c5v
+description: he country in ISO-3166-1(alpha-2 code) format.
+minLength: 1
+maxLength: 50

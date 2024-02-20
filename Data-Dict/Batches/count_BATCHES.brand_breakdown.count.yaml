@@ -1,0 +1,4 @@
+type: number
+x-stoplight:
+  id: 11vsi278bri2h
+description: The number of transactions in the batch for this brand.

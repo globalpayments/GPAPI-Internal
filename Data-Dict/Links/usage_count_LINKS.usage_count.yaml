@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 4r78hj8n5hhqu
+description: Indicates the number of times that a link has already been successfully paid.
+example: 5

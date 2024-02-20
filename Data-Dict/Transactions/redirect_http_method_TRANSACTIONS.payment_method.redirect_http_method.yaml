@@ -1,0 +1,8 @@
+type: string
+description: The HTTP method to use when redirecting to the redirect_url
+example: POST
+enum:
+  - POST
+  - GET
+minLength: 1
+maxLength: 50

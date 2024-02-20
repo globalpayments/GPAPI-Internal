@@ -1,0 +1,4 @@
+type: array
+description: The countries that you want to allow payments from in ISO-3166-1(alpha-2 code) format.
+items:
+  type: string

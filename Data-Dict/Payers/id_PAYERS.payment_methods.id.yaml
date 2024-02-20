@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 9evmy0cur18zn
+description: Unique identifier for the Payment method on the Global Payments system.
+example: PMT_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+minLength: 1
+maxLength: 50

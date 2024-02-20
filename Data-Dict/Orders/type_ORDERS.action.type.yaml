@@ -1,0 +1,11 @@
+type: string
+x-stoplight:
+  id: 12v0a0s8f69cs
+description: |
+  Indicates the specific action taken.
+   *`INITATE` - indicates an order action has been initiated.  
+   *`ORDER_STATUS_NOTIFICATION` - indicates an a webhook to notify of an updated order status. 
+example: INITIATE
+enum:
+  - INITIATE
+  - ORDER_STATUS_NOTIFICATION

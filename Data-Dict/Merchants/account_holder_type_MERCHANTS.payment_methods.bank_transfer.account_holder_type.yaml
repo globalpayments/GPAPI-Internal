@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: ci3pxeo0dntor
+description: Indicates if a person or business owns the account.
+example: PERSONAL
+enum:
+  - PERSONAL
+  - BUSINESS

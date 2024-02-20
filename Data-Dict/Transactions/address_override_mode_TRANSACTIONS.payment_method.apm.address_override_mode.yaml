@@ -1,0 +1,8 @@
+type: string
+description: Indicates whether address can be changed by the payer on the payment method system.
+example: ENABLE
+enum:
+  - ENABLE
+  - DISABLE
+minLength: 1
+maxLength: 50

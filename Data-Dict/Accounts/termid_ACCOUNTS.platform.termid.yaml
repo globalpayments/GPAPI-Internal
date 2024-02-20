@@ -1,0 +1,7 @@
+title: termid_ACCOUNTS.platform.termid
+x-stoplight:
+  id: hxhaaann8dykb
+type: string
+description: Credential for the downstream platform
+examples:
+  - 9b70be4

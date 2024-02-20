@@ -1,0 +1,4 @@
+type: string
+description: The card providers description of their card product.
+minLength: 1
+maxLength: 50

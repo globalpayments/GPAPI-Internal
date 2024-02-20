@@ -1,0 +1,5 @@
+type: string
+description: The amount to transfer between Payer and Merchant for a SALE or a REFUND. It is always represented in the lowest denomiation of the related currency. and with no decimal point.
+example: '11099'
+minLength: 1
+maxLength: 50

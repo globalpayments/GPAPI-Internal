@@ -1,0 +1,6 @@
+title: amount_Transactions.amount
+x-stoplight:
+  id: u54asvvodcqpq
+type: string
+example: '12345'
+description: The amount to transfer between Payer and Merchant for a SALE or a REFUND. It is always represented in the lowest denomiation of the related currency.

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: xbw0yvzp8udxj
+description: The time the action was last updated
+format: date-time

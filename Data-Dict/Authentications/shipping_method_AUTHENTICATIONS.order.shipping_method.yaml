@@ -1,0 +1,23 @@
+type: string
+x-stoplight:
+  id: t0tti6kse9f1y
+description: |
+  Indicates shipping method chosen for the transaction. Must be specific to this transaction, not generally to the merchant. If one or more items are included in the sale, use the Shipping Indicator code for the physical goods. If all the goods are digital, use the Shipping Method code that describes the most expensive item.
+      * `BILLING_ADDRESS`
+      * `ANOTHER_VERIFIED_ADDRESS`
+      * `UNVERIFIED_ADDRESS`
+      * `SHIP_TO_STORE`
+      * `DIGITAL_GOODS`
+      * `TRAVEL_AND_EVENT_TICKETS`
+      * `OTHER`
+example: BILLING_ADDRESS
+enum:
+  - BILLING_ADDRESS
+  - ANOTHER_VERIFIED_ADDRESS
+  - UNVERIFIED_ADDRESS
+  - SHIP_TO_STORE
+  - DIGITAL_GOODS
+  - TRAVEL_AND_EVENT_TICKETS
+  - OTHER
+minLength: 1
+maxLength: 50

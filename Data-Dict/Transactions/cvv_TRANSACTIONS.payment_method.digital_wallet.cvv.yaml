@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 364e7dc0658b1
+description: The numeric value printed on the physical card.
+example: 852
+minLength: 1
+maxLength: 50

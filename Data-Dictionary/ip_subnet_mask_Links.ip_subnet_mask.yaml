@@ -1,0 +1,6 @@
+title: ip_subnet_mask_Links.ip_subnet_mask
+x-stoplight:
+  id: 9hmd5f5rdzvq7
+type: string
+description: The IP subnet mask of the device requesting the page.
+example: 255.255.255.0

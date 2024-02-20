@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: msh0fcygcsvxw
+description: Describes the type of item ordered.
+example: PRODUCT
+enum:
+  - null

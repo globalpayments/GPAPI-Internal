@@ -1,0 +1,4 @@
+type: number
+x-stoplight:
+  id: r5t31tlmov7qa
+description: Number of purchases with this customer's account during the previous six months.

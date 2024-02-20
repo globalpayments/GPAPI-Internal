@@ -1,0 +1,5 @@
+type: number
+x-stoplight:
+  id: 4lq11j916rqsv
+description: The total number of Sale transactions.
+example: 123

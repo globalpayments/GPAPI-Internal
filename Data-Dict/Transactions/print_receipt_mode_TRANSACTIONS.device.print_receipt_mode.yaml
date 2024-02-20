@@ -1,0 +1,10 @@
+type: string
+description: Describes the receipts a device prints when processing a transaction.
+example: BOTH
+enum:
+  - NONE
+  - PAYER
+  - MERCHANT
+  - BOTH
+minLength: 1
+maxLength: 50

@@ -1,0 +1,33 @@
+title: Address
+x-stoplight:
+  id: bsl6cktg0sp5y
+type: object
+properties:
+  line_1:
+    $ref: ../Data-Dict/line_1.address.line_1.yaml
+    x-stoplight:
+      id: lx6vb819wk8gh
+  line_2:
+    $ref: ../Data-Dict/line_2.address.line_2.yaml
+    x-stoplight:
+      id: hle7tno9c8wa5
+  line_3:
+    $ref: ../Data-Dict/line_3.address.line_3.yaml
+    x-stoplight:
+      id: wcb19ld2lslmn
+  city:
+    $ref: ../Data-Dict/city.address.city.yaml
+    x-stoplight:
+      id: 2fiipoz7nf3ve
+  state:
+    $ref: ../Data-Dict/state.address.state.yaml
+    x-stoplight:
+      id: mans6wz6mchpr
+  postal_code:
+    $ref: ../GP-API/models/data_dictionary.v1.yaml#/components/schemas/postal_code
+    x-stoplight:
+      id: 9949awvitvtt2
+  country:
+    $ref: ../Data-Dict/country.address.country.yaml
+    x-stoplight:
+      id: pw47924a2ikfv

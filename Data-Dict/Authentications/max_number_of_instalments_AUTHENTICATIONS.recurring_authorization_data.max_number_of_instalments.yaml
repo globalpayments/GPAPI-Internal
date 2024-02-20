@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: okyl3rql92my3
+description: Indicates the maximum number of authorizations permitted for instalment payments.

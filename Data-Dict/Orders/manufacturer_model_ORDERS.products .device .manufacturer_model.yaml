@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: xzlsdma2f68b1
+description: The name of the device being reuested
+example: A920

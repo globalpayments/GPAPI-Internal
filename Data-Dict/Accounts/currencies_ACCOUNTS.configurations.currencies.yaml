@@ -1,0 +1,10 @@
+type: array
+x-stoplight:
+  id: cmjgiufn7heqo
+description: An array of currencies configured for this routing logic.
+items:
+  type: string
+  enum:
+    - null
+  x-stoplight:
+    id: e0vgmefupwyys

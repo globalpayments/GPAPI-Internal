@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: kuodzmtvt81mt
+description: The average sales amount of a merchant.
+example: 1000

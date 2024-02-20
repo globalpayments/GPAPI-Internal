@@ -1,0 +1,8 @@
+title: notifications.cancel_url
+x-stoplight:
+  id: sa84pvobthw57
+type: string
+description: The merchant URL that the customer will be redirected to if they chose to cancel.
+example: 'https://www.example.com/notifications/cancel'
+minLength: 1
+maxLength: 255

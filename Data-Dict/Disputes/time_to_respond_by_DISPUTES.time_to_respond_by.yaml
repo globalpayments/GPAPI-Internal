@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 0gielua6iii9x
+description: The time the merchant needs to respond to the dispute by.
+example: '2021-02-22T10:24:43.761Z'
+format: date-time

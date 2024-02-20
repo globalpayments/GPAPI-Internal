@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: w8ajswqmuvnkq
+description: The total amount of Credit card transactions.
+example: 120

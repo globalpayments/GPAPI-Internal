@@ -1,0 +1,167 @@
+openapi: 3.0.3
+x-stoplight:
+  id: jdsqniz1kqy7a
+info:
+  title: Reports
+  description: Reports are a consolidated or aggregrated view of a merchant's data from the Global Payments platform.
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Get a list of Monthly Fee Reports
+    description: Get information about the reports Global Payments created for a merchant.
+    externalDocs:
+      url: 'https://developer.globalpay.com/settlement-reporting/step-by-step-guide'
+paths:
+  /settlement/reports/monthly-fees:
+    get:
+      operationId: getMonthlyFeeReportist
+      tags:
+        - Get a list of Monthly Fee Reports
+      summary: Get a list of Monthly Fee Reports from Global Payments. Page through the result set to access all records.
+      description: Get a list of Monthly Fee Reports from Global Payments. Page through the result set to access all records.
+      parameters:
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/header_Authorization
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/header_X-GP-Version
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_page
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_page_size
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_order
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_order_by
+        - name: account_name
+          in: query
+          required: true
+          example: Settlement Reporting
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/settlement_reporting.account_name
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/report.monthly_fees.from_time_created
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/report.monthly_fees.to_time_created
+        - name: system.mid
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/system.mid
+        - name: system.hierarchy
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/system.hierarchy
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/monthly_fee_reports_list'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+components:
+  schemas:
+    monthly_fee_reports_list:
+      type: object
+      properties:
+        total_record_count:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/pagination.total_record_count
+        current_page_size:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/pagination.current_page_size
+        merchant_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_id
+        merchant_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_name
+        account_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_id
+        account_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_name
+        filter:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/filter
+        paging:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/paging
+        monthly_fees:
+          type: array
+          description: A list of Monthly Fee Report records.
+          items:
+            $ref: '#/components/schemas/monthly_fee_report_single'
+        action:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
+      x-stoplight:
+        id: mw2p8m01vtj5f
+    monthly_fee_report_single:
+      type: object
+      properties:
+        time_created:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/monthly_fee_report.time_created
+        status:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/monthly_fee_report.status
+        amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/monthly_fee_report.amount
+        currency:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency
+        interchange_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/monthly_fee_report.interchange_amount
+        assessment_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/monthly_fee_report.assessment_amount
+        authorization_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/monthly_fee_report.authorization_amount
+        chargeback_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/monthly_fee_report.chargeback_amount
+        device_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/monthly_fee_report.device_amount
+        discount_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/monthly_fee_report.discount_amount
+        other_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/monthly_fee_report.other_amount
+        transaction_count:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/count
+        sales:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/totals
+        refunds:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/totals
+        passthrough:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/total_amount
+        merchant:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/merchant
+        system:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/system
+      x-stoplight:
+        id: lx2vea6i5acfp
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []

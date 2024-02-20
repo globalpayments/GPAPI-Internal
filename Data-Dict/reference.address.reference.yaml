@@ -1,0 +1,7 @@
+title: reference.address.reference
+x-stoplight:
+  id: dqdhqwsffxlmk
+type: string
+minLength: 1
+maxLength: 255
+description: This is a unique address identity number assigned to each address returned by the address lookup call. The applicant should choose the correct address and that search reference should be passed at signup

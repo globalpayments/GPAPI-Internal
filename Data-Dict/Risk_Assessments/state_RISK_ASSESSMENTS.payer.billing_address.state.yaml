@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: c9s174wou6koa
+description: 'The state or region of the address. ISO 3166-2 minus the country code itself. For example, US Illinois = IL, or in the case of GB counties Wiltshire = WI or Aberdeenshire = ABD'
+example: CA
+minLength: 1
+maxLength: 255

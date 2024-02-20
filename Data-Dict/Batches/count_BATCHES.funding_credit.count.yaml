@@ -1,0 +1,5 @@
+type: number
+x-stoplight:
+  id: wtp3z0slbhnc3
+description: The total number of Credit card transactions.
+example: 123

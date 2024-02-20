@@ -1,0 +1,16 @@
+type: array
+x-stoplight:
+  id: kj3o1j062117b
+description: The capabilities of a Funds Management account.
+example: PAY_OUT_ENABLE
+items:
+  type: string
+  enum:
+    - PAY_OUT_ENABLE
+    - CARD_PROCESSING_OVER_LIMIT_ENABLE
+    - BANK_TRANSFER_PROCESSING_OVER_LIMIT_ENABLE
+    - PAY_OUT_DISABLE
+    - CARD_PROCESSING_OVER_LIMIT_DISABLE
+    - BANK_TRANSFER_PROCESSING_OVER_LIMIT_DISABLE
+  x-stoplight:
+    id: tibizsvuj75vd

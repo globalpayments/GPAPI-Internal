@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: zruk6fn97j4fm
+description: 'The timestamp of the authentication with the merchant. Minimum of 3 microseconds precision, can be up to 6. Must also include timezone.'
+format: date-time

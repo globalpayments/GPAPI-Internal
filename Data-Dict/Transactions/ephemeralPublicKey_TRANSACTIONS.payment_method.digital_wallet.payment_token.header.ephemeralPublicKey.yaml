@@ -1,0 +1,4 @@
+type: string
+description: Digital Wallet provider defined ephermal public key.
+minLength: 1
+maxLength: 50

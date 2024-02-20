@@ -1,0 +1,21 @@
+type: string
+x-stoplight:
+  id: 81h3qct8jkdrw
+description: |
+  Method used by the customer to previously authenticate with the merchant.
+      * `NOT_AUTHENTICATED`
+      * `MERCHANT_SYSTEM_AUTHENTICATION`
+      * `FEDERATED_ID_AUTHENTICATION`
+      * `ISSUER_CREDENTIAL_AUTHENTICATION`
+      * `THIRD_PARTY_AUTHENTICATION`
+       * `FIDO_AUTHENTICATION`
+example: NOT_AUTHENTICATED
+enum:
+  - NOT_AUTHENTICATED
+  - MERCHANT_SYSTEM_AUTHENTICATION
+  - FEDERATED_ID_AUTHENTICATION
+  - ISSUER_CREDENTIAL_AUTHENTICATION
+  - THIRD_PARTY_AUTHENTICATION
+  - FIDO_AUTHENTICATION
+minLength: 1
+maxLength: 50

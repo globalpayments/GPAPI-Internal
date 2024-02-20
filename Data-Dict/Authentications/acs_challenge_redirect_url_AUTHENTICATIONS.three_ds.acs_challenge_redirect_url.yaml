@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: w37cqelbash5c
+description: The ACS URL that the payer is redirect to execute a challenge to the payer.

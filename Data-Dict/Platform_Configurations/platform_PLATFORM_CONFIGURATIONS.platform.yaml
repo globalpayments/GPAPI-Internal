@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: wj0r2kmjimdpy
+description: Indicates what platform this platform configuration relates to.
+example: GPECOM

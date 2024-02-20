@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: x8yc19arzzt1u
+description: GP API specific label that indicates the type resource an instance is.
+example: THIRD_PARTY_PAGE
+enum:
+  - THIRD_PARTY_PAGE
+  - PAYMENT

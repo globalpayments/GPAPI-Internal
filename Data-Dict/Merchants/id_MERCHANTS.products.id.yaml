@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 1okyuocuxyo92
+description: Unique Global Payments generated id used to uniquely reference a product on the Global Payments system.
+example: PRO_31087d9c-e68c-4389-9f13-39378e166ea5
+minLength: 5
+maxLength: 50

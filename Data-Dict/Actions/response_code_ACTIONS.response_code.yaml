@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: s6uxic2cmvw1m
+description: The error code of the action if the action resulted in an error.

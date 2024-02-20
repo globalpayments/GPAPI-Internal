@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: wvy8nvue33ezk
+description: Date the shipping address was first used with the merchant.
+format: date-time

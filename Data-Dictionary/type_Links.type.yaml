@@ -1,0 +1,9 @@
+title: type_Links.type
+x-stoplight:
+  id: ql6ep2yqat87m
+type: string
+description: Describes the type of link that will be created.
+enum:
+  - PAYMENT
+  - THIRD_PARTY_PAGE
+example: PAYMENT

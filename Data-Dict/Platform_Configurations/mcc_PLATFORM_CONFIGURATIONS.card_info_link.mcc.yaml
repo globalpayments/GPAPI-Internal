@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: yggrgket1d3jy
+description: The CIL merchant category code for the merchant's store.

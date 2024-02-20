@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: ovazxjcolt61j
+description: The field to order the list by.
+example: TIME_CREATED
+default: TIME_CREATED

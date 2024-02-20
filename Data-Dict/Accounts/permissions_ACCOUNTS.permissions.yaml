@@ -1,0 +1,11 @@
+type: array
+x-stoplight:
+  id: 3jksunf1n0lj4
+description: All of the permissions or activites that may be performed by the account.
+example: APP_GET_Single_Key
+items:
+  type: string
+  enum:
+    - FMA_LIMIT_Notification
+  x-stoplight:
+    id: eq6jxrsl3eldk

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: gq63wxzb6hfh8
+description: The job title the person has
+example: CEO
+minLength: 1
+maxLength: 50

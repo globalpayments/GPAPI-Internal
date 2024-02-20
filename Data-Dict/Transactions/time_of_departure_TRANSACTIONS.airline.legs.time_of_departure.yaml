@@ -1,0 +1,4 @@
+type: string
+description: The date and time of leg departure
+minLength: 1
+maxLength: 50

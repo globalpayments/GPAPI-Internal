@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: dclg3pqraver0
+description: The secret key that is used to authenticate messages to the CIL platform hwne acting on behalf of the merchant's store.

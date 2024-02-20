@@ -1,0 +1,4 @@
+type: string
+description: The reference the payment method provider created for the transaction.
+minLength: 1
+maxLength: 50

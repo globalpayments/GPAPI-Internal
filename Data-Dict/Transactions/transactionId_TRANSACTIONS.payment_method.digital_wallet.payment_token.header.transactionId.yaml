@@ -1,0 +1,4 @@
+type: string
+description: Digital Wallet provider defined transaction id
+minLength: 1
+maxLength: 50

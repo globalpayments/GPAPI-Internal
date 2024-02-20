@@ -1,0 +1,12 @@
+type: string
+x-stoplight:
+  id: lvjccdhpwpvk7
+description: Method used by the customer previously to authenticate with the merchant.
+example: NOT_AUTHENTICATED
+enum:
+  - NOT_AUTHENTICATED
+  - MERCHANT_SYSTEM_AUTHENTICATION
+  - FEDERATED_ID_AUTHENTICATION
+  - ISSUER_CREDENTIAL_AUTHENTICATION
+  - THIRD_PARTY_AUTHENTICATION
+  - FIDO_AUTHENTICATION

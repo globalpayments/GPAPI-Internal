@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: nvwjrslen0odm
+description: Result message from the payment method provider corresponding to the result code.
+example: Successful
+minLength: 1
+maxLength: 50

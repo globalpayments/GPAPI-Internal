@@ -1,0 +1,11 @@
+title: reason_code_Transactions-Hold.reason_code
+x-stoplight:
+  id: pvdlifo2iskd7
+type: string
+enum:
+  - FRAUD
+  - OUTOFSTOCK
+  - OTHER
+  - NOT_GIVEN
+example: FRAUD
+description: 'If you suspect a transaction is fraudulent and requires further investigation, you can send a Hold request with one of these reasons.'

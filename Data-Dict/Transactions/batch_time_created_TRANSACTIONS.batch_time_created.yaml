@@ -1,0 +1,2 @@
+type: string
+description: Global Payments time indicating when the batch was created in ISO-8601 format.

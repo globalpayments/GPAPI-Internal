@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 2us47k0xfr130
+description: The middle initial of the person
+example: A
+maxLength: 1

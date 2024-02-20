@@ -1,0 +1,13 @@
+type: string
+x-stoplight:
+  id: 21vun1aronakf
+description: |
+  This is the intended function of the document being uploaded.
+       * `IDENTITY_VERIFICATION` indicates a document that is used to validate the identity of applicant. Generally, this would only be required if the automated validation fails. 
+       * `RISK_REVIEW` indicates a document that has been requested by the risk or fraud prevention team of the platform. 
+       * `UNDERWRITING` indicates documentation related to a processing volume increase request.
+example: IDENTITY_VERIFICATION
+enum:
+  - IDENTITY_VERIFICATION
+  - RISK_REVIEW
+  - UNDERWRITING

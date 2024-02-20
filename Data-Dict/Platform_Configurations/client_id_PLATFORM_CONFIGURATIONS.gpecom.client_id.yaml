@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: hoqdsnmkl4rbr
+description: The gpecom client id used to identify the merchant on the downstream platform.

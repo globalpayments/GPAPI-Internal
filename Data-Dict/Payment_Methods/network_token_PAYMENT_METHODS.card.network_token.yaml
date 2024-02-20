@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: l8puqmiy9ei7l
+description: 'The network token,provided by the brands (Visa/MC) as a more secure alternative to the card number.'

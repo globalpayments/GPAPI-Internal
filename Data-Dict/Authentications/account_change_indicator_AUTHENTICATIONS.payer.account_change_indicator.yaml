@@ -1,0 +1,17 @@
+type: string
+x-stoplight:
+  id: 6cfg2ax21dvm8
+description: |
+  Length of time since the account has changed.
+      * `THIS_TRANSACTION`
+      * `LESS_THAN_THIRTY_DAYS`
+      * `THIRTY_TO_SIXTY_DAYS`
+      * `MORE_THEN_SIXTY_DAYS`
+example: THIS_TRANSACTION
+enum:
+  - THIS_TRANSACTION
+  - LESS_THAN_THIRTY_DAYS
+  - THIRTY_TO_SIXTY_DAYS
+  - MORE_THEN_SIXTY_DAYS
+minLength: 1
+maxLength: 50

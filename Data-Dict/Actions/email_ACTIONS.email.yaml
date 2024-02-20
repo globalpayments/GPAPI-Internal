@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: yxo8in1fv7hjf
+description: Email registered with the application that was used to access this token.
+minLength: 1
+maxLength: 50

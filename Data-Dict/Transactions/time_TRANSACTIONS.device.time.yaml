@@ -1,0 +1,4 @@
+type: string
+description: The time from the device in ISO8601 format.
+minLength: 1
+maxLength: 50

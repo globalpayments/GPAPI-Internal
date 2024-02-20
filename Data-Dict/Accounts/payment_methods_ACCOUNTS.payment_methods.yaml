@@ -1,0 +1,16 @@
+type: array
+x-stoplight:
+  id: shlla939fgboa
+description: An array of payment methods configured for this account.
+example: CARDS
+items:
+  type: string
+  enum:
+    - CARD
+    - APM
+    - BANK_TRANSFER
+    - BNPL
+    - DIGITAL_WALLET
+    - UNKNOWN
+  x-stoplight:
+    id: chss3imqc6s8i

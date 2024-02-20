@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 7uuy85fpn8dly
+description: Masked number but last 4 digits of card number are visible
+minLength: 4
+maxLength: 4

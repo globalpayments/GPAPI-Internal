@@ -1,0 +1,8 @@
+type: string
+description: >
+  Indicates the specific action taken.
+    * `ACTION_LIST` - Get a list of actions
+    * `ACTION_SINGLE` - Get a single action
+example: TRANSFER
+enum:
+ - TRANSFER

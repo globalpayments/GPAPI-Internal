@@ -1,0 +1,2731 @@
+openapi: 3.0.3
+info:
+  title: Transactions
+  description: 'Transactions represent the transfer, or the attempt to transfer funds between the Payer and the Merchant using a specific payment method. A Sale transaction represents movement of funds from Payer to Merchant and a Refund from Merchant to Payer.'
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Create a Sale or Refund
+    description: Create a Sale or Refund transaction that attempts to transfer funds between the Payer and the Merchant using a specific Payment Method. The Sale transaction can be flagged for automatic capture or flagged as requiring a separate capture action later.  (Availability of refunds that do not link directly to a previous Sale transaction depends on your live configuration.)
+  - name: List Transactions
+    description: 'Get a list of transactions recently processed, using criteria passed in the query string. Page through the result set to access all records.'
+  - name: Get a Transaction
+    description: Get a single view of a transaction using the Global Payments transaction id.
+  - name: Refund a Sale
+    description: Create a Refund transaction from a previous Sale. The payment method associated with the original Sale is used to refund the Payer.
+  - name: Reverse a Sale or Refund
+    description: 'Cancel a transaction before it has been sent for funding. transactions can be reversed in full or partially reversed. An attempt to restore Payer''s spending limit is always made. If no amount is included in the request body, the full value of the transaction will be reversed.  In timeout scenarios, the reference field can be used in place of the id in the URL to execute a reversal also. (Availability of partial reversals depends on your live configuration.)'
+  - name: Capture a Sale
+    description: Capture a Sale transaction that has a status of PREAUTHORIZED to receive funds for that transaction. The transaction can be captured for a different amount than what was authroized. Also it can be captured in multiple segments to facilitate split shipment. (Availability of multiple captures in production depends on your live configuration.)
+  - name: Increment an Auth
+    description: 'Increment the amount for an existing transaction. Use this action to add a charge to an existing transaction before it is batched. This action does not change the status of a transaction, if successful it increases the amount of the existing transaction.  (Availability in production depends on your live configuration.)'
+  - name: Adjust a CP Sale
+    description: 'Adjust an existing Customer Present (CP) transaction. Use this action to change data about a transaction before it is batched. This action does not change the status of a transaction, only the data it contains.'
+  - name: ReAuth a Reversed Sale
+    description: This action be to used to refresh the authorization associated with a transaction to get a more recent authcode or reauthorize a transaction reversed in error. (Availability in production depends on your live configuration.)
+  - name: Confirm a Transaction
+    description: 'For certain transactions created using non-card based payment methods (for example, PayPal), merchants are required to confirm that the transaction has completed  in order for funds to be transferred.'
+  - name: Split a Transaction Amount
+    description: 'Transfer part of a transaction amount, executed by a merchant, to the partner account'
+  - name: List Settled Transactions
+    description: Get a list of settled or funded transactions  Page through the result set to access all records.
+  - name: Synchronize a Device
+    description: Synchronize a physical device to successfully transaction process.
+  - name: Challenge a Disputed Transaction
+    description: Upload a document to support a transaction. This may used to respond to a chargeback or retrieval request.
+paths:
+  /transactions:
+    post:
+      operationId: createSaleOrRefundTransaction
+      tags:
+        - Create a Sale or Refund
+      summary: Create a Sale or Refund transaction that attempts to transfer funds between the Payer and the Merchant using a specific Payment Method. The Sale transaction can be flagged for automatic capture or flagged as requiring a separate capture action later.  (Availability of refunds that do not link directly to a previous Sale transaction depends on your live configuration.)
+      description: Create a Sale or Refund transaction that attempts to transfer funds between the Payer and the Merchant using a specific Payment Method. The Sale transaction can be flagged for automatic capture or flagged as requiring a separate capture action later.  (Availability of refunds that do not link directly to a previous Sale transaction depends on your live configuration.)
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/create_request'
+            examples:
+              Ecommerce Sale - Auto Capture:
+                $ref: ./models/examples.v1.yaml#/components/examples/ECOMReq
+              Mail Order/Telephone Order Sale - Delayed Capture:
+                $ref: ./models/examples.v1.yaml#/components/examples/Moto_Capture_Later
+              Ecommerce Refund:
+                $ref: ./models/examples.v1.yaml#/components/examples/ecom_refund
+              Card Present Sale - Chip:
+                $ref: ./models/examples.v1.yaml#/components/examples/EMVReq
+              Card Present Sale - Swipe:
+                $ref: ./models/examples.v1.yaml#/components/examples/Swipe
+              Card Present Refund - Chip:
+                $ref: ./models/examples.v1.yaml#/components/examples/cardpresent_refund
+              Sale with Tokenized Payment Method:
+                $ref: ./models/examples.v1.yaml#/components/examples/Authorization_With_Payment_Token
+              Sale with Credential On File:
+                $ref: ./models/examples.v1.yaml#/components/examples/Stored_Credential
+              Ecommerce - Alternative Payment Method:
+                $ref: ./models/examples.v1.yaml#/components/examples/apms
+              Ecommerce - PayPal:
+                $ref: ./models/examples.v1.yaml#/components/examples/apm_paypal
+              Apple Pay Sale - Tokenized Payment Token:
+                $ref: ./models/examples.v1.yaml#/components/examples/digital_wallet_apple_tokenized
+              Apple Pay Sale - DeTokenized Payment Token:
+                $ref: ./models/examples.v1.yaml#/components/examples/digital_wallet_apple_detokenized
+              ACH Sale:
+                $ref: ./models/examples.v1.yaml#/components/examples/ach_sale
+              ACH Refund:
+                $ref: ./models/examples.v1.yaml#/components/examples/ach_refund
+              Interac - Sale:
+                $ref: ./models/examples.v1.yaml#/components/examples/InteracSale
+              Interac - Refund:
+                $ref: ./models/examples.v1.yaml#/components/examples/InteracRefund
+              QR Code ECOM Merchant Initiated:
+                $ref: ./models/examples.v1.yaml#/components/examples/qr_code_ecom_merchant_initiated
+              QR Code CP Customer Initiated:
+                $ref: ./models/examples.v1.yaml#/components/examples/qr_code_cp_customer_initiated
+              QR Code CP Merchant Initiated:
+                $ref: ./models/examples.v1.yaml#/components/examples/qr_code_cp_merchant_initiated
+              Initiate Open Banking Payment:
+                value:
+                  merchant_id: MER_43d5c7b98fe44d8c80d915c6422e83ee
+                  account_id: TRA_956309a58ea14d75839ca8b1cfa48ff4
+                  channel: CNP
+                  amount: '11'
+                  type: SALE
+                  currency: EUR
+                  reference: asdgpoh123456
+                  country: GB
+                  payment_method:
+                    name: Jane Doe
+                    entry_mode: ECOM
+                    apm:
+                      provider: OPEN_BANKING
+                      countries:
+                        - GB
+                        - IE
+                    bank_transfer:
+                      iban: GB33BUKB20201555555555
+                      bank:
+                        name: John Doe's Shop
+                      remittance_reference:
+                        type: TEXT
+                        value: Nike Bounce Shoes
+                  notifications:
+                    return_url: 'https://enh6xeuo49xqh.x.pipedream.net/'
+                    status_url: 'https://enh6xeuo49xqh.x.pipedream.net/'
+              Sale with Payer:
+                value:
+                  account_name: transaction_processing
+                  type: SALE
+                  channel: CP
+                  country: US
+                  capture_mode: AUTO
+                  amount: '11099'
+                  currency: USD
+                  payer:
+                    id: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                  payment_method:
+                    entry_mode: ECOM
+        required: true
+        description: ''
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/create_response'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      callbacks:
+        APM Return Notification:
+          $ref: ./models/callbacks.v1.yaml#/components/callbacks/transaction.payment_method.apm_return
+        APM Status Notification:
+          $ref: ./models/callbacks.v1.yaml#/components/callbacks/transaction.payment_method.apm_status
+    get:
+      operationId: getSaleAndRefundTransactions
+      tags:
+        - List Transactions
+      summary: 'Get a list of transactions recently processed, using criteria passed in the query string. Page through the result set to access all records.'
+      description: 'Get a list of transactions recently processed, using criteria passedin the query string. Page through the result set to access all records.'
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_page
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_page_size
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_order
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/transactions.query_pagination_order_by
+        - name: id
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
+        - name: type
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.type
+        - name: channel
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.channel
+        - name: amount
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        - name: currency
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency
+        - name: number_first6
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.number_first6
+        - name: number_last4
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.number_last4
+        - name: token_first6
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/digital_wallet.token_first6
+        - name: token_last4
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/digital_wallet.token_last4
+        - name: account_name
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_name
+        - name: brand
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand
+        - name: brand_reference
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand_reference
+        - name: authcode
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.authcode
+        - name: reference
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.reference
+        - name: status
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.status
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/from_time_created
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/to_time_created
+        - name: country
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/country
+        - name: batch_id
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/batch_id
+        - name: order.reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Disputes/reference_DISPUTES.transaction.order.reference.yaml
+        - name: entry_mode
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.entry_mode
+        - name: name
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.name
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_account_id
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/transactions_list_real_time'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/transactions/{id}':
+    get:
+      operationId: getSingleSaleOrRefundTransaction
+      tags:
+        - Get a Transaction
+      summary: Get a single view of a transaction using the Global Payments transaction id.
+      description: Get a single view of a transaction using the Global Payments transaction id.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/transactions_single_real_time'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/transactions/{id}/refund':
+    post:
+      operationId: createRefundTransactionFromSale
+      tags:
+        - Refund a Sale
+      summary: Create a Refund transaction from a previous Sale. The payment method associated with the original Sale is used to refund the Payer.
+      description: Create a Refund transaction from a previous Sale. The payment method associated with the original Sale is used to refund the Payer.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/change_amount_request'
+        required: false
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/existing_transaction_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/transactions/{id}/reversal':
+    post:
+      operationId: reverseExistingTransaction
+      tags:
+        - Reverse a Sale or Refund
+      summary: 'Cancel a transaction before it has been sent for funding. transactions can be reversed in full or partially reversed. An attempt to restore Payer''s spending limit is always made. If no amount is included in the request body, the full value of the transaction will be reversed.  In timeout scenarios, the reference field can be used in place of the id in the URL to execute a reversal also. (Availability of partial reversals depends on your live configuration.)'
+      description: 'Cancel a transaction before it has been sent for funding. transactions can be reversed in full or partially reversed. An attempt to restore Payer''s spending limit is always made. If no amount is included in the request body, the full value of the transaction will be reversed.  In timeout scenarios, the reference field can be used in place of the id in the URL to execute a reversal also. (Availability of partial reversals depends on your live configuration.)'
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/change_amount_request'
+        required: false
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/existing_transaction_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/transactions/{id}/capture':
+    post:
+      operationId: captureSaleTransaction
+      tags:
+        - Capture a Sale
+      summary: Capture a Sale transaction that has a status of PREAUTHORIZED to receive funds for that transaction. The transaction can be captured for a different amount than what was authorized. Also it can be captured in multiple segments to facilitate split shipment. (Availability of multiple captures in production depends on your live configuration.)
+      description: Capture a Sale transaction that has a status of PREAUTHORIZED to receive funds for that transaction. The transaction can be captured for a different amount than what was authorized. Also it can be captured in multiple segments to facilitate split shipment. (Availability of multiple captures in production depends on your live configuration.)
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/change_amt_tag_lodging_request'
+        required: false
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/existing_transaction_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/transactions/{id}/incremental':
+    post:
+      operationId: incrementExistingTransaction
+      tags:
+        - Increment an Auth
+      summary: 'Increment the amount for an existing transaction. Use this action to add a charge to an existing transaction before it is batched. This action does not change the status of a transaction, if successful it increases the amount of the existing transaction.  (Availability in production depends on your live configuration.)'
+      description: 'Increment the amount for an existing transaction. Use this action to add a charge to an existing transaction before it is batched. This action does not change the status of a transaction, if successful it increases the amount of the existing transaction.  (Availability in production depends on your live configuration.)'
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/change_amount_and_lodging_request'
+        required: false
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/existing_transaction_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/transactions/{id}/adjustment':
+    post:
+      operationId: adjustSaleTransaction
+      tags:
+        - Adjust a CP Sale
+      summary: 'Adjust an existing Customer Present (CP) transaction. Use this action to change data about a transaction before it is batched. This action does not change the status of a transaction, only the data it contains.'
+      description: 'Adjust an existing Customer Present (CP)transaction. Use this action to change data about a transaction before it is batched. This action does not change the status of a transaction, only the data it contains.'
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/adjust_amt_tag_request'
+        required: false
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/existing_transaction_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/transactions/{id}/reauthorization':
+    post:
+      operationId: reauthSaleTransaction
+      tags:
+        - ReAuth a Reversed Sale
+      summary: This action be to used to refresh the authorization associated with a transaction to get a more recent authcode or reauthorize a transaction reversed in error. (Availability in production depends on your live configuration.)
+      description: This action be to used to refresh the authorization associated with a transaction to get a more recent authcode or reauthorize a transaction reversed in error. (Availability in production depends on your live configuration.)
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/change_amount_request'
+        required: false
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/existing_transaction_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/transactions/{id}/confirmation':
+    post:
+      operationId: confirmTransaction
+      tags:
+        - Confirm a Transaction
+      summary: 'For certain transactions created using non-card based payment methods (for example, PayPal), merchants are required to confirm that the transaction has completed  in order for funds to be funds to be transferred.'
+      description: 'For certain transactions created using non-card based payment methods (for example, PayPal), merchants are required to confirm that the transaction has completed in order for funds to be transferred.'
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/confirm_request'
+        required: false
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/confirm_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/transactions/{id}/split':
+    post:
+      operationId: splitTransaction
+      tags:
+        - Split a Transaction Amount
+      summary: 'Transfer part of a transaction amount, executed by a merchant, to the partner account.'
+      description: 'Transfer part of a transaction amount, executed by a merchant, to the partner account.'
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/split_amount_request'
+            examples:
+              Initiate A Split:
+                value:
+                  transfers:
+                    - account_id: TRA_31dbc9d58a26458386d927db02e38094
+                      recipient_account_id: FMA_dd7976feccd94906ac9995628d27a81e
+                      reference: merchant identifier
+                      transaction_amount_percentage: '3.1'
+                      amount: '10'
+                      description: split 1
+        required: false
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/split_amount_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  /devices:
+    post:
+      operationId: synchronizeDevice
+      tags:
+        - Synchronize a Device
+      summary: Synchronize a physical device to successfully transaction process.
+      description: Synchronize a physical device to successfully transaction process.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/device_sync_request'
+            examples:
+              Interac - Device Sync:
+                $ref: ./models/examples.v1.yaml#/components/examples/InteracDeviceSync
+        required: true
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/device_sync_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  /settlement/transactions:
+    get:
+      operationId: getSettledTransactions
+      tags:
+        - List Settled Transactions
+      summary: Get a list of funded transactions using filter criteria passed in the query string. Page through the result set to access all records.
+      description: Get a list of transactions using criteria passed in the query string. Page through the result set to access all records.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_page
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_page_size
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_order
+        - $ref: ./models/parameters.v1.yaml#/components/parameters/settled_transactions.query_pagination_order_by
+        - name: number_first6
+          in: query
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.number_first6
+            type: string
+          description: The first 6 digits of a card number
+        - name: number_last4
+          in: query
+          description: 'The last 4 digits of a card number    '
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.number_last4
+            type: string
+        - name: deposit_status
+          in: query
+          description: 'Search for Deposits that have a status of FUNDED, SPLIT_FUNDING,DELAYED, RESERVED, IRREG or RELEASED.'
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/status
+            type: string
+        - name: account_name
+          in: query
+          description: A unique identifier that identifies the account the search is being executed against.
+          required: true
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/settlement_reporting.account_name
+            type: string
+        - name: brand
+          in: query
+          description: Indicates the card brand that issued the card.
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand
+            type: string
+        - name: arn
+          in: query
+          description: Search by the full arn
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.arn
+            type: string
+        - name: brand_reference
+          in: query
+          description: Search by the brand reference returned at the time of the transaction
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand_reference
+            type: string
+        - name: authcode
+          in: query
+          description: Search by the authcode
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.authcode
+            type: string
+        - name: reference
+          in: query
+          description: wildcard search by the reference the merchant submitted with the transaction.
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.reference
+            type: string
+        - name: status
+          in: query
+          description: 'Search for transactions that have a status of FUNDED, REJECTED.'
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.status
+            type: string
+        - name: from_time_created
+          in: query
+          description: 'The time to search from in a range, using the transaction time created value.'
+          required: true
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/from_time_created
+            type: string
+        - name: to_time_created
+          in: query
+          description: 'The time to search to in a range, using the transaction time created value.'
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/to_time_created
+            type: string
+        - name: deposit_id
+          in: query
+          description: 'Identifier that uniquely identifies the Deposit on the Global Payments system. '
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
+            type: string
+        - name: from_deposit_time_created
+          in: query
+          description: 'The time to search from in a range, using the time the deposit was created that contains this transaction.'
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/from_time_created
+            type: string
+        - name: to_deposit_time_created
+          in: query
+          description: 'The time to search to in a range, using the time the deposit was created that contains this transaction.'
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/to_time_created
+            type: string
+        - name: from_batch_time_created
+          in: query
+          description: 'The time to search from in a range, using the time the batch was created that contains this transaction.'
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/from_time_created
+            type: string
+        - name: to_batch_time_created
+          in: query
+          description: 'The time to search to in a range, using the time the batch was created that contains this transaction.'
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/to_time_created
+            type: string
+        - name: system.mid
+          in: query
+          description: The system merchant identifier.
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/system.mid
+            type: string
+        - name: system.hierarchy
+          in: query
+          description: The system merchant hierarchy
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/system.hierarchy
+            type: string
+        - schema:
+            type: string
+          in: query
+          name: type
+          description: Search by the type of transaction
+        - schema:
+            type: string
+          in: query
+          name: dba
+          description: 'Search by Merchant dba name '
+        - schema:
+            type: string
+          in: query
+          name: fees.charge_type
+          description: This is a code that indicates the Global Payments charge that was applied to this transaction.
+        - schema:
+            type: string
+          in: query
+          name: settlement_code
+          description: This is a code that identifies a specific card type and description that is returned when the transaction is funded or being funded.
+        - schema:
+            type: string
+          in: query
+          name: settlement_transaction_reference
+          description: A unique identifier that identifies the transaction when it is funded or being funded.It is only created if Global Payments funds the transaction and is different to the transaction id.
+        - schema:
+            type: string
+          in: query
+          name: order.reference
+          description: The merchant's reference for the order the transaction is associated with.
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/transactions_list'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/transactions/{id}/challenge':
+    post:
+      operationId: ChallengeDispute
+      tags:
+        - Challenge a Disputed Transaction
+      description: Upload documentation to challenge a disputed transaction.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: ./models/schema_objects.v1.yaml#/components/schemas/transactions.challenge_dispute
+            examples:
+              Challenge A Disputed Transaction:
+                value:
+                  documents:
+                    - b64_content: SGV5LCBIb3cgYXJlIHlvdT8=
+                      file_format: TIF
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Type
+            Content-Encoding:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: ./models/schema_objects.v1.yaml#/components/schemas/transactions.challenge_dispute_response
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/transactions/{id}/hold':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    post:
+      summary: Hold a Transaction
+      operationId: post-transactions-id-hold
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                x-examples: null
+                properties:
+                  id:
+                    $ref: ../Data-Dictionary/id_Transactions.id.yaml
+                  time_created:
+                    $ref: ../Data-Dictionary/time_created_Transactions.time_created.yaml
+                  type:
+                    $ref: ../Data-Dictionary/type_Transactions.type.yaml
+                  status:
+                    $ref: ../Data-Dictionary/status_Transactions.status.yaml
+                  amount:
+                    $ref: ../Data-Dictionary/amount_Transactions.amount.yaml
+                  currency:
+                    $ref: ../Data-Dictionary/currency_Transactions.currency.yaml
+                  country:
+                    $ref: ../Data-Dictionary/country_Transactions.country.yaml
+                  reference:
+                    $ref: ../Data-Dictionary/reference_Transactions.reference.yaml
+                  risk_assessment:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        result:
+                          $ref: ../Data-Dictionary/result_Transactions.risk_assessment.result.yaml
+                        message:
+                          $ref: ../Data-Dictionary/message_Transactions-Hold.risk_assessment.message.yaml
+                  batch_id:
+                    $ref: ../Data-Dictionary/batch_id_Transactions.batch_id.yaml
+                  action:
+                    type: object
+                    properties:
+                      id:
+                        $ref: ../Data-Dictionary/id_Actions.id.yaml
+                      type:
+                        $ref: ../Data-Dictionary/type.Actions.type.yaml
+                      time_created:
+                        $ref: ../Data-Dictionary/time_created_Actions.time_created.yaml
+                      result_code:
+                        $ref: ../Data-Dictionary/result_code_Actions.result_code.yaml
+                      app_id:
+                        $ref: ../Data-Dictionary/app_id_Actions.app_id.yaml
+                      app_name:
+                        $ref: ../Data-Dictionary/app_name_Actions.app_name.yaml
+              examples: {}
+      description: |-
+        This request will change the transaction status to PENDING_REVIEW (HELD). If the transaction was successful and due to be included in the next settlement file, this will prevent its inclusion until such a time that the transaction is released. If you're using Delayed Capture (capture_mode is set to LATER), the transaction must be released and then captured before it will be included in the settlement file.
+
+        This functionality is only available for Card Not Present (CNP) transactions in the UK, US, CA and EU.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason_code:
+                  $ref: ../Data-Dictionary/reason_code_Transactions-Hold.reason_code.yaml
+        description: ''
+      tags:
+        - Hold a Transaction
+  '/transactions/{id}/release':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    post:
+      summary: Release a Transaction
+      operationId: post-transactions-id-release
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                x-examples: null
+                properties:
+                  id:
+                    $ref: ../Data-Dictionary/id_Transactions.id.yaml
+                  time_created:
+                    $ref: ../Data-Dictionary/time_created_Transactions.time_created.yaml
+                  type:
+                    $ref: ../Data-Dictionary/type_Transactions.type.yaml
+                  status:
+                    $ref: ../Data-Dictionary/status_Transactions.status.yaml
+                  amount:
+                    $ref: ../Data-Dictionary/amount_Transactions.amount.yaml
+                  currency:
+                    $ref: ../Data-Dictionary/currency_Transactions.currency.yaml
+                  country:
+                    $ref: ../Data-Dictionary/country_Transactions.country.yaml
+                  reference:
+                    $ref: ../Data-Dictionary/reference_Transactions.reference.yaml
+                  risk_assessment:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        result:
+                          $ref: ../Data-Dictionary/result_Transactions.risk_assessment.result.yaml
+                        message:
+                          $ref: ../Data-Dictionary/message_Transactions-Release.risk_assessment.message.yaml
+                  batch_id:
+                    $ref: ../Data-Dictionary/batch_id_Transactions.batch_id.yaml
+                  action:
+                    type: object
+                    properties:
+                      id:
+                        $ref: ../Data-Dictionary/id_Actions.id.yaml
+                      type:
+                        $ref: ../Data-Dictionary/type.Actions.type.yaml
+                      time_created:
+                        $ref: ../Data-Dictionary/time_created_Actions.time_created.yaml
+                      result_code:
+                        $ref: ../Data-Dictionary/result_code_Actions.result_code.yaml
+                      app_id:
+                        $ref: ../Data-Dictionary/app_id_Actions.app_id.yaml
+                      app_name:
+                        $ref: ../Data-Dictionary/app_name_Actions.app_name.yaml
+      description: |-
+        If a transaction is set to PENDING_REVIEW (Held), the release request will return the transaction to its original status. For example, if a transaction was set to AUTO (Auto-Capture), then the release request will return it to the queue of transactions to be included in the next settlement file. If you're using MULTI or LATER (Delayed Capture) the transaction will simply return to that status until it is captured. Transactions that are held must be released before they are captured.
+
+        This functionality is only available for Card Not Present (CNP) transactions in the UK, US, CA and EU.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason_code:
+                  $ref: ../Data-Dictionary/reason_code_Transactions-Release.reason_code.yaml
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+      tags:
+        - Release a Transaction
+components:
+  schemas:
+    create_request:
+      type: object
+      required:
+        - account_name
+        - channel
+        - country
+        - amount
+        - currency
+        - reference
+        - payment_method
+      properties:
+        account_name:
+          $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.account_name.yaml
+        type:
+          $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.type.yaml
+        channel:
+          $ref: ../Data-Dict/Transactions/channel_TRANSACTIONS.channel.yaml
+        country:
+          $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.country.yaml
+        capture_mode:
+          $ref: ../Data-Dict/Transactions/capture_mode_TRANSACTIONS.capture_mode.yaml
+        total_capture_count:
+          $ref: ../Data-Dict/Transactions/total_capture_count_TRANSACTIONS.total_capture_count.yaml
+        authorization_mode:
+          $ref: ../Data-Dict/Transactions/authorization_mode_TRANSACTIONS.authorization_mode.yaml
+        amount:
+          $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.currency.yaml
+        gratuity_amount:
+          $ref: ../Data-Dict/Transactions/gratuity_amount_TRANSACTIONS.gratuity_amount.yaml
+        cashback_amount:
+          $ref: ../Data-Dict/Transactions/cashback_amount_TRANSACTIONS.cashback_amount.yaml
+        surcharge_amount:
+          $ref: ../Data-Dict/Transactions/surcharge_amount_TRANSACTIONS.surcharge_amount.yaml
+        surcharge_type:
+          $ref: ../Data-Dict/Transactions/surcharge_type_TRANSACTIONS.surcharge_type.yaml
+        convenience_amount:
+          $ref: ../Data-Dict/Transactions/convenience_amount_TRANSACTIONS.convenience_amount.yaml
+        reference:
+          $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
+        description:
+          $ref: ../Data-Dict/Transactions/description_TRANSACTIONS.description.yaml
+        language:
+          $ref: ../Data-Dict/Transactions/language_TRANSACTIONS.language.yaml
+        ip_address:
+          $ref: ../Data-Dict/Transactions/ip_address_TRANSACTIONS.ip_address.yaml
+        site_reference:
+          $ref: ../Data-Dict/Transactions/site_reference_TRANSACTIONS.site_reference.yaml
+        user_reference:
+          $ref: ../Data-Dict/Transactions/user_reference_TRANSACTIONS.user_reference.yaml
+        payer_reference:
+          $ref: ../Data-Dict/Transactions/payer_reference_TRANSACTIONS.payer_reference.yaml
+        merchant_category_code:
+          $ref: ../Data-Dict/Transactions/merchant_category_code_TRANSACTIONS.merchant_category_code.yaml
+        order:
+          type: object
+          properties:
+            reference:
+              $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.order.reference.yaml
+            description:
+              $ref: ../Data-Dict/Transactions/description_TRANSACTIONS.order.description.yaml
+            amount:
+              $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.order.amount.yaml
+            amount_label:
+              $ref: ../Data-Dict/Transactions/amount_label_TRANSACTIONS.order.amount_label.yaml
+            currency:
+              $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.order.currency.yaml
+            item_amount:
+              $ref: ../Data-Dict/Transactions/item_amount_TRANSACTIONS.order.item_amount.yaml
+            item_quantity:
+              $ref: ../Data-Dict/Transactions/item_quantity_TRANSACTIONS.order.item_quantity.yaml
+            insurance_offered:
+              $ref: ../Data-Dict/Transactions/insurance_offered_TRANSACTIONS.order.insurance_offered.yaml
+            insurance_amount:
+              $ref: ../Data-Dict/Transactions/insurance_amount_TRANSACTIONS.order.insurance_amount.yaml
+            handling_amount:
+              $ref: ../Data-Dict/Transactions/handling_amount_TRANSACTIONS.order.handling_amount.yaml
+            tax_amount:
+              $ref: ../Data-Dict/Transactions/tax_amount_TRANSACTIONS.order.tax_amount.yaml
+            tax_amount_label:
+              $ref: ../Data-Dict/Transactions/tax_amount_label_TRANSACTIONS.order.tax_amount_label.yaml
+            shipping_amount:
+              $ref: ../Data-Dict/Transactions/shipping_amount_TRANSACTIONS.order.shipping_amount.yaml
+            shipping_discount:
+              $ref: ../Data-Dict/Transactions/shipping_discount_TRANSACTIONS.order.shipping_discount.yaml
+            items:
+              type: array
+              x-stoplight:
+                id: 8pezi3eszcko2
+              items:
+                x-stoplight:
+                  id: txsc8pmhp6zsq
+                type: object
+                properties:
+                  total_amount:
+                    $ref: ../Data-Dict/Transactions/total_amount_TRANSACTIONS.order.items.total_amount.yaml
+                  reference:
+                    $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.order.items.reference.yaml
+                  label:
+                    $ref: ../Data-Dict/Transactions/label_TRANSACTIONS.order.items.label.yaml
+                  category:
+                    $ref: ../Data-Dict/Transactions/category_TRANSACTIONS.order.items.category.yaml
+                  amount:
+                    $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.order.items.amount.yaml
+                  description:
+                    $ref: ../Data-Dict/Transactions/description_TRANSACTIONS.order.items.description.yaml
+                  quantity:
+                    $ref: ../Data-Dict/Transactions/quantity_TRANSACTIONS.order.items.quantity.yaml
+                  unit_amount:
+                    $ref: ../Data-Dict/Transactions/unit_amount_TRANSACTIONS.order.items.unit_amount.yaml
+                  unit_currency:
+                    $ref: ../Data-Dict/Transactions/unit_currency_TRANSACTIONS.order.items.unit_currency.yaml
+                  tax_amount:
+                    $ref: ../Data-Dict/Transactions/tax_amount_TRANSACTIONS.order.items.tax_amount.yaml
+                  shipping_amount:
+                    $ref: ../Data-Dict/Transactions/shipping_amount_TRANSACTIONS.order.items.shipping_amount.yaml
+                  shipping_discount:
+                    $ref: ../Data-Dict/Transactions/shipping_discount_TRANSACTIONS.order.items.shipping_discount.yaml
+                  url:
+                    $ref: ../Data-Dict/Transactions/url_TRANSACTIONS.order.items.url.yaml
+        currency_conversion:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.currency_conversion.id.yaml
+        initiator:
+          $ref: ../Data-Dict/Transactions/initiator_TRANSACTIONS.initiator.yaml
+        stored_credential:
+          type: object
+          properties:
+            model:
+              $ref: ../Data-Dict/Transactions/model_TRANSACTIONS.stored_credential.model.yaml
+            reason:
+              $ref: ../Data-Dict/Transactions/reason_TRANSACTIONS.stored_credential.reason.yaml
+            sequence:
+              $ref: ../Data-Dict/Transactions/sequence_TRANSACTIONS.stored_credential.sequence.yaml
+        notifications:
+          type: object
+          x-stoplight:
+            id: z2gst4cehmrl5
+          properties:
+            return_url:
+              $ref: ../Data-Dict/Transactions/return_url_TRANSACTIONS.notifications.return_url.yaml
+            status_url:
+              $ref: ../Data-Dict/Transactions/status_url_TRANSACTIONS.notifications.status_url.yaml
+            challenge_return_url:
+              $ref: ../Data-Dict/Transactions/challenge_return_url_TRANSACTIONS.notifications.challenge_return_url.yaml
+            three_ds_method_return_url:
+              $ref: ../Data-Dict/Transactions/three_ds_method_return_url_TRANSACTIONS.notifications.three_ds_method_return_url.yaml
+            decoupled_challenge_return_url:
+              $ref: ../Data-Dict/Transactions/decoupled_challenge_return_url_TRANSACTIONS.notifications.decoupled_challenge_return_url.yaml
+        payer:
+          type: object
+          x-stoplight:
+            id: yryh4vec8qpze
+          properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payer.id.yaml
+        payment_method:
+          $ref: '#/components/schemas/payment_method_request'
+        device:
+          type: object
+          properties:
+            time:
+              $ref: ../Data-Dict/Transactions/time_TRANSACTIONS.device.time.yaml
+            sequence_number:
+              $ref: ../Data-Dict/Transactions/sequence_number_TRANSACTIONS.device.sequence_number.yaml
+            serial_number:
+              $ref: ../Data-Dict/Transactions/serial_number_TRANSACTIONS.device.serial_number.yaml
+            gratuity_prompt_mode:
+              $ref: ../Data-Dict/Transactions/gratuity_prompt_mode_TRANSACTIONS.device.gratuity_prompt_mode.yaml
+            print_receipt_mode:
+              $ref: ../Data-Dict/Transactions/print_receipt_mode_TRANSACTIONS.device.print_receipt_mode.yaml
+            entry_modes:
+              $ref: ../Data-Dict/Transactions/entry_modes_TRANSACTIONS.device.entry_modes.yaml
+            capabilities:
+              type: object
+              x-stoplight:
+                id: dexkj0hc9fjao
+              properties:
+                entry_modes:
+                  $ref: ../Data-Dict/Transactions/entry_modes_TRANSACTIONS.device.capabilities.entry_modes.yaml
+                payer_verifications:
+                  $ref: ../Data-Dict/Transactions/payer_verifications_TRANSACTIONS.device.capabilities.payer_verifications.yaml
+                mobile:
+                  $ref: ../Data-Dict/Transactions/mobile_TRANSACTIONS.device.capabilities.mobile.yaml
+                enabled_response:
+                  $ref: ../Data-Dict/Transactions/enabled_response_TRANSACTIONS.device.capabilities.enabled_response.yaml
+                authorization_modes:
+                  $ref: ../Data-Dict/Transactions/authorization_modes_TRANSACTIONS.device.capabilities.authorization_modes.yaml
+                fraud:
+                  $ref: ../Data-Dict/Transactions/fraud_TRANSACTIONS.device.capabilities.fraud.yaml
+                display_line_count:
+                  $ref: ../Data-Dict/Transactions/display_line_count_TRANSACTIONS.device.capabilities.display_line_count.yaml
+        lodging:
+          type: object
+          properties:
+            booking_reference:
+              $ref: ../Data-Dict/Transactions/booking_reference_TRANSACTIONS.lodging.booking_reference.yaml
+            duration_days:
+              $ref: ../Data-Dict/Transactions/duration_days_TRANSACTIONS.lodging.duration_days.yaml
+            room_tax_amount:
+              $ref: ../Data-Dict/Transactions/room_tax_amount_TRANSACTIONS.lodging.room_tax_amount.yaml
+            date_checked_in:
+              $ref: ../Data-Dict/Transactions/date_checked_in_TRANSACTIONS.lodging.date_checked_in.yaml
+            date_checked_out:
+              $ref: ../Data-Dict/Transactions/date_checked_out_TRANSACTIONS.lodging.date_checked_out.yaml
+            daily_rate_amount:
+              $ref: ../Data-Dict/Transactions/daily_rate_amount_TRANSACTIONS.lodging.daily_rate_amount.yaml
+            charge_items:
+              type: array
+              x-stoplight:
+                id: wn9bgufhtzn9s
+              items:
+                x-stoplight:
+                  id: 8lhk8i5o3zs99
+                type: object
+                properties:
+                  types:
+                    $ref: ../Data-Dict/Transactions/types_TRANSACTIONS.lodging.charge_items.types.yaml
+                  amount:
+                    $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.lodging.charge_items.amount.yaml
+                  payment_method_program_codes:
+                    $ref: ../Data-Dict/Transactions/payment_method_program_codes_TRANSACTIONS.lodging.charge_items.payment_method_program_codes.yaml
+        risk_assessmemt:
+          type: array
+          x-stoplight:
+            id: 093lhiiu8fjjd
+          items:
+            x-stoplight:
+              id: satwu0mmedopb
+            type: object
+            properties:
+              mode:
+                $ref: ../Data-Dictionary/mode_Transactions.risk_assessment.mode.yaml
+              rules:
+                type: array
+                x-stoplight:
+                  id: b79nn9qaori5c
+                items:
+                  x-stoplight:
+                    id: 7agsrxs9oqmli
+                  type: object
+                  properties:
+                    reference:
+                      $ref: ../Data-Dictionary/reference_Transactions.risk_assessment.rules.reference.yaml
+                    mode:
+                      $ref: ../Data-Dictionary/mode_Transactions.risk_assessment.rules.mode.yaml
+    create_response:
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.time_created.yaml
+        type:
+          $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.type.yaml
+        status:
+          $ref: ../Data-Dict/Transactions/status_TRANSACTIONS.status.yaml
+        channel:
+          $ref: ../Data-Dict/Transactions/channel_TRANSACTIONS.channel.yaml
+        capture_mode:
+          $ref: ../Data-Dict/Transactions/capture_mode_TRANSACTIONS.capture_mode.yaml
+        authorization_mode:
+          $ref: ../Data-Dict/Transactions/authorization_mode_TRANSACTIONS.authorization_mode.yaml
+        amount:
+          $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.currency.yaml
+        country:
+          $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.country.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Transactions/merchant_id_TRANSACTIONS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Transactions/merchant_name_TRANSACTIONS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Transactions/account_id_TRANSACTIONS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.account_name.yaml
+        reference:
+          $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
+        batch_id:
+          $ref: ../Data-Dict/Transactions/batch_id_TRANSACTIONS.batch_id.yaml
+        payer:
+          type: object
+          x-stoplight:
+            id: 2qke08i88ihrj
+          properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payer.id.yaml
+        payment_method:
+          $ref: '#/components/schemas/payment_method_response'
+        user_reference:
+          $ref: ../Data-Dict/Transactions/user_reference_TRANSACTIONS.user_reference.yaml
+        currency_conversion:
+          type: object
+          properties:
+            payer_amount:
+              $ref: ../Data-Dict/Transactions/payer_amount_TRANSACTIONS.currency_conversion.payer_amount.yaml
+            payer_currency:
+              $ref: ../Data-Dict/Transactions/payer_currency_TRANSACTIONS.currency_conversion.payer_currency.yaml
+            conversion_rate:
+              $ref: ../Data-Dict/Transactions/conversion_rate_TRANSACTIONS.currency_conversion.conversion_rate.yaml
+            margin_rate_percentage:
+              $ref: ../Data-Dict/Transactions/margin_rate_percentage_TRANSACTIONS.currency_conversion.margin_rate_percentage.yaml
+            commission_percentage:
+              $ref: ../Data-Dict/Transactions/commission_percentage_TRANSACTIONS.currency_conversion.commission_percentage.yaml
+            exchange_rate_source:
+              $ref: ../Data-Dict/Transactions/exchange_rate_source_TRANSACTIONS.currency_conversion.exchange_rate_source.yaml
+            exchange_source_time:
+              $ref: ../Data-Dict/Transactions/exchange_source_time_TRANSACTIONS.currency_conversion.exchange_source_time.yaml
+        order:
+          type: object
+          x-stoplight:
+            id: 8hjis7mqe9j8t
+          properties:
+            reference:
+              $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.order.reference.yaml
+        risk_assessment:
+          type: array
+          x-stoplight:
+            id: k75uvzm8hm76o
+          items:
+            x-stoplight:
+              id: abhy0h4tptcoo
+            type: object
+            properties:
+              mode:
+                $ref: ../Data-Dict/Transactions/mode_TRANSACTIONS.risk_assessment.mode.yaml
+              result:
+                $ref: ../Data-Dict/Transactions/result_TRANSACTIONS.risk_assessment.result.yaml
+              rules:
+                type: array
+                x-stoplight:
+                  id: nido3ocf32vmf
+                items:
+                  x-stoplight:
+                    id: nymbpz3wnbl5n
+                  type: object
+                  properties:
+                    reference:
+                      $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.risk_assessment.rules.reference.yaml
+                    description:
+                      $ref: ../Data-Dict/Transactions/description_TRANSACTIONS.risk_assessment.rules.description.yaml
+                    mode:
+                      $ref: ../Data-Dict/Transactions/mode_TRANSACTIONS.risk_assessment.rules.mode.yaml
+                    result:
+                      $ref: ../Data-Dict/Transactions/result_TRANSACTIONS.risk_assessment.rules.result.yaml
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Transactions/result_code_TRANSACTIONS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Transactions/app_id_TRANSACTIONS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Transactions/app_name_TRANSACTIONS.action.app_name.yaml
+    payment_method_request:
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payment_method.id.yaml
+        first_name:
+          $ref: ../Data-Dict/Transactions/first_name_TRANSACTIONS.payment_method.first_name.yaml
+        last_name:
+          $ref: ../Data-Dict/Transactions/last_name_TRANSACTIONS.payment_method.last_name.yaml
+        name:
+          $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.payment_method.name.yaml
+        entry_mode:
+          $ref: ../Data-Dict/Transactions/entry_mode_TRANSACTIONS.payment_method.entry_mode.yaml
+        narrative:
+          $ref: ../Data-Dict/Transactions/narrative_TRANSACTIONS.payment_method.narrative.yaml
+        storage_mode:
+          $ref: ../Data-Dict/Transactions/storage_mode_TRANSACTIONS.payment_method.storage_mode.yaml
+        fingerprint_mode:
+          $ref: ../Data-Dict/Transactions/fingerprint_mode_TRANSACTIONS.payment_method.fingerprint_mode.yaml
+        encryption:
+          type: object
+          properties:
+            method:
+              $ref: ../Data-Dict/Transactions/method_TRANSACTIONS.payment_method.encryption.method.yaml
+            version:
+              $ref: ../Data-Dict/Transactions/version_TRANSACTIONS.payment_method.encryption.version.yaml
+            info:
+              $ref: ../Data-Dict/Transactions/info_TRANSACTIONS.payment_method.encryption.info.yaml
+            type:
+              $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.payment_method.encryption.type.yaml
+        'authentication ':
+          type: object
+          x-stoplight:
+            id: yp3vtipj7ge0e
+          properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payment_method.authentication.id.yaml
+            three_ds:
+              type: object
+              x-stoplight:
+                id: 6aoulkaqnmy8e
+              properties:
+                message_version:
+                  $ref: ../Data-Dict/Transactions/message_version_TRANSACTIONS.payment_method.authentication.three_ds.message_version.yaml
+                eci:
+                  $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.authentication.three_ds.eci.yaml
+                value:
+                  $ref: ../Data-Dict/Transactions/value_TRANSACTIONS.payment_method.authentication.three_ds.value.yaml
+                server_trans_reference:
+                  $ref: ../Data-Dict/Transactions/server_trans_reference_TRANSACTIONS.payment_method.authentication.three_ds.server_trans_reference.yaml
+                ds_trans_reference:
+                  $ref: ../Data-Dict/Transactions/ds_trans_reference_TRANSACTIONS.payment_method.authentication.three_ds.ds_trans_reference.yaml
+                exempt_status:
+                  $ref: ../Data-Dict/Transactions/exempt_status_TRANSACTIONS.payment_method.authentication.three_ds.exempt_status.yaml
+        card:
+          $ref: '#/components/schemas/card_request'
+        digital_wallet:
+          $ref: '#/components/schemas/digital_wallet_request'
+        apm:
+          $ref: '#/components/schemas/apm_request'
+        bank_transfer:
+          $ref: '#/components/schemas/bank_transfer_request'
+        redirect_http_method:
+          $ref: ../Data-Dict/Transactions/redirect_http_method_TRANSACTIONS.payment_method.redirect_http_method.yaml
+        redirect_data:
+          $ref: ../Data-Dict/Transactions/redirect_data_TRANSACTIONS.payment_method.redirect_data.yaml
+        qr_code:
+          $ref: ../Data-Dict/Transactions/qr_code_TRANSACTIONS.payment_method.qr_code.yaml
+        qr_code_image_url:
+          $ref: ../Data-Dict/Transactions/qr_code_image_url_TRANSACTIONS.payment_method.qr_code_image_url.yaml
+        qr_code_time_expired_at:
+          $ref: ../Data-Dict/Transactions/qr_code_time_expired_at_TRANSACTIONS.payment_method.qr_code_time_expired_at.yaml
+        redirect_url:
+          $ref: ../Data-Dict/Transactions/redirect_url_TRANSACTIONS.payment_method.redirect_url.yaml
+    payment_method_response:
+      type: object
+      properties:
+        id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.id
+        fingerprint_presence_indicator:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.fingerprint_presence_indicator
+        fingerprint:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.fingerprint
+        result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.result
+        message:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.message
+        entry_mode:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.entry_mode
+        authentication:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/authentication_response
+        digital_wallet:
+          $ref: '#/components/schemas/digital_wallet'
+        apm:
+          $ref: '#/components/schemas/apm_response'
+        card:
+          $ref: '#/components/schemas/card_response'
+        bank_transfer:
+          $ref: '#/components/schemas/bank_transfer_response'
+    card_request:
+      type: object
+      properties:
+        number:
+          $ref: ../Data-Dict/Transactions/number_TRANSACTIONS.payment_method.card.number.yaml
+        expiry_month:
+          $ref: ../Data-Dict/Transactions/expiry_month_TRANSACTIONS.payment_method.card.expiry_month.yaml
+        expiry_year:
+          $ref: ../Data-Dict/Transactions/expiry_year_TRANSACTIONS.payment_method.card.expiry_year.yaml
+        track:
+          $ref: ../Data-Dict/Transactions/track_TRANSACTIONS.payment_method.card.track.yaml
+        track_number:
+          $ref: ../Data-Dict/Transactions/track_number_TRANSACTIONS.payment_method.card.track_number.yaml
+        tag:
+          $ref: ../Data-Dict/Transactions/tag_TRANSACTIONS.payment_method.card.tag.yaml
+        chip_condition:
+          $ref: ../Data-Dict/Transactions/chip_condition_TRANSACTIONS.payment_method.card.chip_condition.yaml
+        pin_block:
+          $ref: ../Data-Dict/Transactions/pin_block_TRANSACTIONS.payment_method.card.pin_block.yaml
+        account_type:
+          $ref: ../Data-Dict/Transactions/account_type_TRANSACTIONS.payment_method.card.account_type.yaml
+        cvv:
+          $ref: ../Data-Dict/Transactions/cvv_TRANSACTIONS.payment_method.card.cvv.yaml
+        cvv_indicator:
+          $ref: ../Data-Dict/Transactions/cvv_indicator_TRANSACTIONS.payment_method.card.cvv_indicator.yaml
+        avs_address:
+          $ref: ../Data-Dict/Transactions/avs_address_TRANSACTIONS.payment_method.card.avs_address.yaml
+        avs_postal_code:
+          $ref: ../Data-Dict/Transactions/avs_postal_code_TRANSACTIONS.payment_method.card.avs_postal_code.yaml
+        funding:
+          $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.payment_method.card.funding.yaml
+        authcode:
+          $ref: ../Data-Dict/Transactions/authcode_TRANSACTIONS.payment_method.card.authcode.yaml
+        brand_reference:
+          $ref: ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.card.brand_reference.yaml
+    card_response:
+      type: object
+      properties:
+        masked_number_last4:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.masked_number_last4
+        tag_response:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.tag_response
+        authcode:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.authcode
+        brand:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand
+        brand_reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand_reference
+        brand_time_reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand_time_reference
+        cvv_result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.cvv_result
+        avs_address_result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.avs_address_result
+        avs_postal_code_result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.avs_postal_code_result
+        avs_action:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.avs_action
+        provider:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/card.provider
+    digital_wallet_request:
+      type: object
+      properties:
+        token:
+          $ref: ../Data-Dict/Transactions/token_TRANSACTIONS.payment_method.digital_wallet.payment_token.token.yaml
+        token_format:
+          $ref: ../Data-Dict/Transactions/token_format_TRANSACTIONS.payment_method.digital_wallet.payment_token.token_format.yaml
+        cryptogram:
+          $ref: ../Data-Dict/Transactions/cryptogram_TRANSACTIONS.payment_method.digital_wallet.payment_token.cryptogram.yaml
+        provider:
+          $ref: ../Data-Dict/Transactions/provider_TRANSACTIONS.payment_method.digital_wallet.provider.yaml
+        expiry_month:
+          $ref: ../Data-Dict/Transactions/expiry_month_TRANSACTIONS.payment_method.digital_wallet.payment_token.expiry_month.yaml
+        expiry_year:
+          $ref: ../Data-Dict/Transactions/expiry_year_TRANSACTIONS.payment_method.digital_wallet.payment_token.expiry_year.yaml
+        eci:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/eci
+        cvv:
+          $ref: ../Data-Dict/Transactions/cvv_TRANSACTIONS.payment_method.digital_wallet.cvv.yaml
+        cvv_indicator:
+          $ref: ../Data-Dict/Transactions/cvv_indicator_TRANSACTIONS.payment_method.digital_wallet.cvv_indicator.yaml
+        avs_address:
+          $ref: ../Data-Dict/Transactions/avs_address_TRANSACTIONS.payment_method.digital_wallet.avs_address.yaml
+        avs_postal_code:
+          $ref: ../Data-Dict/Transactions/avs_postal_code_TRANSACTIONS.payment_method.digital_wallet.avs_postal_code.yaml
+    digital_wallet:
+      type: object
+      properties:
+        token:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/digital_wallet.token
+        token_format:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/digital_wallet.token_format
+        cryptogram:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/digital_wallet.cryptogram
+        provider:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/digital_wallet.provider
+        expiry_month:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.expiry_month
+        expiry_year:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.expiry_year
+        eci:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/eci
+        cvv:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.cvv
+        cvv_indicator:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.cvv_indicator
+        avs_address:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.avs_address
+        avs_postal_code:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.avs_postal_code
+    bank_transfer_request:
+      type: object
+      properties:
+        account_number:
+          $ref: ../Data-Dict/Transactions/account_number_TRANSACTIONS.payment_method.bank_transfer.account_number.yaml
+        number_type:
+          $ref: ../Data-Dict/Transactions/number_type_TRANSACTIONS.payment_method.bank_transfer.number_type.yaml
+        check_reference:
+          $ref: ../Data-Dict/Transactions/check_reference_TRANSACTIONS.payment_method.bank_transfer.check_reference.yaml
+        sec_code:
+          $ref: ../Data-Dict/Transactions/sec_code_TRANSACTIONS.payment_method.bank_transfer.sec_code.yaml
+        bank:
+          type: object
+          x-stoplight:
+            id: hiauvm5gstbfw
+          properties:
+            code:
+              $ref: ../Data-Dict/Transactions/code_TRANSACTIONS.payment_method.bank_transfer.bank.code.yaml
+            name:
+              $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.payment_method.bank_transfer.bank.name.yaml
+            address:
+              type: object
+              x-stoplight:
+                id: 18z6j20jzo193
+              properties:
+                line_1:
+                  $ref: ../Data-Dict/Transactions/line_1_TRANSACTIONS.payment_method.bank_transfer.bank.address.line_1.yaml
+                line_2:
+                  $ref: ../Data-Dict/Transactions/line_2_TRANSACTIONS.payment_method.bank_transfer.bank.address.line_2.yaml
+                line_3:
+                  $ref: ../Data-Dict/Transactions/line_3_TRANSACTIONS.payment_method.bank_transfer.bank.address.line_3.yaml
+                city:
+                  $ref: ../Data-Dict/Transactions/city_TRANSACTIONS.payment_method.bank_transfer.bank.address.city.yaml
+                state:
+                  $ref: ../Data-Dict/Transactions/state_TRANSACTIONS.payment_method.bank_transfer.bank.address.state.yaml
+                postal_code:
+                  $ref: ../Data-Dict/Transactions/postal_code_TRANSACTIONS.payment_method.bank_transfer.bank.address.postal_code.yaml
+                country:
+                  $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.payment_method.bank_transfer.bank.address.country.yaml
+    bank_transfer_response:
+      type: object
+      properties:
+        name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/bank.name
+        masked_number_last4:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/masked_number_last4
+        number_type:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/bank_transfer.number_type
+    change_amount_request:
+      type: object
+      properties:
+        amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        currency_conversion:
+          type: object
+          x-stoplight:
+            id: 02lg25g9jkysq
+          properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.currency_conversion.id.yaml
+    change_amount_and_lodging_request:
+      type: object
+      properties:
+        amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        lodging:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/lodging
+    adjust_amt_tag_request:
+      type: object
+      properties:
+        amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        gratuity_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.gratuity_amount
+        payment_method:
+          type: object
+          properties:
+            card:
+              type: object
+              properties:
+                tag:
+                  $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.tag
+    change_amt_tag_request:
+      type: object
+      properties:
+        amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        gratuity_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.gratuity_amount
+        capture_sequence:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.capture_sequence
+        total_capture_count:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.total_capture_count
+        payment_method:
+          type: object
+          properties:
+            card:
+              type: object
+              properties:
+                tag:
+                  $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.tag
+    change_amt_tag_lodging_request:
+      type: object
+      properties:
+        amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        gratuity_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.gratuity_amount
+        capture_sequence:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.capture_sequence
+        total_capture_count:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.total_capture_count
+        lodging:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/lodging
+        payment_method:
+          type: object
+          properties:
+            card:
+              type: object
+              properties:
+                tag:
+                  $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.tag
+    existing_transaction_response:
+      type: object
+      properties:
+        id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.id
+        time_created:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/time_created
+        type:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.type
+        status:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.status
+        amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        currency:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency
+        country:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/country
+        reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.reference
+        batch_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/batch_id
+        payment_method:
+          $ref: '#/components/schemas/existing_transaction_payment_method_response'
+        action:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
+    existing_transaction_payment_method_response:
+      type: object
+      properties:
+        result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.result
+        message:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.message
+        card:
+          $ref: '#/components/schemas/existing_transaction_card_response'
+    existing_transaction_card_response:
+      type: object
+      properties:
+        authcode:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.authcode
+        brand_reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand_reference
+    confirm_request:
+      type: object
+      properties:
+        payment_method:
+          $ref: '#/components/schemas/payment_method_secondary_apm'
+    payment_method_secondary_apm:
+      type: object
+      properties:
+        apm:
+          $ref: '#/components/schemas/payment_method_secondary_apm_fields'
+    payment_method_secondary_apm_fields:
+      type: object
+      properties:
+        provider:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.provider
+        provider_payer_reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.provider_payer_reference
+      description: Data associated with an APM.
+    confirm_response:
+      type: object
+      properties:
+        payment_method:
+          $ref: '#/components/schemas/apm_response_secondary'
+    apm_response_secondary:
+      type: object
+      properties:
+        apm:
+          $ref: '#/components/schemas/apm_response_secondary_fields'
+    apm_response_secondary_fields:
+      type: object
+      properties:
+        provider:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.provider
+        provider_payer_reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.provider_payer_reference
+        provider_transaction_reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.provider_transaction_reference
+        provider_time_created:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.provider_transaction_reference
+        provider_payer_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.provider_payer_name
+      description: Data associated with the response of an APM transaction.
+    device:
+      type: object
+      properties:
+        time:
+          type: string
+          description: The time from the device in ISO8601 format
+        sequence_number:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.sequence_number
+        serial_number:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.serial_number
+        gratuity_prompt_mode:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.gratuity_prompt_mode
+        print_receipt_mode:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.print_receipt_mode
+        entry_modes:
+          type: array
+          items:
+            $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.entry_modes
+        capabilities:
+          $ref: '#/components/schemas/device.capabilities'
+    device_capabilities:
+      type: object
+      properties:
+        capabilities:
+          $ref: '#/components/schemas/device.capabilities'
+      description: Data relating to a device used to facilitate the transaction.
+    apm_request:
+      type: object
+      properties:
+        provider:
+          $ref: ../Data-Dict/Transactions/provider_TRANSACTIONS.payment_method.apm.provider.yaml
+        category:
+          $ref: ../Data-Dict/Transactions/category_TRANSACTIONS.payment_method.apm.category.yaml
+        countries:
+          $ref: ../Data-Dict/Transactions/countries_TRANSACTIONS.payment_method.apm.countries.yaml
+        brand:
+          $ref: ../Data-Dict/Transactions/brand_TRANSACTIONS.payment_method.apm.brand.yaml
+        payment_code_initiator:
+          $ref: ../Data-Dict/Transactions/payment_code_initiator_TRANSACTIONS.payment_method.apm.payment_code_initiator.yaml
+        payment_code:
+          $ref: ../Data-Dict/Transactions/payment_code_TRANSACTIONS.payment_method.apm.payment_code.yaml
+    apm_response:
+      type: object
+      description: Data associated with the response of an APM transaction.
+      properties:
+        provider:
+          type: object
+          x-stoplight:
+            id: ie6dtskkieqdl
+          properties:
+            name:
+              $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.payment_method.apm.provider.name.yaml
+            brand_product_name:
+              $ref: ../Data-Dict/Transactions/brand_product_name_TRANSACTIONS.payment_method.apm.provider.brand_product_name.yaml
+            result:
+              $ref: ../Data-Dict/Transactions/result_TRANSACTIONS.payment_method.apm.provider.result.yaml
+            messsage:
+              $ref: ../Data-Dict/Transactions/message_TRANSACTIONS.payment_method.apm.provider.message.yaml
+            status:
+              $ref: ../Data-Dict/Transactions/status_TRANSACTIONS.payment_method.apm.provider.status.yaml
+            action:
+              $ref: ../Data-Dict/Transactions/action_TRANSACTIONS.payment_method.apm.provider.action.yaml
+            action_reference:
+              $ref: ../Data-Dict/Transactions/action_reference_TRANSACTIONS.payment_method.apm.provider.action_reference.yaml
+            time_created_reference:
+              $ref: ../Data-Dict/Transactions/time_created_reference_TRANSACTIONS.payment_method.apm.provider.time_created_reference.yaml
+            redirect_url:
+              $ref: ../Data-Dict/Transactions/redirect_url_TRANSACTIONS.payment_method.apm.provider.redirect_url.yaml
+            payer_reference:
+              $ref: ../Data-Dict/Transactions/payer_reference_TRANSACTIONS.payment_method.apm.provider.payer_reference.yaml
+            payer_name:
+              $ref: ../Data-Dict/Transactions/payer_name_TRANSACTIONS.payment_method.apm.provider.payer_name.yaml
+            payer_account_reference:
+              $ref: ../Data-Dict/Transactions/payer_account_reference_TRANSACTIONS.payment_method.apm.provider.payer_account_reference.yaml
+            sponsor_reference:
+              $ref: ../Data-Dict/Transactions/sponsor_reference_TRANSACTIONS.payment_method.apm.provider.sponsor_reference.yaml
+            acquirer_reference:
+              $ref: ../Data-Dict/Transactions/acquirer_reference_TRANSACTIONS.payment_method.apm.provider.acquirer_reference.yaml
+            merchant_identifier:
+              $ref: ../Data-Dict/Transactions/merchant_identifier_TRANSACTIONS.payment_method.apm.provider.merchant_identifier.yaml
+        redirect_url:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.redirect_url
+        session_token:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.session_token
+        fund_status:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.fund_status
+        wait_notification:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.wait_notification
+        optional_redirect:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.optional_redirect
+        provider_transaction_reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.provider_transaction_reference
+        provider_time_created:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.provider_time_created
+        provider_payer_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/apm.provider_payer_name
+        bank:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/bank_account
+        mandate:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/mandate
+        next_action:
+          $ref: ../Data-Dict/Transactions/next_action_TRANSACTIONS.payment_method.apm.next_action.yaml
+        next_action_message:
+          $ref: ../Data-Dict/Transactions/next_action_message_TRANSACTIONS.payment_method.apm.next_action_message.yaml
+        seconds_to_expire:
+          $ref: ../Data-Dict/Transactions/seconds_to_expire_TRANSACTIONS.payment_method.apm.seconds_to_expire.yaml
+    installment_request:
+      type: object
+      properties:
+        program:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.program
+        term:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.term
+      description: Information that relates to an installment payment plan.
+    term_request:
+      type: object
+      properties:
+        id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.id
+        time_unit:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.time_unit
+        time_unit_number:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.time_unit_number
+      description: information relating to the terms of the installment payment plan.
+    installment_response:
+      type: object
+      properties:
+        program:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.program
+        term:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.term
+      description: Information that relates to an installment payment plan.
+    term_response:
+      type: object
+      properties:
+        id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.id
+        time_unit:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.time_unit
+        time_unit_number:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.time_unit_number
+        interest_rate:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.interest_rate
+        first_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.first_amount
+        subsequent_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.subsequent_amount
+        last_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.last_amount
+        total_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/installment.total_amount
+      description: Stored data information used to create a transaction.
+    transactions_list:
+      type: object
+      properties:
+        total_record_count:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/pagination.total_record_count
+        current_page_size:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/pagination.current_page_size
+        merchant_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_id
+        merchant_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_name
+        account_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_id
+        account_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_name
+        filter:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/filter
+        paging:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/paging
+        transactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/transactions_list_item'
+        action:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
+    transactions_list_item:
+      type: object
+      properties:
+        settlement_transaction_reference:
+          $ref: ../Data-Dict/Transactions/settlement_transaction_reference_TRANSACTIONS.settlement_transaction_reference.yaml
+        time_created:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/time_created
+        status:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.status
+        type:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.type
+        amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        currency:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency
+        merchant_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.merchant_amount
+        merchant_currency:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency
+        discount_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.discount_amount
+        merchant_discount_amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.merchant_discount_amount
+        reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.reference
+        time_created_reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.time_created_reference
+        deposit_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
+        deposit_time_created:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/time_created
+        deposit_status:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/status
+        batch_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/batch_id
+        batch_time_created:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/time_created
+        order:
+          type: object
+          x-stoplight:
+            id: b421mmr2c9wkx
+          properties:
+            reference:
+              $ref: ../Data-Dict/Transactions/order_reference_TRANSACTIONS.order_reference.yaml
+        payment_method:
+          $ref: '#/components/schemas/payment_method_list_response'
+        fees:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/transaction.fees
+        system:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/system
+    payment_method_list_response:
+      type: object
+      properties:
+        entry_mode:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/settlement_transactions.payment_method.entry_mode
+        card:
+          $ref: '#/components/schemas/card_list_response'
+    card_list_response:
+      type: object
+      properties:
+        brand:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand
+        authcode:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.authcode
+        arn:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.arn
+        brand_reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand_reference
+        masked_number_first6last4:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/masked_number_first6last4
+        settlement_code:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.payment_method.card.settlement_code
+      description: Data relating to the card payment method returned in a list response.
+    transactions_list_real_time:
+      type: object
+      properties:
+        total_record_count:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/pagination.total_record_count
+        current_page_size:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/pagination.current_page_size
+        merchant_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_id
+        merchant_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_name
+        account_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_id
+        account_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_name
+        filter:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/filter
+        paging:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/paging
+        transactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/transactions_list_real_time_item'
+        action:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
+    transactions_list_real_time_item:
+      type: object
+      properties:
+        id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.id
+        time_created:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/time_created
+        status:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.status
+        type:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.type
+        channel:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.channel
+        amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        currency:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency
+        user_reference:
+          $ref: ../Data-Dict/Transactions/user_reference_TRANSACTIONS.user_reference.yaml
+        reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.reference
+        batch_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/batch_id
+        country:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/country
+        parent_resource_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/parent_resource_id
+        create_action_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/create_action_id
+        payment_method:
+          $ref: '#/components/schemas/payment_method_list_real_time_response'
+    payment_method_list_real_time_response:
+      type: object
+      properties:
+        name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.name
+        result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.result
+        message:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.message
+        entry_mode:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.entry_mode
+        card:
+          $ref: '#/components/schemas/card_list_real_time_response'
+    card_list_real_time_response:
+      type: object
+      properties:
+        brand:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand
+        authcode:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.authcode
+        brand_reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand_reference
+        masked_number_first6last4:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/masked_number_first6last4
+        masked_number_last4:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.masked_number_last4
+        funding:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.funding
+        cvv_indicator:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.cvv_indicator
+        cvv_result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.cvv_result
+        avs_address_result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.avs_address_result
+        avs_postal_code_result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.avs_postal_code_result
+      description: Data relating to the card payment method returned in a list response.
+    transactions_single_real_time:
+      type: object
+      properties:
+        id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.id
+        time_created:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/time_created
+        time_last_updated:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/time_updated
+        status:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.status
+        type:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.type
+        merchant_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_id
+        merchant_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_name
+        account_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_id
+        account_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_name
+        channel:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.channel
+        reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.reference
+        amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        currency:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency
+        description:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.description
+        order_reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/order.reference
+        batch_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/batch_id
+        initiator:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.initiator
+        country:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/country
+        language:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/language
+        ip_address:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/ip_address
+        site_reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/site_reference
+        parent_resource_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/parent_resource_id
+        create_action_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/create_action_id
+        payer:
+          type: object
+          x-stoplight:
+            id: y1ru4cbqjr922
+          properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payer.id.yaml
+        payment_method:
+          $ref: '#/components/schemas/payment_method_single_real_time_response'
+        system:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/system
+    payment_method_single_real_time_response:
+      type: object
+      properties:
+        name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.name
+        result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.result
+        message:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.message
+        entry_mode:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.entry_mode
+        card:
+          $ref: '#/components/schemas/card_single_real_time_response'
+    card_single_real_time_response:
+      type: object
+      properties:
+        brand:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand
+        authcode:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.authcode
+        brand_reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.brand_reference
+        masked_number_first6last4:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/masked_number_first6last4
+        masked_number_last4:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.masked_number_last4
+        funding:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.funding
+        cvv_indicator:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.cvv_indicator
+        cvv_result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.cvv_result
+        avs_address_result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.avs_address_result
+        avs_postal_code_result:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/card.avs_postal_code_result
+      description: Data relating to the card payment method returned in a list response.
+    notifications:
+      $ref: ./models/schema_objects.v1.yaml#/components/schemas/notifications
+    split_amount_request:
+      type: object
+      properties:
+        transfers:
+          type: array
+          items:
+            type: object
+            properties:
+              recipient_account_id:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/split.recipient_account_id
+              reference:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/split.reference
+              amount:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/split.amount
+              description:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/split.description
+    split_amount_response:
+      type: object
+      properties:
+        id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.id
+        time_created:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/time_created
+        status:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.status
+        country:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/country
+        currency:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency
+        type:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.type
+        amount:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        merchant_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_id
+        account_id:
+          type: string
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_id
+        merchant_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_name
+        account_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_name
+        reference:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/reference
+        payment_method:
+          type: object
+          properties:
+            result:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.result
+            message:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/payment_method.message
+        transfers:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transfer.id
+              status:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transfer.status
+              time_created:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/time_created
+              amount:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transfer.amount
+              reference:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/split.reference
+              description:
+                $ref: ./models/data_dictionary.v1.yaml#/components/schemas/split.description
+        action:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
+          type: object
+          properties:
+            id:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/action.id
+            type:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/split.action.type
+            time_created:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/time_created
+            result_code:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/result_code
+            app_id:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/app_id
+            app_name:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/app_name
+    device_sync_request:
+      type: object
+      properties:
+        account_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_name
+        channel:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.channel
+        country:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/country
+        currency:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/currency
+        device:
+          type: object
+          properties:
+            time:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.time
+            serial_number:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.serial_number
+    device_sync_response:
+      type: object
+      properties:
+        id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.id
+        time_created:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/time_created
+        type:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.type
+        status:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.status
+        merchant_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_id
+        merchant_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_name
+        account_id:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_id
+        account_name:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account_name
+        channel:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/transaction.channel
+        country:
+          $ref: ./models/data_dictionary.v1.yaml#/components/schemas/country
+        device:
+          type: object
+          properties:
+            result:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.result
+            message:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.message
+            balance_key:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.balance_key
+            mac_key:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.mac_key
+            mac:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.mac
+            pin_key:
+              $ref: ./models/data_dictionary.v1.yaml#/components/schemas/device.pin_key
+        action:
+          $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
+    device.capabilities:
+      $ref: ./models/schema_objects.v1.yaml#/components/schemas/device.capabilities
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []

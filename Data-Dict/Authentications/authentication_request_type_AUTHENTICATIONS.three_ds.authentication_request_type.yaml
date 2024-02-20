@@ -1,0 +1,19 @@
+type: string
+description: >
+  Indicates the type of channel used to initiate the transaction.
+    * `PAYMENT_TRANSACTION`
+    * `RECURRING_TRANSACTION`
+    * `INSTALMENT_TRANSACTION`
+    * `ADD_CARD`
+    * `MAINTAIN_CARD`
+    * `CARDHOLDER_VERIFICATION`
+example: PAYMENT_TRANSACTION
+enum:
+ - PAYMENT_TRANSACTION
+ - RECURRING_TRANSACTION
+ - INSTALMENT_TRANSACTION
+ - ADD_CARD
+ - MAINTAIN_CARD
+ - CARDHOLDER_VERIFICATION
+minLength: 1
+maxLength: 50

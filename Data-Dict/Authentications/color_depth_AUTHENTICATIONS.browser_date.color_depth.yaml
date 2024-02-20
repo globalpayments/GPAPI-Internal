@@ -1,0 +1,27 @@
+type: string
+x-stoplight:
+  id: 7k5amr8bttmjy
+description: |
+  Browser color depth.
+     * `ONE_BIT`
+     * `TWO_BITS`
+     * `FOUR_BITS`
+     * `EIGHT_BITS`
+     * `FIFTEEN_BITS`
+     * `SIXTEEN_BITS`
+     * `TWENTY_FOUR_BITS`
+     * `THIRTY_TWO_BITS`
+     * `FORTY_EIGHT_BITS`
+example: ONE_BIT
+enum:
+  - ONE_BIT
+  - TWO_BITS
+  - FOUR_BITS
+  - EIGHT_BITS
+  - FIFTEEN_BITS
+  - SIXTEEN_BITS
+  - TWENTY_FOUR_BITS
+  - THIRTY_TWO_BITS
+  - FORTY_EIGHT_BITS
+minLength: 1
+maxLength: 50

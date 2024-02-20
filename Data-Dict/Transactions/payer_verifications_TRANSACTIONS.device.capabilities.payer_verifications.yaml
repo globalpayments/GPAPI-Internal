@@ -1,0 +1,11 @@
+type: array
+description: Describes the capabilities a device has to verify a payer.
+example: PINPAD
+items:
+  type: string
+  enum:
+    - PINPAD
+    - PAYER_DEVICE
+    - CONTACTLESS_SIGNATURE
+minLength: 1
+maxLength: 50

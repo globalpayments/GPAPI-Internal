@@ -1,0 +1,9 @@
+title: type_address.action_type
+x-stoplight:
+  id: hzmpfxclptkn1
+type: string
+examples:
+  - ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+minLength: 1
+maxLength: 50
+description: Indicates the action taken.

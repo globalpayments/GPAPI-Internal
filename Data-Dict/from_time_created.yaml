@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: g3jamr1p7cqs4
+example: '2022-05-01'
+format: date-time
+description: |
+  The start time to search for in a range, using the resource time_created value.

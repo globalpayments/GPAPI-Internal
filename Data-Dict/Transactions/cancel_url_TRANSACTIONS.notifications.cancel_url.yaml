@@ -1,0 +1,2 @@
+type: string
+description: Indicates to Global Payments where the merchant wants to receive notification that the payer cancelled a transaction

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: sgbtgazfmrcis
+description: A unique identifier for the merchant set by Global Payments.
+example: TKA_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+minLength: 1
+maxLength: 50

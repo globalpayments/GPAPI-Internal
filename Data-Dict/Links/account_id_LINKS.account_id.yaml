@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 1clnwjccpyg22
+description: The account identifier for the account that sent a transfer.
+example: FMA_2d4ddd693ff7448b97ea420b13aecac2
+minLength: 1
+maxLength: 50

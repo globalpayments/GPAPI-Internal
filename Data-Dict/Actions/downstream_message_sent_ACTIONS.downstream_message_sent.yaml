@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: kabnzmdnrsmff
+description: 'The message sent to the downstream platform, in JSON format, for this action.'

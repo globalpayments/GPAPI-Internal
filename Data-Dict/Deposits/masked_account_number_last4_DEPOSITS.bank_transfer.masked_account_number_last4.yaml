@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: cizqdxzq2rw0s
+description: Data relating to a bank transfer directly to or from the Payer's bank account.
+minLength: 1
+maxLength: 50

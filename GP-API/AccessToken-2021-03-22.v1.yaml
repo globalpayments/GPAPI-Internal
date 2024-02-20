@@ -1,0 +1,159 @@
+openapi: 3.0.3
+x-stoplight:
+  id: 236npehhvomkz
+info:
+  title: Access Token
+  description: 'Access Tokens are required to execute all API actions, you can use this resource to obtain one. The authority of the bearer token; the actions it can execute, is determined by the associated Merchant ID, Accounts and Permissions of the app used to create it.'
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Create Access Token
+    description: Authenticate using app credentials to use GP API.
+    externalDocs:
+      url: 'https://developer.globalpay.com/authentication'
+paths:
+  /accesstoken:
+    post:
+      operationId: getAccessToken
+      tags:
+        - Create Access Token
+      summary: Create a bearer access token.
+      description: 'Using your app credentials, send a request to create a bearer access token that can be used to execute subsequent API actions. The actions  that the token can execute are determined by the permissions the app has.'
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/request'
+            examples:
+              'Get Access Token ':
+                value:
+                  app_id: i9R0byBBor6RqTQNj3g4MuVBwH5rd7yR
+                  nonce: random_string
+                  secret: e776ce1d9e94d5072ee132258e446cd92668d7c28b2e475a345319b475ba601956c16e3983926ce279db6301d78b7f47cfb729e41b4169814e373f0a0bf38716
+                  grant_type: client_credentials
+              Get Access Token - Set Permissions:
+                value:
+                  app_id: i9R0byBBor6RqTQNj3g4MuVBwH5rd7yR
+                  nonce: random_string
+                  secret: e776ce1d9e94d5072ee132258e446cd92668d7c28b2e475a345319b475ba601956c16e3983926ce279db6301d78b7f47cfb729e41b4169814e373f0a0bf38716
+                  grant_type: client_credentials
+                  seconds_to_expire: 6400
+                  permissions:
+                    - TRN_POST_Authorize
+        required: true
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+components:
+  schemas:
+    request:
+      type: object
+      x-stoplight:
+        id: 5igkw0gaxy3pk
+      properties:
+        app_id:
+          $ref: ../Data-Dict/Access_token/app_id_ACCESS_TOKENS.app_id.yaml
+        nonce:
+          $ref: ../Data-Dict/Access_token/nonce_ACCESS_TOKENS.nonce.yaml
+        secret:
+          $ref: ../Data-Dict/Access_token/secret_ACCESS_TOKENS.secret.yaml
+        grant_type:
+          $ref: ../Data-Dict/Access_token/grant_type_ACCESS_TOKENS.grant_type.yaml
+        seconds_to_expire:
+          $ref: ../Data-Dict/Access_token/seconds_to_expire_ACCESS_TOKENS.seconds_to_expire.yaml
+        interval_to_expire:
+          $ref: ../Data-Dict/Access_token/interval_to_expire_ACCESS_TOKENS.interval_to_expire.yaml
+        permissions:
+          $ref: ../Data-Dict/Access_token/permissions_ACCESS_TOKENS.scope.accounts.permissions.yaml
+      required:
+        - app_id
+        - nonce
+        - secret
+        - grant_type
+    response:
+      type: object
+      x-stoplight:
+        id: srrmix52qzhz6
+      properties:
+        token:
+          $ref: ../Data-Dict/Access_token/token_ACCESS_TOKENS.token.yaml
+        type:
+          $ref: ../Data-Dict/Access_token/type_ACCESS_TOKENS.type.yaml
+        scope:
+          type: object
+          x-stoplight:
+            id: 6kdjyslkq8owo
+          properties:
+            merchant_id:
+              $ref: ../Data-Dict/Access_token/merchant_id_ACCESS_TOKENS.scope.merchant_id.yaml
+            merchant_name:
+              $ref: ../Data-Dict/Access_token/merchant_name_ACCESS_TOKENS.scope.merchant_name.yaml
+            accounts:
+              type: array
+              x-stoplight:
+                id: lty1a6h63osmr
+              items:
+                x-stoplight:
+                  id: 7uu05cn6ghwwq
+                type: object
+                properties:
+                  id:
+                    $ref: ../Data-Dict/Access_token/id_ACCESS_TOKENS.scope.accounts.id.yaml
+                  name:
+                    $ref: ../Data-Dict/Access_token/name_ACCESS_TOKENS.scope.accounts.name.yaml
+                  permissions:
+                    $ref: ../Data-Dict/Access_token/permissions_ACCESS_TOKENS.scope.accounts.permissions.yaml
+        app_id:
+          $ref: ../Data-Dict/Access_token/app_id_ACCESS_TOKENS.app_id.yaml
+        app_name:
+          $ref: ../Data-Dict/Access_token/app_name_ACCESS_TOKENS.app_name.yaml
+        time_created:
+          $ref: ../Data-Dict/Access_token/time_created_ACCESS_TOKENS.time_created.yaml
+        seconds_to_expire:
+          $ref: ../Data-Dict/Access_token/seconds_to_expire_ACCESS_TOKENS.seconds_to_expire.yaml
+        interval_to_expire:
+          $ref: ../Data-Dict/Access_token/interval_to_expire_ACCESS_TOKENS.interval_to_expire.yaml
+        email:
+          $ref: ../Data-Dict/Access_token/email_ACCESS_TOKENS.email.yaml

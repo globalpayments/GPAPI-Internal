@@ -1,0 +1,2 @@
+type: number
+description: Indicates the total or expected total of captures that will executed against a transaction that can be captured multiple times.

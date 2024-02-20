@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 2vl45927itdfs
+description: Number of Add Card attempts in the last 24 hours.

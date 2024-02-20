@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: jp0g64va6s30b
+description: The currency of the payer amount in ISO-4217(alpha-3)
+example: USD
+minLength: 3
+maxLength: 3

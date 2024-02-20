@@ -1,0 +1,6 @@
+title: app_name_Actions.app_name
+x-stoplight:
+  id: 9w6luoywhzm9z
+type: string
+description: The name of the app the user gave to the application.
+example: Sandbox Merchant 3

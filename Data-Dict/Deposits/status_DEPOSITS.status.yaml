@@ -1,0 +1,12 @@
+type: string
+x-stoplight:
+  id: byvfuvk51rqdj
+description: |
+  Indicates where a resource object is in it's lifecycle. *`FUNDED` - Deposit Funded to bank account
+  *`IRREG` - Deposit not funded by Global Payments
+  *`RESERVED `-  Deposit on reserve.
+
+   *`DELAYED` - Deposit delayed for funding.
+
+   *`RELEASED` - Deposit released by Global Payments from a status of DELAYED
+example: FUNDED

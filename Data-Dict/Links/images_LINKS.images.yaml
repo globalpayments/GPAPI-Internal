@@ -1,0 +1,8 @@
+type: array
+x-stoplight:
+  id: 0fdiiw6d6re0j
+description: Base64 encoded images of the products / services that you want to display on the hosted payment page.
+items:
+  type: string
+  x-stoplight:
+    id: 89wff2tdlih8q

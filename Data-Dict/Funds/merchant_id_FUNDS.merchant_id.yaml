@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: cpie12bouckei
+description: A unique identifier for the merchant set by Global Payments.
+example: MER_880c34767b184d5e82b10e767201e648
+minLength: 1
+maxLength: 50
+default: MER_880c34767b184d5e82b10e767201e648

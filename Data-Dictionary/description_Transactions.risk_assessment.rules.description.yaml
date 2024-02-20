@@ -1,0 +1,6 @@
+title: description_Transactions.risk_assessment.rules.description
+x-stoplight:
+  id: 7iktird0gg1s5
+type: string
+description: Description of the fraud rule.
+example: Amount Check

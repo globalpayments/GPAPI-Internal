@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: idfm2fwrnvm5t
+description: Time the last adjustment was created.
+example: '2021-02-22T10:24:43.761Z'
+format: date-time

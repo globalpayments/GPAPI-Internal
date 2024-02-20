@@ -1,0 +1,6 @@
+title: account_name
+x-stoplight:
+  id: 02hxdroh75z9y
+type: string
+description: A meaningful label for the merchant account set by Global Payments.
+example: transaction_processing

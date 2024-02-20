@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: d6ud779qdkwf9
+description: Merchant defined time the order was created.
+example: 1109
+maxLength: 50

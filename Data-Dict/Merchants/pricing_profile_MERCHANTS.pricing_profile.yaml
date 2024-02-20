@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 8onv0yktxfwlb
+description: 'Describes the pricing profile the merchant is to be configured for. This will drive the services, pricing and limits configured for merchant boarding'
+example: test
+maxLength: 255

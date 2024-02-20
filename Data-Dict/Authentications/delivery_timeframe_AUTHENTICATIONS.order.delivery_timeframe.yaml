@@ -1,0 +1,17 @@
+type: string
+x-stoplight:
+  id: jh5tihje84o2v
+description: |
+  Indicates the delivery timeframe for the order.
+       * `ELECTRONIC_DELIVERY`
+       * `SAME_DAY`
+       * `OVERNIGHT`
+       * `TWO_DAYS_OR_MORE`
+example: ELECTRONIC_DELIVERY
+enum:
+  - ELECTRONIC_DELIVERY
+  - SAME_DAY
+  - OVERNIGHT
+  - TWO_DAYS_OR_MORE
+minLength: 1
+maxLength: 50

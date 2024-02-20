@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: fv4v3rwhel3e5
+description: The identifier used when Click To Pay is being used for this platform configuration.

@@ -1,0 +1,4 @@
+type: string
+description: 'The amount that is charged based on one or many aspects of the transactions. These aspects can be the type of card used (debit, credit), the brand (Visa, Mastercard, etc,), how the card details were obtained,the channel (CP vs.CNP).'
+minLength: 1
+maxLength: 50

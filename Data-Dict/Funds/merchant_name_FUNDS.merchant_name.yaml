@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: c0f36ph2kyrov
+description: This is a label to identify the merchant
+example: Curtis_Douglas49
+minLength: 1
+maxLength: 50

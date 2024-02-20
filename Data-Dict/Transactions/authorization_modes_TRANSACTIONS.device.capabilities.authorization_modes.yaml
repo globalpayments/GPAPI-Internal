@@ -1,0 +1,9 @@
+type: array
+description: Describes whether the device can process partial authorizations.
+example: PARTIAL
+items:
+  type: string
+  enum:
+    - PARTIAL
+minLength: 1
+maxLength: 50

@@ -1,0 +1,4 @@
+type: string
+description: The full card tag data for an EMV/chip card transaction.
+minLength: 1
+maxLength: 50

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: ziimg6qf8et18
+description: The first name of the person
+example: James
+minLength: 1
+maxLength: 100

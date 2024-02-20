@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: gf7h9apro7je0
+description: When the shipping address was first used with the merchant.
+example: THIS_TRANSACTION
+enum:
+  - THIS_TRANSACTION
+  - LESS_THAN_THIRTY_DAYS
+  - THIRTY_TO_SIXTY_DAYS
+  - MORE_THEN_SIXTY_DAYS

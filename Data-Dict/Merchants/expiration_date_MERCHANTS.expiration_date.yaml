@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: tno594juv5ets
+description: The date at which the merchant account will expire.
+example: '1980-01-01'
+minLength: 10
+maxLength: 100

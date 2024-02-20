@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: ancsfcm6bren9
+description: ACS Transaction ID for a prior 3DS authenticated transaction.

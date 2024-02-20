@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 033eocret0u0i
+description: Date after which no further recurring authorizations shall be performed.

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: p1ullo8qcngm1
+description: A meaningful label for the merchant set by Global Payments.
+example: merchant_1
+minLength: 1
+maxLength: 50

@@ -1,0 +1,366 @@
+title: Accounts
+x-stoplight:
+  id: cq5ijzcy6jvtf
+type: object
+examples:
+  - id: TRA_be83259a-455e-4ce6-a53a-6d5d31c79d41
+    type: TRANSACTION_PROCESSING
+    name: North American Website
+    time_created: '2023-05-01T21:23:39.718Z'
+    time_last_updated: '2019-08-24T14:15:22Z'
+    status: ACTIVE
+    merchant_id: MER_c4c0df11039c48a9b63701adeaa296c3
+    merchant_name: Sandbox_merchant_2
+    permissions: APP_GET_Single_Key
+    email_id: test@test.com
+    associated_merchants: MER_03ac2a0a462b40d6a104db68792e8f0e
+    countries:
+      - null
+    channels: CNP
+    currencies:
+      - ISO 4217 alpha codes
+    payment_methods: CARDS
+    capabilities: PAY_OUT_ENABLE
+    payment_processing_statistics:
+      card_transaction_limit_amount: 500000
+      card_monthly_limit_amount: 2000000
+      ach_per_transaction_limit_amount: 500000
+      ach_monthly_limit_amount: 2000000
+      ach_month_to_date_processed_amount: 1000000
+      card_month_to_date_processed_amount: 1000000
+      available_balance: 1000000
+      reserve_balance_amount: 1000000
+      allowed_negative_balance: 1000000
+      disable_payout_card_limit_percentage: 100
+      disable_payout_ach_limit_percentage: 100
+    platform_configurations:
+      id: PFC_A6A1EC44522F96630ABEA17A
+    platform:
+      id: string
+      reference: string
+      name: string
+      username: string
+      masked_password_last4: string
+      device_id: string
+      client_id: string
+      account_name: string
+      token: string
+    configurations:
+      id: string
+      countries:
+        - null
+      channels: CNP
+      currencies:
+        - null
+      payment_methods: CARDS
+      actions: AUTHORIZE
+      platform:
+        id: string
+        reference: string
+        name: string
+        username: string
+        masked_password_last4: string
+        device_id: string
+        client_id: string
+        account_name: string
+        token: string
+        platform_configuration:
+          id: PFC_A6A1EC44522F96630ABEA17A
+    payer:
+      payment_method:
+        name: John Doe
+        reference: John's Visa
+        card:
+          number: 4263970000005262
+          expiry_month: 5
+          expiry_year: 25
+        billing_address:
+          line_1: 123 Merchant Street
+          line_2: Suite 2
+          line_3: foyer
+          city: Beverly Hills
+          state: CA
+          postal_code: 90210
+          country: US
+properties:
+  id:
+    $ref: ../Data-Dict/Accounts/id_ACCOUNTS.id.yaml
+    x-stoplight:
+      id: itzlz3nc2hg36
+  type:
+    $ref: ../Data-Dict/Accounts/type_ACCOUNTS.type.yaml
+    x-stoplight:
+      id: 5rae6zocjcl1o
+  name:
+    $ref: ../Data-Dict/Accounts/name_ACCOUNTS.name.yaml
+    x-stoplight:
+      id: w02byoqt8w18u
+  time_created:
+    $ref: ../Data-Dict/Accounts/time_created_ACCOUNTS.time_created.yaml
+    x-stoplight:
+      id: p6y4ix363va7v
+  time_last_updated:
+    $ref: ../Data-Dict/Accounts/time_last_updated_ACCOUNTS.time_last_updated.yaml
+    x-stoplight:
+      id: 6aiulosnfd27o
+  status:
+    $ref: ../Data-Dict/Accounts/status_ACCOUNTS.status.yaml
+    x-stoplight:
+      id: 01963i0myb3yk
+  merchant_id:
+    $ref: ../Data-Dict/Accounts/merchant_id_ACCOUNTS.merchant_id.yaml
+    x-stoplight:
+      id: kq0p2wayb7x5v
+  merchant_name:
+    $ref: ../Data-Dict/Accounts/merchant_name_ACCOUNTS.merchant_name.yaml
+    x-stoplight:
+      id: sgzin6sz0iesu
+  permissions:
+    $ref: ../Data-Dict/Accounts/permissions_ACCOUNTS.permissions.yaml
+    x-stoplight:
+      id: lwaru6j7eo7hr
+  email_id:
+    $ref: ../Data-Dict/Accounts/email_id_ACCOUNTS.email_id.yaml
+    x-stoplight:
+      id: 9dmvx6hweatcj
+  associated_merchants:
+    $ref: ../Data-Dict/Accounts/associated_merchants_ACCOUNTS.associated_merchants.yaml
+    x-stoplight:
+      id: yeurbe2kguyvh
+  countries:
+    $ref: ../Data-Dict/Accounts/countries_ACCOUNTS.configurations.countries.yaml
+    x-stoplight:
+      id: bxu3eh2rmzd3d
+  channels:
+    $ref: ../Data-Dict/Accounts/channels_ACCOUNTS.channels.yaml
+    x-stoplight:
+      id: 576ecn0tabgog
+  currencies:
+    $ref: ../Data-Dict/Accounts/currencies_ACCOUNTS.currencies.yaml
+    x-stoplight:
+      id: ajcgcrd58vo2y
+  payment_methods:
+    $ref: ../Data-Dict/Accounts/payment_methods_ACCOUNTS.payment_methods.yaml
+    x-stoplight:
+      id: x2lf8jbggcgr6
+  capabilities:
+    $ref: ../Data-Dict/Accounts/capabilities_ACCOUNTS.capabilities.yaml
+    x-stoplight:
+      id: dqvnv06et5ab2
+  payment_processing_statistics:
+    type: object
+    x-stoplight:
+      id: l8ddzg392wtda
+    properties:
+      card_transaction_limit_amount:
+        $ref: ../Data-Dict/Accounts/card_transaction_limit_amount_ACCOUNTS.payment_processing_statistics.card_transaction_limit_amount.yaml
+        x-stoplight:
+          id: qqwq38pv0222x
+      card_monthly_limit_amount:
+        $ref: ../Data-Dict/Accounts/card_monthly_limit_amount_ACCOUNTS.payment_processing_statistics.card_monthly_limit_amount.yaml
+        x-stoplight:
+          id: ws260lf6ty2qd
+      ach_per_transaction_limit_amount:
+        $ref: ../Data-Dict/Accounts/ach_per_transaction_limit_amount_ACCOUNTS.payment_processing_statistics.ach_per_transaction_limit_amount.yaml
+        x-stoplight:
+          id: 9rw0nwa35xyib
+      ach_monthly_limit_amount:
+        $ref: ../Data-Dict/Accounts/ach_monthly_limit_amount_ACCOUNTS.payment_processing_statistics.ach_monthly_limit_amount.yaml
+        x-stoplight:
+          id: yku7xye994a4p
+      ach_month_to_date_processed_amount:
+        $ref: ../Data-Dict/Accounts/ach_month_to_date_processed_amount_ACCOUNTS.payment_processing_statistics.ach_month_to_date_processed_amount.yaml
+        x-stoplight:
+          id: f98fm9vo7389n
+      card_month_to_date_processed_amount:
+        $ref: ../Data-Dict/Accounts/card_month_to_date_processed_amount_ACCOUNTS.payment_processing_statistics.card_month_to_date_processed_amount.yaml
+        x-stoplight:
+          id: jvm0q8ocy3mvq
+      available_balance:
+        $ref: ../Data-Dict/Accounts/available_balance_ACCOUNTS.payment_processing_statistics.available_balance.yaml
+        x-stoplight:
+          id: v3zume6rm914v
+      reserve_balance_amount:
+        $ref: ../Data-Dict/Accounts/reserve_balance_amount_ACCOUNTS.payment_processing_statistics.reserve_balance_amount.yaml
+        x-stoplight:
+          id: s9bs0sfnt8nsm
+      allowed_negative_balance:
+        $ref: ../Data-Dict/Accounts/allowed_negative_balance_ACCOUNTS.payment_processing_statistics.allowed_negative_balance.yaml
+        x-stoplight:
+          id: 5ydc8kzc62sut
+      disable_payout_card_limit_percentage:
+        $ref: ../Data-Dict/Accounts/disable_payout_card_limit_percentage_ACCOUNTS.payment_processing_statistics.disable_payout_card_limit_percentage.yaml
+        x-stoplight:
+          id: b6tl361anope6
+      disable_payout_ach_limit_percentage:
+        $ref: ../Data-Dict/Accounts/disable_payout_ach_limit_percentage_ACCOUNTS.payment_processing_statistics.disable_payout_ach_limit_percentage.yaml
+        x-stoplight:
+          id: w8nxf7zzishjk
+  platform_configurations:
+    type: object
+    x-stoplight:
+      id: dnsjvzmhey7bq
+    properties:
+      id:
+        $ref: ../Data-Dict/Accounts/id_ACCOUNTS.platform_configuration.id.yaml
+        x-stoplight:
+          id: 0uh4emyxch0e8
+  platform:
+    type: object
+    x-stoplight:
+      id: gu46zyx3cfbko
+    properties:
+      id:
+        $ref: ../Data-Dict/Accounts/id_ACCOUNTS.platform.id.yaml
+        x-stoplight:
+          id: 3xrnrgimqqj4s
+      reference:
+        $ref: ../Data-Dict/Accounts/reference_ACCOUNTS.platform.reference.yaml
+        x-stoplight:
+          id: hw7obcov714pm
+      name:
+        $ref: ../Data-Dict/Accounts/name_ACCOUNTS.platform.name.yaml
+        x-stoplight:
+          id: 20tyulljot0wb
+      username:
+        $ref: ../Data-Dict/Accounts/username_ACCOUNTS.platform.username.yaml
+        x-stoplight:
+          id: dn2cht8935va6
+      masked_password_last4:
+        $ref: ../Data-Dict/Accounts/masked_password_last4_ACCOUNTS.platform.masked_password_last4.yaml
+        x-stoplight:
+          id: b1w2lq1ewo4pz
+      device_id:
+        $ref: ../Data-Dict/Accounts/device_id_ACCOUNTS.platform.device_id.yaml
+        x-stoplight:
+          id: nggfg6wcm663g
+      client_id:
+        $ref: ../Data-Dict/Accounts/client_id_ACCOUNTS.platform.client_id.yaml
+        x-stoplight:
+          id: o0ok6vvvx6lt5
+      account_name:
+        $ref: ../Data-Dict/Accounts/account_name_ACCOUNTS.platform.account_name.yaml
+        x-stoplight:
+          id: nt022dq7dywry
+      token:
+        $ref: ../Data-Dict/Accounts/token_ACCOUNTS.platform.token.yaml
+        x-stoplight:
+          id: a3dm5ka0bneu7
+  configurations:
+    type: object
+    x-stoplight:
+      id: bnhbornnobejw
+    properties:
+      id:
+        $ref: ../Data-Dict/Accounts/id_ACCOUNTS.configurations.id.yaml
+        x-stoplight:
+          id: eg4eolxs4id2i
+      countries:
+        $ref: ../Data-Dict/Accounts/countries_ACCOUNTS.configurations.countries.yaml
+        x-stoplight:
+          id: rpzsjeg3ztayv
+      channels:
+        $ref: ../Data-Dict/Accounts/channels_ACCOUNTS.configurations.channels.yaml
+        x-stoplight:
+          id: 9pznu7vsqsgxt
+      currencies:
+        $ref: ../Data-Dict/Accounts/currencies_ACCOUNTS.configurations.currencies.yaml
+        x-stoplight:
+          id: 4ffzlkik8guxk
+      payment_methods:
+        $ref: ../Data-Dict/Accounts/payment_methods_ACCOUNTS.configurations.payment_methods.yaml
+        x-stoplight:
+          id: v8rvn2y6ogye1
+      actions:
+        $ref: ../Data-Dict/Accounts/actions_ACCOUNTS.configurations.actions.yaml
+        x-stoplight:
+          id: op3zjafw0k595
+      platform:
+        type: object
+        x-stoplight:
+          id: ghces032c7k3l
+        properties:
+          id:
+            $ref: ../Data-Dict/Accounts/id_ACCOUNTS.configurations.platform.id.yaml
+            x-stoplight:
+              id: urehutrw60da9
+          reference:
+            $ref: ../Data-Dict/Accounts/reference_ACCOUNTS.configurations.platform.reference.yaml
+            x-stoplight:
+              id: lrcxjnvpmraoh
+          name:
+            $ref: ../Data-Dict/Accounts/name_ACCOUNTS.configurations.platform.name.yaml
+            x-stoplight:
+              id: fvoaerpu67wq2
+          username:
+            $ref: ../Data-Dict/Accounts/username_ACCOUNTS.configurations.platform.username.yaml
+            x-stoplight:
+              id: s2xay5d3hk0k3
+          masked_password_last4:
+            $ref: ../Data-Dict/Accounts/masked_password_last4_ACCOUNTS.configurations.platform.masked_password_last4.yaml
+            x-stoplight:
+              id: g1fwlcn4g8xuw
+          device_id:
+            $ref: ../Data-Dict/Accounts/device_id_ACCOUNTS.configurations.platform.device_id.yaml
+            x-stoplight:
+              id: 991ortaonkx1k
+          client_id:
+            $ref: ../Data-Dict/Accounts/client_id_ACCOUNTS.configurations.platform.client_id.yaml
+            x-stoplight:
+              id: znsntdlmsz1fx
+          account_name:
+            $ref: ../Data-Dict/Accounts/account_name_ACCOUNTS.configurations.platform.account_name.yaml
+            x-stoplight:
+              id: oe8nuq08rkaxh
+          token:
+            $ref: ../Data-Dict/Accounts/token_ACCOUNTS.configurations.platform.token.yaml
+            x-stoplight:
+              id: yj4fgazfx9idq
+          platform_configuration:
+            type: object
+            x-stoplight:
+              id: r20k1ur316gm1
+            properties:
+              id:
+                $ref: ../Data-Dict/Accounts/id_ACCOUNTS.configurations.platform_configuration.id.yaml
+                x-stoplight:
+                  id: hddwt9y21rhsq
+  payer:
+    type: object
+    x-stoplight:
+      id: kpkumw1730my6
+    properties:
+      payment_method:
+        type: object
+        x-stoplight:
+          id: r4cjg11svcdse
+        properties:
+          name:
+            $ref: ../Data-Dict/Accounts/name_ACCOUNTS.payer.payment_method.name.yaml
+            x-stoplight:
+              id: ofwlexwukzlrz
+          reference:
+            $ref: ../Data-Dict/Accounts/reference_ACCOUNTS.payer.payment_method.reference.yaml
+            x-stoplight:
+              id: acnb8pv1robd9
+          card:
+            type: object
+            x-stoplight:
+              id: yz9y6w7fl7xst
+            properties:
+              number:
+                $ref: ../Data-Dict/Accounts/number_ACCOUNTS.payer.payment_method.card.number.yaml
+                x-stoplight:
+                  id: ggks5wko81c7b
+              expiry_month:
+                $ref: ../Data-Dict/Accounts/expiry_month_ACCOUNTS.payer.payment_method.card.expiry_month.yaml
+                x-stoplight:
+                  id: bad8nn53g93c3
+              expiry_year:
+                $ref: ../Data-Dict/Accounts/expiry_year_ACCOUNTS.payer.payment_method.card.expiry_year.yaml
+                x-stoplight:
+                  id: 9trjgsy463mj0
+          billing_address:
+            $ref: ./Address.yaml
+            x-stoplight:
+              id: 9rukgill7qx7q

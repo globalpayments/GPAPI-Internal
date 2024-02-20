@@ -1,0 +1,6 @@
+title: to_stage_time_created
+x-stoplight:
+  id: lqcnwqabhg3kb
+type: string
+description: 'The end time to search for in a range, using stage_time_created value'
+format: date-time

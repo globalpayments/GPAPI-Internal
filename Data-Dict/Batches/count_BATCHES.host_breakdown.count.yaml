@@ -1,0 +1,4 @@
+type: number
+x-stoplight:
+  id: al0hqff6sc1mr
+description: The number of transactions in the batch.

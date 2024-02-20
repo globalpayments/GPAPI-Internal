@@ -1,0 +1,5 @@
+type: string
+description: Third line of the address
+example: foyer
+minLength: 1
+maxLength: 50

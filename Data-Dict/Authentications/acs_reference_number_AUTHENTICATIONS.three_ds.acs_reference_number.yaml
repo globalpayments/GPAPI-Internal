@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 481oa30tlnlih
+description: Reference Number assigned by the ACS.
+minLength: 1
+maxLength: 50

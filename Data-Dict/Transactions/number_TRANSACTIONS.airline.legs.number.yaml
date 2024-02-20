@@ -1,0 +1,4 @@
+type: string
+description: The leg number of the airling booking.
+minLength: 1
+maxLength: 50

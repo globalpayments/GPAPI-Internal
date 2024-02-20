@@ -1,0 +1,19 @@
+type: string
+x-stoplight:
+  id: 157q20y5hlnom
+description: |
+  The order category being authenticated.        
+      * `GOODS_SERVICE_PURCHASE`
+      * `CHECK_ACCEPTANCE`
+      * `ACCOUNT_FUNDING`
+      * `QUASI_CASH_TRANSACTION`
+      * `PREPAID_ACTIVATION_AND_LOAD`
+example: GOODS_SERVICE_PURCHASE
+enum:
+  - GOODS_SERVICE_PURCHASE
+  - CHECK_ACCEPTANCE
+  - ACCOUNT_FUNDING
+  - QUASI_CASH_TRANSACTION
+  - PREPAID_ACTIVATION_AND_LOAD
+minLength: 1
+maxLength: 50

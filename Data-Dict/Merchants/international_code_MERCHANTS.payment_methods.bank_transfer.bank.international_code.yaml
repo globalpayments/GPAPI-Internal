@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: bvqlnuz7vg79m
+description: 'The 8-11 character code that identifies your bank''s country, city, bank, and branch.'
+example: PNBPIE2D
+maxLength: 250

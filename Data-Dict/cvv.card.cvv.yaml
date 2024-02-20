@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: ui7hlm9o1nc6l
+description: The numeric value printed on the physical card.
+example: 852

@@ -1,0 +1,7 @@
+title: merchant_amount_TRANSFERS.merchant_amount
+x-stoplight:
+  id: gpyi5n6xkf8ts
+type: string
+description: The amount of the transfer in the merchant's currency that is funded to the merchant.
+examples:
+  - "11099"

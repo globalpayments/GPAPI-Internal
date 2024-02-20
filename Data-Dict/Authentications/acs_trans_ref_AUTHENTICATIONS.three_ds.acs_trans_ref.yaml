@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: xko5eausg70ki
+description: Unique transaction identifier assigned by the ACS.
+minLength: 1
+maxLength: 50

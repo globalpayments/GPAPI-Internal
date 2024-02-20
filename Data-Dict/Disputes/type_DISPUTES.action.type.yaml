@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: p6n6iok45qyt9
+description: Indicates the specific action taken.
+example: DISPUTE_SINGLE
+enum:
+  - DISPUTE_SINGLE
+  - DISPUTE_LIST
+  - CHALLENGE
+  - ACCEPT

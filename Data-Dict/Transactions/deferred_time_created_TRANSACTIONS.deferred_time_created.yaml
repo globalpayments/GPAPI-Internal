@@ -1,0 +1,3 @@
+type: string
+description: The time the deffered transaction was first executed
+example: '2021-05-03T21:23:39.718Z'

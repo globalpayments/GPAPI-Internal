@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: ab0gu97hkit85
+description: The type of bank account associated with the payer's bank account.
+example: CHECKING
+enum:
+  - CHECKING
+  - SAVINGS

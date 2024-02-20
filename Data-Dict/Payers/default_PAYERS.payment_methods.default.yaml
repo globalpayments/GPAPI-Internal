@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: n7p67nps8c392
+description: A flag used to identify whether the Payment method should be used as the default Payment Method for the Payer
+example: 'YES'
+default: 'NO'
+enum:
+  - 'YES'
+  - 'NO'

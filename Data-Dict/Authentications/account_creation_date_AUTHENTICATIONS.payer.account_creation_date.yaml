@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: dkq7nve6hf0od
+description: Date the customer opened their account with the merchant.

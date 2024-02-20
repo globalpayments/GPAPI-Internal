@@ -1,0 +1,7 @@
+type: string
+description: Indicates the category of the alternate payment method .
+example: E_WALLET
+enum:
+  - E_WALLET
+minLength: 1
+maxLength: 50

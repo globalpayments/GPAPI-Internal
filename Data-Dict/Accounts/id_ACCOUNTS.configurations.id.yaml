@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 1k2xymnb0kw1s
+description: A unique identifier for the configuration. Unique across the entire platform. It is used to identify a specific configuration on the platform

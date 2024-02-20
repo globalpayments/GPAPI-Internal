@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: iq0m9p8xpcful
+description: The local identifier code for the bank.
+example: "124002971"
+minLength: 0
+maxLength: 50

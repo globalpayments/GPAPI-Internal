@@ -1,0 +1,14 @@
+type: string
+x-stoplight:
+  id: yais3ppc5q3um
+description: |
+  Indicates the fieldname to populate data with when redirecting to the 3DS ACS. The data will be returned by the ACS in the same fieldname when redirecting back to the notofication challenge result URL. 
+                          * MD - Use this fieldname in the redirect to the ACS 3DS 1. 
+                          * threeDSSessionData - Use this fieldname in the redirect to the ACS for 3DS 2.
+example: threeDSSessionData
+enum:
+  - threeDSSessionData
+  - MD
+minLength: 1
+maxLength: 50
+title: ''

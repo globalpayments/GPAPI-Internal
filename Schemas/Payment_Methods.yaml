@@ -1,0 +1,119 @@
+title: Payment_Methods
+x-stoplight:
+  id: g48tg8hmyngy5
+type: object
+properties:
+  id:
+    $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.id.yaml
+    x-stoplight:
+      id: rcso6yq2aa79t
+  name:
+    $ref: ../Data-Dict/Payment_Methods/name_PAYMENT_METHODS.name.yaml
+    x-stoplight:
+      id: 94hrrxbzpbpuc
+  status:
+    $ref: ../Data-Dict/Payment_Methods/status_PAYMENT_METHODS.status.yaml
+    x-stoplight:
+      id: y85h77t6t2980
+  time_created:
+    $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.time_created.yaml
+    x-stoplight:
+      id: ns2wbero22an7
+  account_name:
+    $ref: ../Data-Dict/Payment_Methods/account_name_PAYMENT_METHODS.account_name.yaml
+    x-stoplight:
+      id: h51bg517i1fv5
+  account_id:
+    $ref: ../Data-Dict/Payment_Methods/account_id_PAYMENT_METHODS.account_id.yaml
+    x-stoplight:
+      id: aj0xvb7r93a9g
+  merchant_id:
+    $ref: ../Data-Dict/Payment_Methods/merchant_id_PAYMENT_METHODS.merchant_id.yaml
+    x-stoplight:
+      id: oekmlh5a0b6w2
+  merchant_name:
+    $ref: ../Data-Dict/Payment_Methods/merchant_name_PAYMENT_METHODS.merchant_name.yaml
+    x-stoplight:
+      id: yi4jq2r349rdo
+  fingerprint:
+    $ref: ../Data-Dict/Payment_Methods/fingerprint_PAYMENT_METHODS.fingerprint.yaml
+    x-stoplight:
+      id: nppcry9it3g6e
+  fingerprint_presence_indicator:
+    $ref: ../Data-Dict/Payment_Methods/fingerprint_presence_indicator_PAYMENT_METHODS.fingerprint_presence_indicator.yaml
+    x-stoplight:
+      id: zel2q1nxbsrsu
+  reference:
+    $ref: ../Data-Dict/Payment_Methods/reference_PAYMENT_METHODS.reference.yaml
+    x-stoplight:
+      id: cs61sehadqamj
+  usage_mode:
+    $ref: ../Data-Dict/Payment_Methods/usage_mode_PAYMENT_METHODS.usage_mode.yaml
+    x-stoplight:
+      id: 38wi11j16tb6q
+  fingerprint_mode:
+    $ref: ../Data-Dict/Payment_Methods/fingerprint_mode_PAYMENT_METHODS.fingerprint_mode.yaml
+    x-stoplight:
+      id: yik2uahi5ie2l
+  card:
+    type: object
+    x-stoplight:
+      id: 8rg3j0cq8ir61
+    properties:
+      number_last4:
+        $ref: ../Data-Dict/Payment_Methods/number_last4_PAYMENT_METHODS.card.number_last4.yaml
+        x-stoplight:
+          id: iu7d51tev50u9
+      masked_number_last4:
+        $ref: ../Data-Dict/Payment_Methods/masked_number_last4_PAYMENT_METHODS.card.masked_number_last4.yaml
+        x-stoplight:
+          id: ljtxmj29hmjs1
+      brand:
+        $ref: ../Data-Dict/Payment_Methods/brand_PAYMENT_METHODS.card.brand.yaml
+        x-stoplight:
+          id: 30xz4dlkp9vfn
+      expiry_month:
+        $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
+        x-stoplight:
+          id: divqyaaheku25
+      expiry_year:
+        $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+        x-stoplight:
+          id: kj97ylpcxujtp
+      number:
+        $ref: ../Data-Dict/Payment_Methods/number_PAYMENT_METHODS.card.number.yaml
+        x-stoplight:
+          id: hz45a2ioylj3j
+      cvv:
+        $ref: ../Data-Dict/Payment_Methods/cvv_PAYMENT_METHODS.card.cvv.yaml
+        x-stoplight:
+          id: fpyl5tyh4pxq9
+  action:
+    type: object
+    x-stoplight:
+      id: kug7dgs79jcep
+    properties:
+      id:
+        $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.action.id.yaml
+        x-stoplight:
+          id: ebxer5vgwdp23
+      type:
+        $ref: ../Data-Dict/Payment_Methods/type_PAYMENT_METHODS.action.type.yaml
+        x-stoplight:
+          id: 151y6r141udji
+      time_created:
+        $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.action.time_created.yaml
+        x-stoplight:
+          id: 1j1m7rh5j6ewl
+      result_code:
+        $ref: ../Data-Dict/Payment_Methods/result_code_PAYMENT_METHODS.action.result_code.yaml
+        x-stoplight:
+          id: fie2slr1pxpor
+      app_id:
+        $ref: ../Data-Dict/Payment_Methods/app_id_PAYMENT_METHODS.action.app_id.yaml
+        x-stoplight:
+          id: qbjalnxrbpztj
+      app_name:
+        $ref: ../Data-Dict/Payment_Methods/app_name_PAYMENT_METHODS.action.app_name.yaml
+        x-stoplight:
+          id: f00b1s1ab2fpd

@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: dp27tb1jxv454
+description: A label on the GP API platform that further identifies the instance fo the resource. This is intended to be unique but GP API does not polic its uniqueness.
+example: "1234"
+maxLength: 50

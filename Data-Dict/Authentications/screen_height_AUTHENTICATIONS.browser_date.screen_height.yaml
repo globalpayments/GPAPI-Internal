@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: v6ik8kkbjyago
+description: Total height of the customer's screen in pixels.
+minLength: 1
+maxLength: 50

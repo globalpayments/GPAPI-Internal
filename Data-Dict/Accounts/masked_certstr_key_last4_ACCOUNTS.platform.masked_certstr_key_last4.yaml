@@ -1,0 +1,7 @@
+title: masked_certstr_key_last4_ACCOUNTS.platform.masked_certstr_key_last4
+x-stoplight:
+  id: uf0m7m5a14ayp
+type: string
+examples:
+  - XXXXXXXXXXXXXXXXXXXXXXXXXX7687
+description: Credential for the downstream platform

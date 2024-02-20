@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: dl3yshplmtuzr
+description: A CNP Card transaction's 3D Secure Customer Authentication Verification Value that is used to determine and validate the degree of authentication executed for this transaction.
+minLength: 1
+maxLength: 50

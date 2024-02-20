@@ -1,0 +1,4 @@
+type: string
+description: A unique identifier for the physical device. This value persists with the device even if it is repurposed.
+minLength: 1
+maxLength: 50

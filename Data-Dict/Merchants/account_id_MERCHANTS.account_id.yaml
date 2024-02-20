@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: mxxxk6icx71a8
+description: A unique identifier for the merchant account set by Global Payments.
+example: FMA_86920f927028745yt34d077d88beb29b
+minLength: 1
+maxLength: 50

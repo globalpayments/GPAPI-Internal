@@ -1,0 +1,5 @@
+type: string
+description: This is a system generated fraud rule reference (GUID) that is unique for the fraud rule.
+minLength: 1
+maxLength: 50
+example: 5c52428c-1f73-4fdf-ae53-ff62857f89d8

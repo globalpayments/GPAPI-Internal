@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: kaqwd1vgpsdgd
+description: The date of birth of the person
+example: '1980-01-01'
+minLength: 10
+maxLength: 100

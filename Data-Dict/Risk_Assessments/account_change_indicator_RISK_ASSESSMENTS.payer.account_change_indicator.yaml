@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: k592c2cpak0fz
+description: Length of time since the account has changed.
+example: THIS_TRANSACTION
+enum:
+  - THIS_TRANSACTION
+  - LESS_THAN_THIRTY_DAYS
+  - THIRTY_TO_SIXTY_DAYS
+  - MORE_THEN_SIXTY_DAYS

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: bixjd6q4d72om
+description: 'The payment methods available to create transactions with. * `CARD` - Debit, credit, charge or prepaid; local or international, consumer or corporate payment method based on a 12 to 16 digital number, expiry date and security code.'
+example: CARD
+minLength: 1
+maxLength: 50

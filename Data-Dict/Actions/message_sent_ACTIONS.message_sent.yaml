@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: t4ukq11p9huyy
+description: The JSON message returned by the platform for this action.

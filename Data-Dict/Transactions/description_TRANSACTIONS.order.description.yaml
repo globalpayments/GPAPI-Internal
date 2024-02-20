@@ -1,0 +1,4 @@
+type: string
+description: The merchant's descripiton of the order the transaction is associated with..
+minLength: 1
+maxLength: 50

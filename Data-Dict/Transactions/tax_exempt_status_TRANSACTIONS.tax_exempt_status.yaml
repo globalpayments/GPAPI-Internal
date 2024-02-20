@@ -1,0 +1,8 @@
+type: string
+description: Indicates if the transaction is exempt from tax or not.
+example: TAX_EXEMPT
+enum:
+  - TAX_EXEMPT
+  - NOT_EXEMPT
+minLength: 1
+maxLength: 50

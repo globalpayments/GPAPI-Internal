@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 2klvhj46c7d7t
+description: This indicates the IP address of the destination the action is being sent to.

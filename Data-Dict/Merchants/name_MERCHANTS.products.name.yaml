@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: b8t1djkicoqw8
+description: A label to identify the Prodct
+example: ACH Processing
+minLength: 1
+maxLength: 50

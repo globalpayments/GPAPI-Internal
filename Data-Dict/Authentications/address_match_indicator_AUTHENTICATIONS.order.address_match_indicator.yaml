@@ -1,0 +1,11 @@
+type: string
+description: >
+  Indicates whether the shipping address matches the billing address.
+    * `YES`
+    * `NO`
+example: YES
+enum:
+ - YES
+ - NO
+minLength: 1
+maxLength: 50

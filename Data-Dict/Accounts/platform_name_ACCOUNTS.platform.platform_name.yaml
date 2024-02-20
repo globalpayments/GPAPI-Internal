@@ -1,0 +1,7 @@
+title: platform_name_ACCOUNTS.platform.platform_name
+x-stoplight:
+  id: d64s0pkg9mva3
+type: string
+description: Name provided by user for the platform
+examples:
+  - 718585585

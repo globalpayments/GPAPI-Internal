@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 1h37ny3qoi1ja
+description: The portico prcoessing mode which indicates whether it is via an ON_PREM or CLOUD instance of Portico.
+example: CLOUD

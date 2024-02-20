@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: trejbrq2ird94
+description: Indicates where a resource object is in it's lifecylce.
+example: ACTIVE
+enum:
+  - ACTIVE
+  - INACTIVE
+  - DELETE
+

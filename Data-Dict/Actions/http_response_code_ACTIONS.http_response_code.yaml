@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 7vgmq05deyktg
+description: The HTTP response code for the action.

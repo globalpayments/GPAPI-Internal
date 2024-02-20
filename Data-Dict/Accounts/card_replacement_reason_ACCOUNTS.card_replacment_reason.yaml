@@ -1,0 +1,8 @@
+title: card_replacement_reason_ACCOUNTS.card_replacment_reason
+type: string
+description: |-
+  Indicates the reason why a Prepaied card needs to be replaced.
+  * `LOST` -  The card has either been lost or stolen. This will immediately disable the currently-assigned card and issue a new card with a new number. The card PIN number will be mailed to the account's shipping address.
+example: LOST
+enum:
+  - LOST

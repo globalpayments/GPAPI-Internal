@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: 6bpz85gxowzm0
+description: 'Indicates whether there has been suspicious activity on this customer''s account, including fraudulent activity.'
+example: SUSPICIOUS_ACTIVITY
+enum:
+  - SUSPICIOUS_ACTIVITY
+  - NO_SUSPICIOUS_ACTIVITY

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 21vu1nep164ux
+description: Unique identifier for the Dispute on the Global Payments system.
+example: DIS_SAND_abcd1236
+minLength: 1
+maxLength: 50

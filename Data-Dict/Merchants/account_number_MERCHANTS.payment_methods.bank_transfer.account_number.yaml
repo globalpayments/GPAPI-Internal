@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: cflxtf38ve53h
+description: The number or reference for the payer's bank account
+maxLength: 50

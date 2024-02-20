@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 2lht4kti5r5w0
+description: A client indicated merchant reference identifier.
+example: Merchant1234
+maxLength: 50

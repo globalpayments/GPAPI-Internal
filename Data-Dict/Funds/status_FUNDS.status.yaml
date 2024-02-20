@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: 72z3yg4yczqoy
+description: Indicates where a resource object is in it's lifecycle.
+example: CAPTURED
+enum:
+  - CAPTURED
+  - DECLINE
+minLength: 1
+maxLength: 50

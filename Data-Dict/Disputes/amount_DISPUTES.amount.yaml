@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 99ozopqojy05r
+description: The current amount the merchant is liable for the dispute.
+example: 1999

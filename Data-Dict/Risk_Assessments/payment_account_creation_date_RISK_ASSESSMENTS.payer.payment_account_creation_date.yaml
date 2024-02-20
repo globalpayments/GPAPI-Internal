@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: zf412ec07p7a5
+description: Date the payment account was associated with the customer's account.
+example: '2021-11-11'
+format: date-time

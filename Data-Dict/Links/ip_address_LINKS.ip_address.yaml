@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: nahfuwu696rb7
+description: The ip address of the page that will host the third-party page generated.
+example: 255.255.255.0

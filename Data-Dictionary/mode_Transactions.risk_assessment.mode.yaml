@@ -1,0 +1,15 @@
+title: mode risk_assessment.mode
+x-stoplight:
+  id: my914latxhrht
+type: string
+examples:
+  - id: string
+description: |-
+  The overall transaction level fraud mode.
+
+  This functionality is only available for Card Not Present (CNP) transactions in the UK, US, CA and EU.
+enum:
+  - PASSIVE
+  - ACTIVE
+  - 'OFF'
+example: PASSIVE

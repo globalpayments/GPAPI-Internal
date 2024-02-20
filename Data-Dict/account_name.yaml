@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: hx5u9826qul64
+description: A meaningful label for the merchant account set by Global Payments.
+example: Settlement Reporting
+minLength: 1
+maxLength: 50

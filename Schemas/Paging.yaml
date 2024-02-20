@@ -1,0 +1,21 @@
+title: Paging
+x-stoplight:
+  id: lf8qbt5xbbw8w
+type: object
+properties:
+  page:
+    $ref: ../Data-Dict/page.paging.page.yaml
+    x-stoplight:
+      id: xlvs3ipxskf0r
+  page_size:
+    $ref: ../Data-Dict/page_size.paging.page_size.yaml
+    x-stoplight:
+      id: d1bn4hja5ga2n
+  order_by:
+    $ref: ../Data-Dict/order_by.paging.order_by.yaml
+    x-stoplight:
+      id: e23umy0k0czok
+  order:
+    $ref: ../Data-Dict/order.paging.order.yaml
+    x-stoplight:
+      id: 44w9a58x4i2cw

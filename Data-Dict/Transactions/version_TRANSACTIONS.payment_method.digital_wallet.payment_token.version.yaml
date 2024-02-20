@@ -1,0 +1,4 @@
+type: string
+description: Digital Wallet provider defined version.
+minLength: 1
+maxLength: 50

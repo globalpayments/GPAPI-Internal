@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: u4q2tsb82ikrn
+description: The masked portico apikey used to identify the actual portico apikey.

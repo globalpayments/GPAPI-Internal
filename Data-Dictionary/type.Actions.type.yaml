@@ -1,0 +1,19 @@
+title: type.Actions.type
+x-stoplight:
+  id: nvewxtp9qbdn3
+type: string
+description: 'The type of action executed. This is a non-exhaustive list of enums. '
+enum:
+  - AUTHORIZE
+  - PREAUTHORIZE
+  - REFUND
+  - REVERSE
+  - CAPTURE
+  - ADJUST
+  - HOLD
+  - RELEASE
+  - PAYMENT_METHOD_CREATE
+  - PAYMENT_METHOD_SINGLE
+  - PAYMENT_METHOD_EDIT
+  - PAYMENT_METHOD_LIST
+  - PAYMENT_METHOD_DELETE

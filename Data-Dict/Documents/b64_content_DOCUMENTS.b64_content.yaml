@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: ou11hkc4z0r3g
+description: The document to be uploaded in base64 format.
+example: SGV5LCBIb3cgYXJlIHlvdT8=
+minLength: 1
+maxLength: 250

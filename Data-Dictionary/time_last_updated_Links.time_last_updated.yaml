@@ -1,0 +1,7 @@
+title: time_last_updated_Links.time_last_updated
+x-stoplight:
+  id: z80p5uty45bt3
+type: string
+description: The date and time the link was last changed.
+example: '2023-05-31T21:23:39.718Z'
+format: date-time

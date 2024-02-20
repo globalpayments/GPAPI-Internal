@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 7l8kb70xqvdir
+description: Time the current Dispute status was created.
+example: '2021-02-22T10:24:43.999Z'
+format: date-time

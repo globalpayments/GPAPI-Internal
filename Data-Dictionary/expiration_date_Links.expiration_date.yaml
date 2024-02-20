@@ -1,0 +1,6 @@
+title: expiration_date_Links.expiration_date
+x-stoplight:
+  id: ragtwwcog35sc
+type: string
+description: Indicates the date and time after which the link can no longer be used or paid.
+example: '2031-12-20T23:59:59Z'

@@ -1,0 +1,5 @@
+title: mobile_phone_AUTHENTICATIONS.payer.mobile_phone
+x-stoplight:
+  id: q0w88b78rrlym
+type: string
+description: The mobile phone number.

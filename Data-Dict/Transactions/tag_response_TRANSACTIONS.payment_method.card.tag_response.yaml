@@ -1,0 +1,4 @@
+type: string
+description: The card EMV tag response data from the card issuer for a contactless or chip card transaction.
+minLength: 1
+maxLength: 50

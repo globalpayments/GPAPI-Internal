@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 5pcgu236yapc4
+description: The JSON message received by the platform for this action.

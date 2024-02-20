@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 5evz5dyx2xykj
+description: The version of the platform the action relates to.

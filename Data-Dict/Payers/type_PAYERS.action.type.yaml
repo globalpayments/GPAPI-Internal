@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: q3halnwiuyuts
+description: Indicates the specific action taken.
+example: PAYER_CREATE
+enum:
+  - PAYER_CREATE
+  - PAYER_EDIT

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: mxxecylhzzoql
+description: The total amount of Debit card transactions.
+example: 120

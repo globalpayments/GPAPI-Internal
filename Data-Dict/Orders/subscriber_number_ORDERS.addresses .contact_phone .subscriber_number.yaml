@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: jyep4ck53ju95
+description: The phone number.
+example: 8008675309
+minLength: 1
+maxLength: 50

@@ -1,0 +1,5 @@
+type: string
+description: The 2 digit expiry date year of the card.
+example: 29
+minLength: 1
+maxLength: 50

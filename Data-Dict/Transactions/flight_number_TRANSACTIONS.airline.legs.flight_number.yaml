@@ -1,0 +1,4 @@
+type: string
+description: The flight number associated with the leg.
+minLength: 1
+maxLength: 50

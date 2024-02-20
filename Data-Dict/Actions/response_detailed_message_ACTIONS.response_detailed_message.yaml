@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 8ophj9naa87bu
+description: A verbal description of the error which will help users of the platform understand the error.

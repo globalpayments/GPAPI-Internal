@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: tqxg9w6t0wvia
+description: The merchant name that is associated with the merchant.
+example: MERCHANT ABC INC
+minLength: 1
+maxLength: 100

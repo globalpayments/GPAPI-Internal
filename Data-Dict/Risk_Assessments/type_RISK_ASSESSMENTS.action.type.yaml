@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: 5e2l2snj4k9gn
+description: Indicates the specific action taken.
+enum:
+  - null
+minLength: 1
+maxLength: 50

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 1wwycrcx9t482
+description: ID of the action that was executed that initialed the activity this notification is providing an update on.
+example: ACT_124234234234234234

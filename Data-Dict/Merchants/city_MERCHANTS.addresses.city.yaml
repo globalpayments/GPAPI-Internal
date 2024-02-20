@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 9a07v6vfm8dxh
+description: The city associated with the address.
+example: Beverly Hills
+minLength: 1
+maxLength: 255

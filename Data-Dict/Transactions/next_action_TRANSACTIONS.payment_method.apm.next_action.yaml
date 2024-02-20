@@ -1,0 +1,10 @@
+type: string
+description: The recommended next action to be taken by the merchant based on the response given by the payment method provider.
+example: REDIRECT
+enum:
+  - REDIRECT
+  - REDIRECT_IN_FRAME
+  - PRESENT_QR_CODE
+  - INVOKE_WALLET
+minLength: 1
+maxLength: 50

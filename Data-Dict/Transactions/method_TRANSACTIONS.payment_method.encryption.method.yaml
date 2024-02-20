@@ -1,0 +1,5 @@
+type: string
+description: The encryption method used when sending encrypted card data to Global Payments.
+example: KTB
+minLength: 1
+maxLength: 50

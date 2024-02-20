@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: q2kb7lz0mmnzv
+description: GP API specific last updated time when the instance of the resource was last updated.
+example: '2023-03-10T13:14:48.386Z'
+format: date-time
+minLength: 1
+maxLength: 50

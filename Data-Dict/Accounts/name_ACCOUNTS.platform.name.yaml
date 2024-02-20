@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: lrf1nv8scl4kd
+description: Name of the downstream platform

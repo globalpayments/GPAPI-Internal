@@ -1,0 +1,4 @@
+type: string
+description: 'This describes the fraud rule and indicates what rule was specifically executed so it is understandable,'
+minLength: 1
+maxLength: 50

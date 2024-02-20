@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: au90xbph04dnx
+description: 'Browser Language. Allowed characters [a-zA-Z0-9-]'
+maxLength: 8

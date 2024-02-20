@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: etduew80ygeji
+description: Merchant defined field common to all transactions that are part of the same order.
+example: INV#88547
+maxLength: 50

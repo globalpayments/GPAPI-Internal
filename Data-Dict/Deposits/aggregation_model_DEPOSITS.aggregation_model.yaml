@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: a99gccfmr6n4k
+description: 'Indicates how a merchant''s payment processing activity across Sales, Refunds, Disputes and Fees is structured for a Deposit. Activity can be aggregated into one daily amount or all activity separately funded via different deposits.'
+example: 4-No Summary

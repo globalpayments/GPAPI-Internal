@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: k97k0c3k4bmds
+description: 'The URL to facilitate the ACS gathering device data. If the ACS does not support this functionality, this field will not be returned. This URL needs to be called from a hidden iframe so that the ACS can gather information about the device being used to authenticate, for example a phone or a browser. The notifications.method_return_url will receive a notification when the 3DS ACS successfully gathers device information and to close the hidden iFrame.'

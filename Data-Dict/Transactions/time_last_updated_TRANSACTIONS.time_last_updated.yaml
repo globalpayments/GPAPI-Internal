@@ -1,0 +1,3 @@
+type: string
+description: Global Payments generated time indicating when the object was last updated in ISO-8601 format.
+example: '2021-05-03T21:23:39.718Z'

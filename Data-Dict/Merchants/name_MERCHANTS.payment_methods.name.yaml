@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: ayzfq7fecqhls
+description: The name of the payment method
+example: Johns Payment Method
+minLength: 1
+maxLength: 100

@@ -1,0 +1,8 @@
+title: name_AUTHENTICATIONS.payment_method.name
+x-stoplight:
+  id: byaexeg2pptvl
+type: string
+description: The name of the payment method
+maxLength: 100
+examples:
+  - John's payment method

@@ -1,0 +1,7 @@
+title: platform_mid_ACCOUNTS.platform.platform_mid
+x-stoplight:
+  id: mm9u6qswourm7
+type: string
+examples:
+  - 718585585
+description: Merchant id of the downstream platform

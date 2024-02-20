@@ -1,0 +1,7 @@
+type: string
+description: The overall status of the instance of the resource.
+example: SUCCESS
+enum:
+  - SUCCESSFAILURE
+minLength: 1
+maxLength: 50

@@ -1,0 +1,3077 @@
+openapi: 3.0.3
+x-stoplight:
+  id: 5orsqqqmn3nb8
+info:
+  title: Common Object Schema
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+  description: ''
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+paths: {}
+components:
+  schemas:
+    encryption:
+      type: object
+      properties:
+        method:
+          $ref: data_dictionary.v1.yaml#/components/schemas/encryption.method
+        version:
+          $ref: data_dictionary.v1.yaml#/components/schemas/encryption.version
+        info:
+          $ref: data_dictionary.v1.yaml#/components/schemas/encryption.info
+      x-stoplight:
+        id: db4afxtd2d0wt
+    authentication.mac:
+      type: object
+      description: Information outlining the degree of authentication executed related to a transaction.
+      properties:
+        mac:
+          $ref: data_dictionary.v1.yaml#/components/schemas/device.mac
+      x-stoplight:
+        id: nn3idbzs8zvt2
+    authentication.three_ds:
+      type: object
+      description: Information outlining the degree of authentication executed related to a transaction.
+      properties:
+        three_ds:
+          $ref: '#/components/schemas/three_ds'
+      x-stoplight:
+        id: w24t9hnbk2vrc
+    three_ds:
+      type: object
+      description: Information outlining the degree of 3D Secure authentication executed.
+      properties:
+        message_version:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.message_version
+        eci:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.eci
+        value:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.value
+        server_trans_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.server_trans_reference
+        ds_trans_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.ds_trans_reference
+        exempt_status:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.exempt_status
+      x-stoplight:
+        id: drhyt821klhyj
+    authentication_response:
+      type: object
+      description: Information outlining the degree of authentication executed related to a transaction.
+      properties:
+        three_ds:
+          $ref: '#/components/schemas/three_ds_response'
+      x-stoplight:
+        id: len5ub7s7e38b
+    three_ds_response:
+      type: object
+      description: Information outlining the degree of 3D Secure authentication executed.
+      properties:
+        value_result:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.value_result
+      x-stoplight:
+        id: ofmehdvvu1e9v
+    accounts_list:
+      type: object
+      properties:
+        total_record_count:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/pagination.total_record_count
+        current_page_size:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/pagination.current_page_size
+        merchant_id:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant_id
+        merchant_name:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant_name
+        filter:
+          $ref: ./schema_objects.v1.yaml#/components/schemas/filter
+        paging:
+          $ref: ./schema_objects.v1.yaml#/components/schemas/paging
+        accounts:
+          type: array
+          description: A list of Account records.
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/accounts_single_backoffice_list'
+              - $ref: '#/components/schemas/accounts_single_tokenization'
+        action:
+          $ref: ./schema_objects.v1.yaml#/components/schemas/action
+      x-stoplight:
+        id: f8tcxgt0ddwa3
+    accounts.platform:
+      type: object
+      properties:
+        id:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/platform.id
+        reference:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/platform.reference
+        name:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/platform.name
+        platform_name:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/platform.platform_name
+        masked_certstr_key_last4:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/platform.masked_certstr_key_last4
+        termid:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/platform.termid
+      x-stoplight:
+        id: i789bg2pgb9v9
+    account.get_single_fundmanagement_request:
+      type: object
+      properties:
+        id:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/id
+        type:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.type
+        name:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account_name
+        status:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/entity.status
+        permissions:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.permissions
+        capabilities:
+          $ref: '#/components/schemas/account.capabilities'
+        processing_limits:
+          $ref: '#/components/schemas/account.processing_limits'
+      x-stoplight:
+        id: pdj50oaz730sk
+    merchant_boarding:
+      type: object
+      title: US Boarding
+      properties:
+        name:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.name
+        legal_name:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.legal_name
+        type:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.type
+        dba:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.dba
+        merchant_category_code:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.merchant_category_code
+        website:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.website
+        description:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.description
+        currency:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.currency
+        tax_id_reference:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.tax_id_reference
+        notification_email:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.notification_email
+        addresses:
+          $ref: '#/components/schemas/merchant.addresses'
+        payment_processing_statistics:
+          $ref: '#/components/schemas/merchant.payment_processing_statistics'
+        pricing_profile:
+          $ref: '#/components/schemas/merchant.pricing_profile'
+        payment_methods:
+          $ref: '#/components/schemas/merchant.payment_methods'
+        persons:
+          $ref: '#/components/schemas/merchant.persons'
+        products:
+          $ref: '#/components/schemas/merchant.product'
+        notifications:
+          $ref: '#/components/schemas/merchant.notifications'
+        page:
+          $ref: '#/components/schemas/merchant_boarding_UK'
+      description: ''
+      x-stoplight:
+        id: 007djcyykauva
+    merchant_boarding_UK:
+      type: object
+      title: UK Boarding
+      properties:
+        name:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.name
+        legal_name:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.legal_name
+        type:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.type
+        dba:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.dba
+        merchant_category_code:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.merchant_category_code
+        website:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.website
+        description:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.description
+        registration_number:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.registration_number
+        currency:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.currency
+        tax_id_reference:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.tax_id_reference
+        notification_email:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.notification_email
+        legal_entity:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.legal_entity
+        addresses:
+          $ref: '#/components/schemas/merchant.addresses.uk'
+        payment_processing_statistics:
+          $ref: '#/components/schemas/merchant.payment_processing_statistics'
+        pricing_profile:
+          $ref: '#/components/schemas/merchant.pricing_profile'
+        payment_methods:
+          $ref: '#/components/schemas/merchant.payment_methods'
+        persons:
+          $ref: '#/components/schemas/merchant.persons_uk'
+        products:
+          $ref: '#/components/schemas/merchant.product'
+        notifications:
+          $ref: '#/components/schemas/merchant.notifications'
+      x-stoplight:
+        id: kxbtaklfikqsl
+    account.edit_single_fundmanagement_request:
+      type: object
+      properties:
+        capabilities:
+          $ref: '#/components/schemas/account.capabilities'
+        processing_limits:
+          $ref: '#/components/schemas/account.processing_limits'
+        status_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.status_url
+      x-stoplight:
+        id: i3k6ijrrcutz1
+    account.processing_limits:
+      type: object
+      properties:
+        card_monthly_limit_amount:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.card_monthly_limit_amount
+        card_transaction_limit_amount:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.card_transaction_limit_amount
+        ach_monthly_limit_amount:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.ach_monthly_limit_amount
+        ach_transaction_limit_amount:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.ach_transaction_limit_amount
+        allowed_negative_blance:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.ach_transaction_limit_amount
+        disable_payout_card_limit_percentage:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.disable_payout_card_limit_percentage
+        disable_payout_ach_limit_percentage:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.disable_payout_ach_limit_percentage
+      x-stoplight:
+        id: jww92z70tdi4o
+    account.capabilities:
+      type: array
+      description: These are capabilities that may be set on a fund management account.
+      items:
+        type: string
+        example: PAY_OUT_ENABLE
+        enum:
+          - PAY_OUT_ENABLE
+          - PAY_OUT_DISABLE
+          - PAY_IN_ENABLE
+          - PAY_IN_DISABLE
+          - CC_PROCESSING_ENABLE
+          - CC_PROCESSING_DISABLE
+          - TRANSFER_IN_ENABLE
+          - TRANSFER_IN_DISABLE
+          - TRANSFER_OUT_ENABLE
+          - TRANSFER_OUT_DISABLE
+          - CARD_PROCESSING_OVER_LIMIT_ENABLE
+          - CARD_PROCESSING_OVER_LIMIT_DISABLE
+          - ACH_PROCESSING_OVER_LIMIT_ENABLE
+          - ACH_PROCESSING_OVER_LIMIT_DISABLE
+      x-stoplight:
+        id: bb11y0rrumcec
+    accounts_single_transaction_processing:
+      type: object
+      properties:
+        id:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/id
+        type:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.type
+        name:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account_name
+        status:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/entity.status
+        permissions:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.permissions
+        countries:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.countries
+        channels:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.channels
+        currencies:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.currencies
+        payment_methods:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.payment_methods
+        configurations:
+          type: array
+          description: 'A list of configurations for an account. Each configuration''s countries, channels, currencies and payment_methods represents a different transaction processing system route.'
+          items:
+            $ref: '#/components/schemas/transaction_processing_configuration'
+        action:
+          $ref: '#/components/schemas/action'
+      x-stoplight:
+        id: 4fa1ggt55acp5
+    accounts_single_backoffice_list:
+      type: object
+      properties:
+        id:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/id
+        type:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.type
+        name:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account_name
+        status:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/entity.status
+        permissions:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.permissions
+        action:
+          $ref: ./schema_objects.v1.yaml#/components/schemas/action
+      x-stoplight:
+        id: aoubxi3y9c53f
+    accounts_transaction_processing_list:
+      type: object
+      properties:
+        id:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/id
+        type:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.type
+        name:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account_name
+        status:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/entity.status
+        permissions:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.permissions
+        countries:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.countries
+        channels:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.channels
+        currencies:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.currencies
+        payment_methods:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.payment_methods
+        value_result:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.value_result
+      x-stoplight:
+        id: axt8tdquaaivp
+    stored_credential:
+      type: object
+      description: Stored data information used to create a transaction.
+      properties:
+        model:
+          $ref: data_dictionary.v1.yaml#/components/schemas/stored_credential.model
+        reason:
+          $ref: data_dictionary.v1.yaml#/components/schemas/stored_credential.reason
+        sequence:
+          $ref: data_dictionary.v1.yaml#/components/schemas/stored_credential.sequence
+      x-stoplight:
+        id: 8btt2vd8vuluz
+    authentication.stored_credential:
+      type: object
+      description: Stored data information used to authenticate a payer.
+      properties:
+        model:
+          $ref: data_dictionary.v1.yaml#/components/schemas/authentication.stored_credential.model
+      x-stoplight:
+        id: rzhoj6to4z4br
+    totals:
+      type: object
+      description: The total number of records and the total amount across those records.
+      properties:
+        count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/count
+        amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/total_amount
+      x-stoplight:
+        id: 8lzryiia2kik2
+    total_amount:
+      type: object
+      description: The total amount across these records for this category.
+      properties:
+        amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/total_amount
+      x-stoplight:
+        id: 89i3z7m68zq8u
+    transactions.challenge_dispute:
+      type: object
+      description: This method allows documents to be uploaded to challenge a disputed transaction.
+      properties:
+        documents:
+          type: array
+          items:
+            properties:
+              b64_content:
+                $ref: data_dictionary.v1.yaml#/components/schemas/documents.b64_content
+              file_format:
+                $ref: data_dictionary.v1.yaml#/components/schemas/documents.format
+      x-stoplight:
+        id: ao7x91ofs5krz
+    transactions.challenge_dispute_response:
+      type: object
+      properties:
+        id:
+          type: string
+          example: DOC_34uTXDOO6KXgFO7I2ojADxH4KfrCz5
+          minLength: 1
+          maxLength: 50
+          description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to.
+        status:
+          type: string
+          x-stoplight:
+            id: e1wnij1t85n7o
+          description: 'Indicates where the document is in its lifecycle. '
+          enum:
+            - UPLOADED
+        name:
+          type: string
+          x-stoplight:
+            id: vzjqmyvqkxj4y
+          description: A meaningful label for the document set by Global Payments.
+          example: UNDERWRITING_718564831_8vOut0YO32
+        action:
+          $ref: '#/components/schemas/action'
+      x-stoplight:
+        id: pmlvikqelohiq
+    transaction.bank_transfer:
+      type: object
+      properties:
+        number:
+          type: string
+          description: The number reference associated with the payer's bank account
+        number_type:
+          type: string
+          description: The number reference associated with the payer's bank account
+        masked_account4:
+          type: string
+          description: The last 4 characters of the local reference for a bank account number.
+        bank:
+          $ref: '#/components/schemas/transaction.bank'
+      description: Data relating to a bank transfer directly to or from the Payer's bank account.
+      x-stoplight:
+        id: hyw3dqov1l0xv
+    transaction.bank:
+      type: object
+      properties:
+        code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank.code
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank.name
+        address:
+          $ref: '#/components/schemas/address'
+      x-stoplight:
+        id: xrhw4wqavtlth
+    deposit.bank_transfer:
+      type: object
+      properties:
+        masked_account_number_last4:
+          $ref: data_dictionary.v1.yaml#/components/schemas/masked_account_number_last4
+        bank:
+          $ref: '#/components/schemas/deposit.bank'
+      description: Data relating to a bank transfer directly to or from the Payer's bank account.
+      x-stoplight:
+        id: je3v7mnlykllh
+    deposit.bank:
+      type: object
+      properties:
+        code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank.code
+      x-stoplight:
+        id: nvxa7r54tyr1h
+    bank_account:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The name assocaited with the bank account
+        identifier_code:
+          type: string
+          description: The international identifier code for the bank.
+        iban:
+          type: string
+          description: The international identifier of the bank account.
+        code:
+          type: string
+          description: The local identifier of the bank.
+        account_number:
+          type: string
+          description: The local identifier of the bank account.
+      x-stoplight:
+        id: wts8e3i8j2t4r
+    mandate:
+      type: object
+      properties:
+        code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/apm.mandate.reference
+      x-stoplight:
+        id: 78c3v26hual1y
+    filter:
+      type: object
+      description: Indicates what fields and values used to filter the current list of resource objects in the current response.
+      properties:
+        from_time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/from_time_created
+        to_time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/to_time_created
+      x-stoplight:
+        id: e8pt9r89he6tn
+    paging:
+      type: object
+      description: The paging values used to generate this response.
+      properties:
+        page:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pagination.page
+        page_size:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pagination.page_size
+        order_by:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pagination.order_by
+        order:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pagination.order
+      x-stoplight:
+        id: van8v4byz75fg
+    scope:
+      type: object
+      properties:
+        merchant_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant_id
+        merchant_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant_name
+        accounts:
+          $ref: '#/components/schemas/accounts'
+      x-stoplight:
+        id: 249jauewgx8bb
+    accounts:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            $ref: data_dictionary.v1.yaml#/components/schemas/account_id
+          name:
+            $ref: data_dictionary.v1.yaml#/components/schemas/account_name
+          permissions:
+            type: array
+            items:
+              $ref: data_dictionary.v1.yaml#/components/schemas/permissions
+      x-stoplight:
+        id: lpqfg85ywxqbn
+    system:
+      type: object
+      description: Configuration relating to a transactions from the Global Payments system. This info is relevant for troubleshooting and integrators using other Global Payments systems to payment process.
+      properties:
+        mid:
+          $ref: data_dictionary.v1.yaml#/components/schemas/system.mid
+        tid:
+          $ref: data_dictionary.v1.yaml#/components/schemas/system.tid
+        hierarchy:
+          $ref: data_dictionary.v1.yaml#/components/schemas/system.hierarchy
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/system.name
+        dba:
+          $ref: data_dictionary.v1.yaml#/components/schemas/system.dba
+      x-stoplight:
+        id: db0el0ajdtgpv
+    deposit.system:
+      type: object
+      description: Configuration relating to a transactions from the Global Payments system. This info is relevant for troubleshooting and integrators using other Global Payments systems to payment process.
+      properties:
+        mid:
+          $ref: data_dictionary.v1.yaml#/components/schemas/system.mid
+        hierarchy:
+          $ref: data_dictionary.v1.yaml#/components/schemas/system.hierarchy
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/system.name
+        dba:
+          $ref: data_dictionary.v1.yaml#/components/schemas/system.dba
+      x-stoplight:
+        id: qusqdhxdtuunv
+    action:
+      type: object
+      description: Information about the Action executed.
+      x-examples: {}
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/action.id
+        type:
+          type: string
+          description: Indicates the action taken.
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_created
+        result_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/result_code
+        app_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/app_id
+        app_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/app_name
+      x-stoplight:
+        id: ivnijmjnz0z3a
+    action_transfer:
+      type: object
+      description: Information about the Action executed.
+      x-stoplight:
+        id: bmmtpba07k1aq
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/action.id
+        type:
+          type: string
+          description: Indicates the action taken.
+          example: TRANSFER
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_created
+        result_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/result_code
+        app_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/app_id
+        app_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/app_name
+    action_transfer - copy:
+      type: object
+      x-stoplight:
+        id: npj4qfntii10f
+      description: Information about the Action executed.
+    action_funds:
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/action.id
+        type:
+          type: string
+          description: Indicates the action taken.
+          example: FUNDS
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_created
+        result_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/result_code
+        app_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/app_id
+        app_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/app_name
+      x-stoplight:
+        id: lxbtu6j5wqsga
+    action_address_lookup:
+      type: object
+      description: Information about the Action executed.
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/action.id
+        type:
+          type: string
+          description: Indicates the action taken.
+          example: ADDRESS_LOOKUP
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_created
+        result_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/result_code
+        app_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/app_id
+        app_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/app_name
+      x-stoplight:
+        id: 1oed74tg8nlrk
+    notifications:
+      type: object
+      description: Indicates to Global Payments where the merchant wants to receive notifications of certain events that occur on the Global Payments system.
+      properties:
+        return_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.return_url
+        status_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.status_url
+        challenge_return_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.challenge_return_url
+        three_ds_method_return_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.three_ds_method_return_url
+        decoupled_challenge_return_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.decoupled_challenge_return_url
+      x-stoplight:
+        id: 4ohs1p11n8oq6
+    authentication.notifications:
+      type: object
+      required:
+        - challenge_return_url
+        - three_ds_method_return_url
+      description: Indicates to Global Payments where the merchant wants to receive notifications of certain events that occur on the Global Payments system.
+      properties:
+        return_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.return_url
+        status_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.status_url
+        challenge_return_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.challenge_return_url
+        three_ds_method_return_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.three_ds_method_return_url
+        decoupled_challenge_return_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.decoupled_challenge_return_url
+      x-stoplight:
+        id: 9r6fkg518d2en
+    authentication.notifications_response:
+      type: object
+      description: Indicates to Global Payments where the merchant wants to receive notifications of certain events that occur on the Global Payments system.
+      properties:
+        challenge_return_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.challenge_return_url
+      x-stoplight:
+        id: gc0chh18j5x4o
+    notification_post_response:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/id
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_created
+        type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.type
+        status:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.status
+        channel:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.channel
+        capture_mode:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.capture_mode
+        amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        currency:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        country:
+          $ref: data_dictionary.v1.yaml#/components/schemas/country
+        merchant_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant_id
+        merchant_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant_name
+        account_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account_id
+        account_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account_name
+        reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.reference
+        batch_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/batch_id
+        payment_method:
+          $ref: ../Transactions-2021-03-22.v1.yaml#/components/schemas/payment_method_response
+        action:
+          $ref: schema_objects.v1.yaml#/components/schemas/action
+      x-stoplight:
+        id: v3p4nlq4koklf
+    payment_method_not_response:
+      type: object
+      properties:
+        result:
+          $ref: data_dictionary.v1.yaml#/components/schemas/result
+        message:
+          $ref: data_dictionary.v1.yaml#/components/schemas/message
+        entry_mode:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payment_method.entry_mode
+        apm:
+          $ref: '#/components/schemas/apm_not_response'
+      x-stoplight:
+        id: 76zvyix3ampo2
+    apm_not_response:
+      type: object
+      properties:
+        provider:
+          $ref: data_dictionary.v1.yaml#/components/schemas/apm.provider
+        redirect_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/apm.redirect_url
+        session_token:
+          $ref: data_dictionary.v1.yaml#/components/schemas/apm.session_token
+        fund_status:
+          $ref: data_dictionary.v1.yaml#/components/schemas/apm.fund_status
+        wait_notification:
+          $ref: data_dictionary.v1.yaml#/components/schemas/apm.wait_notification
+        optional_redirect:
+          $ref: data_dictionary.v1.yaml#/components/schemas/apm.optional_redirect
+        provider_transaction_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/apm.provider_transaction_reference
+        provider_time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/apm.provider_time_created
+        provider_payer_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/apm.provider_payer_name
+        payment_description:
+          $ref: data_dictionary.v1.yaml#/components/schemas/apm.payment_description
+        confirmed_accountholder:
+          $ref: data_dictionary.v1.yaml#/components/schemas/apm.confirmed_accountholder
+        account_number:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank.account_number
+        iban:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank.iban
+        bank_identifier_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank.identifier_code
+        bank_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank.name
+        bank_address:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank_address
+      description: Data associated with an APM.
+      x-stoplight:
+        id: x244a6gawnorg
+    document:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the document on the Global Payments system
+          example: DOC_lskdnfosdfjsdfsdf23dasd
+        b64_content:
+          type: string
+          description: The document represented as a base64 encoded string.
+      x-stoplight:
+        id: a6ln284a49emj
+    document_upload:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the document on the Global Payments system
+          example: DOC_lskdnfosdfjsdfsdf23dasd
+        b64_content:
+          type: string
+          description: The document represented as a base64 encoded string.
+      x-stoplight:
+        id: 00fwbuhg9rd5u
+    three_ds.method_data:
+      type: object
+      description: Stored data information used to create a transaction.
+      properties:
+        three_ds_server_trans_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.server_trans_reference
+        three_ds_method_return_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.three_ds_method_return_url
+        encoded_method_data:
+          $ref: data_dictionary.v1.yaml#/components/schemas/method_data.encoded_method_data
+      x-stoplight:
+        id: mdkm8f0qbvvpu
+    three_ds.message_extension:
+      type: object
+      description: 'In the 3D Secure 2 protocol, the Message Extension fields allow for more bespoke and Card Scheme specific information to be passed in both the request and response messages. Scheme specific data elements used to to carry additional data. Message extension is sent based on rules set by each scheme and may not always be present in the response.'
+      properties:
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.message_extension.name
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.message_extension.id
+        criticality_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.message_extension.criticality_indicator
+        data:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.message_extension.data
+      x-stoplight:
+        id: d5qvvj0gjsyov
+    address:
+      type: object
+      required:
+        - line_1
+        - city
+        - state
+        - postal_code
+        - country
+      properties:
+        line_1:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.line_1
+        line_2:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.line_2
+        line_3:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.line_3
+        city:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.city
+        state:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.state
+        postal_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.postal_code
+        country:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.country
+      x-stoplight:
+        id: t838e9lc3alkz
+    merchant_address:
+      type: object
+      properties:
+        line_1:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.line_1
+        line_2:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.line_2
+        line_3:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.line_3
+        city:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.city
+        postal_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.postal_code
+        state:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.state
+        country:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.country
+      x-stoplight:
+        id: 8etfekufhd9n7
+    address_lookup_response_address:
+      type: object
+      title: ''
+      properties:
+        reference:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/reference
+        line_1:
+          type: string
+          description: 'The address number and street. '
+          example: 2649 BAKER STREET
+          minLength: 1
+          maxLength: 255
+        line_2:
+          type: string
+          description: 'The building/home name associated with the address. '
+          minLength: 0
+          maxLength: 255
+          example: Primrose Cottage
+        line_3:
+          type: string
+          description: 'The district associated with the address. '
+          example: Harrow
+          minLength: 0
+          maxLength: 255
+        city:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/address.city
+        state:
+          type: string
+          description: The county assoicated with the address
+          example: CAMBS
+          minLength: 0
+          maxLength: 255
+        country:
+          type: string
+          example: GB
+          minLength: 1
+          maxLength: 255
+          description: The country in ISO-3166-1(alpha-2 code) format.
+        postal_code:
+          type: string
+          minLength: 1
+          maxLength: 255
+          example: HA1 1HS
+          description: The postal code associated with the address.
+      x-stoplight:
+        id: ndkv3uqbt0ko9
+    address_lookup_response_complete:
+      type: object
+      properties:
+        Addresses:
+          type: array
+          items:
+            $ref: '#/components/schemas/address_lookup_response_address'
+        action:
+          type: array
+          items:
+            $ref: '#/components/schemas/action_address_lookup'
+      x-stoplight:
+        id: mabf9x6gmo4go
+    phone:
+      type: object
+      properties:
+        country_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/country
+        subscriber_number:
+          $ref: data_dictionary.v1.yaml#/components/schemas/phone.subscriber_number
+      x-stoplight:
+        id: ilubx5vzfdb83
+    authentication.order:
+      type: object
+      required:
+        - time_created_reference
+        - amount
+        - currency
+      description: The information relating to an order. An order can be fulfilled by multiple transactions.
+      properties:
+        reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.reference
+        time_created_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.time_created_reference
+        amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.amount
+        currency:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency
+        address_match_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.address_match_indicator
+        shipping_address:
+          $ref: '#/components/schemas/address'
+        gift_card_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.gift_card_count
+        gift_card_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.gift_card_amount
+        gift_card_currency:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency
+        delivery_email:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.delivery_email
+        delivery_timeframe:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.delivery_timeframe
+        shipping_method:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.shipping_method
+        shipping_name_matches_cardholder_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.shipping_name_matches_cardholder_name
+        preorder_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.preorder_indicator
+        preorder_availability_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.preorder_availability_date
+        category:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.category
+      x-stoplight:
+        id: 890ynju7mrply
+    order:
+      type: object
+      description: The information relating to an order. An order can be fulfilled by multiple transactions.
+      properties:
+        reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.reference
+        time_created_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.time_created_reference
+        amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.amount
+        currency:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency
+        address_match_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.address_match_indicator
+        shipping_address:
+          $ref: '#/components/schemas/address'
+        gift_card_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.gift_card_count
+        gift_card_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.gift_card_amount
+        gift_card_currency:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency
+        delivery_email:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.delivery_email
+        delivery_timeframe:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.delivery_timeframe
+        shipping_method:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.shipping_method
+        shipping_name_matches_cardholder_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.shipping_name_matches_cardholder_name
+        preorder_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.preorder_indicator
+        preorder_availability_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.preorder_availability_date
+        category:
+          $ref: data_dictionary.v1.yaml#/components/schemas/order.category
+      x-stoplight:
+        id: 383kimk3o1k24
+    authentication.browser_data:
+      type: object
+      required:
+        - language
+        - accept_header
+        - user_agent
+      description: The information relating to a browser.
+      properties:
+        language:
+          $ref: data_dictionary.v1.yaml#/components/schemas/browser.language
+        accept_header:
+          $ref: data_dictionary.v1.yaml#/components/schemas/browser.accept_header
+        user_agent:
+          $ref: data_dictionary.v1.yaml#/components/schemas/browser.user_agent
+        color_depth:
+          $ref: data_dictionary.v1.yaml#/components/schemas/browser.color_depth
+        ip:
+          $ref: data_dictionary.v1.yaml#/components/schemas/browser.ip
+        java_enabled:
+          $ref: data_dictionary.v1.yaml#/components/schemas/browser.java_enabled
+        javascript_enabled:
+          $ref: data_dictionary.v1.yaml#/components/schemas/browser.javascript_enabled
+        screen_height:
+          $ref: data_dictionary.v1.yaml#/components/schemas/browser.screen_height
+        screen_width:
+          $ref: data_dictionary.v1.yaml#/components/schemas/browser.screen_width
+        challenge_window_size:
+          $ref: data_dictionary.v1.yaml#/components/schemas/browser.challenge_window_size
+        timezone:
+          $ref: data_dictionary.v1.yaml#/components/schemas/browser.timezone
+      x-stoplight:
+        id: v2sm57agnmyu6
+    bank_transfer.payer:
+      type: object
+      description: The information relating to a payer.
+      properties:
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.name
+        reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.reference
+        date_of_birth:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.date_of_birth
+        landline_phone:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.landline_phone
+        mobile_phone:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.mobile_phone
+        billing_address:
+          $ref: '#/components/schemas/address'
+      x-stoplight:
+        id: 9d5kmgxkd4xo1
+    payer:
+      type: object
+      description: The information relating to a payer.
+      properties:
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.name
+        reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.reference
+        date_of_birth:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.date_of_birth
+        account_age:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.account_age
+        account_creation_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.account_creation_date
+        account_change_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.account_change_date
+        account_change_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.account_change_indicator
+        account_password_change_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.account_password_change_date
+        account_password_change_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.account_password_change_indicator
+        landline_phone:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.landline_phone
+        mobile_phone:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.mobile_phone
+        billing_address:
+          $ref: '#/components/schemas/address'
+        home_phone:
+          $ref: '#/components/schemas/phone'
+        work_phone:
+          $ref: '#/components/schemas/phone'
+        payment_account_creation_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.payment_account_creation_date
+        payment_account_age_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.payment_account_age_indicator
+        suspicious_account_activity:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.suspicious_account_activity
+        purchases_last_6months_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.purchases_last_6months_count
+        transactions_last_24hours_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.transactions_last_24hours_count
+        transaction_last_year_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.transaction_last_year_count
+        provision_attempt_last_24hours_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.provision_attempt_last_24hours_count
+        shipping_address_time_created_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.shipping_address_time_created_reference
+        shipping_address_creation_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.shipping_address_creation_indicator
+      x-stoplight:
+        id: d7vc2fib2k1zj
+    authentication.payer:
+      type: object
+      description: The information relating to a payer.
+      properties:
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.name
+        reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.reference
+        date_of_birth:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.date_of_birth
+        account_age:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.account_age
+        account_creation_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.account_creation_date
+        account_change_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.account_change_date
+        account_change_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.account_change_indicator
+        account_password_change_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.account_password_change_date
+        account_password_change_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.account_password_change_indicator
+        landline_phone:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.landline_phone
+        mobile_phone:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.mobile_phone
+        billing_address:
+          $ref: '#/components/schemas/address'
+        home_phone:
+          $ref: '#/components/schemas/phone'
+        work_phone:
+          $ref: '#/components/schemas/phone'
+        payment_account_creation_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.payment_account_creation_date
+        payment_account_age_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.payment_account_age_indicator
+        suspicious_account_activity:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.suspicious_account_activity
+        purchases_last_6months_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.purchases_last_6months_count
+        transactions_last_24hours_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.transactions_last_24hours_count
+        transaction_last_year_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.transaction_last_year_count
+        provision_attempt_last_24hours_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.provision_attempt_last_24hours_count
+        shipping_address_time_created_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.shipping_address_time_created_reference
+        shipping_address_creation_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.shipping_address_creation_indicator
+      x-stoplight:
+        id: hqoc1b14xsqfg
+    authentication.payer_prior_three_ds_authentication_data:
+      type: object
+      description: The information relating to a payer's 3DS past activity.
+      properties:
+        authentication_method:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer_prior_three_ds_authentication_data.authentication_method
+        acs_transaction_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer_prior_three_ds_authentication_data.acs_transaction_reference
+        authentication_timestamp:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer_prior_three_ds_authentication_data.authentication_timestamp
+        authentication_data:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer_prior_three_ds_authentication_data.authentication_data
+      x-stoplight:
+        id: 80z9bpyjkythz
+    authentication.recurring_authorization_data:
+      type: object
+      description: The information relating to a payer's past recurring authorization activity.
+      properties:
+        max_number_of_instalments:
+          $ref: data_dictionary.v1.yaml#/components/schemas/recurring_authorization_data.max_number_of_instalments
+        frequency:
+          $ref: data_dictionary.v1.yaml#/components/schemas/recurring_authorization_data.frequency
+        expiry_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/recurring_authorization_data.expiry_date
+      x-stoplight:
+        id: rd5bsm1hyz69g
+    authentication.payer_login_data:
+      type: object
+      description: The information relating to a payer's access to their own account on the merchant's system.
+      properties:
+        authentication_data:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer_login_data.authentication_data
+        authentication_timestamp:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer_login_data.authentication_timestamp
+        authentication_type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer_login_data.authentication_type
+      x-stoplight:
+        id: k6fpouxe0vzk1
+    three_ds.challenge_return_notification:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/authentication.id
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_created
+        status:
+          $ref: data_dictionary.v1.yaml#/components/schemas/authentication.status
+        channel:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.channel
+        amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.amount
+        currency:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency
+        country:
+          $ref: data_dictionary.v1.yaml#/components/schemas/country
+        reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/authentication.reference
+        merchant_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant_id
+        merchant_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant_name
+        account_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account_id
+        account_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account_name
+        three_ds:
+          $ref: '#/components/schemas/three_ds_notification'
+        action:
+          $ref: schema_objects.v1.yaml#/components/schemas/action
+      x-stoplight:
+        id: f0b0g8vxb4ced
+    three_ds_notification:
+      type: object
+      properties:
+        acs_trans_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.acs_trans_reference
+        message_type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.message_type
+        message_extension:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.message_extension
+        message_version:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.message_version
+        acs_transaction_status:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.acs_transaction_status
+        three_ds.session_data:
+          $ref: data_dictionary.v1.yaml#/components/schemas/three_ds.session_data
+      x-stoplight:
+        id: qg40otlf5j81w
+    links:
+      type: array
+      items:
+        type: object
+        properties:
+          rel:
+            $ref: data_dictionary.v1.yaml#/components/schemas/link.rel
+          href:
+            $ref: data_dictionary.v1.yaml#/components/schemas/link.href
+      x-stoplight:
+        id: l5nofh6vwp8yz
+    transaction_processing_configuration:
+      type: object
+      description: 'A configuration''s countries, channels, currencies and payment_methods, represents a different transaction processing system route.'
+      properties:
+        countries:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.countries
+        currencies:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.currencies
+        channels:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.channels
+        payment_methods:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.payment_methods
+      x-stoplight:
+        id: if55f071eg0rt
+    merchant:
+      type: object
+      description: The information relating to a merchant.
+      properties:
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payer.name
+        address:
+          $ref: '#/components/schemas/address'
+      x-stoplight:
+        id: 4awkxpo43163o
+    merchant.funds:
+      type: object
+      properties:
+        account_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account_name.fma
+        account_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account_id.fma
+        type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/deposit.funding_type
+        amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/deposit.amount
+        currency:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency
+        payment_method:
+          $ref: data_dictionary.v1.yaml#/components/schemas/funds.payment_method
+      x-stoplight:
+        id: qt4as0pn2t1c4
+    card.provider:
+      type: object
+      description: The result codes directly from the card issuer.
+      properties:
+        card.provider.result:
+          $ref: data_dictionary.v1.yaml#/components/schemas/card.provider.result
+        card.provider.cvv_result:
+          $ref: data_dictionary.v1.yaml#/components/schemas/card.provider.cvv_result
+        card.provider.avs_result:
+          $ref: data_dictionary.v1.yaml#/components/schemas/card.provider.avs_result
+        card.provider.avs_address_result:
+          $ref: data_dictionary.v1.yaml#/components/schemas/card.provider.avs_address_result
+        card.provider.avs_postal_code_result:
+          $ref: data_dictionary.v1.yaml#/components/schemas/card.provider.avs_postal_code_result
+      x-stoplight:
+        id: vshqfagpb3orn
+    currency_conversion:
+      type: object
+      description: Information relating to a currency conversion.
+      properties:
+        payer_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency_conversion.payer_amount
+        payer_currency:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency_conversion.payer_currency
+        conversion_rate:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency_conversion.exchange_rate
+        margin_rate_percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency_conversion.margin_rate_percentage
+        commission_percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency_conversion.commission_percentage
+        exchange_rate_source:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency_conversion.exchange_rate_source
+        exchange_source_time:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency_conversion.exchange_rate_time_created
+      x-stoplight:
+        id: iv12abp0h2qqm
+    transaction.fees:
+      type: object
+      description: A breakdown of the fees associated with the transaction.
+      properties:
+        total_amount_decimal:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.total_amount_decimal
+        other_fees_amount_decimal:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.other_fees_amount_decimal
+        exchange_rate:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.exchange_rate
+        assessment_total_amount_decimal:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.assessment_total_amount_decimal
+        charge_type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.charge_type
+        charge_type_description:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.charge_type_description
+        interchange:
+          $ref: '#/components/schemas/transaction.fees.interchange'
+        discount:
+          $ref: '#/components/schemas/transaction.fees.discount'
+        assessment_1:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        assessment_2:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        assessment_3:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        assessment_4:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        assessment_5:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        mark_up:
+          $ref: '#/components/schemas/transaction.fees.mark_up'
+      x-stoplight:
+        id: queuvxrj7dom1
+    transaction.fees.interchange:
+      type: object
+      description: a breakdown of the interchange fees associated with the transaction.
+      properties:
+        total_amount_decimal:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.interchange.total_amount_decimal
+        program:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.interchange.program
+        percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.interchange.percentage
+        percentage_amount_decimal:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.interchange.percentage_amount_decimal
+        per_item_flat_amount_decimal:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.interchange.per_item_flat_amount_decimal
+        per_item_calculated_amount_decimal:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.interchange.per_item_calculated_amount_decimal
+      x-stoplight:
+        id: jg2imopqto7aq
+    transaction.fees.discount:
+      type: object
+      description: a breakdown of the interchange fees associated with the transaction.
+      properties:
+        total_amount_decimal:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.interchange.total_amount_decimal
+        rate_1_percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.discount.rate_N_percentage
+        rate_2_percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.discount.rate_N_percentage
+      x-stoplight:
+        id: ohibd7xec2unj
+    transaction.fees.assessment_N:
+      type: object
+      description: a breakdown of a specific type of assessment charge for the transaction. There can be more than one assessment charge associated with a transaction.
+      properties:
+        description:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.assessment_N.description
+        percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.assessment_N.percentage
+        percentage_amount_decimal:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.assessment_N.percentage_amount_decimal
+      x-stoplight:
+        id: q7diwfuzvrhmr
+    transaction.fees.mark_up:
+      type: object
+      description: A list of percentage mark ups on any currency conversion services for this transaction.
+      properties:
+        dcc_percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.mark_up.dcc_percentage
+        multicurrency_percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transaction.fees.mark_up.multicurrency_percentage
+      x-stoplight:
+        id: 4uwb51icim62n
+    raw_responses:
+      type: array
+      items:
+        $ref: '#/components/schemas/raw_response.tam'
+      x-stoplight:
+        id: 7v49ky5qmmvki
+    raw_response.tam:
+      type: object
+      description: Data object that returns the raw response from another platform. It indicates the platform and the data from that platform.
+      properties:
+        platform:
+          $ref: data_dictionary.v1.yaml#/components/schemas/raw_response.platform
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/raw_response.data.tam'
+      x-stoplight:
+        id: 58eibwrhwo9a7
+    raw_response.data.tam:
+      type: object
+      description: Data object that represents the raw data received from another platform.
+      properties:
+        error_entity:
+          type: string
+        error_entity_function:
+          type: string
+        result_code:
+          type: string
+        errors:
+          type: array
+          items:
+            properties:
+              error_code:
+                type: string
+                description: This indicates an issue with the API request.
+                example: MANDATORY_DATA_MISSING
+                enum:
+                  - DUPLICATE_TRANSACTION
+                  - INVALID_BATCH_ACTION
+                  - INVALID_REQUEST_DATA
+                  - INVALID_TRANSACTION_ACTION
+                  - MANDATORY_DATA_MISSING
+                  - TRANSACTION_NOT_FOUND
+              detailed_error_code:
+                type: string
+                description: Unique reference to identify the error.
+                example: '40016'
+                enum:
+                  - '40016'
+              detailed_error_description:
+                type: string
+                description: Unique Text describing the specific error.
+                example: Bad track data
+      x-stoplight:
+        id: ht1f42anz05w6
+    raw_response:
+      type: object
+      description: Data object that returns the raw response from another platform. It indicates the platform and the data from that platform.
+      properties:
+        platform:
+          $ref: data_dictionary.v1.yaml#/components/schemas/raw_response.platform
+        data:
+          $ref: '#/components/schemas/raw_response.data'
+      x-stoplight:
+        id: fq07mt3umtiq6
+    raw_response.data:
+      type: object
+      description: Data object that represents the raw data received from another platform.
+      x-stoplight:
+        id: yahrleg8y1e02
+    merchant.upload_document:
+      type: object
+      properties:
+        functions:
+          $ref: data_dictionary.v1.yaml#/components/schemas/documents.functions
+        b64_content:
+          $ref: data_dictionary.v1.yaml#/components/schemas/documents.b64_content
+        format:
+          $ref: data_dictionary.v1.yaml#/components/schemas/documents.format
+      x-stoplight:
+        id: q53v46j0tpos4
+    merchants.get_merchants:
+      type: object
+      description: This allows retrieval of merchants.
+      properties:
+        total_record_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pagination.total_record_count
+        current_page_size:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pagination.current_page_size
+        merchant_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant_id
+        merchant_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant_name
+        filter:
+          type: object
+          properties:
+            from_time_created:
+              $ref: data_dictionary.v1.yaml#/components/schemas/from_time_created
+            to_time_created:
+              $ref: data_dictionary.v1.yaml#/components/schemas/to_time_created
+        paging:
+          type: object
+          properties:
+            page_size:
+              $ref: data_dictionary.v1.yaml#/components/schemas/pagination.page_size
+            page:
+              $ref: data_dictionary.v1.yaml#/components/schemas/pagination.page
+            order:
+              $ref: data_dictionary.v1.yaml#/components/schemas/pagination.order
+            order_by:
+              $ref: data_dictionary.v1.yaml#/components/schemas/pagination.order_by
+        merchants:
+          $ref: '#/components/schemas/merchants.merchants'
+        actions:
+          $ref: '#/components/schemas/action'
+      x-stoplight:
+        id: tfm5mb5pk3d77
+    merchants.merchants:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            $ref: data_dictionary.v1.yaml#/components/schemas/id
+          name:
+            $ref: data_dictionary.v1.yaml#/components/schemas/merchant.name
+          status:
+            $ref: data_dictionary.v1.yaml#/components/schemas/merchant.status
+          links:
+            $ref: '#/components/schemas/links'
+      title: ''
+      x-stoplight:
+        id: 7xxoigo7c9hnz
+    merchant.edit_merchant:
+      type: object
+      properties:
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.name
+        status_change_reason:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.status_change_reason
+        legal_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.legal_name
+        dba:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.dba
+        merchant_category_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.merchant_category_code
+        website:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.website
+        description:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.description
+        currency:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.currency
+        tax_id_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.tax_id_reference
+        notification_email:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.notification_email
+        addresses:
+          $ref: '#/components/schemas/merchant.addresses'
+        persons:
+          $ref: '#/components/schemas/merchant.persons'
+        payment_processing_statistics:
+          $ref: '#/components/schemas/merchant.payment_processing_statistics'
+        payment_methods:
+          $ref: '#/components/schemas/merchant.payment_methods'
+        notifications:
+          $ref: '#/components/schemas/merchant.notifications'
+        pricing_profile:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant.pricing_profile
+      title: ''
+      description: ''
+      x-stoplight:
+        id: hsolmkuyts7fb
+    merchants_single:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.id
+        type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.type
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_created
+        time_last_updated:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_last_updated
+        status:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.status
+        status_reason:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.status_reason
+        currency:
+          $ref: data_dictionary.v1.yaml#/components/schemas/currency
+        dba:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.dba
+        website:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.website
+        tax_id_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.tax_id_reference
+        notification_email:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.notification_email
+        pricing_profile:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.pricing_profile
+        persons:
+          $ref: '#/components/schemas/merchant.persons'
+        addresses:
+          $ref: '#/components/schemas/merchant.addresses'
+        payment_methods:
+          $ref: '#/components/schemas/merchant.payment_methods_obfuscated'
+        start_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.start_date
+        expiration_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.expiration_date
+        action:
+          $ref: '#/components/schemas/action'
+      x-stoplight:
+        id: 4vju7sg7vv6b4
+    merchant.payment_processing_statistics:
+      type: object
+      required:
+        - total_monthly_sales_amount
+        - average_ticket_sales_amount
+        - highest_ticket_sales_amount
+      properties:
+        total_monthly_sales_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.payment_processing_statistics.total_monthly_sales_amount
+        average_ticket_sales_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.payment_processing_statistics.average_ticket_sales_amount
+        highest_ticket_sales_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.payment_processing_statistics.highest_ticket_sales_amount
+      x-stoplight:
+        id: enh07g6phainz
+    merchant.person:
+      type: object
+      required:
+        - functions
+        - first_name
+        - last_name
+        - email
+        - contact_phone
+        - address
+      properties:
+        functions:
+          type: array
+          items:
+            $ref: data_dictionary.v1.yaml#/components/schemas/merchant.persons.functions
+        first_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/person.first_name
+        middle_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/person.middle_name
+        last_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/person.last_name
+        email:
+          $ref: data_dictionary.v1.yaml#/components/schemas/person.email
+        date_of_birth:
+          $ref: data_dictionary.v1.yaml#/components/schemas/person.date_of_birth
+        national_id_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/person.national_id_reference
+        job_title:
+          $ref: data_dictionary.v1.yaml#/components/schemas/person.job_title
+        equity_percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/person.equity_percentage
+        platform_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/person.platform_reference
+        beneficial_owner:
+          $ref: data_dictionary.v1.yaml#/components/schemas/person.beneficial_owner
+        individual_with_control:
+          $ref: data_dictionary.v1.yaml#/components/schemas/person.individual_with_control
+        address:
+          $ref: '#/components/schemas/address'
+        contact_phone:
+          $ref: '#/components/schemas/phone'
+        work_phone:
+          $ref: '#/components/schemas/phone'
+      x-stoplight:
+        id: p38oviqfyprlg
+    merchant.notifications:
+      type: object
+      required:
+        - status_url
+      properties:
+        status_url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notifications.status_url
+      x-stoplight:
+        id: mc4jjhvvlrbvd
+    merchant.payment_methods:
+      type: array
+      description: The payment methods included in a merchant application. These payment methods are used as the destination payment instrument when transferring funds from the Global Payments merchant account.
+      items:
+        required:
+          - functions
+        type: object
+        properties:
+          functions:
+            $ref: '#/components/schemas/merchant.payment_methods.functions'
+          name:
+            $ref: data_dictionary.v1.yaml#/components/schemas/payment_method.name
+          card:
+            $ref: '#/components/schemas/merchant.payment_method.card'
+          bank_transfer:
+            $ref: '#/components/schemas/merchant.payment_methods.bank_transfer'
+      x-stoplight:
+        id: q5nleyv3o86ld
+    merchant.payment_methods_obfuscated:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        description: The payment methods included in a merchant application. These payment methods are used as the destination payment instrument when transferring funds from the Global Payments merchant account.
+        properties:
+          functions:
+            $ref: '#/components/schemas/merchant.payment_methods.functions'
+          name:
+            $ref: data_dictionary.v1.yaml#/components/schemas/payment_method.name
+          card:
+            $ref: '#/components/schemas/merchant.payment_method.card_obfuscated'
+          bank_transfer:
+            $ref: '#/components/schemas/merchant.payment_methods.bank_transfer_obfuscated'
+      x-stoplight:
+        id: kkh1hz6yzovhm
+    merchant.payment_method.card_obfuscated:
+      type: object
+      properties:
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payment_method.card.name
+        masked_number_last_4:
+          $ref: data_dictionary.v1.yaml#/components/schemas/card.masked_number_last4
+        expiry_month:
+          $ref: data_dictionary.v1.yaml#/components/schemas/card.expiry_month
+        expiry_year:
+          $ref: data_dictionary.v1.yaml#/components/schemas/card.expiry_year
+      x-stoplight:
+        id: v8gp78ectw3pr
+    merchant.payment_methods_tam:
+      type: array
+      uniqueItems: true
+      minItems: 1
+      items:
+        $ref: '#/components/schemas/merchant.payment_method'
+      x-stoplight:
+        id: qtlndzqkvffmh
+    merchant.payment_method:
+      type: object
+      description: The payment methods included in a merchant application. These payment methods are used as the destination payment instrument when transferring funds from the Global Payments merchant account.
+      properties:
+        functions:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.payment_methods.functions
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payment_method.name
+        bank_account:
+          $ref: data_dictionary.v1.yaml#/components/schemas/payment_method.name
+        card:
+          $ref: '#/components/schemas/merchant.payment_method.card'
+        bank_transfer:
+          $ref: '#/components/schemas/merchant.payment_methods.bank_transfer'
+        owners:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/merchant.person'
+        beneficiaries:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/merchant.person'
+      oneOf:
+        - required:
+            - card
+        - required:
+            - bank_transfer
+      x-stoplight:
+        id: miysk8dhz8i99
+    merchant.payment_method.card:
+      type: object
+      properties:
+        number:
+          $ref: data_dictionary.v1.yaml#/components/schemas/card.number
+        expiry_month:
+          $ref: data_dictionary.v1.yaml#/components/schemas/card.expiry_month
+        expiry_year:
+          $ref: data_dictionary.v1.yaml#/components/schemas/card.expiry_year
+      required:
+        - number
+        - expiry_month
+        - expiry_year
+      x-stoplight:
+        id: s08hk95sgeuq3
+    merchant.payment_methods.bank_transfer:
+      type: object
+      required:
+        - account_holder_type
+        - account_number
+        - account_type
+        - bank
+      properties:
+        account_holder_type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank_transfer.account_holder_type
+        account_number:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank_transfer.account_number
+        account_type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank_transfer.account_type
+        bank:
+          $ref: '#/components/schemas/merchants.payment_methods.bank_transfer.bank'
+      x-stoplight:
+        id: fl5wcblktdq81
+    merchants.payment_methods.bank_transfer.bank:
+      type: object
+      properties:
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank.name
+        cin:
+          $ref: data_dictionary.v1.yaml#/components/schemas/cin
+        code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank.code
+        international_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank.international_code
+        address:
+          $ref: '#/components/schemas/merchants.payment_methods.bank_transfer.bank.address'
+      x-stoplight:
+        id: d92qli1wr5s5p
+    merchants.payment_methods.bank_transfer.bank.address:
+      type: object
+      properties:
+        line_1:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.line_1
+        line_2:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.line_2
+        line_3:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.line_3
+        city:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.city
+        state:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.state
+        postal_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.postal_code
+        country:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.country
+      x-stoplight:
+        id: t8jyzzgjraecd
+    merchant.payment_methods.bank_transfer_obfuscated:
+      type: object
+      properties:
+        account_holder_type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank_transfer.account_holder_type
+        masked_number_last4:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank_transfer.account_number_obfuscated
+        account_type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/bank_transfer.account_type
+        bank:
+          $ref: '#/components/schemas/transaction.bank'
+      x-stoplight:
+        id: eu2rfjqv9o1ty
+    merchants.products:
+      type: array
+      description: List of products to set the merchant up for.
+      items:
+        properties:
+          quantity:
+            $ref: data_dictionary.v1.yaml#/components/schemas/product.quantity
+          id:
+            $ref: data_dictionary.v1.yaml#/components/schemas/product.id
+          attributes:
+            $ref: '#/components/schemas/product.attribute'
+      x-stoplight:
+        id: tjncgnp3u36xl
+    product.attribute:
+      type: array
+      description: this is the attribute name and value of an attirbute to be associated with a product.
+      items:
+        properties:
+          name:
+            type: string
+            minLength: 0
+            maxLength: 50
+            description: This is the name of an attribute associated with a product.
+          value:
+            type: string
+            minLength: 0
+            maxLength: 50
+            description: This is the value the associated attribute_name.
+      x-stoplight:
+        id: sixdzwsw66c8f
+    merchant.product:
+      type: object
+      properties:
+        quantity:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.quantity
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.id
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.name
+        description:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.description
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.time_created
+        category:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.category
+        line:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.line
+        delivery_method:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.delivery_method
+        billing_cycle:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.billing_cycle
+        billed_to:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.billed_to
+        processing_path:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.processing_path
+        email:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.email
+        tokenization:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.tokenization
+        device:
+          $ref: '#/components/schemas/merchant.product.device'
+      x-stoplight:
+        id: x2jer5b4ndvhk
+    merchant_create.notification:
+      type: object
+      properties:
+        quantity:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.quantity
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.id
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.name
+        description:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.description
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.time_created
+        category:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.category
+        line:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.line
+        delivery_method:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.delivery_method
+        billing_cycle:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.billing_cycle
+        billed_to:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.billed_to
+        processing_path:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.processing_path
+        email:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.email
+        tokenization:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.tokenization
+        device:
+          $ref: '#/components/schemas/merchant.product.device'
+      x-stoplight:
+        id: k38064mp2tvoc
+    merchant.product.device:
+      type: object
+      properties:
+        pos_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.pos_reference
+        source:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.source
+        condition:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.condition
+        manufacturer:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.manufacturer
+        manufacturer_model:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.manufacturer_model
+        software_vendor:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.software_vendor
+        software_version:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.software_version
+        description:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.description
+        setup_instructions:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.setup_instructions
+        gratuity_prompt_mode:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.gratuity_prompt_mode
+        print_receipt_mode:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.print_receipt_mode
+        entry_modes:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.entry_modes
+        surcharge_modes:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.surcharge_modes
+        payment_method_features:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.payment_method_features
+        batch_modes:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.batch_modes
+        applications:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.capabilities.applications
+        payer_verifications:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.capabilities.payer_verifications
+        mobile:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.capabilities.mobile
+        enabled_response:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.capabilities.enabled_response
+        attendance_modes:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.capabilities.attendance_modes
+        display_line_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.capabilities.display_line_count
+        authorization_modes:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.capabilities.authorization_modes
+        fraud:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.capabilities.fraud
+        user_prompts:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.capabilities.user_prompts
+        markets:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.capabilities.markets
+        processing_path_authentication_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.processing_path_authentication_code
+        tax_rate_N_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.tax_rate_N_name
+        tax_rate_N_percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.tax_rate_N_percentage
+        discount_modes:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.discount_modes
+        encryption:
+          $ref: '#/components/schemas/merchant.product.device.encryption'
+        network:
+          $ref: '#/components/schemas/merchant.product.device.network'
+        multiple_merchant:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.multiple_merchant
+        parent_terminal_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.parent_terminal_id
+      x-stoplight:
+        id: 80i8dtb7qr4sz
+    merchant.product.device.encryption:
+      type: object
+      properties:
+        vendor:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.encryption.vendor
+        key:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.encryption.key
+      x-stoplight:
+        id: j7t40xvy7q5mt
+    merchant.product.device.network:
+      type: object
+      properties:
+        pos_communiction_protocol:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.network.pos_communiction_protocol
+        dial_access_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.network.dial_access_code
+        wireless_provider:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.network.wireless_provider
+        sim_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.network.sim_reference
+        url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.network.url
+        static_ip:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.network.static_ip
+        gateway_ip:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.network.gateway_ip
+        dns_1:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.network.dns_1
+        dns_2:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.network.dns_2
+        subnet:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.device.network.subnet
+      x-stoplight:
+        id: 9ektoue9zrnr8
+    merchant_create.notification.tam:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.id
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.name
+        status:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.status
+        status_description:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.status_description
+        initial_action_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/action.id
+        type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant.type
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_created
+        time_last_updated:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_last_updated
+        raw_responses:
+          type: array
+          items:
+            $ref: schema_objects.v1.yaml#/components/schemas/raw_responses
+        action:
+          $ref: '#/components/schemas/action'
+      x-stoplight:
+        id: v2xoewauw5ikk
+    products.create_order_product_request:
+      type: object
+      properties:
+        products:
+          $ref: '#/components/schemas/merchants.products'
+        shipping_address:
+          $ref: '#/components/schemas/products.shipping_address'
+        payment_methods:
+          $ref: '#/components/schemas/merchant.payment_method.card'
+      x-stoplight:
+        id: htfrqjlf4i9uo
+    products.shipping_address:
+      type: object
+      properties:
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.name
+        line_1:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.line_1
+        line_2:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.line_2
+        city:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.city
+        state:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.state
+        postal_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.postal_code
+        country:
+          $ref: data_dictionary.v1.yaml#/components/schemas/address.country
+        contact_phone:
+          $ref: '#/components/schemas/phone'
+      x-stoplight:
+        id: 47x5ex5cixs5k
+    accounts_single_backoffice:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/id
+        type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.type
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account_name
+        status:
+          $ref: data_dictionary.v1.yaml#/components/schemas/entity.status
+        email_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/email
+        permissions:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.permissions
+      x-stoplight:
+        id: c2xwdtjsuf9z2
+    accounts_single_fundmanagement_response:
+      type: object
+      properties:
+        id:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/id
+        type:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.type
+        name:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account_name
+        status:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/entity.status
+        time_created:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/time_created
+        time_last_updated:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/time_last_updated
+        merchant_id:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant_id
+        merchant_name:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/merchant_name
+        permissions:
+          $ref: ./data_dictionary.v1.yaml#/components/schemas/account.permissions
+        action:
+          $ref: ./schema_objects.v1.yaml#/components/schemas/action
+      x-stoplight:
+        id: virvyplwf2ary
+    accounts_single_tokenization:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/id
+        type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.type
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account_name
+        status:
+          $ref: data_dictionary.v1.yaml#/components/schemas/entity.status
+        permissions:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.permissions
+      x-stoplight:
+        id: hrbkclngu3edu
+    accounts_single_fundmanagement:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/id
+        type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.type
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account_name
+        status:
+          $ref: data_dictionary.v1.yaml#/components/schemas/entity.status
+        permissions:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.permissions
+        capabilities:
+          $ref: data_dictionary.v1.yaml#/components/schemas/accounts.capabilities
+        processing_limits_and_balances:
+          $ref: '#/components/schemas/account.processing_limits_and_balances'
+        action:
+          $ref: schema_objects.v1.yaml#/components/schemas/action
+      x-stoplight:
+        id: w6pgknxhvozfm
+    accounts_single_fundmanagement_request:
+      type: object
+      properties:
+        payer:
+          type: object
+          properties:
+            payment_method:
+              type: object
+              properties:
+                card:
+                  $ref: '#/components/schemas/merchant.payment_method.card'
+                billing_address:
+                  $ref: '#/components/schemas/address'
+      x-stoplight:
+        id: p47wjrna2ltyd
+    account.processing_limits_and_balances:
+      type: object
+      properties:
+        card_transaction_limit_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.card_transaction_limit_amount
+        card_monthly_limit_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.card_monthly_limit_amount
+        ach_per_transaction_limit_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.ach_transaction_limit_amount
+        ach_monthly_limit_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.ach_monthly_limit_amount
+        ach_month_to_date_processed_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.ach_monthly_to_date_processed_amount
+        card_month_to_date_processed_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.card_month_to_date_processed_amount
+        available_balance:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.available_balance
+        pending_balance:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.pending_balance
+        reserve_balance:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account.reserve_balance
+      x-stoplight:
+        id: r77j7lp8yn2mh
+    merchant.addresses:
+      type: array
+      description: The address(es) attached to the merchant account.
+      items:
+        properties:
+          functions:
+            $ref: '#/components/schemas/merchant.addresses.functions'
+          line_1:
+            $ref: data_dictionary.v1.yaml#/components/schemas/address.line_1
+          line_2:
+            $ref: data_dictionary.v1.yaml#/components/schemas/address.line_2
+          line_3:
+            $ref: data_dictionary.v1.yaml#/components/schemas/address.line_3
+          city:
+            $ref: data_dictionary.v1.yaml#/components/schemas/address.city
+          postal_code:
+            $ref: data_dictionary.v1.yaml#/components/schemas/address.postal_code
+          state:
+            $ref: data_dictionary.v1.yaml#/components/schemas/address.state
+          country:
+            $ref: data_dictionary.v1.yaml#/components/schemas/address.country
+        required:
+          - functions
+          - line_1
+          - city
+          - state
+          - postal_code
+          - country
+      x-stoplight:
+        id: pxtuknkm12waf
+    merchant.addresses.functions:
+      type: array
+      items:
+        type: string
+        description: |
+          Describes the functions that an address can have. 
+            * BUSINESS - The business address of the merchant. 
+            * SHIPPING - The address product is sent to. 
+        example: BUSINESS
+        enum:
+          - BUSINESS
+          - SHIPPING
+      x-stoplight:
+        id: rwbmttrbtuh8t
+    merchant.addresses.uk:
+      type: array
+      description: The address(es) attached to the merchant account.
+      items:
+        properties:
+          functions:
+            $ref: '#/components/schemas/merchant.addresses.uk.functions'
+          line_1:
+            type: string
+            description: 'The address number, followed by the street name'
+            example: 2649 Baker St.
+            minLength: 1
+            maxLength: 255
+          line_2:
+            type: string
+            description: The house/building name.
+            example: Primrose cottage
+            minLength: 0
+            maxLength: 255
+          line_3:
+            type: string
+            description: The district associated with the address.
+            example: Harrow
+            minLength: 0
+            maxLength: 255
+          reference:
+            $ref: data_dictionary.v1.yaml#/components/schemas/reference
+          months_at_address:
+            $ref: data_dictionary.v1.yaml#/components/schemas/months_at_address
+          city:
+            $ref: data_dictionary.v1.yaml#/components/schemas/address.city
+          postal_code:
+            $ref: data_dictionary.v1.yaml#/components/schemas/address.postal_code
+          state:
+            type: string
+            description: The county associated with the address.
+            example: Cambs
+            minLength: 1
+            maxLength: 255
+          country:
+            $ref: data_dictionary.v1.yaml#/components/schemas/address.country
+          phone:
+            $ref: '#/components/schemas/phone'
+        required:
+          - functions
+          - line_1
+          - city
+          - state
+          - postal_code
+          - country
+      x-stoplight:
+        id: 9asgwm0po3zvg
+    merchant.addresses.uk.functions:
+      type: array
+      items:
+        type: string
+        description: |
+          Describes the functions that an address can have. 
+            * BUSINESS - The business address of the merchant. 
+            * PREVIOUS_BUSINESS - The previous business address of the merchant. Provide if months_at_address is less than 24.
+            * PERSONAL - The personal address of the applicant or beneficial owner.
+            * PREVIOUS_PERSONAL - The previous personal address of the applicant or beneficial owner. Provide if months_at_address is less than 24.
+            * SHIPPING - The address product is sent to. 
+        example: BUSINESS
+        enum:
+          - BUSINESS
+          - SHIPPING
+      x-stoplight:
+        id: bajel2wjlg9vb
+    merchant.payment_methods.functions:
+      type: array
+      description: |
+        Describes the functions that a payment method can have for the merchant. 
+          * ACCOUNT_ACTIVATION_FEE is the account that will be billed for account activation or account renewal fees. 
+          * PRIMARY_PAYOUT is the account to which merchant funds will be transferred (excepting "split sweep" configured merchants).  In the case of a negative balance, funds may be pulled from this account as well. 
+          * SECONDARY_PAYOUT is the account to which merchant funds will be transferred if the account is configured for "split sweeps".'
+      items:
+        type: string
+        example: PRIMARY_PAYOUT
+        enum:
+          - PRIMARY_PAYOUT
+          - SECONDARY_PAYOUT
+          - ACCOUNT_ACTIVATION_FEE
+      x-stoplight:
+        id: a3xs9bgwr1w4v
+    merchant.product_account:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.id
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/product.name
+        account:
+          oneOf:
+            - $ref: '#/components/schemas/accounts_single_transaction_processing'
+            - $ref: '#/components/schemas/accounts_single_backoffice'
+            - $ref: '#/components/schemas/accounts_single_tokenization'
+            - $ref: '#/components/schemas/accounts_single_fundmanagement'
+      x-stoplight:
+        id: aonqz789ei4py
+    merchant.persons:
+      type: array
+      description: The persons or applicants connected to a merchant.
+      items:
+        properties:
+          functions:
+            $ref: data_dictionary.v1.yaml#/components/schemas/merchant.persons.functions
+          first_name:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.first_name
+          middle_name:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.middle_name
+          last_name:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.last_name
+          email:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.email
+          date_of_birth:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.date_of_birth
+          national_id_reference:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.national_id_reference
+          job_title:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.job_title
+          equity_percentage:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.equity_percentage
+          address:
+            $ref: '#/components/schemas/address'
+          contact_phone:
+            $ref: '#/components/schemas/phone'
+          work_phone:
+            $ref: '#/components/schemas/phone'
+      x-stoplight:
+        id: snf52wydhnlp6
+    merchant.persons_uk:
+      type: array
+      description: The persons or applicants connected to a merchant.
+      items:
+        properties:
+          functions:
+            $ref: data_dictionary.v1.yaml#/components/schemas/merchant.persons.functions
+          first_name:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.first_name
+          middle_name:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.middle_name
+          last_name:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.last_name
+          email:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.email
+          date_of_birth:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.date_of_birth
+          national_id_reference:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.national_id_reference
+          nationality_country:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.nationality_country
+          job_title:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.job_title
+          equity_percentage:
+            $ref: data_dictionary.v1.yaml#/components/schemas/person.equity_percentage
+          address:
+            $ref: '#/components/schemas/address'
+          contact_phone:
+            $ref: '#/components/schemas/phone'
+          work_phone:
+            $ref: '#/components/schemas/phone'
+      x-stoplight:
+        id: nryycztl2p3x9
+    merchant.persons.functions:
+      type: array
+      items:
+        $ref: data_dictionary.v1.yaml#/components/schemas/person.function
+      x-stoplight:
+        id: pd8cm63bl44ol
+    merchant.pricing_profile:
+      type: array
+      items:
+        type: object
+        properties:
+          reference:
+            $ref: data_dictionary.v1.yaml#/components/schemas/merchant.pricing_profile
+      x-stoplight:
+        id: tp8bijgdd50om
+    merchant.pricing_template_list_single:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.id
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.name
+        type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.type
+      x-stoplight:
+        id: 53ztqc0qs5l0u
+    merchant.pricing_template:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.id
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.time_created
+        time_last_updated:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.time_last_updated
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.name
+        hierarchy:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.hierarchy
+        type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.type
+        fees:
+          $ref: '#/components/schemas/merchant.pricing_template.fees'
+      x-stoplight:
+        id: 9cjkexrcg9cob
+    merchant.pricing_template.fees:
+      type: object
+      properties:
+        type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.type
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.name
+        override:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.override
+        hierarchy_position:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.hierarchy_position
+        frequency:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.frequency
+        settings:
+          $ref: '#/components/schemas/merchant.pricing_template.fees.settings'
+        pricing:
+          $ref: '#/components/schemas/merchant.pricing_template.fees.pricing'
+      x-stoplight:
+        id: 6y84cg1w5epcd
+    merchant.pricing_template.fees.settings:
+      type: object
+      properties:
+        daily_ach:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.settings.daily_ach
+        gl_item_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.settings.gl_item_code
+        tax_indicator:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.settings.tax_indicator
+        tax_item_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.settings.tax_item_code
+        tax_rate:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.settings.tax_rate
+        tax_data_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.settings.tax_data_code
+        user_data_code:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.settings.user_data_code
+      x-stoplight:
+        id: xxrl7mkpbzwo6
+    merchant.pricing_template.fees.pricing:
+      type: object
+      properties:
+        billing_payment_method:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.billing_payment_method
+        type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.type
+        percentage_model:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.percentage_model
+        per_item_model:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.per_item_model
+        count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.count
+        max_auth_percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.max_auth_percentage
+        include_in_monthly_minimum:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.include_in_monthly_minimum
+        pass_through_fee:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.pass_through_fee
+        method:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.method
+        increment:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.increment
+        qualified_rate_per_item:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.qualified_rate_per_item
+        qualified_rate_percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.qualified_rate_percentage
+        rates:
+          $ref: '#/components/schemas/merchant.pricing_template.fees.pricing.rates'
+        tier:
+          $ref: '#/components/schemas/merchant.pricing_template.fees.pricing.tier'
+      x-stoplight:
+        id: kkytzu448v6jj
+    merchant.pricing_template.fees.pricing.rates:
+      type: object
+      properties:
+        expense_per_item:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.rates.expense_per_item
+        qualified_rate:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.rates.qualified_rate
+        qualified_percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.rates.qualified_percentage
+        reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.rates.reference
+        per_item:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.rates.per_item
+        percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.rates.percentage
+        start_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.rates.start_date
+        end_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.rates.end_date
+      x-stoplight:
+        id: 7u2k3900ou7vg
+    merchant.pricing_template.fees.pricing.tier:
+      type: object
+      properties:
+        description:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.tier.description
+        max:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.tier.max
+        min:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.tier.min
+        fixed_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.tier.fixed_amount
+        rates_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.tier.rates_reference
+        start_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.tier.start_date
+        stop_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.tier.stop_date
+        per_item:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.tier.per_item
+        percent:
+          $ref: data_dictionary.v1.yaml#/components/schemas/pricing_template.fees.pricing.tier.percent
+      x-stoplight:
+        id: naepk523r0ft3
+    partner:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.id
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.time_created
+        time_last_updated:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.time_last_updated
+        type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.type
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.name
+        description:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.description
+        parent_entity_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.parent_entity_name
+        sub_entity_type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.sub_entity_type
+        sub_entity_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.sub_entity_name
+        portfolio:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.portfolio
+        business_line:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.business_line
+        channel:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.channel
+        chain_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.chain_id
+        hierarchy:
+          $ref: '#/components/schemas/partner.hierarchy'
+        preferences:
+          $ref: '#/components/schemas/partner.preferences'
+        brand_identifiers:
+          $ref: '#/components/schemas/partner.brand_identifiers'
+        action:
+          $ref: '#/components/schemas/action'
+      x-stoplight:
+        id: 1sumut2nhb0ey
+    partner.hierarchy:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.id
+        merchant_accounting_system:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.merchant_accounting_system
+        bank_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.bank_id
+        association:
+          $ref: '#/components/schemas/partner.hierarchy.association'
+        group:
+          $ref: '#/components/schemas/partner.hierarchy.group'
+      x-stoplight:
+        id: 4brz0m9i6a2zs
+    partner.hierarchy.association:
+      type: object
+      properties:
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.association.name
+        statement_remit:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.association.statement_remit
+        visa_member_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.association.visa_member_id
+        association_number:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.association.association_number
+        attention:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.association.attention
+        bank_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.association.bank_name
+        bank_number:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.association.bank_number
+        card_type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.association.card_type
+        parent_hierarchy:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.association.parent_hierarchy
+        parent_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.association.parent_id
+        phone_number:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.association.phone_number
+      x-stoplight:
+        id: 0p3ibcdx3xwvg
+    partner.hierarchy.group:
+      type: object
+      properties:
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.name
+        statement_remit:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.statement_remit
+        visa_member_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.visa_member_id
+        group_number:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.group_number
+        attention:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.attention
+        bank_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.bank_name
+        bank_number:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.bank_number
+        card_type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.card_type
+        parent_hierarchy:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.parent_hierarchy
+        parent_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.parent_id
+        phone_number:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.phone_number
+        holds_reserve:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.holds_reserve
+        inactive_discount_process:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.inactive_discount_process
+        include_debtnet:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.include_debtnet
+        iso_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.iso_id
+        iso_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.iso_name
+        process_credit_returns:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.hierarchy.group.process_credit_returns
+      x-stoplight:
+        id: vqry4gu5ydto4
+    partner.preferences:
+      type: object
+      properties:
+        liability_percentage:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.liability_percentage
+        breach_program:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.breach_program
+        american_express_marketing_material:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.american_express_marketing_material
+        monthly_minimum_cutoff_date:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.monthly_minimum_cutoff_date
+        complimentary_equipment:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.complimentary_equipment
+        transfreedom_program:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.transfreedom_program
+        card_brands:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.card_brands
+        preferences.daily_fee:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.daily_fee
+        waive_early_termination_fee:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.waive_early_termination_fee
+        default_funding_method:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.default_funding_method
+        deploy_equipment:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.deploy_equipment
+        pci_progam:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.pci_progam
+        equipment_sources:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.equipment_sources
+        equipment_shipping_costs:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.equipment_shipping_costs
+        reporting_program:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.reporting_program
+        welcome_material:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.welcome_material
+        merchant_training:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.merchant_training
+        complimentary_discover_processing:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.complimentary_discover_processing
+        application:
+          $ref: '#/components/schemas/partner.hierarchy.preferences.application'
+      x-stoplight:
+        id: 8nozx3wcqyjbg
+    partner.hierarchy.preferences.application:
+      type: object
+      properties:
+        credit_report:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.application.credit_report
+        bank_account_validation:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.application.bank_account_validation
+        identity_validation:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.application.identity_validation
+        underwriting_type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.application.underwriting_type
+        perform_underwriting:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.preferences.application.perform_underwriting
+      x-stoplight:
+        id: eq6o2pyzf1501
+    partner.brand_identifiers:
+      type: object
+      properties:
+        type:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.brand_identifiers.type
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/partner.brand_identifiers.id
+      x-stoplight:
+        id: i94m6ayc6dmp6
+    transfer.transfer_request:
+      type: object
+      properties:
+        account_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account_id.fma
+        account_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account_name.fma
+        recipient_account_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transfer.recipient_account_id
+        recipient_account_name:
+          type: string
+          x-stoplight:
+            id: 5zdxh7fezwana
+          description: 'A unique identifier for the receiving merchant account set by Global Payments. '
+          example: '718555542_686968'
+          minLength: 1
+          maxLength: 50
+        reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transfer.reference
+        amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transfer.amount
+        description:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transfer.description
+        usable_balance_mode:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transfer.usable_balance_mode
+      required:
+        - recipient_account_id
+        - reference
+        - amount
+        - description
+        - usable_balance_mode
+      x-stoplight:
+        id: d9ietxv3es7wr
+    transfer.transfer_response:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transfer.id
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_created
+        time_last_updated:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_last_updated
+        type:
+          description: Indicates the action taken.
+          type: string
+          example: TRANSFER
+        status:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transfer.status
+        amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transfer.amount
+        usable_balance_mode:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transfer.usable_balance_mode
+        merchant_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant_id
+        merchant_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/merchant_name
+        account_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account_id
+        account_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/account_name
+        recipient_merchant_id:
+          type: string
+          description: A unique identifier for the receiving merchant set by Global Payments.
+          minLength: 1
+          maxLength: 50
+          example: MER_c8d3b67f1ef64322b43b64594f4b2faa
+        recipient_merchant_name:
+          type: string
+          x-stoplight:
+            id: 2dcrswgypq6c5
+          description: A meaningful label for the receiving merchant set by Global Payments.
+          minLength: 1
+          maxLength: 50
+          example: Merchant Name 2
+        recipient_account_id:
+          type: string
+          x-stoplight:
+            id: v0oi5377u1muu
+          description: A unique identifier for the receiving merchant account set by Global Payments.
+          minLength: 1
+          maxLength: 50
+          example: FMA_0371041c6d30421ca04b9aada8801086
+        recipient_account_name:
+          type: string
+          x-stoplight:
+            id: mliro3umk99nx
+          description: A meaningful label for the receiving merchant account set by Global Payments
+          minLength: 1
+          maxLength: 50
+          example: '718555542_686968'
+        reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transfer.reference
+        description:
+          $ref: data_dictionary.v1.yaml#/components/schemas/transfer.description
+        provider:
+          type: object
+          x-stoplight:
+            id: neil3j9nsdsu2
+          properties:
+            result:
+              type: string
+              x-stoplight:
+                id: gyux357oun1nw
+              description: Result code from the provider
+              example: '00'
+            message:
+              type: string
+              x-stoplight:
+                id: 3qbdqak5x7jc7
+              description: Result message from the provider corresponding to the result code.
+              example: SUCCESS
+        action:
+          $ref: '#/components/schemas/action_transfer'
+      x-stoplight:
+        id: 5n3gwabpobvxp
+    products:
+      type: array
+      items:
+        $ref: '#/components/schemas/merchant.product_account'
+      x-stoplight:
+        id: 3vpmdvg0g255u
+    device.capabilities:
+      type: object
+      properties:
+        entry_modes:
+          $ref: data_dictionary.v1.yaml#/components/schemas/device.capabilities.entry_modes
+        payer_verifications:
+          $ref: data_dictionary.v1.yaml#/components/schemas/device.capabilities.payer_verifications
+        mobile:
+          $ref: data_dictionary.v1.yaml#/components/schemas/device.capabilities.mobile
+        enabled_response:
+          $ref: data_dictionary.v1.yaml#/components/schemas/device.capabilities.enabled_response
+        authorization_modes:
+          $ref: data_dictionary.v1.yaml#/components/schemas/device.capabilities.authorization_modes
+        fraud:
+          $ref: data_dictionary.v1.yaml#/components/schemas/device.capabilities.fraud
+        display_line_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/device.capabilities.display_line_count
+      x-stoplight:
+        id: a1y3kdqg3ic52
+      x-examples: {}
+    lodging:
+      type: object
+      properties:
+        booking_reference:
+          $ref: data_dictionary.v1.yaml#/components/schemas/lodging.booking_reference
+        duration_days:
+          $ref: data_dictionary.v1.yaml#/components/schemas/lodging.duration_days
+        room_tax_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/lodging.room_tax_amount
+        date_checked_in:
+          $ref: data_dictionary.v1.yaml#/components/schemas/lodging.date_checked_in
+        date_checked_out:
+          $ref: data_dictionary.v1.yaml#/components/schemas/lodging.date_checked_out
+        daily_rate_amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/lodging.daily_rate_amount
+        charge_items:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/lodging.charge_item'
+      x-stoplight:
+        id: 68185bckja0vs
+    lodging.charge_item:
+      type: object
+      properties:
+        types:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: data_dictionary.v1.yaml#/components/schemas/lodging.charge_items.type
+        amount:
+          $ref: data_dictionary.v1.yaml#/components/schemas/lodging.charge_items.amount
+        payment_method_program_codes:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: data_dictionary.v1.yaml#/components/schemas/lodging.charge_items.payment_method_program_code
+      x-stoplight:
+        id: l8m73k8is1x0x
+    notification_configuration:
+      type: object
+      properties:
+        id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.id
+        time_created:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_created
+        time_last_updated:
+          $ref: data_dictionary.v1.yaml#/components/schemas/time_last_updated
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.name
+        email:
+          $ref: '#/components/schemas/notification_configuration.email'
+        endpoint:
+          $ref: '#/components/schemas/notification_configuration.endpoint'
+        subscribed_events:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.subscribed_events
+      x-stoplight:
+        id: 92oqlr76skuvh
+    notification_configuration__request:
+      type: object
+      properties:
+        name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.name
+        email:
+          $ref: '#/components/schemas/notification_configuration.email'
+        endpoint:
+          $ref: '#/components/schemas/notification_configuration.endpoint'
+        subscribed_events:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.subscribed_events
+      x-stoplight:
+        id: xr28108ifzgpn
+    notification_configuration.email:
+      type: object
+      properties:
+        first_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.email.first_name
+        last_name:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.email.last_name
+        address:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.email.address
+      x-stoplight:
+        id: vysjfi71xf175
+    notification_configuration.endpoint:
+      type: object
+      properties:
+        app_id:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.endpoint.app_id
+        url:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.endpoint.url
+        maximum_attempt_count:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.endpoint.maximum_attempt_count
+        milliseconds_between_attempts:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.endpoint.milliseconds_between_attempts
+        milliseconds_before_connection_timeout:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.endpoint.milliseconds_before_connection_timeout
+        milliseconds_before_read_timeout:
+          $ref: data_dictionary.v1.yaml#/components/schemas/notification_configuration.endpoint.milliseconds_before_read_timeout
+      x-stoplight:
+        id: 6ii05r7utgypw

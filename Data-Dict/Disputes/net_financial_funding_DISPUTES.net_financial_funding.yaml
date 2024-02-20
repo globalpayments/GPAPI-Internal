@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: a4feinaxvu9b8
+description: Indicates if the total amount impacted is a Debit or Credit to Merchant's bank account.
+example: DEBIT
+enum:
+  - DEBIT
+  - CREDIT
+  - NONE

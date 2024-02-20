@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: er156bwbl57ce
+description: The time the action that initialed the activity this notification was executed.
+format: date-time

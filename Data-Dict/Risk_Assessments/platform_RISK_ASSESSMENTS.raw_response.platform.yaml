@@ -1,0 +1,11 @@
+type: string
+x-stoplight:
+  id: wwagnyrk10odj
+description: Describes the risk assessment provider used to execute the risk assessment.
+example: EOS
+enum:
+  - EOS
+  - CYBS
+  - EXPRESS
+  - PPM
+  - TMAS

@@ -1,0 +1,18 @@
+type: string
+description: > 
+    Indicates where a deposit is in it's lifecycle.
+      * `FUNDED` - Deposit Funded to bank account
+      * `IRREG` - Deposit not funded by Global Payments
+      * `RESERVED` -  - Deposit on reserve.
+      * `DELAYED` - Deposit delayed for funding.
+      * `RELEASED` - Deposit released by Global Payments from a status of DELAYED
+
+example: FUNDED
+enum:
+ - FUNDED
+ - IRREG
+ - RESERVED
+ - DELAYED
+ - RELEASED
+minLength: 1
+maxLength: 50

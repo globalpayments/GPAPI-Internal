@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 0vdukkl14yfjz
+description: The CVV security code printed on the card.
+example: 852
+maxLength: 50

@@ -1,0 +1,984 @@
+openapi: 3.0.3
+x-stoplight:
+  id: h8ffsc32dov7c
+info:
+  title: Authentications
+  description: Authentications represent the attempt to validate the payer to reduce the risk of fraud when transaction processing.
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Check Availability
+    description: Start the authentication process by querying the available mechanisms to authenticate the payer based on the payment method.
+  - name: Initiate
+    description: 'For 3DS 2 only, submit additional data including the billing and shipping details of the payer, at least one phone number, the device data, transaction details, outcome from the ACS Method URL if it took place and a link to the merchant''s About or Contact page.'
+  - name: Obtain Result
+    description: Obtain the authentication information that must be submitted when creating a transaction to achieve fraud liability shift from the merchant.
+paths:
+  /authentications:
+    post:
+      operationId: check3DSAvailability
+      tags:
+        - Check Availability
+      summary: Start the authentication process by confirming the available mechanisms to authenticate the payer based on a payment method.
+      description: Start the authentication process by confirming the available mechanisms to authenticate the payer based on a payment method.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/create_request'
+            examples:
+              Check Availability - 3DS 2 Challenge:
+                value:
+                  account_name: Transaction_Processing
+                  reference: 3ds2_ref1
+                  channel: CNP
+                  amount: '5089'
+                  currency: EUR
+                  country: FR
+                  payment_method:
+                    card:
+                      number: '4012001038488884'
+                      expiry_month: '12'
+                      expiry_year: '25'
+                  notifications:
+                    challenge_return_url: 'https://ensi808o85za.x.pipedream.net/'
+                    three_ds_method_return_url: 'https://ensi808o85za.x.pipedream.net/'
+              Check Availability 3DS 2 Frictionless:
+                value:
+                  account_name: Transaction_Processing
+                  reference: 3ds1_ref2
+                  channel: CNP
+                  amount: '5089'
+                  currency: EUR
+                  country: FR
+                  payment_method:
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '12'
+                      expiry_year: '25'
+                  notifications:
+                    challenge_return_url: 'https://ensi808o85za.x.pipedream.net/'
+                    three_ds_method_return_url: 'https://ensi808o85za.x.pipedream.net/'
+        required: true
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/create_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      callbacks:
+        Challenge Return Notification:
+          $ref: ./models/callbacks.v1.yaml#/components/callbacks/three_ds.challenge_return
+  '/authentications/{id}/initiate':
+    post:
+      operationId: initiate3DS
+      tags:
+        - Initiate
+      summary: 'For 3DS 2, submit data including the billing and shipping details of the payer, at least one phone number, the device data, transaction details, outcome from the ACS Method URL if it took place and a link to the merchant''s About or Contact page.'
+      description: 'For 3DS 2, submit data including the billing and shipping details of the payer, at least one phone number, the device data, transaction details, outcome from the ACS Method URL if it took place and a link to the merchant''s About or Contact page.'
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.id.yaml
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/initiate_request'
+            examples:
+              Initiate - 3DS 2 Challenge:
+                value:
+                  method_url_completion_status: 'YES'
+                  three_ds:
+                    source: BROWSER
+                  merchant_contact_url: 'https://enp4qhvjseljg.x.pipedream.net/'
+                  order:
+                    time_created_reference: '2019-04-26T10:19:32.552327Z'
+                    amount: 5089
+                    currency: EUR
+                    reference: 3400dd37-101d-4940-be15-3c963b6109b3
+                    address_match_indicator: 'false'
+                    shipping_address:
+                      line1: Apartment 852
+                      line2: Complex 741
+                      line3: House 963
+                      city: Chicago
+                      postal_code: '50001'
+                      state: IL
+                      country: '840'
+                    gift_card_count: '01'
+                    gift_card_currency: EUR
+                    gift_card_amount: '25000'
+                    delivery_email: james.mason@example.com
+                    delivery_timeframe: ELECTRONIC_DELIVERY
+                    shipping_method: ANOTHER_VERIFIED_ADDRESS
+                    shipping_name_matches_cardholder_name: 'true'
+                    preorder_indicator: MERCHANDISE_AVAILABLE
+                    preorder_availability_date: '2019-04-18'
+                    reorder_indicator: FIRST_TIME_ORDER
+                    category: GOODS_SERVICE_PURCHASE
+                  payment_method:
+                    card:
+                      number: '4012001038488884'
+                      expiry_month: '12'
+                      expiry_year: '25'
+                  payer:
+                    reference: 6dcb24f5-74a0-4da3-98da-4f0aa0e88db3
+                    account_age: LESS_THAN_THIRTY_DAYS
+                    account_creation_date: '2019-01-10'
+                    account_change_date: '2019-01-28'
+                    account_change_indicator: THIS_TRANSACTION
+                    account_password_change_date: '2019-01-15'
+                    account_password_change_indicator: LESS_THAN_THIRTY_DAYS
+                    home_phone:
+                      country_code: '44'
+                      subscriber_number: '123456789'
+                    work_phone:
+                      country_code: '44'
+                      subscriber_number: '1801555888'
+                    payment_account_creation_date: '2019-01-01'
+                    payment_account_age_indicator: LESS_THAN_THIRTY_DAYS
+                    suspicious_account_activity: NO_SUSPICIOUS_ACTIVITY
+                    purchases_last_6months_count: '03'
+                    transactions_last_24hours_count: '01'
+                    transaction_last_year_count: '05'
+                    provision_attempt_last_24hours_count: '01'
+                    shipping_address_time_created_reference: '2019-01-28'
+                    shipping_address_creation_indicator: THIS_TRANSACTION
+                  payer_prior_three_ds_authentication_data:
+                    authentication_method: FRICTIONLESS_AUTHENTICATION
+                    acs_transaction_reference: 26c3f619-39a4-4040-bf1f-6fd433e6d615
+                    authentication_timestamp: '2020-07-28T10:26:49.712Z'
+                    authentication_data: secret123
+                  recurring_authorization_data:
+                    max_number_of_instalments: '05'
+                    frequency: '25'
+                    expiry_date: '2019-08-25'
+                  payer_login_data:
+                    authentication_data: secret123
+                    authentication_timestamp: '2020-07-28T10:26:49.712Z'
+                    authentication_type: MERCHANT_SYSTEM_AUTHENTICATION
+                  browser_data:
+                    accept_header: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+                    color_depth: TWENTY_FOUR_BITS
+                    ip: 123.123.123.123
+                    java_enabled: 'true'
+                    javascript_enabled: 'true'
+                    language: en-US
+                    screen_height: '1080'
+                    screen_width: '1920'
+                    challenge_window_size: FULL_SCREEN
+                    timezone: '0'
+                    user_agent: 'Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML,like Gecko) Chrome/70.0.3538.110 Safari/537.36'
+              Initiate - 3DS 2 Frictionless:
+                value:
+                  method_url_completion_status: 'YES'
+                  three_ds:
+                    source: BROWSER
+                  merchant_contact_url: 'https://enp4qhvjseljg.x.pipedream.net/'
+                  order:
+                    time_created_reference: '2019-04-26T10:19:32.552327Z'
+                    amount: 5089
+                    currency: EUR
+                    reference: 3400dd37-101d-4940-be15-3c963b6109b3
+                    address_match_indicator: 'false'
+                    shipping_address:
+                      line1: Apartment 852
+                      line2: Complex 741
+                      line3: House 963
+                      city: Chicago
+                      postal_code: '50001'
+                      state: IL
+                      country: '840'
+                    gift_card_count: '01'
+                    gift_card_currency: EUR
+                    gift_card_amount: '25000'
+                    delivery_email: james.mason@example.com
+                    delivery_timeframe: ELECTRONIC_DELIVERY
+                    shipping_method: ANOTHER_VERIFIED_ADDRESS
+                    shipping_name_matches_cardholder_name: 'true'
+                    preorder_indicator: MERCHANDISE_AVAILABLE
+                    preorder_availability_date: '2019-04-18'
+                    reorder_indicator: FIRST_TIME_ORDER
+                    category: GOODS_SERVICE_PURCHASE
+                  payment_method:
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '12'
+                      expiry_year: '25'
+                  payer:
+                    reference: 6dcb24f5-74a0-4da3-98da-4f0aa0e88db3
+                    account_age: LESS_THAN_THIRTY_DAYS
+                    account_creation_date: '2019-01-10'
+                    account_change_date: '2019-01-28'
+                    account_change_indicator: THIS_TRANSACTION
+                    account_password_change_date: '2019-01-15'
+                    account_password_change_indicator: LESS_THAN_THIRTY_DAYS
+                    home_phone:
+                      country_code: '44'
+                      subscriber_number: '123456789'
+                    work_phone:
+                      country_code: '44'
+                      subscriber_number: '1801555888'
+                    payment_account_creation_date: '2019-01-01'
+                    payment_account_age_indicator: LESS_THAN_THIRTY_DAYS
+                    suspicious_account_activity: NO_SUSPICIOUS_ACTIVITY
+                    purchases_last_6months_count: '03'
+                    transactions_last_24hours_count: '01'
+                    transaction_last_year_count: '05'
+                    provision_attempt_last_24hours_count: '01'
+                    shipping_address_time_created_reference: '2019-01-28'
+                    shipping_address_creation_indicator: THIS_TRANSACTION
+                  payer_prior_three_ds_authentication_data:
+                    authentication_method: FRICTIONLESS_AUTHENTICATION
+                    acs_transaction_reference: 26c3f619-39a4-4040-bf1f-6fd433e6d615
+                    authentication_timestamp: '2020-07-28T10:26:49.712Z'
+                    authentication_data: secret123
+                  recurring_authorization_data:
+                    max_number_of_instalments: '05'
+                    frequency: '25'
+                    expiry_date: '2019-08-25'
+                  payer_login_data:
+                    authentication_data: secret123
+                    authentication_timestamp: '2020-07-28T10:26:49.712Z'
+                    authentication_type: MERCHANT_SYSTEM_AUTHENTICATION
+                  browser_data:
+                    accept_header: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+                    color_depth: TWENTY_FOUR_BITS
+                    ip: 123.123.123.123
+                    java_enabled: 'true'
+                    javascript_enabled: 'true'
+                    language: en-US
+                    screen_height: '1080'
+                    screen_width: '1920'
+                    challenge_window_size: FULL_SCREEN
+                    timezone: '0'
+                    user_agent: 'Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML,like Gecko) Chrome/70.0.3538.110 Safari/537.36'
+        required: true
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/initiate_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      callbacks:
+        Challenge Return Notification:
+          $ref: ./models/callbacks.v1.yaml#/components/callbacks/three_ds.challenge_return
+  '/authentications/{id}/result':
+    get:
+      operationId: get3DSResult
+      x-stoplight:
+        id: b72292e5f0b4d
+      tags:
+        - Obtain Result
+      summary: Obtain the authentication information that must be submitted when creating a transaction to achieve the fraud liability shift from the merchant.
+      description: Obtain the authentication information that must be submitted when creating a transaction to achieve the fraud liability shift from the merchant.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.id.yaml
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/obtain_result_request'
+            examples:
+              Obtain Result - 3DS 2:
+                $ref: ./models/examples.v1.yaml#/components/examples/authentication_3ds2_obtain_result
+              Obtain Result - 3DS 1:
+                value:
+                  three_ds:
+                    challenge_result_value: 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
+        required: false
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/result_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+components:
+  schemas:
+    create_request:
+      type: object
+      x-stoplight:
+        id: edc1qk624u64u
+      properties:
+        account_name:
+          $ref: ../Data-Dict/Authentications/account_name_AUTHENTICATIONS.account_name.yaml
+        channel:
+          $ref: ../Data-Dict/Authentications/channel_AUTHENTICATIONS.channel.yaml
+        country:
+          $ref: ../Data-Dict/Authentications/country_AUTHENTICATIONS.country.yaml
+        amount:
+          $ref: ../Data-Dict/Authentications/amount_AUTHENTICATIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Authentications/currency_AUTHENTICATIONS.currency.yaml
+        reference:
+          $ref: ../Data-Dict/Authentications/reference_AUTHENTICATIONS.reference.yaml
+        payment_method:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.payment_method.id.yaml
+            name:
+              $ref: ../Data-Dict/Authentications/name_AUTHENTICATIONS.payment_method.name.yaml
+            entry_mode:
+              $ref: ../Data-Dict/Authentications/entry_mode_AUTHENTICATIONS.payment_method.entry_mode.yaml
+            card:
+              type: object
+              x-stoplight:
+                id: zzlst8mswmklt
+              properties:
+                number:
+                  $ref: ../Data-Dict/Authentications/number_AUTHENTICATIONS.payment_method.card.number.yaml
+                expiry_month:
+                  $ref: ../Data-Dict/Authentications/expiry_month_AUTHENTICATIONS.payment_method.card.expiry_month.yaml
+                expiry_year:
+                  $ref: ../Data-Dict/Authentications/expiry_year_AUTHENTICATIONS.payment_method.card.expiry_year.yaml
+        notifications:
+          type: object
+          properties:
+            return_url:
+              $ref: ../Data-Dict/Authentications/return_url_AUTHENTICATIONS.notifications.return_url.yaml
+            status_url:
+              $ref: ../Data-Dict/Authentications/status_url_AUTHENTICATIONS.notifications.status_url.yaml
+            challenge_return_url:
+              $ref: ../Data-Dict/Authentications/challenge_return_url_AUTHENTICATIONS.notifications.challenge_return_url.yaml
+            three_ds_method_return_url:
+              $ref: ../Data-Dict/Authentications/three_ds_method_return_url_AUTHENTICATIONS.notifications.three_ds_method_return_url.yaml
+            decoupled_challenge_return_url:
+              $ref: ../Data-Dict/Authentications/decoupled_challenge_return_url_AUTHENTICATIONS.notifications.decoupled_challenge_return_url.yaml
+      required:
+        - account_name
+        - country
+        - amount
+        - currency
+        - reference
+        - payment_method
+        - notifications
+    create_response:
+      type: object
+      x-stoplight:
+        id: tm3adjyxgs7sx
+      properties:
+        id:
+          $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Authentications/time_created_AUTHENTICATIONS.time_created.yaml
+        transaction_type:
+          $ref: ../Data-Dict/Authentications/transaction_type_AUTHENTICATIONS.transaction_type.yaml
+        status:
+          $ref: ../Data-Dict/Authentications/status_AUTHENTICATIONS.status.yaml
+        channel:
+          $ref: ../Data-Dict/Authentications/channel_AUTHENTICATIONS.channel.yaml
+        amount:
+          $ref: ../Data-Dict/Authentications/amount_AUTHENTICATIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Authentications/currency_AUTHENTICATIONS.currency.yaml
+        country:
+          $ref: ../Data-Dict/Authentications/country_AUTHENTICATIONS.country.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Authentications/merchant_id_AUTHENTICATIONS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Authentications/merchant_name_AUTHENTICATIONS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Authentications/account_id_AUTHENTICATIONS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Authentications/account_name_AUTHENTICATIONS.account_name.yaml
+        reference:
+          $ref: ../Data-Dict/Authentications/reference_AUTHENTICATIONS.reference.yaml
+        three_ds:
+          type: object
+          properties:
+            server_trans_ref:
+              $ref: ../Data-Dict/Authentications/server_trans_ref_AUTHENTICATIONS.three_ds.server_trans_ref.yaml
+            message_version:
+              $ref: ../Data-Dict/Authentications/message_version_AUTHENTICATIONS.three_ds.message_version.yaml
+            ds_protocol_version_start:
+              $ref: ../Data-Dict/Authentications/ds_protocol_version_start_AUTHENTICATIONS.three_ds.ds_protocol_version_start.yaml
+            ds_protocol_version_end:
+              $ref: ../Data-Dict/Authentications/ds_protocol_version_end_AUTHENTICATIONS.three_ds.ds_protocol_version_end.yaml
+            acs_protocol_version_start:
+              $ref: ../Data-Dict/Authentications/acs_protocol_version_start_AUTHENTICATIONS.three_ds.acs_protocol_version_start.yaml
+            acs_protocol_version_end:
+              $ref: ../Data-Dict/Authentications/acs_protocol_version_end_AUTHENTICATIONS.three_ds.acs_protocol_version_end.yaml
+            acs_info_indicator:
+              $ref: ../Data-Dict/Authentications/acs_info_indicator_AUTHENTICATIONS.three_ds.acs_info_indicator.yaml
+            enrolled_status:
+              $ref: ../Data-Dict/Authentications/enrolled_status_AUTHENTICATIONS.three_ds.enrolled_status.yaml
+            eci:
+              $ref: ../Data-Dict/Authentications/eci_AUTHENTICATIONS.three_ds.eci.yaml
+            liability_shift:
+              $ref: ../Data-Dict/Authentications/liability_shift_AUTHENTICATIONS.three_ds.liability_shift.yaml
+            challenge_model:
+              $ref: ../Data-Dict/Authentications/challenge_model_AUTHENTICATIONS.three_ds.challenge_model.yaml
+            session_data_field_name:
+              $ref: ../Data-Dict/Authentications/session_data_field_name_AUTHENTICATIONS.three_ds.session_data_field_name.yaml
+            message_type:
+              $ref: ../Data-Dict/Authentications/message_type_AUTHENTICATIONS.three_ds.message_type.yaml
+            challenge_value:
+              $ref: ../Data-Dict/Authentications/challenge_value_AUTHENTICATIONS.three_ds.challenge_value.yaml
+            redirect_url:
+              $ref: ../Data-Dict/Authentications/redirect_url_AUTHENTICATIONS.three_ds.redirect_url.yaml
+            acs_challenge_redirect_url:
+              $ref: ../Data-Dict/Authentications/acs_challenge_redirect_url_AUTHENTICATIONS.three_ds.acs_challenge_redirect_url.yaml
+            method_url:
+              $ref: ../Data-Dict/Authentications/method_url_AUTHENTICATIONS.three_ds.method_url.yaml
+            method_data:
+              type: object
+              x-stoplight:
+                id: z2qwmd1i6eeiz
+              properties:
+                three_ds_server_trans_id:
+                  $ref: ../Data-Dict/Authentications/three_ds_server_trans_id_AUTHENTICATIONS.three_ds.method_data.three_ds_server_trans_id.yaml
+                three_ds_method_return_url:
+                  $ref: ../Data-Dict/Authentications/three_ds_method_return_url_AUTHENTICATIONS.three_ds.method_data.three_ds_method_return_url.yaml
+                encoded_method_data:
+                  $ref: ../Data-Dict/Authentications/encoded_method_data_AUTHENTICATIONS.three_ds.method_data.encoded_method_data.yaml
+        notifications:
+          type: object
+          properties:
+            challenge_return_url:
+              $ref: ../Data-Dict/Authentications/challenge_return_url_AUTHENTICATIONS.notifications.challenge_return_url.yaml
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Authentications/type_AUTHENTICATIONS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Authentications/time_created_AUTHENTICATIONS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Authentications/result_code_AUTHENTICATIONS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Authentications/app_id_AUTHENTICATIONS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Authentications/app_name_AUTHENTICATIONS.action.app_name.yaml
+    initiate_request:
+      type: object
+      x-stoplight:
+        id: 3lb7jn28lxpk1
+      properties:
+        three_ds:
+          type: object
+          properties:
+            source:
+              $ref: ../Data-Dict/Authentications/source_AUTHENTICATIONS.three_ds.source.yaml
+        merchant_contact_url:
+          $ref: ../Data-Dict/Authentications/merchant_contact_url_AUTHENTICATIONS.merchant_contact_url.yaml
+        payment_method:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.payment_method.id.yaml
+            name:
+              $ref: ../Data-Dict/Authentications/name_AUTHENTICATIONS.payment_method.name.yaml
+            entry_mode:
+              $ref: ../Data-Dict/Authentications/entry_mode_AUTHENTICATIONS.payment_method.entry_mode.yaml
+            card:
+              type: object
+              x-stoplight:
+                id: g65jkfwwnbryd
+              properties:
+                number:
+                  $ref: ../Data-Dict/Authentications/number_AUTHENTICATIONS.payment_method.card.number.yaml
+                expiry_month:
+                  $ref: ../Data-Dict/Authentications/expiry_month_AUTHENTICATIONS.payment_method.card.expiry_month.yaml
+                expiry_year:
+                  $ref: ../Data-Dict/Authentications/expiry_year_AUTHENTICATIONS.payment_method.card.expiry_year.yaml
+        order:
+          type: object
+          properties:
+            reference:
+              $ref: ../Data-Dict/Authentications/reference_AUTHENTICATIONS.order.reference.yaml
+            time_created_reference:
+              $ref: ../Data-Dict/Authentications/time_created_reference_AUTHENTICATIONS.order.time_created_reference.yaml
+            amount:
+              $ref: ../Data-Dict/Authentications/amount_AUTHENTICATIONS.order.amount.yaml
+            currency:
+              $ref: ../Data-Dict/Authentications/currency_AUTHENTICATIONS.order.currency.yaml
+            address_match_indicator:
+              $ref: ../Data-Dict/Authentications/address_match_indicator_AUTHENTICATIONS.order.address_match_indicator.yaml
+            shipping_address:
+              type: object
+              x-stoplight:
+                id: qfis61zg7kt0i
+              properties:
+                line_1:
+                  $ref: ../Data-Dict/Authentications/line_1_AUTHENTICATIONS.order.shipping_address.line_1.yaml
+                line_2:
+                  $ref: ../Data-Dict/Authentications/line_2_AUTHENTICATIONS.order.shipping_address.line_2.yaml
+                line_3:
+                  $ref: ../Data-Dict/Authentications/line_3_AUTHENTICATIONS.order.shipping_address.line_3.yaml
+                ctiy:
+                  $ref: ../Data-Dict/Authentications/city_AUTHENTICATIONS.order.shipping_address.city.yaml
+                state:
+                  $ref: ../Data-Dict/Authentications/state_AUTHENTICATIONS.order.shipping_address.state.yaml
+                postal_code:
+                  $ref: ../Data-Dict/Authentications/postal_code_AUTHENTICATIONS.order.shipping_address.postal_code.yaml
+                country:
+                  $ref: ../Data-Dict/Authentications/country_AUTHENTICATIONS.order.shipping_address.country.yaml
+            gift_card_count:
+              $ref: ../Data-Dict/Authentications/gift_card_count_AUTHENTICATIONS.order.gift_card_count.yaml
+            gift_card_amount:
+              $ref: ../Data-Dict/Authentications/gift_card_amount_AUTHENTICATIONS.order.gift_card_amount.yaml
+            gift_card_currency:
+              $ref: ../Data-Dict/Authentications/gift_card_currency_AUTHENTICATIONS.order.gift_card_currency.yaml
+            delivery_email:
+              $ref: ../Data-Dict/Authentications/delivery_email_AUTHENTICATIONS.order.delivery_email.yaml
+            delivery_timeframe:
+              $ref: ../Data-Dict/Authentications/delivery_timeframe_AUTHENTICATIONS.order.delivery_timeframe.yaml
+            shipping_method:
+              $ref: ../Data-Dict/Authentications/shipping_method_AUTHENTICATIONS.order.shipping_method.yaml
+            shipping_name_matches_cardholder_name:
+              $ref: ../Data-Dict/Authentications/shipping_name_matches_cardholder_name_AUTHENTICATIONS.order.shipping_name_matches_cardholder_name.yaml
+            preorder_indicator:
+              $ref: ../Data-Dict/Authentications/preorder_indicator_AUTHENTICATIONS.order.preorder_indicator.yaml
+            preorder_availability_date:
+              $ref: ../Data-Dict/Authentications/preorder_availability_date_AUTHENTICATIONS.order.preorder_availability_date.yaml
+            category:
+              $ref: ../Data-Dict/Authentications/category_AUTHENTICATIONS.order.category.yaml
+        browser_data:
+          type: object
+          properties:
+            language:
+              $ref: ../Data-Dict/Authentications/language_AUTHENTICATIONS.browser_date.language.yaml
+            accept_header:
+              $ref: ../Data-Dict/Authentications/accept_header_AUTHENTICATIONS.browser_date.accept_header.yaml
+            user_agent:
+              $ref: ../Data-Dict/Authentications/user_agent_AUTHENTICATIONS.browser_date.user_agent.yaml
+            color_depth:
+              $ref: ../Data-Dict/Authentications/color_depth_AUTHENTICATIONS.browser_date.color_depth.yaml
+            ip:
+              $ref: ../Data-Dict/Authentications/ip_AUTHENTICATIONS.browser_date.ip.yaml
+            java_enabled:
+              $ref: ../Data-Dict/Authentications/java_enabled_AUTHENTICATIONS.browser_date.java_enabled.yaml
+            javascript_enabled:
+              $ref: ../Data-Dict/Authentications/javascript_enabled_AUTHENTICATIONS.browser_date.javascript_enabled.yaml
+            screen_height:
+              $ref: ../Data-Dict/Authentications/screen_height_AUTHENTICATIONS.browser_date.screen_height.yaml
+            screen_width:
+              $ref: ../Data-Dict/Authentications/screen_width_AUTHENTICATIONS.browser_date.screen_width.yaml
+            challenge_window_size:
+              $ref: ../Data-Dict/Authentications/challenge_window_size_AUTHENTICATIONS.browser_date.challenge_window_size.yaml
+            timezone:
+              $ref: ../Data-Dict/Authentications/timezone_AUTHENTICATIONS.browser_date.timezone.yaml
+        method_url_completion_status:
+          $ref: ../Data-Dict/Authentications/method_url_completion_status_AUTHENTICATIONS.method_url_completion_status.yaml
+        preference:
+          $ref: ../Data-Dict/Authentications/preference_AUTHENTICATIONS.three_ds.preference.yaml
+        message_category:
+          $ref: ../Data-Dict/Authentications/message_category_AUTHENTICATIONS.three_ds.message_category.yaml
+        stored_credential:
+          type: object
+          properties:
+            model:
+              $ref: ../Data-Dict/Authentications/model_AUTHENTICATIONS.stored_credential.model.yaml
+        payer:
+          type: object
+          properties:
+            name:
+              $ref: ../Data-Dict/Authentications/name_AUTHENTICATIONS.payer.name.yaml
+            reference:
+              $ref: ../Data-Dict/Authentications/reference_AUTHENTICATIONS.payer.reference.yaml
+            date_of_birth:
+              $ref: ../Data-Dict/Authentications/date_of_birth_AUTHENTICATIONS.payer.date_of_birth.yaml
+            account_age:
+              $ref: ../Data-Dict/Authentications/account_age_AUTHENTICATIONS.payer.account_age.yaml
+            account_creation_date:
+              $ref: ../Data-Dict/Authentications/account_creation_date_AUTHENTICATIONS.payer.account_creation_date.yaml
+            account_change_date:
+              $ref: ../Data-Dict/Authentications/account_change_date_AUTHENTICATIONS.payer.account_change_date.yaml
+            account_change_indicator:
+              $ref: ../Data-Dict/Authentications/account_change_indicator_AUTHENTICATIONS.payer.account_change_indicator.yaml
+            account_password_change_date:
+              $ref: ../Data-Dict/Authentications/account_password_change_date_AUTHENTICATIONS.payer.account_password_change_date.yaml
+            account_password_change_indicator:
+              $ref: ../Data-Dict/Authentications/account_change_indicator_AUTHENTICATIONS.payer.account_change_indicator.yaml
+            landline_phone:
+              $ref: ../Data-Dict/Authentications/landline_phone_AUTHENTICATIONS.payer.landline_phone.yaml
+            mobile_phone:
+              $ref: ../Data-Dict/Authentications/mobile_phone_AUTHENTICATIONS.payer.mobile_phone.yaml
+            billing_address:
+              type: object
+              x-stoplight:
+                id: ya9vbb6by3cq1
+              properties:
+                line_1:
+                  $ref: ../Data-Dict/Authentications/line_1_AUTHENTICATIONS.payer.billing_address.line_1.yaml
+                line_2:
+                  $ref: ../Data-Dict/Authentications/line_2_AUTHENTICATIONS.payer.billing_address.line_2.yaml
+                line_3:
+                  $ref: ../Data-Dict/Authentications/line_3_AUTHENTICATIONS.payer.billing_address.line_3.yaml
+                city:
+                  $ref: ../Data-Dict/Authentications/city_AUTHENTICATIONS.payer.billing_address.city.yaml
+                state:
+                  $ref: ../Data-Dict/Authentications/state_AUTHENTICATIONS.payer.billing_address.state.yaml
+                postal_code:
+                  $ref: ../Data-Dict/Authentications/postal_code_AUTHENTICATIONS.payer.billing_address.postal_code.yaml
+                country:
+                  $ref: ../Data-Dict/Authentications/country_AUTHENTICATIONS.payer.billing_address.country.yaml
+            home_phone:
+              type: object
+              x-stoplight:
+                id: e86r6oluj11br
+              properties:
+                country_code:
+                  $ref: ../Data-Dict/Authentications/country_code_AUTHENTICATIONS.payer.home_phone.country_code.yaml
+                subscriber_number:
+                  $ref: ../Data-Dict/Authentications/subscriber_number_AUTHENTICATIONS.payer.home_phone.subscriber_number.yaml
+            work_phone:
+              type: object
+              x-stoplight:
+                id: ntdypm42lbk6v
+              properties:
+                country_code:
+                  $ref: ../Data-Dict/Authentications/country_code_AUTHENTICATIONS.payer.work_phone.country_code.yaml
+                subscriber_number:
+                  $ref: ../Data-Dict/Authentications/subscriber_number_AUTHENTICATIONS.payer.work_phone.subscriber_number.yaml
+            payment_account_creation_date:
+              $ref: ../Data-Dict/Authentications/payment_account_creation_date_AUTHENTICATIONS.payer.payment_account_creation_date.yaml
+            payment_account_age_indicator:
+              $ref: ../Data-Dict/Authentications/payment_account_age_indicator_AUTHENTICATIONS.payer.payment_account_age_indicator.yaml
+            suspicious_account_activity:
+              $ref: ../Data-Dict/Authentications/suspicious_account_activity_AUTHENTICATIONS.payer.suspicious_account_activity.yaml
+            purchases_last_6months_count:
+              $ref: ../Data-Dict/Authentications/purchases_last_6months_count_AUTHENTICATIONS.payer.purchases_last_6months_count.yaml
+            transactions_last_24hours_count:
+              $ref: ../Data-Dict/Authentications/transactions_last_24hours_count_AUTHENTICATIONS.payer.transactions_last_24hours_count.yaml
+            shipping_address_time_created_reference:
+              $ref: ../Data-Dict/Authentications/shipping_address_time_created_reference_AUTHENTICATIONS.payer.shipping_address_time_created_reference.yaml
+            shipping_address_creation_indicator:
+              $ref: ../Data-Dict/Authentications/shipping_address_creation_indicator_AUTHENTICATIONS.payer.shipping_address_creation_indicator.yaml
+        payer_login_data:
+          type: object
+          properties:
+            authentication_timestamp:
+              $ref: ../Data-Dict/Authentications/authentication_timestamp_AUTHENTICATIONS.payer_login_data.authentication_timestamp.yaml
+            authentication_type:
+              $ref: ../Data-Dict/Authentications/authentication_type_AUTHENTICATIONS.payer_login_data.authentication_type.yaml
+        payer_prior_three_ds_authentication_data:
+          type: object
+          properties:
+            authentication_method:
+              $ref: ../Data-Dict/Authentications/authentication_method_AUTHENTICATIONS.payer_prior_three_ds_authentication_data.authentication_method.yaml
+            acs_transaction_reference:
+              $ref: ../Data-Dict/Authentications/acs_transaction_reference_AUTHENTICATIONS.payer_prior_three_ds_authentication_data.acs_transaction_reference.yaml
+            authentication_timestamp:
+              $ref: ../Data-Dict/Authentications/authentication_timestamp_AUTHENTICATIONS.payer_prior_three_ds_authentication_data.authentication_timestamp.yaml
+            authentication_data:
+              $ref: ../Data-Dict/Authentications/authentication_data_AUTHENTICATIONS.payer_prior_three_ds_authentication_data.authentication_data.yaml
+        recurring_authorization_data:
+          type: object
+          properties:
+            max_number_of_instalments:
+              $ref: ../Data-Dict/Authentications/max_number_of_instalments_AUTHENTICATIONS.recurring_authorization_data.max_number_of_instalments.yaml
+            frequency:
+              $ref: ../Data-Dict/Authentications/frequency_AUTHENTICATIONS.recurring_authorization_data.frequency.yaml
+            expiry_date:
+              $ref: ../Data-Dict/Authentications/expiry_date_AUTHENTICATIONS.recurring_authorization_data.expiry_date.yaml
+      required:
+        - three_ds
+        - merchant_contact_url
+        - payment_method
+        - order
+        - browser_data
+    initiate_response:
+      type: object
+      x-stoplight:
+        id: vf5yx9vf1lbvc
+      properties:
+        id:
+          $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Authentications/time_created_AUTHENTICATIONS.time_created.yaml
+        time_last_updated:
+          $ref: ../Data-Dict/Authentications/time_last_updated_AUTHENTICATIONS.time_last_updated.yaml
+        transaction_type:
+          $ref: ../Data-Dict/Authentications/transaction_type_AUTHENTICATIONS.transaction_type.yaml
+        status:
+          $ref: ../Data-Dict/Authentications/status_AUTHENTICATIONS.status.yaml
+        channel:
+          $ref: ../Data-Dict/Authentications/channel_AUTHENTICATIONS.channel.yaml
+        amount:
+          $ref: ../Data-Dict/Authentications/amount_AUTHENTICATIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Authentications/currency_AUTHENTICATIONS.currency.yaml
+        country:
+          $ref: ../Data-Dict/Authentications/country_AUTHENTICATIONS.country.yaml
+        source:
+          $ref: ../Data-Dict/Authentications/source_AUTHENTICATIONS.source.yaml
+        three_ds:
+          type: object
+          properties:
+            server_trans_ref:
+              $ref: ../Data-Dict/Authentications/server_trans_ref_AUTHENTICATIONS.three_ds.server_trans_ref.yaml
+            acs_trans_ref:
+              $ref: ../Data-Dict/Authentications/acs_trans_ref_AUTHENTICATIONS.three_ds.acs_trans_ref.yaml
+            acs_reference_number:
+              $ref: ../Data-Dict/Authentications/acs_reference_number_AUTHENTICATIONS.three_ds.acs_reference_number.yaml
+            ds_trans_ref:
+              $ref: ../Data-Dict/Authentications/ds_trans_ref_AUTHENTICATIONS.three_ds.ds_trans_ref.yaml
+            eci:
+              $ref: ../Data-Dict/Authentications/eci_AUTHENTICATIONS.three_ds.eci.yaml
+            liability_shift:
+              $ref: ../Data-Dict/Authentications/liability_shift_AUTHENTICATIONS.three_ds.liability_shift.yaml
+            status:
+              $ref: ../Data-Dict/Authentications/status_AUTHENTICATIONS.three_ds.status.yaml
+            status_reason:
+              $ref: ../Data-Dict/Authentications/status_reason_AUTHENTICATIONS.three_ds.status_reason.yaml
+            authentication_source:
+              $ref: ../Data-Dict/Authentications/authentication_source_AUTHENTICATION.three_ds.authentication_source.yaml
+            message_version:
+              $ref: ../Data-Dict/Authentications/message_version_AUTHENTICATIONS.three_ds.message_version.yaml
+            authentication_value:
+              $ref: ../Data-Dict/Authentications/authentication_value_AUTHENTICATIONS.three_ds.authentication_value.yaml
+            cardholder_response_info:
+              $ref: ../Data-Dict/Authentications/cardholder_response_info_AUTHENTICATIONS.three_ds.cardholder_response_info.yaml
+            message_category:
+              $ref: ../Data-Dict/Authentications/message_category_AUTHENTICATIONS.three_ds.message_category.yaml
+            redirect_url:
+              $ref: ../Data-Dict/Authentications/redirect_url_AUTHENTICATIONS.three_ds.redirect_url.yaml
+            acs_challenge_redirect_url:
+              $ref: ../Data-Dict/Authentications/acs_challenge_redirect_url_AUTHENTICATIONS.three_ds.acs_challenge_redirect_url.yaml
+            challenge_status:
+              $ref: ../Data-Dict/Authentications/challenge_status_AUTHENTICATIONS.three_ds.challenge_status.yaml
+            challenge_model:
+              $ref: ../Data-Dict/Authentications/challenge_model_AUTHENTICATIONS.three_ds.challenge_model.yaml
+            session_data_field_name:
+              $ref: ../Data-Dict/Authentications/session_data_field_name_AUTHENTICATIONS.three_ds.session_data_field_name.yaml
+            message_type:
+              $ref: ../Data-Dict/Authentications/message_type_AUTHENTICATIONS.three_ds.message_type.yaml
+            challenge_value:
+              $ref: ../Data-Dict/Authentications/challenge_value_AUTHENTICATIONS.three_ds.challenge_value.yaml
+        notifications:
+          type: object
+          properties:
+            challenge_return_url:
+              $ref: ../Data-Dict/Authentications/challenge_return_url_AUTHENTICATIONS.notifications.challenge_return_url.yaml
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Authentications/type_AUTHENTICATIONS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Authentications/time_created_AUTHENTICATIONS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Authentications/result_code_AUTHENTICATIONS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Authentications/app_id_AUTHENTICATIONS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Authentications/app_name_AUTHENTICATIONS.action.app_name.yaml
+    obtain_result_request:
+      type: object
+      x-stoplight:
+        id: hk8ujghg0n4a4
+      properties:
+        three_ds:
+          type: object
+          properties:
+            challenge_result_value:
+              $ref: ../Data-Dict/Authentications/challenge_result_value_AUTHENTICATIONS.three_ds.challenge_result_value.yaml
+    result_response:
+      type: object
+      x-stoplight:
+        id: doc0g4xgpnxhf
+      properties:
+        id:
+          $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Authentications/time_created_AUTHENTICATIONS.time_created.yaml
+        status:
+          $ref: ../Data-Dict/Authentications/status_AUTHENTICATIONS.status.yaml
+        channel:
+          $ref: ../Data-Dict/Authentications/channel_AUTHENTICATIONS.channel.yaml
+        amount:
+          $ref: ../Data-Dict/Authentications/amount_AUTHENTICATIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Authentications/currency_AUTHENTICATIONS.currency.yaml
+        country:
+          $ref: ../Data-Dict/Authentications/country_AUTHENTICATIONS.country.yaml
+        source:
+          $ref: ../Data-Dict/Authentications/source_AUTHENTICATIONS.source.yaml
+        three_ds:
+          type: object
+          properties:
+            acs_trans_ref:
+              $ref: ../Data-Dict/Authentications/acs_trans_ref_AUTHENTICATIONS.three_ds.acs_trans_ref.yaml
+            ds_trans_ref:
+              $ref: ../Data-Dict/Authentications/ds_trans_ref_AUTHENTICATIONS.three_ds.ds_trans_ref.yaml
+            server_trans_ref:
+              $ref: ../Data-Dict/Authentications/server_trans_ref_AUTHENTICATIONS.three_ds.server_trans_ref.yaml
+            acs_reference_number:
+              $ref: ../Data-Dict/Authentications/acs_reference_number_AUTHENTICATIONS.three_ds.acs_reference_number.yaml
+            liability_shift:
+              $ref: ../Data-Dict/Authentications/liability_shift_AUTHENTICATIONS.three_ds.liability_shift.yaml
+            authentication_type:
+              $ref: ../Data-Dict/Authentications/authentication_type_AUTHENTICATIONS.three_ds.authentication_type.yaml
+            authentication_value:
+              $ref: ../Data-Dict/Authentications/authentication_value_AUTHENTICATIONS.three_ds.authentication_value.yaml
+            eci:
+              $ref: ../Data-Dict/Authentications/eci_AUTHENTICATIONS.three_ds.eci.yaml
+            status:
+              $ref: ../Data-Dict/Authentications/status_AUTHENTICATIONS.three_ds.status.yaml
+            status_reason:
+              $ref: ../Data-Dict/Authentications/status_reason_AUTHENTICATIONS.three_ds.status_reason.yaml
+            redirect_url:
+              $ref: ../Data-Dict/Authentications/redirect_url_AUTHENTICATIONS.three_ds.redirect_url.yaml
+            acs_challenge_redirect_url:
+              $ref: ../Data-Dict/Authentications/acs_challenge_redirect_url_AUTHENTICATIONS.three_ds.acs_challenge_redirect_url.yaml
+            authentication_request_type:
+              $ref: ../Data-Dict/Authentications/authentication_request_type_AUTHENTICATIONS.three_ds.authentication_request_type.yaml
+            acs_decoupled_response_indicator:
+              $ref: ../Data-Dict/Authentications/acs_decoupled_response_indicator_AUTHENTICATIONS.three_ds.acs_decoupled_response_indicator.yaml
+            whitelist_status:
+              $ref: ../Data-Dict/Authentications/whitelist_status_AUTHENTICATIONS.three_ds.whitelist_status.yaml
+            message_extension:
+              $ref: ../Data-Dict/Authentications/message_extension_AUTHENTICATIONS.three_ds.message_extension.yaml
+        notifications:
+          type: object
+          properties:
+            challenge_return_url:
+              $ref: ../Data-Dict/Authentications/challenge_return_url_AUTHENTICATIONS.notifications.challenge_return_url.yaml
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Authentications/type_AUTHENTICATIONS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Authentications/time_created_AUTHENTICATIONS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Authentications/result_code_AUTHENTICATIONS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Authentications/app_id_AUTHENTICATIONS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Authentications/app_name_AUTHENTICATIONS.action.app_name.yaml
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []

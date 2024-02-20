@@ -1,0 +1,4 @@
+type: string
+description: 'The merchant''s payer, or customer, reference for the transaction. This represents the person or company who is paying for goods and services provided by the merchant.'
+minLength: 1
+maxLength: 50

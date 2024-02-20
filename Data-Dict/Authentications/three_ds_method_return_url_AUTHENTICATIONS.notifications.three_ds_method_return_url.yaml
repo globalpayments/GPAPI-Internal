@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 1vlmmu6y6r4p2
+description: '"The merchant URL that will receive the Method Completion message"'
+example: https://www.example.com/notifications/3DS_method_complete

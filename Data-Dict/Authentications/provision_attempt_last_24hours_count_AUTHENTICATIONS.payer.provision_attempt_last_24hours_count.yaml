@@ -1,0 +1,4 @@
+type: number
+x-stoplight:
+  id: b5s8n7sbmpqif
+description: Number of Add Card attempts in the last 24 hours.

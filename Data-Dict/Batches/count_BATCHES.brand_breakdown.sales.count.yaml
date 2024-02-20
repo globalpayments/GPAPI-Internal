@@ -1,0 +1,5 @@
+type: number
+x-stoplight:
+  id: cvq2slkhiyzsu
+description: The total number of Sale transactions for this brand.
+example: 123

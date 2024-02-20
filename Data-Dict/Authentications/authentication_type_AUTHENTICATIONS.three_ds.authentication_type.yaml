@@ -1,0 +1,17 @@
+type: string
+x-stoplight:
+  id: hgbrqtfff7gkm
+description: |
+  Indicates the type of authentication method the Issuer will use to challenge the customer.
+        * `STATIC_CHALLENGE`
+        * `DYNAMIC_CHALLENGE`
+        * `OUT_OF_BAND_CHALLENGE`
+        * `DECOUPLED`
+example: STATIC_CHALLENGE
+enum:
+  - STATIC_CHALLENGE
+  - DYNAMIC_CHALLENGE
+  - OUT_OF_BAND_CHALLENGE
+  - DECOUPLED
+minLength: 1
+maxLength: 50

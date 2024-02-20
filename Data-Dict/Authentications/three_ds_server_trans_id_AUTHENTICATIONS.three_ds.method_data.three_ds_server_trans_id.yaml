@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 5j6ta6p1mj7nm
+description: The reference created by the 3DSecure provider to identify the specific authentication attempt.

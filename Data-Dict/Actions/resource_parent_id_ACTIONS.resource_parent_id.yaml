@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: wgo9jft0xxldp
+description: The id of the parent resource the action is relates to.

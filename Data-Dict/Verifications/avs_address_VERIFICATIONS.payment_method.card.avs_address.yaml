@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: gs7as6s3qd4gk
+description: First line of the address associated with the card.
+example: Apt 123
+maxLength: 50

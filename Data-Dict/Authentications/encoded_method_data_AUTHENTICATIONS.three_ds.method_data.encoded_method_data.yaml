@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: ravr32lymkgqm
+description: 'JSON object containing the Base64Url encoded string, made up of the integator''s method_notification_url and the server_trans_ref which must be sent to the method_url when facilitating the ACS to gather device information.'

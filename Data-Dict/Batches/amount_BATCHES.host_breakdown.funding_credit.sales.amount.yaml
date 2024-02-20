@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 87dktejt0w4f2
+description: The total amount of Sale transactions.
+example: 120

@@ -1,0 +1,17 @@
+type: string
+x-stoplight:
+  id: wvdxo19ceh4fh
+description: |
+  Indicates if the payer is enrolled for 3DS with this card.
+     * `ENROLLED`
+     * `NOT_ENROLLED`
+     * `NOT_ENROLLED_ATTEMPT`
+     * `UNABLE_TO_VERIFY`
+example: ENROLLED
+enum:
+  - ENROLLED
+  - NOT_ENROLLED
+  - NOT_ENROLLED_ATTEMPT
+  - UNABLE_TO_VERIFY
+minLength: 1
+maxLength: 50
