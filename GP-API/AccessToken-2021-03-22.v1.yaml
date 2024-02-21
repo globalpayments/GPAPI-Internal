@@ -1,4 +1,4 @@
-openapi: 3.0.3
+openapi: 3.1.0
 x-stoplight:
   id: 236npehhvomkz
 info:
@@ -28,29 +28,30 @@ paths:
       summary: Create a bearer access token.
       description: 'Using your app credentials, send a request to create a bearer access token that can be used to execute subsequent API actions. The actions  that the token can execute are determined by the permissions the app has.'
       parameters:
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: '../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type'
+        - $ref: '../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version'
       requestBody:
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/request'
             examples:
-              'Get Access Token ':
+              'Get Access Token':
                 value:
                   app_id: i9R0byBBor6RqTQNj3g4MuVBwH5rd7yR
                   nonce: random_string
-                  secret: e776ce1d9e94d5072ee132258e446cd92668d7c28b2e475a345319b475ba601956c16e3983926ce279db6301d78b7f47cfb729e41b4169814e373f0a0bf38716
+                  secret: e776ce1d9e94d5072ee132258e446cd9
                   grant_type: client_credentials
               Get Access Token - Set Permissions:
                 value:
                   app_id: i9R0byBBor6RqTQNj3g4MuVBwH5rd7yR
                   nonce: random_string
-                  secret: e776ce1d9e94d5072ee132258e446cd92668d7c28b2e475a345319b475ba601956c16e3983926ce279db6301d78b7f47cfb729e41b4169814e373f0a0bf38716
+                  secret: e776ce1d9e94d5072ee132258e446cd9
                   grant_type: client_credentials
                   seconds_to_expire: 6400
                   permissions:
-                    - TRN_POST_Authorize
+                    - TRN_POST_AUTHORIZE
+                    
         required: true
       responses:
         '200':
