@@ -2,11 +2,9 @@ type: array
 x-stoplight:
   id: p2yfui2r2jwtj
 description: All of the permissions or activites that may be performed by the account.
-example: [TRN_POST_AUTHORIZE,TRN_POST_CAPTURE]
+example:
+  - TRN_POST_Authorize
 items:
   type: string
-  enum:
-    - TRN_POST_AUTHORIZE
-    - TRN_POST_CAPTURE
   x-stoplight:
     id: i0qald3jgwept
