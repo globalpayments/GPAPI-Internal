@@ -50,7 +50,8 @@ paths:
                   grant_type: client_credentials
                   seconds_to_expire: 6400
                   permissions:
-                    - TRN_POST_Authorize
+                    - TRN_POST_AUTHORIZE
+                    
         required: true
       responses:
         '200':
