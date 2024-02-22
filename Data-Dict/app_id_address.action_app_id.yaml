@@ -1,9 +1,0 @@
-title: app_id_address.action_app_id
-x-stoplight:
-  id: 5qowwssrif6sy
-type: string
-minLength: 1
-maxLength: 50
-description: The id of the app that was used to create the token.
-examples:
-  - U1lRHKomEn7DN907RCDPxVhyMfiMLcfy

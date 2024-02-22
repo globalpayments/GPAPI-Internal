@@ -1,8 +1,0 @@
-title: href.links.href
-x-stoplight:
-  id: b9akjxcstfc7t
-type: string
-maxLength: 2048
-examples:
-  - 'https://apis.globalpay.com/ucp/merchants/MER_c4c0df11039c48a9b63701adeaa296c3'
-description: An href link to the resources or resource actions as indicated in the corresponding rel value.
