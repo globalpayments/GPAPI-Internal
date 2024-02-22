@@ -1,9 +1,0 @@
-title: usage_mode_Links.usage_mode
-x-stoplight:
-  id: 1ctk294i0bljw
-type: string
-description: Indicates whether the link can be used once or multiple times.
-enum:
-  - SINGLE
-  - MULTIPLE
-example: SINGLE

@@ -28,15 +28,15 @@ paths:
       summary: Create a bearer access token.
       description: 'Using your app credentials, send a request to create a bearer access token that can be used to execute subsequent API actions. The actions  that the token can execute are determined by the permissions the app has.'
       parameters:
-        - $ref: '../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type'
-        - $ref: '../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version'
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
       requestBody:
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/request'
             examples:
-              'Get Access Token':
+              Get Access Token:
                 value:
                   app_id: i9R0byBBor6RqTQNj3g4MuVBwH5rd7yR
                   nonce: random_string
@@ -51,7 +51,6 @@ paths:
                   seconds_to_expire: 6400
                   permissions:
                     - TRN_POST_AUTHORIZE
-                    
         required: true
       responses:
         '200':
@@ -151,3 +150,4 @@ components:
         email:
           $ref: ../Data-Dict/Access_token/email_ACCESS_TOKENS.email.yaml
   parameters: {}
+

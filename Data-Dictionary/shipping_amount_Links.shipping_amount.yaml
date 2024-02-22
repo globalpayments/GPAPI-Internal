@@ -1,6 +1,0 @@
-title: shipping_amount_Links.shipping_amount
-x-stoplight:
-  id: hor40ro20a4ah
-type: string
-description: Indicates the cost of shipping when the shippable field is set to YES.
-example: '1000'

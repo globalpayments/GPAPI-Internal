@@ -1,7 +1,0 @@
-title: time_created_Actions.time_created
-x-stoplight:
-  id: 49hgmtg547dzc
-type: string
-description: Global Payments time indicating when the object was created in ISO-8601 format.
-example: '2023-04-27T21:23:39.718Z'
-format: date-time

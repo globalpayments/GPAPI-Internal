@@ -1,6 +1,0 @@
-title: ip_address_Links.ip_address
-x-stoplight:
-  id: cli9eh5z3ooz9
-type: string
-description: The IP address of the device requesting the page.
-example: 174.52.2.112

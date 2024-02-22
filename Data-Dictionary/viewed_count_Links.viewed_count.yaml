@@ -1,6 +1,0 @@
-title: viewed_count_Links.viewed_count
-x-stoplight:
-  id: tejnb6ogf0yw9
-type: string
-description: The number of times a link has been viewed.
-example: '10'

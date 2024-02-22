@@ -1,8 +1,0 @@
-title: allowed_payment_methods_Links.allowed_payment_methods
-x-stoplight:
-  id: yd86sdvuh9rm2
-type: string
-description: The payment methods allowed to create transactions with.
-enum:
-  - CARD
-example: CARD

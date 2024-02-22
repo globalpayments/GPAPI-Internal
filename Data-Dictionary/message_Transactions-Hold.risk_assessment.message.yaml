@@ -1,6 +1,0 @@
-title: message_Transactions-Hold.risk_assessment.message
-x-stoplight:
-  id: whm8fa4heov95
-type: string
-description: 'Result message for the hold action. '
-example: Held Successfully
