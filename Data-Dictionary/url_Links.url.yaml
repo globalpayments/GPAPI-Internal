@@ -1,6 +1,0 @@
-title: url_Links.url
-x-stoplight:
-  id: arz9bs02juxhy
-type: string
-description: The URL that the customer should be redirected to in order to make their payment.
-example: 'https://apis.sandbox.globalpay.com/ucp/eyJtZXJjysyss73'

@@ -1,8 +1,0 @@
-title: notifications.status_url
-x-stoplight:
-  id: ke0l8twg6m3q0
-type: string
-description: Indicates to Global Payments where the merchant wants to receive notifications of certain events that occur on the Global Payments system.
-example: 'https://www.example.com/notifications/status'
-minLength: 1
-maxLength: 255

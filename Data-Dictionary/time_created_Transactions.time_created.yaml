@@ -1,7 +1,0 @@
-title: time_created_Transactions.time_created
-x-stoplight:
-  id: g7ua8xijonspp
-type: string
-example: '2023-04-27T21:23:39.718Z'
-description: Global Payments time indicating when the object was created in ISO-8601 format.
-format: date-time

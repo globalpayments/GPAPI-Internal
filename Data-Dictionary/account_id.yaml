@@ -1,8 +1,0 @@
-title: account_id
-x-stoplight:
-  id: p62d3xi4mzuw3
-type: string
-description: A unique identifier for the merchant account set by Global Payments.
-example: TRA_86920f927028745yt34d077d88beb29b
-minLength: 1
-maxLength: 50

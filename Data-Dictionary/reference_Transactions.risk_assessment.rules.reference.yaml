@@ -1,7 +1,0 @@
-title: reference_Transactions.risk_assessment.rules.reference
-x-stoplight:
-  id: g2lc57em96b6z
-type: string
-description: This fraud rule reference (GUID) that is generated and obtained in Ecommerce Portal.
-examples: []
-example: 5c52428c-1f73-4fdf-ae53-ff62857f89d8

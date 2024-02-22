@@ -1,6 +1,0 @@
-title: message_Transactions-Release.risk_assessment.message
-x-stoplight:
-  id: it8hhuta8ym7a
-type: string
-description: Result message for the release action.
-example: Released Successfully

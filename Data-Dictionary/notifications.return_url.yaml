@@ -1,8 +1,0 @@
-title: notifications.return_url
-x-stoplight:
-  id: aras4m8p9f6ox
-type: string
-description: The merchant URL that will receive the notification when the customer has completed the authentication.
-example: 'https://www.example.com/notifications/return'
-minLength: 1
-maxLength: 255

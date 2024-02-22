@@ -1,7 +1,0 @@
-title: description_Links.description
-x-stoplight:
-  id: o3nbm3b7lj9sh
-type: string
-description: A detailed description of your link that will be visible to the customer on the payment page.
-minLength: 1
-maxLength: 250
