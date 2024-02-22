@@ -1,6 +1,0 @@
-title: time_last_updated
-x-stoplight:
-  id: jof43r5wvmzcm
-type: string
-format: date-time
-description: 'Global Payments time indicating when the object was last updated in ISO-8601 format. format: date-time.'
