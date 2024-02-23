@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: kyuglqz3g3t3s
 description: The shipping discount amount with the items being purchased
 minLength: 1
 maxLength: 50

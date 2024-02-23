@@ -1,2 +1,4 @@
 type: string
+x-stoplight:
+  id: i27cyqjrtly0k
 description: The name associated with the bank account.

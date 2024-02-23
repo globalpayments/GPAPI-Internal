@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: 04qxjfu94qc43
 description: Indicates the application being used on the device
 minLength: 1
 maxLength: 50

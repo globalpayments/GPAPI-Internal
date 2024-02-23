@@ -1,2 +1,4 @@
 type: string
-description: URL to redirect the payer from the merchant's system to the payment method's system.
+x-stoplight:
+  id: px97m3023bsqy
+description: URL to redirect the payer from the merchant's system to the payment method system.

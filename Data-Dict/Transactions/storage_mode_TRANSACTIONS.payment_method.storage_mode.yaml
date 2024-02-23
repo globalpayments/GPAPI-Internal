@@ -1,8 +1,10 @@
 type: string
+x-stoplight:
+  id: qvfgx3ht8sl8u
 description: |
   Indicates whether to store the card as part of a transaction. 
                         * `ALWAYS` -  The card information is always stored irrespective of whether the payment method authorization was successful or not. 
-                        * `ON_SUCCESS` - The card information is only storedif the payment method authorization was successful.
+                        * `ON_SUCCESS` - The card information is only stored if the payment method authorization was successful.
 example: ALWAYS
 enum:
   - ALWAYS

@@ -1,7 +1,9 @@
 type: string
+x-stoplight:
+  id: dnwza4k9llufv
 description: |
   Indicates the type of physical device.
-    * `TERMINAL` - A device used to prompt the payer to enter their payment method credentials to process a transaction.
+         * `TERMINAL` - A device used to prompt the payer to enter their payment method credentials to process a transaction.
 example: TERMINAL
 enum:
   - TERMINAL

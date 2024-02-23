@@ -1,2 +1,4 @@
 type: string
+x-stoplight:
+  id: upwrg3fcwoao2
 description: The date of birth of the payer

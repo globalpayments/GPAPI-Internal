@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: 4r8kgkxtkdhmv
 description: The date and time of leg arrival
 minLength: 1
 maxLength: 50

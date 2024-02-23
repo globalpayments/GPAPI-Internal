@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: d431v2737dg4m
 description: |
   Indicates if the actual card number or a token is being used to process the transaction. 
                               * `CARD_NUMBER` - The value in the digital wallet token field is a real card number (PAN) 

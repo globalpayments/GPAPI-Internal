@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: evdc41u2prhor
 description: null
 minLength: 1
 maxLength: 50

@@ -1,6 +1,8 @@
 type: string
+x-stoplight:
+  id: txhg4du2d6fus
 description: |
-  The overall fraud mode, indicaing whether the impact of running the fraud rules for this transaction. This functionality is only available for Card Not Present (CNP) transactions in the UK, US, CA and EU.
+  The overall fraud mode, indicating whether the impact of running the fraud rules for this transaction.
   * `ACTIVE` - The fraud rules were executed and the result can HOLD or BLOCK a transaction * `PASSIVE` - The fraud rules were executed but the result cannot affect the status of the transaction. * `OFF`  - The fraud rules were not executed.
 example: ACTIVE
 enum:

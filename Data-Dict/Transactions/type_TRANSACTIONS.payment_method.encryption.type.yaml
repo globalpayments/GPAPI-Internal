@@ -1,10 +1,10 @@
 type: string
 description: Indicates the encryption encoding format used to encrypt the data.
 
-  *  `BINARY` -  Indicates data is binary encoded.
+  * `BINARY` -  Indicates data is binary encoded.
   
   * `ASCII`  -  Indicates data is encoded as ASCII.
-example: BINARY
+example: ASCII
 enum:
- - BINARY
- - ASCII
+ - BINARY 
+ -  ASCII

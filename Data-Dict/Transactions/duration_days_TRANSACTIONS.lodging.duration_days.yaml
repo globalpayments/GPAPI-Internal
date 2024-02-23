@@ -1,2 +1,4 @@
 type: number
+x-stoplight:
+  id: nlqbwgiovolrr
 description: The total number of days of the lodging stay.

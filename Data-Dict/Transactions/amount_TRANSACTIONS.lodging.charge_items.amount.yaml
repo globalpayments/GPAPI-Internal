@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: macf5n5vgorzb
 description: The amount of the individual charge item. Note an amount cannot be associated with a NO_SHOW charge type.
 minLength: 1
 maxLength: 50

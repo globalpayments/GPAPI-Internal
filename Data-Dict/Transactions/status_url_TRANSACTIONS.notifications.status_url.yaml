@@ -1,2 +1,4 @@
 type: string
+x-stoplight:
+  id: a6bwc0aaeh89j
 description: Indicates to Global Payments where the merchant wants to receive notifications of certain status events that occur on the Global Payments system.

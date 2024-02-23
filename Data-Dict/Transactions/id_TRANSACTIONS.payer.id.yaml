@@ -1,8 +1,7 @@
-title: id_TRANSACTIONS.payers.id
-x-stoplight:
-  id: 22dbev36gzdqa
 type: string
+x-stoplight:
+  id: pqs2r6hlo9nls
 description: Unique identifier for the Payer on the Global Payments system.
-examples:
-  - PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+minLength: 0
 maxLength: 50

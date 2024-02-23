@@ -1,5 +1,9 @@
 type: array
+x-stoplight:
+  id: x8srlfbk7sx0y
 description: 'Describes the payment method programs, typically run by card brands such as Visa, Mastercard and American Express.'
 example: ASSURED_RESERVATION
 items:
   type: string
+  x-stoplight:
+    id: j7j2pvuiefzdr

@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: qi1h9wzjr60pw
 description: The country in ISO-3166-1(alpha-2 code) format.
 example: US
 minLength: 2

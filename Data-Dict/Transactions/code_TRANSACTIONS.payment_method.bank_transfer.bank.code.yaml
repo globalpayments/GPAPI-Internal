@@ -1,2 +1,4 @@
 type: string
+x-stoplight:
+  id: 1f47p599jctgn
 description: The local identifier code for the bank.

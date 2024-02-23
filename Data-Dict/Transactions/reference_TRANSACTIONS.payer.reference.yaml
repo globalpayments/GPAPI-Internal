@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: g0kpzni184vu3
 description: An integrator's reference to the payer.
 minLength: 1
 maxLength: 50

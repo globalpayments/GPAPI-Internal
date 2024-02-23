@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: 2fmethplds4mb
 description: Indicates the source IP Address of the system used to process the transaction with Global Payments.
 minLength: 1
 maxLength: 50

@@ -1,4 +1,6 @@
 type: string
-description: A label assocated with the items being purchased.
+x-stoplight:
+  id: oag97k4oaw82l
+description: A label associated with the items being purchased.
 minLength: 1
 maxLength: 50

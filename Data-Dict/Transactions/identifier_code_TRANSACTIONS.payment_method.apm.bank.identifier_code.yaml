@@ -1,2 +1,4 @@
 type: string
+x-stoplight:
+  id: 8cbcn0trmohey
 description: The international identifier code for the bank.

@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: 6gudfem3ztzec
 description: A string used to identify the payment method brand being used to execute this transaction.
 enum:
   - null

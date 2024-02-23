@@ -1,2 +1,4 @@
 type: number
+x-stoplight:
+  id: q14dxmxd711w2
 description: The number of lines that can be used to display information on the device.

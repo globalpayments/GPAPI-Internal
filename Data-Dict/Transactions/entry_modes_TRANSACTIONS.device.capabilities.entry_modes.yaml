@@ -1,4 +1,6 @@
 type: array
+x-stoplight:
+  id: 3vweyvel1j0dr
 description: Describes the entry mode capabilities a device has.
 example: CHIP
 items:
@@ -9,5 +11,7 @@ items:
     - MANUAL
     - SWIPE
     - CONTACTLESS_SWIPE
+  x-stoplight:
+    id: iy68a44gu74wt
 minLength: 1
 maxLength: 50

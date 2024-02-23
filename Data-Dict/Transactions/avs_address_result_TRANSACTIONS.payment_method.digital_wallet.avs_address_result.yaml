@@ -1,5 +1,7 @@
 type: string
-description: The result of the CVV check.
+x-stoplight:
+  id: voimyfpzzbsd4
+description: The result of the AVS address check.
 example: MATCHED
 enum:
   - MATCHED

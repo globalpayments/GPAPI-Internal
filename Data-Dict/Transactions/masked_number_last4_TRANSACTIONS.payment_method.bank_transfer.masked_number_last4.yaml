@@ -1,2 +1,4 @@
 type: string
+x-stoplight:
+  id: kta0jngb8ogm5
 description: The last 4 characters of the local reference for a bank account number.

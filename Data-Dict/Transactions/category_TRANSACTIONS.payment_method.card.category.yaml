@@ -4,7 +4,8 @@ example: BUSINESS
 enum:
  - BUSINESS
  - CORPORATE
- - PURCHASING
+ - PURCHASING 
  - B2B
+
 minLength: 1
 maxLength: 50

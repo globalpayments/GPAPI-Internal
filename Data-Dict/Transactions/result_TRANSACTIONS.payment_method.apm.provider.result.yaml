@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: n0urbqsqp4qv8
 description: null
 minLength: 1
 maxLength: 50

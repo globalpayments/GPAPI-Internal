@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: wmj5p6espa464
+description: This is the platform request_type that indicates the specifc action eing taken with the platform.

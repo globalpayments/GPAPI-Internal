@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: iby929fr3ylox
 description: |
   If enabled, this field indicates whether the payment method has been seen before or is new.
                              * `EXISTS` -  Indicates that the payment method was seen on the platform before by this merchant.

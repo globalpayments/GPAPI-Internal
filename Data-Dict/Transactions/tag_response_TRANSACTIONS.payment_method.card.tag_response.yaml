@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: z5aufz7p3av2b
 description: The card EMV tag response data from the card issuer for a contactless or chip card transaction.
 minLength: 1
 maxLength: 50

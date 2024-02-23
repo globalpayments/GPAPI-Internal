@@ -1,3 +1,5 @@
 type: string
+x-stoplight:
+  id: djz390kqpa3wm
 description: The postal code of the address.
 example: 90210

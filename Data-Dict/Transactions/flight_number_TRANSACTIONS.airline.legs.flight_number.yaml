@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: krh4i627hxa3h
 description: The flight number associated with the leg.
 minLength: 1
 maxLength: 50

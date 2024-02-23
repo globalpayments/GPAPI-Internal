@@ -1,2 +1,4 @@
 type: string
+x-stoplight:
+  id: d8wc8cz8awnsx
 description: The name of the bank.

@@ -1,2 +1,4 @@
 type: string
+x-stoplight:
+  id: caz9ygiggd4t3
 description: The reference to identify the mandate.

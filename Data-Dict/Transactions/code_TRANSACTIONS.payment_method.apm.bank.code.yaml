@@ -1,2 +1,4 @@
 type: string
+x-stoplight:
+  id: 8zuq58eu38yla
 description: The local identifier of the bank.

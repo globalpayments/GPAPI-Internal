@@ -1,5 +1,7 @@
 type: array
-description: Indocates the allowed entry modes for a specific transaction.
+x-stoplight:
+  id: 6pi9vnuyedwhy
+description: Indicates the allowed entry modes for a specific transaction.
 example: CHIP
 items:
   type: string
@@ -8,3 +10,5 @@ items:
     - CONTACTLESS
     - MANUAL
     - SWIPE
+  x-stoplight:
+    id: f1ge5e6og5ar1

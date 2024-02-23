@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: n72rwfgmnorca
 description: A name of the payer from the payment method system.
 minLength: 1
 maxLength: 50

@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: socum1leedoxj
 description: Digital Wallet provider defined transaction id
 minLength: 1
 maxLength: 50

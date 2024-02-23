@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: 65shu8rsp5p04
 description: The currency of the discount_amount in ISO-4217(alpha-3)
 example: USD
 enum:

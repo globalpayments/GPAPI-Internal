@@ -1,9 +1,9 @@
 type: string
 description: >
-    Indicators the platform the data relates to
-      * `PORTICO`
-      * `ECOM`
-      * `TRANSIT`
+  Indicators the platform the data relates to
+    * `PORTICO`
+    * `ECOM`
+    * `TRANSIT`
 
 
 example: PORTICO

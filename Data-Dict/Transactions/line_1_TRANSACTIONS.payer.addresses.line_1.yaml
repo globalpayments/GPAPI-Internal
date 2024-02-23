@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: p93auubln6943
 description: First line of the address.
 example: 123 Merchant Street
 minLength: 1

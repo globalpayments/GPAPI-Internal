@@ -1,2 +1,4 @@
 type: string
+x-stoplight:
+  id: xek9joln7t6wl
 description: The number or reference for the check.

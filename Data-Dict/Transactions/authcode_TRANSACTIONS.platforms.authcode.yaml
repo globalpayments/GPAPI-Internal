@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: rsnij05zhi32m
 description: This ts the platform authcode.
 minLength: 1
 maxLength: 50

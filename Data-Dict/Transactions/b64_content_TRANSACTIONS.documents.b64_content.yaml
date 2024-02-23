@@ -1,2 +1,4 @@
 type: string
+x-stoplight:
+  id: jzzqf8wdxk88k
 description: The documents content to be uploaded in base64 format.

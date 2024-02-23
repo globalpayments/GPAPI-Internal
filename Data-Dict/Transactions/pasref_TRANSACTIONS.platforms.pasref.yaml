@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: wd2rws4uaicg1
 description: This ts the platform pasref.
 minLength: 1
 maxLength: 50
