@@ -127,95 +127,6 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/create_request'
-            examples:
-              Ecommerce Sale - Auto Capture:
-                $ref: ./models/examples.v1.yaml#/components/examples/ECOMReq
-              Mail Order/Telephone Order Sale - Delayed Capture:
-                $ref: >-
-                  ./models/examples.v1.yaml#/components/examples/Moto_Capture_Later
-              Ecommerce Refund:
-                $ref: ./models/examples.v1.yaml#/components/examples/ecom_refund
-              Card Present Sale - Chip:
-                $ref: ./models/examples.v1.yaml#/components/examples/EMVReq
-              Card Present Sale - Swipe:
-                $ref: ./models/examples.v1.yaml#/components/examples/Swipe
-              Card Present Refund - Chip:
-                $ref: >-
-                  ./models/examples.v1.yaml#/components/examples/cardpresent_refund
-              Sale with Tokenized Payment Method:
-                $ref: >-
-                  ./models/examples.v1.yaml#/components/examples/Authorization_With_Payment_Token
-              Sale with Credential On File:
-                $ref: >-
-                  ./models/examples.v1.yaml#/components/examples/Stored_Credential
-              Ecommerce - Alternative Payment Method:
-                $ref: ./models/examples.v1.yaml#/components/examples/apms
-              Ecommerce - PayPal:
-                $ref: ./models/examples.v1.yaml#/components/examples/apm_paypal
-              Apple Pay Sale - Tokenized Payment Token:
-                $ref: >-
-                  ./models/examples.v1.yaml#/components/examples/digital_wallet_apple_tokenized
-              Apple Pay Sale - DeTokenized Payment Token:
-                $ref: >-
-                  ./models/examples.v1.yaml#/components/examples/digital_wallet_apple_detokenized
-              ACH Sale:
-                $ref: ./models/examples.v1.yaml#/components/examples/ach_sale
-              ACH Refund:
-                $ref: ./models/examples.v1.yaml#/components/examples/ach_refund
-              Interac - Sale:
-                $ref: ./models/examples.v1.yaml#/components/examples/InteracSale
-              Interac - Refund:
-                $ref: ./models/examples.v1.yaml#/components/examples/InteracRefund
-              QR Code ECOM Merchant Initiated:
-                $ref: >-
-                  ./models/examples.v1.yaml#/components/examples/qr_code_ecom_merchant_initiated
-              QR Code CP Customer Initiated:
-                $ref: >-
-                  ./models/examples.v1.yaml#/components/examples/qr_code_cp_customer_initiated
-              QR Code CP Merchant Initiated:
-                $ref: >-
-                  ./models/examples.v1.yaml#/components/examples/qr_code_cp_merchant_initiated
-              Initiate Open Banking Payment:
-                value:
-                  merchant_id: MER_43d5c7b98fe44d8c80d915c6422e83ee
-                  account_id: TRA_956309a58ea14d75839ca8b1cfa48ff4
-                  channel: CNP
-                  amount: '11'
-                  type: SALE
-                  currency: EUR
-                  reference: asdgpoh123456
-                  country: GB
-                  payment_method:
-                    name: Jane Doe
-                    entry_mode: ECOM
-                    apm:
-                      provider: OPEN_BANKING
-                      countries:
-                        - GB
-                        - IE
-                    bank_transfer:
-                      iban: GB33BUKB20201555555555
-                      bank:
-                        name: John Doe's Shop
-                      remittance_reference:
-                        type: TEXT
-                        value: Nike Bounce Shoes
-                  notifications:
-                    return_url: 'https://enh6xeuo49xqh.x.pipedream.net/'
-                    status_url: 'https://enh6xeuo49xqh.x.pipedream.net/'
-              Sale with Payer:
-                value:
-                  account_name: transaction_processing
-                  type: SALE
-                  channel: CP
-                  country: US
-                  capture_mode: AUTO
-                  amount: '11099'
-                  currency: USD
-                  payer:
-                    id: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
-                  payment_method:
-                    entry_mode: ECOM
         required: true
         description: ''
       responses:
@@ -260,13 +171,6 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
-      callbacks:
-        APM Return Notification:
-          $ref: >-
-            ./models/callbacks.v1.yaml#/components/callbacks/transaction.payment_method.apm_return
-        APM Status Notification:
-          $ref: >-
-            ./models/callbacks.v1.yaml#/components/callbacks/transaction.payment_method.apm_status
       x-stoplight:
         id: d15ukq1hfizgg
     get:
@@ -1159,10 +1063,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/device_sync_request'
-            examples:
-              Interac - Device Sync:
-                $ref: >-
-                  ./models/examples.v1.yaml#/components/examples/InteracDeviceSync
+
         required: true
       responses:
         '200':
@@ -1345,7 +1246,9 @@ paths:
               ../Data-Dict/Transactions/charge_type_TRANSACTIONS.fees.charge_type.yaml
         - name: settlement_code
           in: query
-          schema: null
+          schema:
+            $ref: >-
+              ../Data-Dict/Transactions/settlement_code_TRANSACTIONS.payment_method.card.settlement_code.yaml
         - name: settlement_transaction_reference
           in: query
           schema:
