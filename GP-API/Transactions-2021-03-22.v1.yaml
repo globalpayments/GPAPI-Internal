@@ -1,6 +1,6 @@
 openapi: 3.1.0
 x-stoplight:
-  id: 3qqfo4o3meid7
+  id: lkyfojmvfj8v3
 info:
   title: Transactions
   description: >-
@@ -172,7 +172,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: d15ukq1hfizgg
+        id: edioln38ghy1n
     get:
       operationId: getSaleAndRefundTransactions
       tags:
@@ -334,7 +334,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: 2nk2hiuw1bloo
+        id: rdizh4x4c4k0h
   '/transactions/{id}':
     get:
       operationId: getSingleSaleOrRefundTransaction
@@ -399,7 +399,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: t8ohqad5bopa6
+        id: yd1ndifdakdyu
   '/transactions/{id}/refund':
     post:
       operationId: createRefundTransactionFromSale
@@ -474,7 +474,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: a6egzb55z19fb
+        id: vyu30qbiym0h5
   '/transactions/{id}/reversal':
     post:
       operationId: reverseExistingTransaction
@@ -559,7 +559,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: pdz7fb9guvxnz
+        id: 7r3x2ico2rq13
   '/transactions/{id}/capture':
     post:
       operationId: captureSaleTransaction
@@ -640,7 +640,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: wzaojhog281dk
+        id: aw30yol1e3a1c
   '/transactions/{id}/incremental':
     post:
       operationId: incrementExistingTransaction
@@ -721,7 +721,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: ba40vex67b72v
+        id: tup4bractcqal
   '/transactions/{id}/adjustment':
     post:
       operationId: adjustSaleTransaction
@@ -798,7 +798,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: xj5dl1hy1i6wa
+        id: l208vi87fninw
   '/transactions/{id}/reauthorization':
     post:
       operationId: reauthSaleTransaction
@@ -877,7 +877,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: cd5tqlmhzn4qb
+        id: i8c63gs3h62wb
   '/transactions/{id}/confirmation':
     post:
       operationId: confirmTransaction
@@ -955,7 +955,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: so3x76ul74i0t
+        id: 4dbdha3gn75qa
   '/transactions/{id}/split':
     post:
       operationId: splitTransaction
@@ -1040,7 +1040,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: t3wzgxk3jydw2
+        id: lwjz0j408tswp
   /devices:
     post:
       operationId: synchronizeDevice
@@ -1063,7 +1063,6 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/device_sync_request'
-
         required: true
       responses:
         '200':
@@ -1107,7 +1106,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: osefxoclbwiq4
+        id: upygp7x2zrmfe
   /settlement/transactions:
     get:
       operationId: getSettledTransactions
@@ -1209,23 +1208,19 @@ paths:
         - name: from_deposit_time_created
           in: query
           schema:
-            $ref: >-
-              ../Data-Dict/Shared/from_time_created.yaml
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
         - name: to_deposit_time_created
           in: query
           schema:
-            $ref: >-
-              ../Data-Dict/Shared/to_time_created.yaml
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
         - name: from_batch_time_created
           in: query
           schema:
-            $ref: >-
-              ../Data-Dict/Shared/from_time_created.yaml
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
         - name: to_batch_time_created
           in: query
           schema:
-            $ref: >-
-              ../Data-Dict/Shared/to_time_created.yaml
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
         - name: system.mid
           in: query
           schema:
@@ -1293,7 +1288,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: wbzqy44b9wzj2
+        id: ltm3xki2w37og
   '/transactions/{id}/challenge':
     post:
       operationId: ChallengeDispute
@@ -1319,8 +1314,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: >-
-                ./models/schema_objects.v1.yaml#/components/schemas/transactions.challenge_dispute
+              $ref: '#/components/schemas/challenge_dispute'
             examples:
               Challenge A Disputed Transaction:
                 value:
@@ -1350,8 +1344,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: >-
-                  ./models/schema_objects.v1.yaml#/components/schemas/transactions.challenge_dispute_response
+                $ref: '#/components/schemas/challenge_dispute_response'
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -1370,7 +1363,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: 5b1an4pnc6f8y
+        id: celm2ne6p9iyk
   '/transactions/{id}/hold':
     parameters:
       - schema:
@@ -1480,7 +1473,7 @@ paths:
       tags:
         - Hold a Transaction
       x-stoplight:
-        id: 2nx6cy1v7uorp
+        id: ridr4brgrxdj4
   '/transactions/{id}/release':
     parameters:
       - schema:
@@ -1589,13 +1582,13 @@ paths:
       tags:
         - Release a Transaction
       x-stoplight:
-        id: cycma15cwdj5o
+        id: r5nl3cd8yn0o7
 components:
   schemas:
     create_request:
       type: object
       x-stoplight:
-        id: ep5ypoxdk3rqf
+        id: pfiqh5lbjp9d9
       required:
         - account_name
         - channel
@@ -1709,10 +1702,10 @@ components:
             items:
               type: array
               x-stoplight:
-                id: jaww1g4aaoeq5
+                id: axbrkc3jr6jcg
               items:
                 x-stoplight:
-                  id: xcdge805j4iih
+                  id: ygzxgkbsw4w38
                 type: object
                 properties:
                   total_amount:
@@ -1777,7 +1770,7 @@ components:
         notifications:
           type: object
           x-stoplight:
-            id: 878wy5x6iej8k
+            id: o9plj3j8jxo2x
           properties:
             return_url:
               $ref: >-
@@ -1797,7 +1790,7 @@ components:
         payer:
           type: object
           x-stoplight:
-            id: 03ti835ymb9dr
+            id: dutg5bql6bpnc
           properties:
             id:
               $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payer.id.yaml
@@ -1826,7 +1819,7 @@ components:
             capabilities:
               type: object
               x-stoplight:
-                id: l4lp8k2l0fh20
+                id: xnw1367nm5ndr
               properties:
                 entry_modes:
                   $ref: >-
@@ -1873,10 +1866,10 @@ components:
             charge_items:
               type: array
               x-stoplight:
-                id: xdpt7ic8drlnw
+                id: ugc4orvkvap4x
               items:
                 x-stoplight:
-                  id: ui7pv6r0sicgu
+                  id: lnhx2b35cn14b
                 type: object
                 properties:
                   types:
@@ -1891,10 +1884,10 @@ components:
         risk_assessment:
           type: array
           x-stoplight:
-            id: qcklmhy2v9qo4
+            id: dne0x2g6tj3l3
           items:
             x-stoplight:
-              id: 2j49up72whsl4
+              id: rcazkc0lxlgrb
             type: object
             properties:
               mode:
@@ -1903,16 +1896,15 @@ components:
               rules:
                 type: array
                 x-stoplight:
-                  id: 5miaw8d14cc8o
+                  id: v5jmcj1tokczr
                 items:
                   x-stoplight:
-                    id: ize4tdhln72r4
+                    id: m83nzdah64mnu
                   type: object
                   properties:
                     reference:
                       $ref: >-
                         ../Data-Dict/Transactions/reference_TRANSACTIONS.risk_assessment.rules.reference.yaml
-                        
                     mode:
                       $ref: >-
                         ../Data-Dict/Transactions/mode_TRANSACTIONS.risk_assessment.rules.mode.yaml
@@ -1959,7 +1951,7 @@ components:
         payer:
           type: object
           x-stoplight:
-            id: mjmk8mz4qep6t
+            id: w6c5v31zt0uf5
           properties:
             id:
               $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payer.id.yaml
@@ -1995,7 +1987,7 @@ components:
         order:
           type: object
           x-stoplight:
-            id: 0acmssq5fnoi2
+            id: xyta33w1b88tn
           properties:
             reference:
               $ref: >-
@@ -2003,10 +1995,10 @@ components:
         risk_assessment:
           type: array
           x-stoplight:
-            id: x63yaoi26b715
+            id: t1h8oluu6ucyr
           items:
             x-stoplight:
-              id: izmsg6yns8wc4
+              id: 5mwp2hpln4kkz
             type: object
             properties:
               mode:
@@ -2018,10 +2010,10 @@ components:
               rules:
                 type: array
                 x-stoplight:
-                  id: 1opi885eeh93b
+                  id: 436pyewxkhl6t
                 items:
                   x-stoplight:
-                    id: a7f920ka8g723
+                    id: pa5kwedw7r8vg
                   type: object
                   properties:
                     reference:
@@ -2055,7 +2047,7 @@ components:
               $ref: >-
                 ../Data-Dict/Transactions/app_name_TRANSACTIONS.action.app_name.yaml
       x-stoplight:
-        id: l1wqgcuumi2l4
+        id: p77dwkczc31r6
     payment_method_request:
       type: object
       properties:
@@ -2099,7 +2091,7 @@ components:
         'authentication ':
           type: object
           x-stoplight:
-            id: yfwfat361d7w0
+            id: wq8ib5ept1hfx
           properties:
             id:
               $ref: >-
@@ -2107,7 +2099,7 @@ components:
             three_ds:
               type: object
               x-stoplight:
-                id: d89e3w3oocz4r
+                id: a9568w9cr9n12
               properties:
                 message_version:
                   $ref: >-
@@ -2154,7 +2146,7 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/redirect_url_TRANSACTIONS.payment_method.redirect_url.yaml
       x-stoplight:
-        id: v2uxplguy9pz4
+        id: oj6fg9uwl4kzk
     payment_method_response:
       type: object
       properties:
@@ -2176,8 +2168,7 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/entry_mode_TRANSACTIONS.payment_method.entry_mode.yaml
         authentication:
-          $ref: >-
-            ./models/schema_objects.v1.yaml#/components/schemas/authentication_response
+          $ref: '#/components/schemas/authentication_response'
         digital_wallet:
           $ref: '#/components/schemas/digital_wallet'
         apm:
@@ -2187,7 +2178,7 @@ components:
         bank_transfer:
           $ref: '#/components/schemas/bank_transfer_response'
       x-stoplight:
-        id: hgmvn9c8ajpwi
+        id: 3e414r8wm7omp
     card_request:
       type: object
       properties:
@@ -2240,7 +2231,7 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.card.brand_reference.yaml
       x-stoplight:
-        id: r0dh76m7jk190
+        id: ystxhvkrpr5nx
     card_response:
       type: object
       properties:
@@ -2275,9 +2266,9 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/avs_action_TRANSACTIONS.payment_method.card.avs_action.yaml
         provider:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/card.provider
+          $ref: '#/components/schemas/card.provider'
       x-stoplight:
-        id: w93fwl362cbu6
+        id: 1b8tm43navf0k
     digital_wallet_request:
       type: object
       properties:
@@ -2300,7 +2291,8 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/expiry_year_TRANSACTIONS.payment_method.digital_wallet.expiry_year.yaml
         eci:
-          $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.digital_wallet.eci.yaml
+          $ref: >-
+            ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.digital_wallet.eci.yaml
         cvv:
           $ref: >-
             ../Data-Dict/Transactions/cvv_TRANSACTIONS.payment_method.digital_wallet.cvv.yaml
@@ -2314,7 +2306,7 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/avs_postal_code_TRANSACTIONS.payment_method.digital_wallet.avs_postal_code.yaml
       x-stoplight:
-        id: onh47tg0l5q76
+        id: ffj5j7njumxxq
     digital_wallet:
       type: object
       properties:
@@ -2351,7 +2343,7 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/avs_postal_code_TRANSACTIONS.payment_method.card.avs_postal_code.yaml
       x-stoplight:
-        id: d9ojvli0wh1r3
+        id: c1889nhft6d73
     bank_transfer_request:
       type: object
       properties:
@@ -2370,7 +2362,7 @@ components:
         bank:
           type: object
           x-stoplight:
-            id: 07cg1l53nvmry
+            id: euk8najz1kvm1
           properties:
             code:
               $ref: >-
@@ -2381,7 +2373,7 @@ components:
             address:
               type: object
               x-stoplight:
-                id: dvuwske71dsqi
+                id: 1qrvmjr246k93
               properties:
                 line_1:
                   $ref: >-
@@ -2405,7 +2397,7 @@ components:
                   $ref: >-
                     ../Data-Dict/Transactions/country_TRANSACTIONS.payment_method.bank_transfer.bank.address.country.yaml
       x-stoplight:
-        id: pifmne9eabv2j
+        id: jpv6evdhqelss
     bank_transfer_response:
       type: object
       properties:
@@ -2419,7 +2411,7 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/number_type_TRANSACTIONS.payment_method.bank_transfer.number_type.yaml
       x-stoplight:
-        id: 5yi4bk0v6y9be
+        id: 10rd2buofr7l3
     change_amount_request:
       type: object
       properties:
@@ -2428,22 +2420,22 @@ components:
         currency_conversion:
           type: object
           x-stoplight:
-            id: kfeympy632o63
+            id: cocxqiiv2zen9
           properties:
             id:
               $ref: >-
                 ../Data-Dict/Transactions/id_TRANSACTIONS.currency_conversion.id.yaml
       x-stoplight:
-        id: 9o1co2ai97sk5
+        id: gf25r06awy0io
     change_amount_and_lodging_request:
       type: object
       properties:
         amount:
           $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.amount.yaml
         lodging:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/lodging
+          $ref: '#/components/schemas/lodging'
       x-stoplight:
-        id: 800z62hqj9j8v
+        id: l569luh9bdue6
     adjust_amt_tag_request:
       type: object
       properties:
@@ -2462,7 +2454,7 @@ components:
                   $ref: >-
                     ../Data-Dict/Transactions/tag_TRANSACTIONS.payment_method.card.tag.yaml
       x-stoplight:
-        id: jn0jgz5llkt1e
+        id: 9o5a9n0dhkj0t
     change_amt_tag_request:
       type: object
       properties:
@@ -2487,7 +2479,7 @@ components:
                   $ref: >-
                     ../Data-Dict/Transactions/tag_TRANSACTIONS.payment_method.card.tag.yaml
       x-stoplight:
-        id: 66fpnpt8031uq
+        id: lq9n25xvy3g88
     change_amt_tag_lodging_request:
       type: object
       properties:
@@ -2503,7 +2495,7 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/total_capture_count_TRANSACTIONS.total_capture_count.yaml
         lodging:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/lodging
+          $ref: '#/components/schemas/lodging'
         payment_method:
           type: object
           properties:
@@ -2514,7 +2506,7 @@ components:
                   $ref: >-
                     ../Data-Dict/Transactions/tag_TRANSACTIONS.payment_method.card.tag.yaml
       x-stoplight:
-        id: kezxkkeciomw9
+        id: 4hseni43js5hr
     existing_transaction_response:
       type: object
       properties:
@@ -2540,9 +2532,9 @@ components:
         payment_method:
           $ref: '#/components/schemas/existing_transaction_payment_method_response'
         action:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
+          $ref: '#/components/schemas/action'
       x-stoplight:
-        id: hr1xtarrga64m
+        id: xnfvprhoonjah
     existing_transaction_payment_method_response:
       type: object
       properties:
@@ -2555,7 +2547,7 @@ components:
         card:
           $ref: '#/components/schemas/existing_transaction_card_response'
       x-stoplight:
-        id: 0lp4gang6dtzw
+        id: ls8mc8o8n0e3t
     existing_transaction_card_response:
       type: object
       properties:
@@ -2566,21 +2558,21 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.card.brand_reference.yaml
       x-stoplight:
-        id: sv7mk7mogdv98
+        id: by51lcl7hpocd
     confirm_request:
       type: object
       properties:
         payment_method:
           $ref: '#/components/schemas/payment_method_secondary_apm'
       x-stoplight:
-        id: gbysysovjgdqm
+        id: 38c62l4aodchw
     payment_method_secondary_apm:
       type: object
       properties:
         apm:
           $ref: '#/components/schemas/payment_method_secondary_apm_fields'
       x-stoplight:
-        id: 0o3lumqst1k62
+        id: p2daznnp9085y
     payment_method_secondary_apm_fields:
       type: object
       properties:
@@ -2592,21 +2584,21 @@ components:
             ../Data-Dict/Transactions/provider_payer_reference_TRANSACTIONS.payment_method.apm.provider_payer_reference.yaml
       description: Data associated with an APM.
       x-stoplight:
-        id: jhxd5f2x7l186
+        id: 7g0kdju7rvij8
     confirm_response:
       type: object
       properties:
         payment_method:
           $ref: '#/components/schemas/apm_response_secondary'
       x-stoplight:
-        id: e3e0kc6bx1pst
+        id: t4qxjofvyebtk
     apm_response_secondary:
       type: object
       properties:
         apm:
           $ref: '#/components/schemas/apm_response_secondary_fields'
       x-stoplight:
-        id: qtx8k5hiao68c
+        id: x4kjy9yuavwue
     apm_response_secondary_fields:
       type: object
       properties:
@@ -2627,7 +2619,7 @@ components:
             ../Data-Dict/Transactions/provider_payer_name_TRANSACTIONS.payment_method.apm.provider_payer_name.yaml
       description: Data associated with the response of an APM transaction.
       x-stoplight:
-        id: u3damjrnra1kp
+        id: vznpldpqm16l8
     device:
       type: object
       properties:
@@ -2654,7 +2646,7 @@ components:
         capabilities:
           $ref: '#/components/schemas/device.capabilities'
       x-stoplight:
-        id: nou73rh8pb1n1
+        id: i0ggzhcz7wdx5
     device_capabilities:
       type: object
       properties:
@@ -2662,7 +2654,7 @@ components:
           $ref: '#/components/schemas/device.capabilities'
       description: Data relating to a device used to facilitate the transaction.
       x-stoplight:
-        id: c9bw3kfsnti6f
+        id: 5pogzlzik545a
     apm_request:
       type: object
       properties:
@@ -2685,7 +2677,7 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/payment_code_TRANSACTIONS.payment_method.apm.payment_code.yaml
       x-stoplight:
-        id: z7s8j8wyizxsv
+        id: ooq5yxecfgicw
     apm_response:
       type: object
       description: Data associated with the response of an APM transaction.
@@ -2693,7 +2685,7 @@ components:
         provider:
           type: object
           x-stoplight:
-            id: mjmbkxiskezt0
+            id: ua53o5lqs518z
           properties:
             name:
               $ref: >-
@@ -2765,9 +2757,9 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/provider_payer_name_TRANSACTIONS.payment_method.apm.provider_payer_name.yaml
         bank:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/bank_account
+          $ref: '#/components/schemas/bank_account'
         mandate:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/mandate
+          $ref: '#/components/schemas/mandate'
         next_action:
           $ref: >-
             ../Data-Dict/Transactions/next_action_TRANSACTIONS.payment_method.apm.next_action.yaml
@@ -2778,8 +2770,7 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/seconds_to_expire_TRANSACTIONS.payment_method.apm.seconds_to_expire.yaml
       x-stoplight:
-        id: 2y8t7qdx45chs
-
+        id: aynpwcf47qu7o
     transactions_list:
       type: object
       properties:
@@ -2798,17 +2789,17 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/account_name_TRANSACTIONS.account_name.yaml
         filter:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/filter
+          $ref: '#/components/schemas/filter'
         paging:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/paging
+          $ref: '#/components/schemas/paging'
         transactions:
           type: array
           items:
             $ref: '#/components/schemas/transactions_list_item'
         action:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
+          $ref: '#/components/schemas/action'
       x-stoplight:
-        id: icsyk3zdgfmhn
+        id: i98lnlnt6qkm9
     transactions_list_item:
       type: object
       properties:
@@ -2857,7 +2848,7 @@ components:
         order:
           type: object
           x-stoplight:
-            id: 050qwdukl5v5n
+            id: e4s10z91hbqmt
           properties:
             reference:
               $ref: >-
@@ -2865,11 +2856,11 @@ components:
         payment_method:
           $ref: '#/components/schemas/payment_method_list_response'
         fees:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/transaction.fees
+          $ref: '#/components/schemas/transaction.fees'
         system:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/system
+          $ref: '#/components/schemas/system'
       x-stoplight:
-        id: 7v0f8j2ltbjs8
+        id: f35aj24aqpshs
     payment_method_list_response:
       type: object
       properties:
@@ -2879,7 +2870,7 @@ components:
         card:
           $ref: '#/components/schemas/card_list_response'
       x-stoplight:
-        id: 9hhkgml2ammvz
+        id: psge16csi0x0r
     card_list_response:
       type: object
       properties:
@@ -2902,7 +2893,7 @@ components:
             ../Data-Dict/Transactions/settlement_code_TRANSACTIONS.payment_method.card.settlement_code.yaml
       description: Data relating to the card payment method returned in a list response.
       x-stoplight:
-        id: k6l8xnbj9cnxs
+        id: 0llwl2wet6khr
     transactions_list_real_time:
       type: object
       properties:
@@ -2921,17 +2912,17 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/account_name_TRANSACTIONS.account_name.yaml
         filter:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/filter
+          $ref: '#/components/schemas/filter'
         paging:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/paging
+          $ref: '#/components/schemas/paging'
         transactions:
           type: array
           items:
             $ref: '#/components/schemas/transactions_list_real_time_item'
         action:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
+          $ref: '#/components/schemas/action'
       x-stoplight:
-        id: 8jnmvbor80x97
+        id: mf4x60yyq2gdg
     transactions_list_real_time_item:
       type: object
       properties:
@@ -2968,7 +2959,7 @@ components:
         payment_method:
           $ref: '#/components/schemas/payment_method_list_real_time_response'
       x-stoplight:
-        id: 5vs7e2yjz5x5d
+        id: i4sxram36bd4a
     payment_method_list_real_time_response:
       type: object
       properties:
@@ -2986,7 +2977,7 @@ components:
         card:
           $ref: '#/components/schemas/card_list_real_time_response'
       x-stoplight:
-        id: a4gm0vgp06iw0
+        id: cxnva4ccwslz1
     card_list_real_time_response:
       type: object
       properties:
@@ -3022,7 +3013,7 @@ components:
             ../Data-Dict/Transactions/avs_postal_code_result_TRANSACTIONS.payment_method.card.avs_postal_code_result.yaml
       description: Data relating to the card payment method returned in a list response.
       x-stoplight:
-        id: cbv1v9db5dgrp
+        id: 2kl6muduucq0k
     transactions_single_real_time:
       type: object
       properties:
@@ -3083,16 +3074,16 @@ components:
         payer:
           type: object
           x-stoplight:
-            id: qhb9ynsn9x0ul
+            id: hmzudoqvsxw39
           properties:
             id:
               $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payer.id.yaml
         payment_method:
           $ref: '#/components/schemas/payment_method_single_real_time_response'
         system:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/system
+          $ref: '#/components/schemas/system'
       x-stoplight:
-        id: gua5ndjnhzb8o
+        id: tnsvudakbx22j
     payment_method_single_real_time_response:
       type: object
       properties:
@@ -3110,7 +3101,7 @@ components:
         card:
           $ref: '#/components/schemas/card_single_real_time_response'
       x-stoplight:
-        id: xkx60fy1u66b2
+        id: 3zp4nwjchnop0
     card_single_real_time_response:
       type: object
       properties:
@@ -3146,11 +3137,11 @@ components:
             ../Data-Dict/Transactions/avs_postal_code_result_TRANSACTIONS.payment_method.card.avs_postal_code_result.yaml
       description: Data relating to the card payment method returned in a list response.
       x-stoplight:
-        id: vx33603intqvv
+        id: w5pyxm9rh4lu5
     notifications:
-      $ref: ./models/schema_objects.v1.yaml#/components/schemas/notifications
+      $ref: '#/components/schemas/notifications'
       x-stoplight:
-        id: fjflmxxkkx52k
+        id: rim1vgsrf7i90
     split_amount_request:
       type: object
       properties:
@@ -3172,7 +3163,7 @@ components:
                 $ref: >-
                   ../Data-Dict/Transactions/description_TRANSACTIONS.transfers.description.yaml
       x-stoplight:
-        id: 8r49p16diysxa
+        id: 74zr22f32demk
     split_amount_response:
       type: object
       properties:
@@ -3236,26 +3227,25 @@ components:
                 $ref: >-
                   ../Data-Dict/Transactions/description_TRANSACTIONS.transfers.description.yaml
         action:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
           type: object
           properties:
             id:
               $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.action.id.yaml
             type:
-              $ref: >-
-                ../Data-Dict/Transactions/type_TRANSACTIONS.split.action.type.yaml
+              $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.action.type.yaml
             time_created:
               $ref: >-
                 ../Data-Dict/Transactions/time_created_TRANSACTIONS.time_created.yaml
             result_code:
               $ref: >-
-                ../Data-Dict/Transactions/result_code_TRANSACTIONS.result_code.yaml
+                ../Data-Dict/Transactions/result_code_TRANSACTIONS.action.result_code.yaml
             app_id:
-              $ref: ../Data-Dict/Transactions/app_id_TRANSACTIONS.app_id.yaml
+              $ref: ../Data-Dict/Transactions/app_id_TRANSACTIONS.action.app_id.yaml
             app_name:
-              $ref: ../Data-Dict/Transactions/app_name_TRANSACTIONS.app_name.yaml
+              $ref: >-
+                ../Data-Dict/Transactions/app_name_TRANSACTIONS.action.app_name.yaml
       x-stoplight:
-        id: exqfcdf6ql83s
+        id: iicj4ndo1kym2
     device_sync_request:
       type: object
       properties:
@@ -3277,7 +3267,7 @@ components:
               $ref: >-
                 ../Data-Dict/Transactions/serial_number_TRANSACTIONS.device.serial_number.yaml
       x-stoplight:
-        id: rzqirxymhrp4f
+        id: qlx5tnfr1kpoh
     device_sync_response:
       type: object
       properties:
@@ -3324,13 +3314,242 @@ components:
               $ref: >-
                 ../Data-Dict/Transactions/pin_key_TRANSACTIONS.device.pin_key.yaml
         action:
-          $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
+          $ref: '#/components/schemas/action'
       x-stoplight:
-        id: sb1jbsvko46eh
+        id: 8rf2qr7a1wxh6
     device.capabilities:
-      $ref: ./models/schema_objects.v1.yaml#/components/schemas/device.capabilities
+      $ref: '#/components/schemas/device.capabilities'
       x-stoplight:
-        id: 6twcx2a98n1mz
+        id: r7c4a4j9zozpg
+    challenge_dispute:
+      type: object
+      x-stoplight:
+        id: pq62puv7w201c
+      description: >-
+        This method allows documents to be uploaded to challenge a disputed
+        transaction.
+      properties:
+        documents:
+          type: array
+          items:
+            properties:
+              b64_content:
+                $ref: >-
+                  ../Data-Dict/Transactions/b64_content_TRANSACTIONS.documents.b64_content.yaml
+              file_format:
+                $ref: >-
+                  ../Data-Dict/Transactions/file_format_TRANSACTIONS.documents.file_format.yaml
+    challenge_dispute_response:
+      type: object
+      properties:
+        id:
+          type: string
+          example: DOC_34uTXDOO6KXgFO7I2ojADxH4KfrCz5
+          minLength: 1
+          maxLength: 50
+          description: >-
+            A unique identifier for the object created by Global Payments. The
+            first 3 characters identifies the resource an id relates to.
+        status:
+          type: string
+          x-stoplight:
+            id: 3upmlgb3jybpi
+          description: 'Indicates where the document is in its lifecycle. '
+          enum:
+            - UPLOADED
+        name:
+          type: string
+          x-stoplight:
+            id: 465dpjhvqfpm9
+          description: A meaningful label for the document set by Global Payments.
+          example: UNDERWRITING_718564831_8vOut0YO32
+        action:
+          $ref: '#/components/schemas/action'
+      x-stoplight:
+        id: 37ogp1btckyk5
+    action:
+      type: object
+      description: Information about the Action executed.
+      x-examples: {}
+      properties:
+        id:
+          $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.action.id.yaml
+        type:
+          $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.action.type.yaml
+        time_created:
+          $ref: >-
+            ../Data-Dict/Transactions/time_created_TRANSACTIONS.action.time_created.yaml
+        result_code:
+          $ref: >-
+            ../Data-Dict/Transactions/result_code_TRANSACTIONS.action.result_code.yaml
+        app_id:
+          $ref: ../Data-Dict/Transactions/app_id_TRANSACTIONS.action.app_id.yaml
+        app_name:
+          $ref: ../Data-Dict/Transactions/app_name_TRANSACTIONS.action.app_name.yaml
+    system:
+      type: object
+      description: >-
+        Configuration relating to a transactions from the Global Payments
+        system. This info is relevant for troubleshooting and integrators using
+        other Global Payments systems to payment process.
+      properties:
+        mid:
+          $ref: ../Data-Dict/Transactions/mid_TRANSACTIONS.system.mid.yaml
+        tid:
+          $ref: ../Data-Dict/Transactions/tid_TRANSACTIONS.system.tid.yaml
+        hierarchy:
+          $ref: >-
+            ../Data-Dict/Transactions/hierarchy_TRANSACTIONS.system.hierarchy.yaml
+        name:
+          $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.system.name.yaml
+        dba:
+          $ref: ../Data-Dict/Transactions/dba_TRANSACTIONS.system.dba.yaml
+    paging:
+      type: object
+      properties:
+        page_size:
+          $ref: >-
+            ../Data-Dict/Shared/page_size.paging.page_size.yaml
+            
+        page:
+          $ref: ../Data-Dict/Shared/page.paging.page.yaml
+            
+        order:
+          $ref: ../Data-Dict/Shared/order.paging.order.yaml
+          
+        order_by:
+          $ref: >-
+            ../Data-Dict/Shared/order_by.paging.order_by.yaml
+    filter:
+      type: object
+      description: >-
+        Indicates what fields and values used to filter the current list of
+        resource objects in the current response.
+      properties:
+        from_time_created:
+          $ref: ../Data-Dict/Shared/from_time_created.yaml
+        to_time_created:
+          $ref: ../Data-Dict/Shared/to_time_created.yaml
+
+    transaction.fees:
+      type: object
+      description: A breakdown of the fees associated with the transaction.
+      properties:
+        total_amount_decimal:
+          $ref: >-
+            ../Data-Dict/Transactions/total_amount_decimal_TRANSACTIONS.fees.total_amount_decimal.yaml
+        other_fees_amount_decimal:
+          $ref: >-
+            ../Data-Dict/Transactions/other_fees_amount_decimal_TRANSACTIONS.fees.other_fees_amount_decimal.yaml
+        exchange_rate:
+          $ref: >-
+            ../Data-Dict/Transactions/exchange_rate_TRANSACTIONS.fees.exchange_rate.yaml
+        assessment_total_amount_decimal:
+          $ref: >-
+            ../Data-Dict/Transactions/assessment_total_amount_decimal_TRANSACTIONS.fees.assessment_total_amount_decimal.yaml
+        charge_type:
+          $ref: >-
+            ../Data-Dict/Transactions/charge_type_TRANSACTIONS.fees.charge_type.yaml
+        charge_type_description:
+          $ref: >-
+            ../Data-Dict/Transactions/charge_type_description_TRANSACTIONS.fees.charge_type_description.yaml
+        interchange:
+          $ref: '#/components/schemas/transaction.fees.interchange'
+        discount:
+          $ref: '#/components/schemas/transaction.fees.discount'
+        assessment_1:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        assessment_2:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        assessment_3:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        assessment_4:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        assessment_5:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        mark_up:
+          $ref: '#/components/schemas/transaction.fees.mark_up'
+      x-stoplight:
+        id: cw3y1yc5pq4zc
+    transaction.fees.interchange:
+      type: object
+      description: a breakdown of the interchange fees associated with the transaction.
+      properties:
+        total_amount_decimal:
+          $ref: >-
+            ../Data-Dict/Transactions/total_amount_decimal_TRANSACTIONS.fees.interchange.total_amount_decimal.yaml
+        program:
+          $ref: >-
+            ../Data-Dict/Transactions/program_TRANSACTIONS.fees.interchange.program.yaml
+        percentage:
+          $ref: >-
+            ../Data-Dict/Transactions/percentage_TRANSACTIONS.fees.interchange.percentage.yaml
+        percentage_amount_decimal:
+          $ref: >-
+            ../Data-Dict/Transactions/percentage_amount_decimal_TRANSACTIONS.fees.interchange.percentage_amount_decimal.yaml
+        per_item_flat_amount_decimal:
+          $ref: >-
+            ../Data-Dict/Transactions/per_item_flat_amount_decimal_TRANSACTIONS.fees.interchange.per_item_flat_amount_decimal.yaml
+        per_item_calculated_amount_decimal:
+          $ref: >-
+            ../Data-Dict/Transactions/per_item_calculated_amount_decimal_TRANSACTIONS.fees.interchange.per_item_calculated_amount_decimal.yaml
+      x-stoplight:
+        id: jsghhuxtcprmu
+    transaction.fees.discount:
+      type: object
+      description: a breakdown of the interchange fees associated with the transaction.
+      properties:
+        total_amount_decimal:
+          $ref: >-
+            ../Data-Dict/Transactions/total_amount_decimal_TRANSACTIONS.fees.interchange.total_amount_decimal.yaml
+        rate_1_percentage:
+          $ref: >-
+            ../Data-Dict/Transactions/rate_N_percentage_TRANSACTIONS.fees.discount.rate_N_percentage.yaml
+        rate_2_percentage:
+          $ref: >-
+            ../Data-Dict/Transactions/rate_N_percentage_TRANSACTIONS.fees.discount.rate_N_percentage.yaml
+      x-stoplight:
+        id: wrn7esuznadzn
+    transaction.fees.assessment_N:
+      type: object
+      description: >-
+        a breakdown of a specific type of assessment charge for the transaction.
+        There can be more than one assessment charge associated with a
+        transaction.
+      properties:
+        description:
+          $ref: >-
+            ../Data-Dict/Transactions/description_TRANSACTIONS.fees.assessment_N.description.yaml
+        percentage:
+          $ref: >-
+            ../Data-Dict/Transactions/percentage_TRANSACTIONS.fees.assessment_N.percentage.yaml
+        percentage_amount_decimal:
+          $ref: >-
+            ../Data-Dict/Transactions/percentage_amount_decimal_TRANSACTIONS.fees.assessment_N.percentage_amount_decimal.yaml
+      x-stoplight:
+        id: m545dddl14pft
+    transaction.fees.mark_up:
+      type: object
+      description: >-
+        A list of percentage mark ups on any currency conversion services for
+        this transaction.
+      properties:
+        dcc_percentage:
+          $ref: >-
+            ../Data-Dict/Transactions/dcc_percentage_TRANSACTIONS.fees.markup.dcc_percentage.yaml
+        multicurrency_percentage:
+          $ref: >-
+            ../Data-Dict/Transactions/multicurrency_percentage_TRANSACTIONS.fees.markup.multicurrency_percentage.yaml
+      x-stoplight:
+        id: qwh78uktcoflf
+    mandate:
+      type: object
+      properties:
+        code:
+          $ref: >-
+            ../Data-Dict/Transactions/reference_TRANSACTIONS.apm.mandate.reference.yaml
+      x-stoplight:
+        id: 52bs4k8smvzt0
   securitySchemes:
     bearerAuth:
       type: http
