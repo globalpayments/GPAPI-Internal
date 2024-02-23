@@ -360,11 +360,11 @@ paths:
         - name: from_time_created
           in: query
           schema:
-            $ref: ../Data-Dict/from_time_created.yaml
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
         - name: to_time_created
           in: query
           schema:
-            $ref: ../Data-Dict/to_time_created.yaml
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
         - name: country
           in: query
           schema:
@@ -1277,11 +1277,11 @@ paths:
         - name: from_time_created
           in: query
           schema:
-            $ref: ../Data-Dict/from_time_created.yaml
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
         - name: to_time_created
           in: query
           schema:
-            $ref: ../Data-Dict/to_time_created.yaml
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
         - name: order.reference
           in: query
           schema:
@@ -1309,22 +1309,22 @@ paths:
           in: query
           schema:
             $ref: >-
-              ../Data-Dict/Transactions/to_time_created_TRANSACTIONS.from_time_created.yaml
+              ../Data-Dict/Shared/from_time_created.yaml
         - name: to_deposit_time_created
           in: query
           schema:
             $ref: >-
-              ../Data-Dict/Transactions/to_time_created_TRANSACTIONS.to_time_created.yaml
+              ../Data-Dict/Shared/to_time_created.yaml
         - name: from_batch_time_created
           in: query
           schema:
             $ref: >-
-              ../Data-Dict/Transactions/from_time_created_TRANSACTIONS.from_time_created.yaml
+              ../Data-Dict/Shared/from_time_created.yaml
         - name: to_batch_time_created
           in: query
           schema:
             $ref: >-
-              ../Data-Dict/Transactions/to_time_created_TRANSACTIONS.to_time_created.yaml
+              ../Data-Dict/Shared/to_time_created.yaml
         - name: system.mid
           in: query
           schema:
@@ -2008,7 +2008,8 @@ components:
                   properties:
                     reference:
                       $ref: >-
-                        ../Data-Dict/Transactions/mode_TRANSACTIONS.risk_assessment.rules.reference.yaml
+                        ../Data-Dict/Transactions/reference_TRANSACTIONS.risk_assessment.rules.reference.yaml
+                        
                     mode:
                       $ref: >-
                         ../Data-Dict/Transactions/mode_TRANSACTIONS.risk_assessment.rules.mode.yaml
@@ -2214,12 +2215,12 @@ components:
                 value:
                   $ref: >-
                     ../Data-Dict/Transactions/value_TRANSACTIONS.payment_method.authentication.three_ds.value.yaml
-                server_trans_reference:
+                server_trans_ref:
                   $ref: >-
-                    ../Data-Dict/Transactions/server_trans_reference_TRANSACTIONS.payment_method.authentication.three_ds.server_trans_reference.yaml
-                ds_trans_reference:
+                    ../Data-Dict/Transactions/server_trans_ref_TRANSACTIONS.payment_method.authentication.three_ds.server_trans_ref.yaml
+                ds_trans_ref:
                   $ref: >-
-                    ../Data-Dict/Transactions/ds_trans_reference_TRANSACTIONS.payment_method.authentication.three_ds.ds_trans_reference.yaml
+                    ../Data-Dict/Transactions/ds_trans_ref_TRANSACTIONS.payment_method.authentication.three_ds.ds_trans_ref.yaml
                 exempt_status:
                   $ref: >-
                     ../Data-Dict/Transactions/exempt_status_TRANSACTIONS.payment_method.authentication.three_ds.exempt_status.yaml
@@ -2396,7 +2397,7 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/expiry_year_TRANSACTIONS.payment_method.digital_wallet.expiry_year.yaml
         eci:
-          $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.digital_wallet.payment_token.eci.yaml
+          $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.digital_wallet.eci.yaml
         cvv:
           $ref: >-
             ../Data-Dict/Transactions/cvv_TRANSACTIONS.payment_method.digital_wallet.cvv.yaml
@@ -2416,13 +2417,13 @@ components:
       properties:
         token:
           $ref: >-
-            ../Data-Dict/Transactions/token_TRANSACTIONS.payment_method.digital_wallet.payment_token.token.yaml
+            ../Data-Dict/Transactions/token_TRANSACTIONS.payment_method.digital_wallet.token.yaml
         token_format:
           $ref: >-
-            ../Data-Dict/Transactions/token_format_TRANSACTIONS.payment_method.digital_wallet.payment_token.token_format.yaml
+            ../Data-Dict/Transactions/token_format_TRANSACTIONS.payment_method.digital_wallet.token_format.yaml
         cryptogram:
           $ref: >-
-            ../Data-Dict/Transactions/cryptogram_TRANSACTIONS.payment_method.digital_wallet.payment_token.cryptogram.yaml
+            ../Data-Dict/Transactions/cryptogram_TRANSACTIONS.payment_method.digital_wallet.cryptogram.yaml
         provider:
           $ref: >-
             ../Data-Dict/Transactions/provider_TRANSACTIONS.payment_method.digital_wallet.provider.yaml
