@@ -2346,7 +2346,6 @@ components:
         tag_response:
           $ref: >-
             ../Data-Dict/Transactions/tag_response_TRANSACTIONS.payment_method.card.tag_response.yaml
-            ../Data-Dict/Transactions/tag_response_TRANSACTIONS.payment_method.card.tag_response.yaml
         authcode:
           $ref: >-
             ../Data-Dict/Transactions/authcode_TRANSACTIONS.payment_method.card.authcode.yaml
@@ -2380,24 +2379,24 @@ components:
       properties:
         token:
           $ref: >-
-            ../Data-Dict/Transactions/token_TRANSACTIONS.payment_method.digital_wallet.payment_token.token.yaml
+            ../Data-Dict/Transactions/token_TRANSACTIONS.payment_method.digital_wallet.token.yaml
         token_format:
           $ref: >-
-            ../Data-Dict/Transactions/token_format_TRANSACTIONS.payment_method.digital_wallet.payment_token.token_format.yaml
+            ../Data-Dict/Transactions/token_format_TRANSACTIONS.payment_method.digital_wallet.token_format.yaml
         cryptogram:
           $ref: >-
-            ../Data-Dict/Transactions/cryptogram_TRANSACTIONS.payment_method.digital_wallet.payment_token.cryptogram.yaml
+            ../Data-Dict/Transactions/cryptogram_TRANSACTIONS.payment_method.digital_wallet.cryptogram.yaml
         provider:
           $ref: >-
             ../Data-Dict/Transactions/provider_TRANSACTIONS.payment_method.digital_wallet.provider.yaml
         expiry_month:
           $ref: >-
-            ../Data-Dict/Transactions/expiry_month_TRANSACTIONS.payment_method.digital_wallet.payment_token.expiry_month.yaml
+            ../Data-Dict/Transactions/expiry_month_TRANSACTIONS.payment_method.digital_wallet.expiry_month.yaml
         expiry_year:
           $ref: >-
-            ../Data-Dict/Transactions/expiry_year_TRANSACTIONS.payment_method.digital_wallet.payment_token.expiry_year.yaml
+            ../Data-Dict/Transactions/expiry_year_TRANSACTIONS.payment_method.digital_wallet.expiry_year.yaml
         eci:
-          $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.eci.yaml
+          $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.digital_wallet.payment_token.eci.yaml
         cvv:
           $ref: >-
             ../Data-Dict/Transactions/cvv_TRANSACTIONS.payment_method.digital_wallet.cvv.yaml
@@ -2876,78 +2875,14 @@ components:
             ../Data-Dict/Transactions/seconds_to_expire_TRANSACTIONS.payment_method.apm.seconds_to_expire.yaml
       x-stoplight:
         id: 2y8t7qdx45chs
-    installment_request:
-      type: object
-      properties:
-        program:
-          $ref: >-
-            ../Data-Dict/Transactions/program_TRANSACTIONS.installment.program.yaml
-        term:
-          $ref: ../Data-Dict/Transactions/term_TRANSACTIONS.installment.term.yaml
-      description: Information that relates to an installment payment plan.
-      x-stoplight:
-        id: 9ytedue04ony2
-    term_request:
-      type: object
-      properties:
-        id:
-          $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.installment.id.yaml
-        time_unit:
-          $ref: >-
-            ../Data-Dict/Transactions/time_unit_TRANSACTIONS.installment.time_unit.yaml
-        time_unit_number:
-          $ref: >-
-            ../Data-Dict/Transactions/time_unit_number_TRANSACTIONS.installment.time_unit_number.yaml
-      description: information relating to the terms of the installment payment plan.
-      x-stoplight:
-        id: fbchfgz92x8hp
-    installment_response:
-      type: object
-      properties:
-        program:
-          $ref: >-
-            ../Data-Dict/Transactions/program_TRANSACTIONS.installment.program.yaml
-        term:
-          $ref: ../Data-Dict/Transactions/term_TRANSACTIONS.installment.term.yaml
-      description: Information that relates to an installment payment plan.
-      x-stoplight:
-        id: 11yb3wz3ie83y
-    term_response:
-      type: object
-      properties:
-        id:
-          $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.installment.id.yaml
-        time_unit:
-          $ref: >-
-            ../Data-Dict/Transactions/time_unit_TRANSACTIONS.installment.time_unit.yaml
-        time_unit_number:
-          $ref: >-
-            ../Data-Dict/Transactions/time_unit_number_TRANSACTIONS.installment.time_unit_number.yaml
-        interest_rate:
-          $ref: >-
-            ../Data-Dict/Transactions/interest_rate_TRANSACTIONS.installment.interest_rate.yaml
-        first_amount:
-          $ref: >-
-            ../Data-Dict/Transactions/first_amount_TRANSACTIONS.installment.first_amount.yaml
-        subsequent_amount:
-          $ref: >-
-            ../Data-Dict/Transactions/subsequent_amount_TRANSACTIONS.installment.subsequent_amount.yaml
-        last_amount:
-          $ref: >-
-            ../Data-Dict/Transactions/last_amount_TRANSACTIONS.installment.last_amount.yaml
-        total_amount:
-          $ref: >-
-            ../Data-Dict/Transactions/total_amount_TRANSACTIONS.installment.total_amount.yaml
-      description: Stored data information used to create a transaction.
-      x-stoplight:
-        id: tu3f7o1vpodpj
+
     transactions_list:
       type: object
       properties:
         total_record_count:
-          $ref: ../Data-Dict/total_record_count.yaml
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
         current_page_size:
-          $ref: ../Data-Dict/current_page_size.yaml
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
         merchant_id:
           $ref: ../Data-Dict/Transactions/merchant_id_TRANSACTIONS.merchant_id.yaml
         merchant_name:
@@ -3068,9 +3003,9 @@ components:
       type: object
       properties:
         total_record_count:
-          $ref: ../Data-Dict/total_record_count.yaml
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
         current_page_size:
-          $ref: ../Data-Dict/current_page_size.yaml
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
         merchant_id:
           $ref: ../Data-Dict/Transactions/merchant_id_TRANSACTIONS.merchant_id.yaml
         merchant_name:
@@ -3322,16 +3257,16 @@ components:
             properties:
               recipient_account_id:
                 $ref: >-
-                  ../Data-Dict/Transactions/recipient_account_id_TRANSACTIONS.split.recipient_account_id.yaml
+                  ../Data-Dict/Transactions/recipient_account_id_TRANSACTIONS.transfers.recipient_account_id.yaml
               reference:
                 $ref: >-
-                  ../Data-Dict/Transactions/reference_TRANSACTIONS.split.reference.yaml
+                  ../Data-Dict/Transactions/reference_TRANSACTIONS.transfers.reference.yaml
               amount:
                 $ref: >-
-                  ../Data-Dict/Transactions/amount_TRANSACTIONS.split.amount.yaml
+                  ../Data-Dict/Transactions/amount_TRANSACTIONS.transfers.amount.yaml
               description:
                 $ref: >-
-                  ../Data-Dict/Transactions/description_TRANSACTIONS.split.description.yaml
+                  ../Data-Dict/Transactions/description_TRANSACTIONS.transfers.description.yaml
       x-stoplight:
         id: 8r49p16diysxa
     split_amount_response:
@@ -3380,22 +3315,22 @@ components:
             type: object
             properties:
               id:
-                $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.transfer.id.yaml
+                $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.transfers.id.yaml
               status:
                 $ref: >-
-                  ../Data-Dict/Transactions/status_TRANSACTIONS.transfer.status.yaml
+                  ../Data-Dict/Transactions/status_TRANSACTIONS.transfers.status.yaml
               time_created:
                 $ref: >-
                   ../Data-Dict/Transactions/time_created_TRANSACTIONS.time_created.yaml
               amount:
                 $ref: >-
-                  ../Data-Dict/Transactions/amount_TRANSACTIONS.transfer.amount.yaml
+                  ../Data-Dict/Transactions/amount_TRANSACTIONS.transfers.amount.yaml
               reference:
                 $ref: >-
-                  ../Data-Dict/Transactions/reference_TRANSACTIONS.split.reference.yaml
+                  ../Data-Dict/Transactions/reference_TRANSACTIONS.transfers.reference.yaml
               description:
                 $ref: >-
-                  ../Data-Dict/Transactions/description_TRANSACTIONS.split.description.yaml
+                  ../Data-Dict/Transactions/description_TRANSACTIONS.transfers.description.yaml
         action:
           $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
           type: object
