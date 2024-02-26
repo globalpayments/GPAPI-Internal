@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: t9vj7pjjy3hqo
+  id: lkz8gquftomdk
 description: Describes the receipts a device prints when processing a transaction.
 example: BOTH
 enum:

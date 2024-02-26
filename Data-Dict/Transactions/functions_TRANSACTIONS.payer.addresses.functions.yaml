@@ -1,15 +1,15 @@
 type: array
 x-stoplight:
-  id: 7qjbffsul2fv8
+  id: ptpzeygputb74
 description: |
   Describes the functions that an address can have.
            * `BUSINESS` - The business address of the merchant.
            * `SHIPPING` - The address product is sent to.     
-example: [SHIPPING]
+example: SHIPPING
 items:
   type: string
   enum:
     - SHIPPING
     - BUSINESS
   x-stoplight:
-    id: 5cu6q4d7izxi3
+    id: 7pi0t8avsrxyk

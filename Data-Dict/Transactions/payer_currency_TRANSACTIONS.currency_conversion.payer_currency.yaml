@@ -1,12 +1,14 @@
 type: string
 x-stoplight:
-  id: ocrfkrfudvrje
+  id: by6wkfbqylvno
 description: The currency of the amount that will affect the payer's account in ISO-4217(alpha-3).
 example: USD
 enum:
   - USD
   - EUR
+  - GBP
   - CAD
+  - CHF
   - etc.
 minLength: 3
 maxLength: 3

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: bzdn0u0kdv5av
+  id: x3s5e0yy1rcyp
 description: 'Key generated and provided to the PIN pad. Key is used to generate the MAC value. When returned in a transaction, the value is the working key to be used in the next transaction.'
 minLength: 1
 maxLength: 50

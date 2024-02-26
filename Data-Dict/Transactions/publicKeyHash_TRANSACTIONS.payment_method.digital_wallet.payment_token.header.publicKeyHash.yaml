@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 0ndtytm7q3d99
+  id: nb7n726b0mh9u
 description: Digital Wallet provider defined public key hash.
 minLength: 1
 maxLength: 50

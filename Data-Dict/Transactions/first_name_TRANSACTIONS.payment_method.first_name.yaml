@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: gep594wua5mfr
+  id: nfssll1z5va1e
 description: The first name of the owner of the payment method
 example: JANE
 minLength: 1

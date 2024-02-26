@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: xfwf4l89fttdu
+  id: 8jk3mdiwjwzpc
 description: The total amount of the insurance being with the order.
 minLength: 1
 maxLength: 50

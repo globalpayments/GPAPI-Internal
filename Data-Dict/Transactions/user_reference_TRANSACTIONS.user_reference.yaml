@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 6qonr2uyodgqk
+  id: v19y6kl7p6cr1
 description: The merchant's user reference for the transaction. This represents the person who processed the transaction on the merchant's behalf like a clerk or cashier reference.
 minLength: 1
 maxLength: 50

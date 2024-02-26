@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 5ek43pqs5k9it
+  id: qpx9895opj84k
 description: A Global Payments created reference that uniquely identifies the batch.
 example: BAT_234234234
 minLength: 1

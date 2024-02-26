@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: hlbw7pduxzovp
+  id: jis2hexv6eulk
 description: The amount charged for one nights lodging.
 minLength: 1
 maxLength: 50

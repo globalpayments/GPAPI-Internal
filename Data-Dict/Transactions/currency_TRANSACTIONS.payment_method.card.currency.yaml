@@ -1,12 +1,14 @@
 type: string
 x-stoplight:
-  id: wzevsgf4dyj7j
+  id: m1w0uwweok5g9
 description: The currency associated with the country of issuing bank.
 example: USD
 enum:
   - USD
   - EUR
+  - GBP
   - CAD
+  - CHF
   - etc.
 minLength: 1
 maxLength: 50

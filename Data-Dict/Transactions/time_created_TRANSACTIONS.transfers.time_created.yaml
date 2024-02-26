@@ -1,7 +1,8 @@
 type: string
 x-stoplight:
-  id: lp3u20w7yjift
+  id: 3ftbpa2c1vjy8
 description: GP API specific created time indicating when the instance of the resource was created.
-example: '2021-05-03T21:23:39.718Z'
+example: '2023-03-10T13:14:48.386Z'
+format: date-time
 minLength: 1
 maxLength: 50

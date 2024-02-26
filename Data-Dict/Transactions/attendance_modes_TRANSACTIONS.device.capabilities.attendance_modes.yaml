@@ -1,14 +1,14 @@
 type: array
 x-stoplight:
-  id: eykyr0jajvbvc
+  id: 141lq7oysbid6
 description: Indicates whether the device is attended or not.
-example: [ATTENDED]
+example: ATTENDED
 items:
   type: string
   enum:
     - ATTENDED
     - UNATTENDED
   x-stoplight:
-    id: ozrhs944th1zc
+    id: xittx0cak6oi8
 minLength: 1
 maxLength: 50

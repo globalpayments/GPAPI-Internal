@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: wm3wh5lhl763w
+  id: 9sfqbq1oy1jn9
 description: Describes whether a device prompts a payer for a gratuity when the payer is entering their payment method details to the device.
 example: PROMPT
 enum:

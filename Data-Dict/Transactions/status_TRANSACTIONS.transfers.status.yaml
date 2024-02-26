@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: y4ndjspk9lsgk
+  id: aalyhmry3lg0w
 description: The overall status of the instance of the resource.
 example: SUCCESS
 enum:

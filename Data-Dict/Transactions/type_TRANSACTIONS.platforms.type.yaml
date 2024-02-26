@@ -4,8 +4,6 @@ description: >
     * `PORTICO`
     * `ECOM`
     * `TRANSIT`
-
-
 example: PORTICO
 enum:
  - PORTICO 

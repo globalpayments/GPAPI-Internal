@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: egz9e2tz42a0c
+  id: dfqtd76zliy6x
 description: The total tax amount associated with the order.
 minLength: 1
 maxLength: 50

@@ -1,12 +1,14 @@
 type: string
 x-stoplight:
-  id: gan0x6jzej1oi
+  id: hzsisdi321u54
 description: The currency of the amount in ISO-4217(alpha-3).
 example: USD
 enum:
   - USD
   - EUR
+  - GBP
   - CAD
+  - CHF
   - etc.
 minLength: 3
 maxLength: 3

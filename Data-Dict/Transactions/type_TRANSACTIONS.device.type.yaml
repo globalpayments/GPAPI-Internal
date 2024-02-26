@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: dnwza4k9llufv
+  id: 772qgw5g1m39r
 description: |
   Indicates the type of physical device.
          * `TERMINAL` - A device used to prompt the payer to enter their payment method credentials to process a transaction.

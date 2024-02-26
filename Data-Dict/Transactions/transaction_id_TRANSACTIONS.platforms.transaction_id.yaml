@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 4w5hg3v4w5y7c
+  id: p7b7kyn2f5lla
 description: This ts the platform transaction id.
 minLength: 1
 maxLength: 50

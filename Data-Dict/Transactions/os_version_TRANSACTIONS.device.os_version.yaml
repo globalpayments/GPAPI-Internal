@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: xbkmgnow9amx4
+  id: 6s873b2myjbc1
 description: Indicates the operating system version on the device
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: cnrmkgaq6w8oc
+  id: ksuhtjfj8vna5
 description: The reference the payment method provider created for the transaction.
 minLength: 1
 maxLength: 50

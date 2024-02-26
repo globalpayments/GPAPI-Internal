@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: age9hp5fh3sqj
+  id: 0tp4fu0znrc8z
 description: A label to associate with the tax amount. This is typically a currency code or symbol.
 minLength: 1
 maxLength: 50

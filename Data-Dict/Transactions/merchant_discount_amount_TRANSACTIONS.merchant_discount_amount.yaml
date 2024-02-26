@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: wyjpe2hgmrccz
+  id: ngiwrblrlxzbo
 description: The discount amount of the transaction in the currency the merchant gets funded in.
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 8k4xlszyzix1o
+  id: xiee9j39nb7em
 description: The total amount of tax charges associated with this transaction.
 minLength: 1
 maxLength: 50

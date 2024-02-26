@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 0gq0nlnqnuri8
+  id: 5yozo6o4sca0s
 description: Identifies the digital wallet provider to the payer.
 example: GOOGLE_PAY
 enum:

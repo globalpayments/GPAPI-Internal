@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: p3tyytuvtuof2
+  id: 8jlw7xwlydjnq
 description: |
   Indicates who owns the device
          * `PAYER` - The consumer who is paying the merchant.

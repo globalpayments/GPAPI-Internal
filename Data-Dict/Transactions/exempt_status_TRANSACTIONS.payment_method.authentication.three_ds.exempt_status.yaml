@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ocmj69jqoyg8u
+  id: 0633vtdeax9hz
 description: Indicates if any exemptions apply to this transaction.
 example: LOW_VALUE
 enum:

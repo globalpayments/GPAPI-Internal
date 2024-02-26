@@ -1,9 +1,14 @@
 type: string
 x-stoplight:
-  id: lvhmxb0efjwid
+  id: sfnchk3ojlsk1
 description: The currency of the merchant_discount_amount in ISO-4217(alpha-3)
 example: USD
 enum:
- he markup percentage charged for Multi-Currency processing.
+  - USD
+  - EUR
+  - GBP
+  - CAD
+  - CHF
+  - etc.
 minLength: 3
 maxLength: 3

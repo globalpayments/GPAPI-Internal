@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: gsstus7y8o71b
+  id: tupn6ucl50l4p
 description: A reference for the group of items being purchased with the order.
 minLength: 1
 maxLength: 50

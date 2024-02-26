@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 6gudfem3ztzec
+  id: nzb01p82mc1pa
 description: A string used to identify the payment method brand being used to execute this transaction.
 minLength: 1
 maxLength: 50
