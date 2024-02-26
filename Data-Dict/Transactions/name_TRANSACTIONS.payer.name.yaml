@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: cfmyltj2jx2xt
+  id: bqgy2oss8pod1
 description: The full name of the payer.
 minLength: 1
 maxLength: 50

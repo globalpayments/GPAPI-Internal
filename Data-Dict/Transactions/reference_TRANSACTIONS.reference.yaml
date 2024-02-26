@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: wh4xbtl4tjj7o
+  id: z4jrblivtoegl
 description: Merchant defined field to reference the transaction.
 example: becf9f3e-4d33-459c-8ed2-0c4affc9555e
 minLength: 1

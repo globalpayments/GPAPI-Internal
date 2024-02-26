@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 4ra3iu3zzaqjs
+  id: 6qce1pe56y7w6
 description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific account. Begins with the three letters, TRA.'
 example: TRA_86920f927028745yt34d077d88beb29b
 minLength: 1

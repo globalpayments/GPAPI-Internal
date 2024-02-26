@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 7y8gkyu39gdsw
+  id: bipidktim9l3d
 description: 'The alternate merchant name or doing business as name, that exists on the Global Payments system.'
 minLength: 1
 maxLength: 50

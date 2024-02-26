@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: nwa8p8v63hwqo
+  id: opgmphqam96sa
 description: A meaningful label that better identifies the risk assessment account used with this transaction.
 example: risk_assessment
 minLength: 1

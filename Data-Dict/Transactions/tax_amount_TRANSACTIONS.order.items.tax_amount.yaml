@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: q4vrgiyx50eny
+  id: z7mt263uncopi
 description: The tax amount associated with the items being purchased.
 minLength: 1
 maxLength: 50

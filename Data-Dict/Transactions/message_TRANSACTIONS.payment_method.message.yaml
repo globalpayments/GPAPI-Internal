@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: p1gs022d4aw4m
+  id: 2o59rpfp9c8bi
 description: The result message that better explains the result code.
 minLength: 1
 maxLength: 50

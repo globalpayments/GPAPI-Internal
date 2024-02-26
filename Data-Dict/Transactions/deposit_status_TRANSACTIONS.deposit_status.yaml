@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 0hcag03zjl5s3
+  id: zcn4c4ihzzjy6
 description: |
   Indicates where a deposit is in its lifecycle.
    * `FUNDED` - Deposit Funded to bank account

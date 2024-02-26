@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: y38qk641w65v6
+  id: gm9ukowwq1alm
 description: Masked card number with the front 6 and last 4 digits visible.
 example: 426397xxxxxx5262
 minLength: 1

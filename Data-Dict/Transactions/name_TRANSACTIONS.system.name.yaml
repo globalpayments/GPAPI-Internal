@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: cfe3ek0213c6s
+  id: s0aaf41afr1cz
 description: The merchant name that exists on the Global Payments system.
 minLength: 1
 maxLength: 50

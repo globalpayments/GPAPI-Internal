@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: geapp9qg69ogf
+  id: jh1krxjy7f220
 description: This flag is set by the merchant to indicate if duplicate checking on this transaction can be skipped
 example: 'NO'
 default: 'NO'

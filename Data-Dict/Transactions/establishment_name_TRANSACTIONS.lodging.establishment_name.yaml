@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 0cmpt53puv63r
+  id: 6sfo6ce9qkyfq
 description: The name of the lodging establishment.
 minLength: 1
 maxLength: 50

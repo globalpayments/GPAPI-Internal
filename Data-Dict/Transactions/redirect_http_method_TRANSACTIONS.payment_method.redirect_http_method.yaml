@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: tfiumetkrh0fk
+  id: x65i8b8jc4v50
 description: The HTTP method to use when redirecting to the redirect_url
 example: POST
 enum:

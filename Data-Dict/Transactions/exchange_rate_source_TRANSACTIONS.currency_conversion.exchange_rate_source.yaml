@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: uplm4xgs1etgs
+  id: vf4qujm6npslm
 description: The source of the base exchange rate was obtained to execute the currency conversion.
 minLength: 1
 maxLength: 50

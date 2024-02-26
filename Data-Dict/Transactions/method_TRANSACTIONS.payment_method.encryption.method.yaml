@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 6018pt51rn6bp
+  id: 89bzz8fzbz8my
 description: The encryption method used when sending encrypted card data to Global Payments.
 example: KTB
 minLength: 1

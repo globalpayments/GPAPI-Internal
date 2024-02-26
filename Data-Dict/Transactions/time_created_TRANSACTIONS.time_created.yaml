@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: 3uq9z1pa7hx9z
+  id: cym27ld49r4sl
 description: Global Payments generated time indicating when the object was created in ISO-8601 format.
 example: '2026-05-03T21:23:39.718Z'

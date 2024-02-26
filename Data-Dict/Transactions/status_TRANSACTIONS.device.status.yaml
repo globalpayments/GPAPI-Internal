@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: flzcdn50n1quh
+  id: cxbsuafpmp2q7
 description: Indicates where the currency conversion is in its lifecycle * `AVAILABLE` - A currency conversion is available. The next step is to offer the conversion details to the end user. * `NOT_AVAILABLE` - A currency conversion is not available.
 example: AVAILABLE
 enum:

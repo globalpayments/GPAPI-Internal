@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: gv0kx6t7604ki
+  id: 5ql25lw9nqq92
 description: The total amount of tax charges for the room.
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: pjz8d84bt0ayv
+  id: 0p6mk7odanjwi
 description: The currency of the amount of the order.
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: lg8mld06v0tjx
+  id: nfn18kuormx0z
 description: The recommended action to be taken by the merchant based on the AVS response.
 example: ACCEPT
 enum:

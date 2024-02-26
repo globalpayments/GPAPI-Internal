@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: jq7ynmv4i90uw
+  id: s3k27yh344d55
 description: The account identifier for the account that received a transfer.
 example: '718556837_989567'
 minLength: 1

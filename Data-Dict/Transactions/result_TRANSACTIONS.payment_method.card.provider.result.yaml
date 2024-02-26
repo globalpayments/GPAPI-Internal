@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 9p7mmjnm4r34e
+  id: vscx9j6p55w23
 description: Result code from the card provider (issuer) .
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: xhj1kvmgpg6um
+  id: uhyfx4bj39hef
 description: Merchant Identifier from the Global Payments system.
 minLength: 1
 maxLength: 50

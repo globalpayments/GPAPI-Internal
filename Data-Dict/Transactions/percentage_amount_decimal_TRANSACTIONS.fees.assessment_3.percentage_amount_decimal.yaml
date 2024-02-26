@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: kh5j7zb3qj9i5
+  id: i5a03o0k2jlp4
 description: The amount for this assessment charge represented as a decimal of the lowest denomination of the currency.e.g. 1050.4 is $10.50 plus 0.4 of a cent.
 minLength: 1
 maxLength: 50

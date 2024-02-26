@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 11tuudnjhrzi4
+  id: rpyefz07hd0fu
 description: |
   Indicates if the transaction can be authorized using another non-standard model where the amount is not fully authorized at the time the transaction is created. 
     * `PARTIAL` - Indicates if the transaction can be or was authorized for an amount less than the requested amount. This is available for CP channel. The outstanding balance, not yet authorized, can be processed again using a different card.

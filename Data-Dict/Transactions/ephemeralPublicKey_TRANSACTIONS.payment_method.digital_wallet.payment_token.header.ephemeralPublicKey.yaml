@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: nym2pmonnabfo
+  id: 35izppzpgfmvk
 description: Digital Wallet provider defined ephemeral public key.
 minLength: 1
 maxLength: 50

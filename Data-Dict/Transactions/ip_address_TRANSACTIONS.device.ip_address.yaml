@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 9ecg7khthivnz
+  id: nfvy23c12svj4
 description: The IP address of the device used for this transaction.
 minLength: 1
 maxLength: 50

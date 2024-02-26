@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: u8555s4zwfcio
+  id: qz04ojgj2neg1
 description: The percentage of the transaction amount used to calculate this assessment charge.
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: zcoex2qu48n49
+  id: 2fvoi00njf42c
 description: |
   Describes whether the transaction was processed in a face to face(CP) scenario or a Customer Not Present (CNP) scenario. 
                   * `CP` - A Customer Present transaction is when the payer and the merchant are in direct face to face contact when exchanging payment method information to fulfill a transaction. e.g. in a store and paying at the counter that is attended by a clerk. 

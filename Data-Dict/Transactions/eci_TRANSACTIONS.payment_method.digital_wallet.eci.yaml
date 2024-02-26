@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 74gcqbv2kco44
+  id: x9u9vdijs5c3j
 description: An indication of the degree of the authentication process when using digital wallets.
 minLength: 1
 maxLength: 50

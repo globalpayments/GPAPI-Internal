@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ipumi7c6qxld9
+  id: cf72bn8xsm2h6
 description: 'The country where the issuing bank is based, in ISO-3166-1(alpha-2 code) format.'
 example: US
 enum:

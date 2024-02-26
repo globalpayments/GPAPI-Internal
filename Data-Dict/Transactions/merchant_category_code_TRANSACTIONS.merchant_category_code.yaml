@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: c84rg2px5zmm8
+  id: hhnhwtf541387
 description: A four-digit number used to classify the merchant into an industry or market segment.
 minLength: 1
 maxLength: 50

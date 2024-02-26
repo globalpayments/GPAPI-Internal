@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 101whpimtldid
+  id: s0m39lis8is3x
 description: CVV result code from the card provider (issuer) .
 minLength: 1
 maxLength: 50

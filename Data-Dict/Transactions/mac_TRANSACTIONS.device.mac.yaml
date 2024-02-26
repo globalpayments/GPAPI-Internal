@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: jhzw5souj5lpw
+  id: yvy5v54ty0llb
 description: A message authentication code that is used to confirm the security and integrity of the messaging to Global Payments.
 minLength: 1
 maxLength: 50

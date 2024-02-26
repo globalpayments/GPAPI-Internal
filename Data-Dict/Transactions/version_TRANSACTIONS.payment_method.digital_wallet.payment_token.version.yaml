@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: s8qf7ys450mjr
+  id: upptgclbw0hh1
 description: Digital Wallet provider defined version.
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 1jcgn9swnk1s3
+  id: c3g1k4hb95dsd
 description: The encryption info used when sending encrypted card data to Global Payments.
 minLength: 1
 maxLength: 50
