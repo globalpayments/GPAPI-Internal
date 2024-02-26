@@ -3583,7 +3583,6 @@ components:
             ../Data-Dict/Transactions/daily_rate_amount_TRANSACTIONS.lodging.daily_rate_amount.yaml
         charge_items:
           type: array
-          uniqueItems: true
           items:
             $ref: '#/components/schemas/lodging.charge_item'
       x-stoplight:
