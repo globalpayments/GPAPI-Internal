@@ -2616,9 +2616,7 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/print_receipt_mode_TRANSACTIONS.device.print_receipt_mode.yaml
         entry_modes:
-          type: array
-          items:
-            $ref: >-
+          $ref: >-
               ../Data-Dict/Transactions/entry_modes_TRANSACTIONS.device.entry_modes.yaml
         capabilities:
           $ref: '#/components/schemas/device.capabilities'
@@ -3594,10 +3592,7 @@ components:
       type: object
       properties:
         types:
-          type: array
-          uniqueItems: true
-          items:
-            $ref: >-
+          $ref: >-
               ../Data-Dict/Transactions/types_TRANSACTIONS.lodging.charge_items.types.yaml
         amount:
           $ref: >-
