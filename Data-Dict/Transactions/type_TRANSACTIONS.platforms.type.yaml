@@ -1,13 +1,15 @@
 type: string
-description: >
+x-stoplight:
+  id: bixoxjn732htn
+description: |
   Indicators the platform the data relates to
-    * `PORTICO`
-    * `ECOM`
-    * `TRANSIT`
+     * `PORTICO`
+     * `ECOM`
+     * `TRANSIT`
 example: PORTICO
 enum:
- - PORTICO 
- -  ECOM 
- -  TRANSIT
+  - PORTICO
+  - ECOM
+  - TRANSIT
 minLength: 1
 maxLength: 50

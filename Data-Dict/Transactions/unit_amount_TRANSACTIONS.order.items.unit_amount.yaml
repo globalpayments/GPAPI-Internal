@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: a4o9dvp7h9qlv
+  id: bnb9iuamtg4g7
 description: The price of a single specific item being purchased.
 minLength: 1
 maxLength: 50

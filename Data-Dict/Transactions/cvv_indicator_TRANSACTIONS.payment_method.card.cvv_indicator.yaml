@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: tdf4a63zd5q75
+  id: ufrcid4s51hza
 description: |
   Card Verification Value Indicator sent by the Merchant indicating the CVV availability. 
                             * `ILLEGIBLE` - indicates the cvv is present but cannot be read. 

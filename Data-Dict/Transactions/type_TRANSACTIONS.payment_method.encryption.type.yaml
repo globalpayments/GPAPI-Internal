@@ -1,11 +1,12 @@
 type: string
-description: >
+x-stoplight:
+  id: 2bsq86us1pgox
+description: |
   Indicates the encryption encoding format used to encrypt the data.
-    * `BINARY` -  Indicates data is binary encoded.
-    * `ASCII`  -  Indicates data is encoded as ASCII.
 
-
+       * `BINARY` -  Indicates data is binary encoded.
+       * `ASCII`  -  Indicates data is encoded as ASCII.
 example: ASCII
 enum:
- - BINARY 
- -  ASCII
+  - BINARY
+  - ASCII

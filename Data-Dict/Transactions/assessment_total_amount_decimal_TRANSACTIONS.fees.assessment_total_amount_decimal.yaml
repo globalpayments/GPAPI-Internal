@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: lycvlnyix9z0i
+  id: cqjlunuhyymuq
 description: The total assessment fee amount for this transaction. The value can contain precision lower than the lowest denomination of the currency. For example 1298.67 USD means $12.98 and 0.67 of a penny.
 minLength: 1
 maxLength: 50

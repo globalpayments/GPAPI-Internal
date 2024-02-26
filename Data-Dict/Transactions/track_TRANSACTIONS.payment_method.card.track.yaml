@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: slsid0cha71vj
+  id: vedg8kdysiyy7
 description: Data from magnetic stripe of a card.
 minLength: 1
 maxLength: 50

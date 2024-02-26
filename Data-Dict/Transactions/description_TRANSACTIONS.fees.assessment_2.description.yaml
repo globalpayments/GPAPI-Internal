@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: g25hj86cy94ig
+  id: 76vi15s5q082w
 description: The description for this assessment charge.
 minLength: 1
 maxLength: 50

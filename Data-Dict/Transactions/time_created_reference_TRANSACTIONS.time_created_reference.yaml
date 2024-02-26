@@ -1,4 +1,4 @@
 type: string
 x-stoplight:
-  id: p89am83t41z94
+  id: cof0h95hg2d51
 description: Merchant's time indicating when the transaction was first created. Value is in ISO-8601 format.

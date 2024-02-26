@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: mtvjq7z0rl5kh
+  id: qxvln5tf40t50
 description: The name of the issuing bank that issued the card.
 minLength: 1
 maxLength: 50

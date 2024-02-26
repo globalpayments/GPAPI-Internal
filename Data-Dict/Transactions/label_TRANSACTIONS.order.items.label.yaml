@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: wfomlefwy423l
+  id: vq1ltidl8bx2d
 description: A label associated with the items being purchased.
 minLength: 1
 maxLength: 50

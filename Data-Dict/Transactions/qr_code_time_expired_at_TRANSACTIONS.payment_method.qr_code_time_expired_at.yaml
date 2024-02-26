@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: pepentlpetald
+  id: cgikijlas23q0
 description: The time the QR Code expires and cannot be used.
 minLength: 1
 maxLength: 50

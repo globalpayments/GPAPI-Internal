@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: gfct9fhe6e1z6
+  id: 4k38nj5pjg9uw
 description: A name of the payer from the payment method system.
 minLength: 1
 maxLength: 50

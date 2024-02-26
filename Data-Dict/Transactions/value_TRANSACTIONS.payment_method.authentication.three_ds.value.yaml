@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: n0iu3ihq0cqi0
+  id: 5dzbtnaots71q
 description: The authentication value created as part of the 3D Secure process.
 minLength: 1
 maxLength: 50

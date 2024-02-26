@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ds5lrhovk1f7v
+  id: day02dkr0wgte
 description: The foreign exchange markup in relation to a base rate.
 minLength: 1
 maxLength: 50

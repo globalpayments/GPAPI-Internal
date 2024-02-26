@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ha0q127u2pl8j
+  id: xpbwc30dh6wrd
 description: The discount percentage charged based on the rate number.
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: yi30lxpskbfpk
+  id: 8esaxdgvm8hxs
 description: The card providers description of their card product.
 minLength: 1
 maxLength: 50

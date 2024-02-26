@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: gcdux031c6jvk
+  id: qy9199ryswzjd
 description: A label to associate with the amount. This is typically a currency code or symbol.
 minLength: 1
 maxLength: 50

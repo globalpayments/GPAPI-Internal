@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 2y74jjivhtobe
+  id: fb48394k44iom
 description: Indicates the category if item being purchased
 minLength: 1
 maxLength: 50

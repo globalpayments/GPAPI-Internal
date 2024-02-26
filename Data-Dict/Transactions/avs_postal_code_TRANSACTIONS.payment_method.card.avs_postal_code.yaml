@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: olsct167z4urc
+  id: 3xeir4lnbwf7s
 description: Postal code of the address associated with the card.
 minLength: 1
 maxLength: 50

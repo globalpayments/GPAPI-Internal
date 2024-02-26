@@ -1,4 +1,4 @@
 type: string
 x-stoplight:
-  id: pgolbl4rllx0p
+  id: v75r8d9601td4
 description: Global Payments time indicating when the batch was created in ISO-8601 format.

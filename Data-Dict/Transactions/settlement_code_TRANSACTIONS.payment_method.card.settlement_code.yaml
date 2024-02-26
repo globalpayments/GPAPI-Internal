@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: pzxpmewyk64dg
+  id: twrqxy6btucs4
 description: This is a code that identifies a specific card type and description that is returned when the transaction is funded or being funded.
 minLength: 1
 maxLength: 50

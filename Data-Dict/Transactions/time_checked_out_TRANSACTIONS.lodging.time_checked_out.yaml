@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 8yns7e40lqvqf
+  id: 1j9slm1b5rgug
 description: The time of the day of the check out.
 minLength: 1
 maxLength: 50

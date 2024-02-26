@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: r04594qm064uk
+  id: lchjy68onjmid
 description: The time the deferred transaction was first executed
 example: '2026-05-03T21:23:39.718Z'

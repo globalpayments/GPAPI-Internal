@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: frinsw0hjs6si
+  id: gmjysx98szfm8
 description: Indicates the version of the application being used on the device
 minLength: 1
 maxLength: 50

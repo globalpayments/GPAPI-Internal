@@ -1,4 +1,4 @@
 type: string
 x-stoplight:
-  id: yl6vvpjqvx60e
+  id: kt3nuyo30naym
 description: Indicates to Global Payments where the merchant wants to receive notification that the payer cancelled a transaction

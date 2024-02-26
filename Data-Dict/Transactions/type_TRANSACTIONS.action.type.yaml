@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: tagtiz2izsg33
+  id: 2ylbwk4ve3qz2
 description: Indicates the specific action taken.
 example: AUTHORIZE
 enum:

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: fe50sx96o8m5n
+  id: py2yylcb91p57
 description: 'Contains the pin block info, relating to the pin code the Payer entered.'
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 04jcmmdi6rp8i
+  id: tu1j5irxm6b15
 description: The amount of the transaction that is funded to the partner fund management account.
 minLength: 1
 maxLength: 50

@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: zzd7vby0ka15m
+  id: 2nljzeyo0i7ih
 description: The type of bank account associated with the payer's bank account.
 example: CHECKING

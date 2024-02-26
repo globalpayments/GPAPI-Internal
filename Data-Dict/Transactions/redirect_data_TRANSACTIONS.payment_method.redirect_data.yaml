@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 9b5sh1q2eb3qk
+  id: 1215cq06ot6h1
 description: The data to include in the redirection to the redirect_url
 minLength: 1
 maxLength: 50

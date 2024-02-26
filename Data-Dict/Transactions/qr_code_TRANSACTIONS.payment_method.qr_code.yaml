@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 0syoedf3nf28o
+  id: b2c4c2fdjh5ce
 description: The QR Code string to use for this transaction.
 minLength: 1
 maxLength: 50

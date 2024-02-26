@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: xszomjm4hvq51
+  id: ueyuq7veezy4o
 description: The result code associated with the payment method used to process this transaction.
 minLength: 1
 maxLength: 50

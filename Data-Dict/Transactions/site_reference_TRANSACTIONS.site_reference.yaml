@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: fkw4xy0qpc90g
+  id: 92ga0q138c97e
 description: A merchant defined reference for the location that created the transaction.
 minLength: 1
 maxLength: 50

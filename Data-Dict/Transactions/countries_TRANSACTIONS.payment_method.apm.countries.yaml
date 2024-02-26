@@ -1,8 +1,8 @@
 type: array
 x-stoplight:
-  id: c0u2zdo2pz4j9
+  id: uxqwe40ofdvce
 description: The countries that you want to allow payments from in ISO-3166-1(alpha-2 code) format.
 items:
   type: string
   x-stoplight:
-    id: fv246329kf121
+    id: gq0iaj9dl8ne6

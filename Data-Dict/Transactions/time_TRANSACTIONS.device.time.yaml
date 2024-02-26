@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 04oaakv48b8he
+  id: 6t7vhohc1l1wb
 description: The time from the device in ISO8601 format.
 minLength: 1
 maxLength: 50

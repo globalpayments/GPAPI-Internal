@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: t7uae33wr584t
+  id: 50smc4pxlcgcn
 description: The postal code of the address.
 example: 90210
 minLength: 1

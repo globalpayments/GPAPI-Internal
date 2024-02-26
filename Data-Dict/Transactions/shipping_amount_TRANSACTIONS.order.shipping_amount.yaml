@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 3cayu2jyxekrg
+  id: dhnlzwen7udqg
 description: The total shipping amount incurred for the order.
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: zx6pxt0vvmuv3
+  id: cvbb5rv0xl504
 description: Indicates the source IP Address of the system used to process the transaction with Global Payments.
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: geoei1mqg2kgd
+  id: fw9zm17bi5mtp
 description: The result of the individual fraud rule.
 example: ACCEPTED
 enum:

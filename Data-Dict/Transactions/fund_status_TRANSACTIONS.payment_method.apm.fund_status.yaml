@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: r94mehvy6uwbp
+  id: wqr4f76ehvmis
 description: Indicates the degree the merchant is funded for the transaction.
 example: RECEIVED
 enum:

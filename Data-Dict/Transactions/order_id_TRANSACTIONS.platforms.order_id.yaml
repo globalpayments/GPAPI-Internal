@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 1n4v9junjphqz
+  id: fao5ccqs2g80d
 description: This ts the platform order id.
 minLength: 1
 maxLength: 50

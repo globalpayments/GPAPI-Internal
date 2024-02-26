@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: lr7uurmxnpuwy
+  id: xd6id4iktv5ac
 description: The exchange rate used to convert the total fee amount in one currency to the currency of the merchant.
 minLength: 1
 maxLength: 50

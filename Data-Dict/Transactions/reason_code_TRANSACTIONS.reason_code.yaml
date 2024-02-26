@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 0kk3ppqe8yt84
+  id: ezzj7ue7bqqc0
 description: A code indicating the reason for the dispute.
 example: FRAUD
 enum:

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: axpj2m49tph6v
+  id: 00m0h9jrghu9g
 description: |
   Indicates the operating system on the device
         * `ANDROID` 

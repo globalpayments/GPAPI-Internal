@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: qmbpteuaazprj
+  id: wye8y7bzpax9z
 description: The exchange rate used to convert one currency to another.
 minLength: 1
 maxLength: 50
