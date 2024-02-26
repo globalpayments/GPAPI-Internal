@@ -2,4 +2,4 @@ type: string
 x-stoplight:
   id: kwe18imx0w435
 description: The 2 digit expiry date month of the network token.
-example: 5
+example: "05"

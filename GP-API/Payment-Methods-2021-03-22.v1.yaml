@@ -1,4 +1,4 @@
-openapi: 3.0.0
+openapi: 3.1.0
 x-stoplight:
   id: u6jl58ytf2za6
 info:
@@ -720,9 +720,9 @@ components:
       x-examples: {}
       properties:
         total_record_count:
-          $ref: ../Data-Dict/total_record_count.yaml
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
         current_page_size:
-          $ref: ../Data-Dict/current_page_size.yaml
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
         merchant_id:
           $ref: ../Data-Dict/Payment_Methods/merchant_id_PAYMENT_METHODS.merchant_id.yaml
         merchant_name:
@@ -745,7 +745,7 @@ components:
             expiry_year:
               $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
         paging:
-          $ref: ../Schemas/Paging.yaml
+          $ref: ../Data-Dict/Shared/Paging.yaml
         payment_methods:
           type: array
           x-stoplight:
@@ -801,9 +801,9 @@ components:
       x-examples: {}
       properties:
         total_record_count:
-          $ref: ../Data-Dict/total_record_count.yaml
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
         current_page_size:
-          $ref: ../Data-Dict/current_page_size.yaml
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
         merchant_id:
           $ref: ../Data-Dict/Payment_Methods/merchant_id_PAYMENT_METHODS.merchant_id.yaml
         merchant_name:
@@ -818,11 +818,11 @@ components:
             id: s4h2md8z3ex4c
           properties:
             from_time_created:
-              $ref: ../Data-Dict/from_time_created.yaml
+              $ref: ../Data-Dict/Shared/from_time_created.yaml
             to_time_created:
-              $ref: ../Data-Dict/to_time_created.yaml
+              $ref: ../Data-Dict/Shared/to_time_created.yaml
         paging:
-          $ref: ../Schemas/Paging.yaml
+          $ref: ../Data-Dict/Shared/Paging.yaml
         payment_methods:
           type: array
           x-stoplight:
@@ -887,25 +887,25 @@ components:
       in: query
       required: false
       schema:
-        $ref: ../Data-Dict/page.paging.page.yaml
+        $ref: ../Data-Dict/Shared/page.paging.page.yaml
     page_size:
       name: page_size
       in: query
       required: false
       schema:
-        $ref: ../Data-Dict/page_size.paging.page_size.yaml
+        $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
     order:
       name: order
       in: query
       required: false
       schema:
-        $ref: ../Data-Dict/order.paging.order.yaml
+        $ref: ../Data-Dict/Shared/order.paging.order.yaml
     order_by:
       name: order_by
       in: query
       required: false
       schema:
-        $ref: ../Data-Dict/order_by.paging.order_by.yaml
+        $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
     reference:
       name: reference
       in: query
@@ -923,24 +923,24 @@ components:
       in: query
       required: false
       schema:
-        $ref: ../Data-Dict/from_time_created.yaml
+        $ref: ../Data-Dict/Shared/from_time_created.yaml
     to_time_created:
       name: to_time_created
       in: query
       required: false
       schema:
-        $ref: ../Data-Dict/to_time_created.yaml
+        $ref: ../Data-Dict/Shared/to_time_created.yaml
     from_time_last_updated:
       name: from_time_last_updated
       in: query
       required: false
       schema:
-        $ref: ../Data-Dict/from_time_last_updated.yaml
+        $ref: ../Data-Dict/Shared/from_time_last_updated.yaml
     to_time_last_updated:
       name: to_time_last_updated
       in: query
       required: false
       schema:
-        $ref: ../Data-Dict/to_time_last_updated.yaml
+        $ref: ../Data-Dict/Shared/to_time_last_updated.yaml
 security:
   - bearerAuth: []

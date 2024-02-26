@@ -2,6 +2,6 @@ type: string
 x-stoplight:
   id: 461e0zku4tbpa
 example: '2023-05-01'
-format: date-time
+format: date
 description: |
   The end time to search for in a range, using the resource time_created value.
