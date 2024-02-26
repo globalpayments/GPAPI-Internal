@@ -5,7 +5,7 @@ description: |
   Describes the functions that an address can have.
            * `BUSINESS` - The business address of the merchant.
            * `SHIPPING` - The address product is sent to.     
-example: SHIPPING
+example: [SHIPPING]
 items:
   type: string
   enum:

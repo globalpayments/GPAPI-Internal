@@ -2,6 +2,6 @@ type: string
 x-stoplight:
   id: lup66w55mrkwm
 description: The 2 digit expiry date year of the card.
-example: 29
+example: '29'
 minLength: 1
 maxLength: 50

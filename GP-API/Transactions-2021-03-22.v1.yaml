@@ -1468,7 +1468,7 @@ paths:
               properties:
                 reason_code:
                   $ref: >-
-                    ../Data-Dict/Transactions/reason_code_TRANSACTIONS.reason_code???.yaml
+                    ../Data-Dict/Transactions/reason_code_TRANSACTIONS.reason_code.yaml
         description: ''
       tags:
         - Hold a Transaction
@@ -1568,7 +1568,7 @@ paths:
               properties:
                 reason_code:
                   $ref: >-
-                    ../Data-Dict/Transactions/reason_code_TRANSACTIONS.risk_assessment.reason_code.yaml
+                    ../Data-Dict/Transactions/reason_code_TRANSACTIONS.reason_code.yaml
       parameters:
         - $ref: >-
             ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
@@ -1583,6 +1583,8 @@ paths:
         - Release a Transaction
       x-stoplight:
         id: pqasrun6q707a
+
+
 components:
   schemas:
     create_request:
@@ -1817,31 +1819,8 @@ components:
               $ref: >-
                 ../Data-Dict/Transactions/entry_modes_TRANSACTIONS.device.entry_modes.yaml
             capabilities:
-              type: object
-              x-stoplight:
-                id: uyy9y074wybw2
-              properties:
-                entry_modes:
-                  $ref: >-
-                    ../Data-Dict/Transactions/entry_modes_TRANSACTIONS.device.capabilities.entry_modes.yaml
-                payer_verifications:
-                  $ref: >-
-                    ../Data-Dict/Transactions/payer_verifications_TRANSACTIONS.device.capabilities.payer_verifications.yaml
-                mobile:
-                  $ref: >-
-                    ../Data-Dict/Transactions/mobile_TRANSACTIONS.device.capabilities.mobile.yaml
-                enabled_response:
-                  $ref: >-
-                    ../Data-Dict/Transactions/enabled_response_TRANSACTIONS.device.capabilities.enabled_response.yaml
-                authorization_modes:
-                  $ref: >-
-                    ../Data-Dict/Transactions/authorization_modes_TRANSACTIONS.device.capabilities.authorization_modes.yaml
-                fraud:
-                  $ref: >-
-                    ../Data-Dict/Transactions/fraud_TRANSACTIONS.device.capabilities.fraud.yaml
-                display_line_count:
-                  $ref: >-
-                    ../Data-Dict/Transactions/display_line_count_TRANSACTIONS.device.capabilities.display_line_count.yaml
+              $ref: '#/components/schemas/device.capabilities'
+              
         lodging:
           type: object
           properties:
@@ -2880,8 +2859,9 @@ components:
         authcode:
           $ref: >-
             ../Data-Dict/Transactions/authcode_TRANSACTIONS.payment_method.card.authcode.yaml
-        arn: >-
-          ../Data-Dict/Transactions/arn_TRANSACTIONS.payment_method.card.arn.yaml
+        arn: 
+          $ref: >-
+            ../Data-Dict/Transactions/arn_TRANSACTIONS.payment_method.card.arn.yaml
         brand_reference:
           $ref: >-
             ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.card.brand_reference.yaml
@@ -3317,10 +3297,32 @@ components:
           $ref: '#/components/schemas/action'
       x-stoplight:
         id: lbs0nu94o6ohl
+
     device.capabilities:
-      $ref: '#/components/schemas/device.capabilities'
-      x-stoplight:
-        id: tandol1hrhjw9
+      type: object
+      properties:
+        entry_modes:
+          $ref: >-
+            ../Data-Dict/Transactions/entry_modes_TRANSACTIONS.device.capabilities.entry_modes.yaml
+        payer_verifications:
+          $ref: >-
+            ../Data-Dict/Transactions/payer_verifications_TRANSACTIONS.device.capabilities.payer_verifications.yaml
+        mobile:
+          $ref: >-
+            ../Data-Dict/Transactions/mobile_TRANSACTIONS.device.capabilities.mobile.yaml
+        enabled_response:
+          $ref: >-
+            ../Data-Dict/Transactions/enabled_response_TRANSACTIONS.device.capabilities.enabled_response.yaml
+        authorization_modes:
+          $ref: >-
+            ../Data-Dict/Transactions/authorization_modes_TRANSACTIONS.device.capabilities.authorization_modes.yaml
+        fraud:
+          $ref: >-
+            ../Data-Dict/Transactions/fraud_TRANSACTIONS.device.capabilities.fraud.yaml
+        display_line_count:
+          $ref: >-
+            ../Data-Dict/Transactions/display_line_count_TRANSACTIONS.device.capabilities.display_line_count.yaml
+
     challenge_dispute:
       type: object
       x-stoplight:

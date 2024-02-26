@@ -2,7 +2,7 @@ type: array
 x-stoplight:
   id: o5kxgt9jpqq71
 description: Describes the data the device can process when it receives a response for a card authorization.
-example: AVS
+example: [AVS]
 items:
   type: string
   enum:

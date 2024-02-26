@@ -2,7 +2,7 @@ type: array
 x-stoplight:
   id: nuz7xuxwhde1n
 description: Describes the capabilities a device has to verify a payer.
-example: PINPAD
+example: [PINPAD]
 items:
   type: string
   enum:
