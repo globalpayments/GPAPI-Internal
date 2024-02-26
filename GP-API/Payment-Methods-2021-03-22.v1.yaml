@@ -944,3 +944,8 @@ components:
         $ref: ../Data-Dict/Shared/to_time_last_updated.yaml
 security:
   - bearerAuth: []
+tags:
+  - name: Create
+  - name: Edit a Payment Method
+  - name: Get a Payment Method
+  - name: List Payment Methods
