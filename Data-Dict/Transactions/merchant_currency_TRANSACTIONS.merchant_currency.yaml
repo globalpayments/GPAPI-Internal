@@ -4,6 +4,9 @@ x-stoplight:
 description: The currency of the merchant_amount in ISO-4217(alpha-3)
 example: USD
 enum:
-  - null
+  - USD
+  - EUR
+  - CAD
+  - etc.
 minLength: 3
 maxLength: 3

@@ -4,6 +4,9 @@ x-stoplight:
 description: The currency associated with the country of issuing bank.
 example: USD
 enum:
-  - null
+  - USD
+  - EUR
+  - CAD
+  - etc.
 minLength: 1
 maxLength: 50

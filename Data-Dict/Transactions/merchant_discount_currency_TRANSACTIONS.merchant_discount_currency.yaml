@@ -4,6 +4,6 @@ x-stoplight:
 description: The currency of the merchant_discount_amount in ISO-4217(alpha-3)
 example: USD
 enum:
-  - null
+ he markup percentage charged for Multi-Currency processing.
 minLength: 3
 maxLength: 3
