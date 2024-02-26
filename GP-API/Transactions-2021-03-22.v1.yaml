@@ -189,10 +189,10 @@ paths:
         - $ref: >-
             ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
-        - $ref: ../Data-Dict/Shared/page.paging.page.yaml
-        - $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
-        - $ref: ../Data-Dict/Shared/order.paging.order.yaml
-        - $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page_size
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order_by
         - name: id
           in: query
           schema:
@@ -1124,10 +1124,10 @@ paths:
         - $ref: >-
             ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
-        - $ref: ../Data-Dict/Shared/page.paging.page.yaml
-        - $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
-        - $ref: ../Data-Dict/Shared/order.paging.order.yaml
-        - $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page_size
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order_by
         - name: type
           in: query
           schema:

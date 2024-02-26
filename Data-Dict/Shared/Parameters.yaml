@@ -78,6 +78,7 @@ components:
       name: page
       in: query
       schema:
+        type: number
         minLength: 1
         maxLength: 1000
         default: 1
@@ -86,4 +87,37 @@ components:
         Indicates the page sequence to return in the response. The number of records
         presented on each page is determined by page_size field.1 means the first
         page, 2 the second and so on.
+    
+    page_size:
+      name: page_size
+      in: query
+      schema:
+        type: number
+        example: 5
+        minLength: 1
+        maxLength: 1000
+        default: 5
+      description: >-
+        The total number of records to return in a single page for a list.   page:
+     
+    order:
+      name: order
+      in: query
+      schema:
+        type: string
+        example: ASC
+        enum:
+          - ASC
+          - DESC
+        default: DESC
+      description: 'The direction of the ordering of the entire list, ASC or DESC'    
 
+    order_by:
+      name: order_by
+      in: query
+      schema:
+        type: string
+        example: TIME_CREATED
+        default: TIME_CREATED
+      description: >-
+        The field to order the list by.                
