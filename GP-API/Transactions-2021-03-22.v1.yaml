@@ -2329,7 +2329,7 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/expiry_year_TRANSACTIONS.payment_method.card.expiry_year.yaml
         eci:
-          $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.eci.yaml
+          $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.digital_wallet.eci.yaml
         cvv:
           $ref: >-
             ../Data-Dict/Transactions/cvv_TRANSACTIONS.payment_method.card.cvv.yaml
@@ -3637,7 +3637,7 @@ components:
     authentication_response:
       type: object
       description: >-
-        Information outlining the degree of authentication executed related to a transaction.
+        Information outlining the degree of authentication executed as part of a transaction.
       properties:
         three_ds:
           $ref: '#/components/schemas/three_ds_response'
