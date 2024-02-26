@@ -2,6 +2,6 @@ type: string
 x-stoplight:
   id: zkt9gol6ru9tn
 description: The first 6 digits of the digital wallet token.
-example: 424242
+example: '424242'
 minLength: 1
 maxLength: 6
