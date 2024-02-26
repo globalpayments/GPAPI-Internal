@@ -2,7 +2,7 @@ type: array
 x-stoplight:
   id: ztwr4fozygrvr
 description: Describes the mobile features a device has.
-example: INTEGRATED_CARD_READER
+example: [INTEGRATED_CARD_READER]
 items:
   type: string
   enum:

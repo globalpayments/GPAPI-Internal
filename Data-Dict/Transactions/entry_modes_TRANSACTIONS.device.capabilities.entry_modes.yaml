@@ -2,7 +2,7 @@ type: array
 x-stoplight:
   id: ucj1qk13ghqpl
 description: Describes the entry mode capabilities a device has.
-example: CHIP
+example: [CHIP]
 items:
   type: string
   enum:

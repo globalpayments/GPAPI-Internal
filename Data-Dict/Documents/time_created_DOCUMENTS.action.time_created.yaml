@@ -2,5 +2,4 @@ type: string
 x-stoplight:
   id: cpaoyezaq4ek8
 description: The time the action that initialed the activity this notification was executed.
-format: date-time
 example: 2021-05-03T21:23:39.718Z

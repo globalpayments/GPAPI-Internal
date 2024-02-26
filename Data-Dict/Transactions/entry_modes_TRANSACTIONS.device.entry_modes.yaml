@@ -2,9 +2,7 @@ type: array
 x-stoplight:
   id: uthi7uup2yptj
 description: Indicates the allowed entry modes for a specific transaction.
-example:
-  - CHIP
-  - SWIPE
+example: [CHIP, SWIPE]
 items:
   type: string
   enum:
