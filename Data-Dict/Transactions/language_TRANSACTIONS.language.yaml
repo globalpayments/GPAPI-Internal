@@ -4,6 +4,7 @@ x-stoplight:
 description: Indicates the language the transaction was executed in. In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
 example: fr_CA
 enum:
-  - null
+  - fr_CA
+  - en_CA
 minLength: 1
 maxLength: 50

@@ -2,4 +2,4 @@ type: string
 x-stoplight:
   id: wsotvmn8f8i7s
 description: The number or reference for the payer's bank account.
-example: 23452423
+example: '23452423'
