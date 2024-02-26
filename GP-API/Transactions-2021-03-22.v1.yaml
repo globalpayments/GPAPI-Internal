@@ -3598,10 +3598,7 @@ components:
           $ref: >-
             ../Data-Dict/Transactions/amount_TRANSACTIONS.lodging.charge_items.amount.yaml
         payment_method_program_codes:
-          type: array
-          uniqueItems: true
-          items:
-            $ref: >-
+          $ref: >-
               ../Data-Dict/Transactions/payment_method_program_codes_TRANSACTIONS.lodging.charge_items.payment_method_program_codes.yaml
       x-stoplight:
         id: mslock4c483np

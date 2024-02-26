@@ -1,4 +1,5 @@
 type: array
+uniqueItems: true
 x-stoplight:
   id: o3pgr02yhfszy
 description: 'Describes the payment method programs, typically run by card brands such as Visa, Mastercard and American Express.'
