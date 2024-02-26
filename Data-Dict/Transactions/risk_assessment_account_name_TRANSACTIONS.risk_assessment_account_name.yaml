@@ -2,6 +2,6 @@ type: string
 x-stoplight:
   id: opgmphqam96sa
 description: A meaningful label that better identifies the risk assessment account used with this transaction.
-example: risk_assessment
+example: my_risk_assessments
 minLength: 1
 maxLength: 50
