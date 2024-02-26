@@ -2,4 +2,4 @@ type: string
 x-stoplight:
   id: txqtt8up246js
 description: Third line of the address
-example: foyer
+example: 'foyer'

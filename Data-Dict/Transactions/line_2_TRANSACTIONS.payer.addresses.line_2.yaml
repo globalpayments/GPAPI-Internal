@@ -2,6 +2,6 @@ type: string
 x-stoplight:
   id: md6ylotkpt5k1
 description: Second line of the address.
-example: Suite 2
+example: 'Suite 2'
 minLength: 1
 maxLength: 50
