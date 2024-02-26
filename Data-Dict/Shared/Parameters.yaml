@@ -61,6 +61,7 @@ components:
       schema:
         type: string
       description: 'The signature of the notification message to the merchant''s URL endpoint. Use this value to validate that the notification came from Global Payments. It is calculated as follows:  When ipresent n the query string is:     When present in the message body:'
+
     X-GP-Version:
       name: X-GP-Version
       in: header
@@ -72,3 +73,17 @@ components:
         minLength: 1
         maxLength: 50
       description: The version of the API to execute the request.
+
+    page:
+      name: page
+      in: query
+      schema:
+        minLength: 1
+        maxLength: 1000
+        default: 1
+        example: 1
+      description: >-
+        Indicates the page sequence to return in the response. The number of records
+        presented on each page is determined by page_size field.1 means the first
+        page, 2 the second and so on.
+
