@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: hi57rrhr6j1jy
+description: The result message from the risk assessment service that describes the result given.
