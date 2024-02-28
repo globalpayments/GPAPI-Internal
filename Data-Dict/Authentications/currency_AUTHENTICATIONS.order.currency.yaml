@@ -3,6 +3,9 @@ x-stoplight:
   id: w1tpqcdy8lwxv
 description: The currency of the amount in ISO-4217(alpha-3)
 enum:
-  - null
+  - USD
+  - EUR
+  - GBP
+  - CAD
 minLength: 3
 maxLength: 3

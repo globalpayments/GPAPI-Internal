@@ -9,7 +9,7 @@ description: |
       * `DECOUPLED_AUTHENTICATION_SUPPORTED`
       * `WHITELISTING_SUPPORTED`
       * `SCHEME_INFO_INDICATOR_##`
-example: NOT_AVAILABLE
+example: [NOT_AVAILABLE]
 items:
   type: string
   enum:

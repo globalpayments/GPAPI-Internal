@@ -5,7 +5,7 @@ description: |
   Indicates whether the ACS will utilise Decoupled Authentication to authenticate the Cardholder.
      * `DECOUPLED_AUTHENTICATION_UTILISED`
      * `DECOUPLED_AUTHENTICATION_NOT_UTILISED`
-example: DECOUPLED_AUTHENTICATION_UTILISED
+example: [DECOUPLED_AUTHENTICATION_UTILISED]
 items:
   type: string
   enum:
