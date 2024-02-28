@@ -5,7 +5,7 @@ info:
   title: Access Token
   description: 'Access Tokens are required to execute all API actions, you can use this resource to obtain one. The authority of the bearer token; the actions it can execute, is determined by the associated Merchant ID, Accounts and Permissions of the app used to create it.'
   contact:
-    name: API Integration
+    name: API Integratio
     url: 'https://developer.globalpay.com/?gp-api=true'
     email: api.integrations@globalpay.com
   version: 2021 03 22
