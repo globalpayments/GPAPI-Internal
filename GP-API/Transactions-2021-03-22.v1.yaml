@@ -213,6 +213,9 @@ paths:
         - schema: {}
           in: query
           name: site_reference
+        - schema: {}
+          in: query
+          name: system.mid
       responses:
         '200':
           description: OK
