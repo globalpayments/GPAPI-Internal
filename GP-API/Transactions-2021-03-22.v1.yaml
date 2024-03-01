@@ -216,6 +216,10 @@ paths:
         - schema: {}
           in: query
           name: system.mid
+        - name: payer.reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.payer.reference.yaml
       responses:
         '200':
           description: OK
@@ -370,13 +374,27 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
         id: 0604zdnprk3hk
-  '/transactions/{id}/reversal':
+  '/transactions/{id}{reference}/reversal':
     post:
-      operationId: reverseExistingTransaction
+      operationId: reverseTransaction
       tags:
         - Reverse a Sale or Refund
-      summary: 'Cancel a transaction before it has been sent for funding. transactions can be reversed in full or partially reversed. An attempt to restore Payer''s spending limit is always made. If no amount is included in the request body, the full value of the transaction will be reversed.  In timeout scenarios, the reference field can be used in place of the id in the URL to execute a reversal also. (Availability of partial reversals depends on your live configuration.)'
-      description: 'Cancel a transaction before it has been sent for funding. transactions can be reversed in full or partially reversed. An attempt to restore Payer''s spending limit is always made. If no amount is included in the request body, the full value of the transaction will be reversed.  In timeout scenarios, the reference field can be used in place of the id in the URL to execute a reversal also. (Availability of partial reversals depends on your live configuration.)'
+      summary: >
+        Cancel a transaction before it has been sent for funding. transactions can be reversed in full or partially reversed. An attempt to restore Payer's spending limit is always made.
+        If no amount is included in the request body, the full value of the transaction will be reversed. Availability of partial reversals, where a lower amount is specified in the request,
+        depends on your live configuration.
+
+        In the unusual event that a Sale times out, an integrator won't have an id, so they can reverse the transaction using the reference value they submitted in the original Sale request.
+        This reference value can be used in place of the id, as the path variable in the URL to reference the Sale to reverse.
+        This action is to ensure funds were not taken from the payer unexpectedly after a time out and must only be used if no response was received by the integrator or a time out error is returned.
+      description: >
+        Cancel a transaction before it has been sent for funding. transactions can be reversed in full or partially reversed. An attempt to restore Payer's spending limit is always made.
+        If no amount is included in the request body, the full value of the transaction will be reversed. Availability of partial reversals, where a lower amount is specified in the request,
+        depends on your live configuration.
+
+        In the unusual event that a Sale times out, an integrator won't have an id, so they can reverse the transaction using the reference value they submitted in the original Sale request.
+        This reference value can be used in place of the id, as the path variable in the URL to reference the Sale to reverse.
+        This action is to ensure funds were not taken from the payer unexpectedly after a time out and must only be used if no response was received by the integrator or a time out error is returned.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -388,6 +406,11 @@ paths:
           required: true
           schema:
             $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
+        - name: reference
+          in: path
+          required: true
+          schema:
+            $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
       requestBody:
         content:
           application/json:
@@ -433,6 +456,9 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
         id: mmtiph05vqpbr
+    
+
+
   '/transactions/{id}/capture':
     post:
       operationId: captureSaleTransaction
