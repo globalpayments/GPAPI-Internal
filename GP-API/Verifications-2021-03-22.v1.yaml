@@ -160,7 +160,7 @@ components:
               properties:
                 id:
                   $ref: >-
-                    ../Data-Dict/Transactions/id_VERIFICATIONS.payment_method.authentication.id.yaml
+                    ../Data-Dict/Verifications/id_VERIFICATIONS.payment_method.authentication.id.yaml
                 three_ds:
                   type: object
                   x-stoplight:
@@ -168,22 +168,22 @@ components:
                   properties:
                     message_version:
                       $ref: >-
-                        ../Data-Dict/Transactions/message_version_VERIFICATIONS.payment_method.authentication.three_ds.message_version.yaml
+                        ../Data-Dict/Verifications/message_version_VERIFICATIONS.payment_method.authentication.three_ds.message_version.yaml
                     eci:
                       $ref: >-
-                        ../Data-Dict/Transactions/eci_VERIFICATIONS.payment_method.authentication.three_ds.eci.yaml
+                        ../Data-Dict/Verifications/eci_VERIFICATIONS.payment_method.authentication.three_ds.eci.yaml
                     value:
                       $ref: >-
-                        ../Data-Dict/Transactions/value_VERIFICATIONS.payment_method.authentication.three_ds.value.yaml
+                        ../Data-Dict/Verifications/value_VERIFICATIONS.payment_method.authentication.three_ds.value.yaml
                     server_trans_ref:
                       $ref: >-
-                        ../Data-Dict/Transactions/server_trans_ref_VERIFICATIONS.payment_method.authentication.three_ds.server_trans_ref.yaml
+                        ../Data-Dict/Verifications/server_trans_ref_VERIFICATIONS.payment_method.authentication.three_ds.server_trans_ref.yaml
                     ds_trans_ref:
                       $ref: >-
-                        ../Data-Dict/Transactions/ds_trans_ref_VERIFICATIONS.payment_method.authentication.three_ds.ds_trans_ref.yaml
+                        ../Data-Dict/Verifications/ds_trans_ref_VERIFICATIONS.payment_method.authentication.three_ds.ds_trans_ref.yaml
                     exempt_status:
                       $ref: >-
-                        ../Data-Dict/Transactions/exempt_status_VERIFICATIONS.payment_method.authentication.three_ds.exempt_status.yaml
+                        ../Data-Dict/Verifications/exempt_status_VERIFICATIONS.payment_method.authentication.three_ds.exempt_status.yaml
             
             
             card:
