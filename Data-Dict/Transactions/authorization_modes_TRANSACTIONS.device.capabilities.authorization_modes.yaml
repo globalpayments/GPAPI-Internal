@@ -1,13 +1,14 @@
 type: array
 x-stoplight:
-  id: ydmca3dte6g8x
+  id: posdl2psi3ebr
 description: Describes whether the device can process partial authorizations.
-example: [PARTIAL]
+example:
+  - PARTIAL
 items:
   type: string
   enum:
     - PARTIAL
   x-stoplight:
-    id: 08nem5pn2p5m3
+    id: 6eh61r55hcgwy
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 3e4v9kyumwhuk
+  id: 3qvktzln2bol2
 description: The discount amount of the transaction in the currency the transaction was captured in.
 minLength: 1
 maxLength: 50

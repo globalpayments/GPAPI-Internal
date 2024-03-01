@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: p0llpk12mby2k
+  id: 90usm70v62k66
 description: A total amount of a specific group of items being purchased with the order.
 minLength: 1
 maxLength: 50

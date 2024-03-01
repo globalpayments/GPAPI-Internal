@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 1om1vmou4ltgu
+  id: h93ybv9usijhh
 description: The merchant's description of the order the transaction is associated with..
 minLength: 1
 maxLength: 50

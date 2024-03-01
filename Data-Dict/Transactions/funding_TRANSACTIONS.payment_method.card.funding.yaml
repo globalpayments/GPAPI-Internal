@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: u6v8j899euw7h
+  id: zxpcesv070nuh
 description: |
   Indicates whether the card is a debit or credit card. 
                              * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount. 

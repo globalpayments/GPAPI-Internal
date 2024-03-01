@@ -1,8 +1,9 @@
 type: array
 x-stoplight:
-  id: 4ksbudux0t5fb
+  id: p9cm0660kbpzn
 description: Describes the capabilities a device has to verify a payer.
-example: [PINPAD]
+example:
+  - PINPAD
 items:
   type: string
   enum:
@@ -10,6 +11,6 @@ items:
     - PAYER_DEVICE
     - CONTACTLESS_SIGNATURE
   x-stoplight:
-    id: c585hkn6n88ug
+    id: bz7t7zufr3yv8
 minLength: 1
 maxLength: 50

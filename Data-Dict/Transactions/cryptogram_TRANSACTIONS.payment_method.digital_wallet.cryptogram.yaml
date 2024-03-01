@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: z93v2hzukngs1
+  id: 65y89er5vap00
 description: The authentication value use to verify the validity of the digit wallet transaction.
 minLength: 1
 maxLength: 50

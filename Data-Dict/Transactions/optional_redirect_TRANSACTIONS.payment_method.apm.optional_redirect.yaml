@@ -1,10 +1,10 @@
 type: string
 x-stoplight:
-  id: zh06zh209m5mr
+  id: s13rgnym0qlfn
 description: 'Indicates that a redirect to the payment method is not required. Some payment methods (for example, SEPA Direct Debit) provide the option to redirect the customer to a page to display additional information about the payment.'
-example: '1'
+example: 1'
 enum:
-  - '0'
+  - 0'
   - '1'
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 7i1t4m6wffd11
+  id: itpqmix8l6kxu
 description: The percentage of the transaction amount charged as interchange for this transaction.
 minLength: 1
 maxLength: 50

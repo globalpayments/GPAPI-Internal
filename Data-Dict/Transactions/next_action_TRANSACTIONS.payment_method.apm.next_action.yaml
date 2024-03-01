@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: h1d0p6ts2aajs
+  id: 3kdq5u6itbmtx
 description: The recommended next action to be taken by the merchant based on the response given by the payment method provider.
 example: REDIRECT
 enum:

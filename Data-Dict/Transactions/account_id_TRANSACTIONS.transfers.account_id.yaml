@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ps41wm8n1u1jx
+  id: z7fm4bfc6e3o5
 description: A unique identifier for the merchant account set by Global Payments
 example: TRA_86920f927028745yt34d077d88beb29b
 minLength: 1

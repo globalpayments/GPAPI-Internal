@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: cqf3p6nfkbmhc
+  id: 880pd3le7i4qf
 description: The check out date for a lodging stay.
 minLength: 1
 maxLength: 50

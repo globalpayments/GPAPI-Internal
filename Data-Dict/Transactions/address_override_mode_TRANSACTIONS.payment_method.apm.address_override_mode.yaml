@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ihsv5ij30702m
+  id: ppzt8nsndtkvv
 description: Indicates whether address can be changed by the payer on the payment method system.
 example: ENABLE
 enum:

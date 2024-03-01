@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: g9hgz4v6bqxg8
+  id: 6vq978yodx3hz
 description: The currency of the merchant_amount in ISO-4217(alpha-3)
 example: USD
 enum:

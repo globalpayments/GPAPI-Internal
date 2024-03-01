@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ctmy6nlef2xp7
+  id: glc72tctut738
 description: The amount of the transaction that relates to cashback.
 example: '11099'
 minLength: 1

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: svepuhx8sgwrl
+  id: va5z15xn2jzyj
 description: The name of the interchange program applied to the transaction.
 minLength: 1
 maxLength: 50

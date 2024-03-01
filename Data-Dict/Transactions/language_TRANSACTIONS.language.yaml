@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: e5dizan6gurjb
+  id: s7doeocj3qqh2
 description: Indicates the language the transaction was executed in. In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
 example: fr_CA
 enum:

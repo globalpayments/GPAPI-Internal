@@ -1,10 +1,10 @@
 type: string
 x-stoplight:
-  id: 4srovwunlaxr1
+  id: 0bkmc9mlxt37x
 description: Indicates to instruct the payer to wait for an update at the time the transaction is being executed or that an update will be given later.
-example: '1'
+example: 1'
 enum:
-  - '0'
+  - 0'
   - '1'
 minLength: 1
 maxLength: 50

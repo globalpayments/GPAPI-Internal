@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: h1p9sqcwea3xi
+  id: xpqb6fctd4vjh
 description: The merchant's reference for the order the transaction is associated with..
 example: INV#88547
 minLength: 1

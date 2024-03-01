@@ -1,4 +1,4 @@
 type: number
 x-stoplight:
-  id: 7l0n2hv7lxtby
+  id: n4y9ldopfouai
 description: Indicates the total or expected total of captures that will executed against a transaction that can be captured multiple times.

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: nxbbaszvgn01x
+  id: h7sdqlzv5ckjv
 description: The amount that will affect the payer's account.
 minLength: 1
 maxLength: 50

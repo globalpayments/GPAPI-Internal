@@ -1,8 +1,9 @@
 type: array
 x-stoplight:
-  id: ucj1qk13ghqpl
+  id: d4t2nnopkbkt5
 description: Describes the entry mode capabilities a device has.
-example: [CHIP]
+example:
+  - CHIP
 items:
   type: string
   enum:
@@ -12,6 +13,6 @@ items:
     - SWIPE
     - CONTACTLESS_SWIPE
   x-stoplight:
-    id: nphg9wyh64lec
+    id: 88oar56y51j6z
 minLength: 1
 maxLength: 50

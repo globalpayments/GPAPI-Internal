@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: r7a8y1pi20w5m
+  id: zonr46s96vg8l
 description: AVS Postal result code from the card provider (issuer) .
 minLength: 1
 maxLength: 50

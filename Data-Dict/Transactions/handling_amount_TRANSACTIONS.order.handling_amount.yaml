@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: b8rn86gr3z487
+  id: si0tnhaacot7g
 description: The total amount incurred for handling the order.
 minLength: 1
 maxLength: 50

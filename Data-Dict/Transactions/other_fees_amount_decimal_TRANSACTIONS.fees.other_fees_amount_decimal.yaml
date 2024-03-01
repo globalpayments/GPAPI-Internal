@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 7ihzye9651dw0
+  id: niuu9e2xe8fs0
 description: 'The total amount of other fees for this transaction that don''t fit into assessment, interchange, discount or markup. The value can contain precision lower than the lowest denomination of the currency. For example 1298.67 USD means $12.98 and 0.67 of a penny.'
 minLength: 1
 maxLength: 50

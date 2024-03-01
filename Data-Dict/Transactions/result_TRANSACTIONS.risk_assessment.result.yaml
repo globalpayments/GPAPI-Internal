@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: bbq9ziu6g07dq
+  id: 8ztuh3jycjdxp
 description: The overall result of the fraud rules executed for this transaction.
 example: ACCEPTED
 enum:
@@ -8,5 +8,7 @@ enum:
   - REJECTED
   - NOT_EXECUTED
   - PENDING_REVIEW
+  - HOLD_SUCCESSFUL
+  - RELEASE_SUCCESSFUL
 minLength: 1
 maxLength: 50

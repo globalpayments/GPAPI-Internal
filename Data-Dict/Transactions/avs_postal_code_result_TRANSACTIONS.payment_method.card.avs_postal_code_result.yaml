@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: fgownkqz482xy
+  id: kuvitt2gj6ldp
 description: The result of the AVS postal code check.
 example: MATCHED
 enum:

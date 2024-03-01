@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: btfgvv91b1rmz
+  id: kfmtysmow3kpd
 description: Merchant device or point of integration Identifier from the Global Payments system.
 minLength: 1
 maxLength: 50

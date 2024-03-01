@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: owojqc8y90l76
+  id: uo5vaotmcnugu
 description: 'This value represents, or is the payment method account, stored with  the digital wallet.'
 minLength: 1
 maxLength: 50

@@ -1,4 +1,6 @@
 type: string
 x-stoplight:
-  id: hi57rrhr6j1jy
-description: The result message from the risk assessment service that describes the result given.
+  id: 5bblogo0i1l0l
+description: This is a descriptiion of the action that has been executed.
+minLength: 1
+maxLength: 50

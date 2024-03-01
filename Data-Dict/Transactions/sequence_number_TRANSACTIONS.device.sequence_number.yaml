@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: a4lhojikndvsx
+  id: hau4sy4p7uy3r
 description: The sequence number from the device used to align with the transaction processing platform.
 minLength: 1
 maxLength: 50

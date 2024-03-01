@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: ihb1bbbitbatx
+  id: gtwvfoelaisk5
 description: The 2 digit expiry date year of the card.
-example: '29'
+example: 29'
 minLength: 1
 maxLength: 50

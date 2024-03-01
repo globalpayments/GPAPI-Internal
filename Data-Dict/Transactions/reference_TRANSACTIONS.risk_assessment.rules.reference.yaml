@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: tg3blo1021ei5
+  id: 2yafyb2awx8uf
 description: This is a system generated fraud rule reference (GUID) that is unique for the fraud rule.
 example: 5c52428c-1f73-4fdf-ae53-ff62857f89d8
 minLength: 1

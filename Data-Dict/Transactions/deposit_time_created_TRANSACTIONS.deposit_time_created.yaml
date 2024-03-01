@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: 1qr0lbiqeobpi
+  id: 8xzoxg3ae3cto
 description: Global Payments date indicating when the deposit was created.
 example: '2021-05-03'

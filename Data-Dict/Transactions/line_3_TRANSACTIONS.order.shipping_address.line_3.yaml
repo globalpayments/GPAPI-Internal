@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: j50xwm1lfi9l9
+  id: wxfquru6fxxvm
 description: Third line of the address
-example: 'foyer'
+example: foyer
 minLength: 1
 maxLength: 50

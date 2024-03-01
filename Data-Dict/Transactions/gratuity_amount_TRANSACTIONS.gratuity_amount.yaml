@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 9frdwy3yatfzj
+  id: l2qcx8xsnkudr
 description: The amount of the gratuity for a transaction.
 example: '11099'
 minLength: 1

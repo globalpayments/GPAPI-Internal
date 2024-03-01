@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: zn13mo2r4ozj2
+  id: 0ahy4omyck77z
 description: The interchange amount derived from a percentage of the transaction amount. It is represented as a decimal of the lowest denomination of the currency.e.g. 1050.4 is $10.50 plus 0.4 of a cent.
 minLength: 1
 maxLength: 50

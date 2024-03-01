@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 0ov7oxsl4nt82
+  id: 6630f6ehsrrsd
 description: The unique reference created by the brands/schemes to uniquely identify the transaction.
 minLength: 1
 maxLength: 50

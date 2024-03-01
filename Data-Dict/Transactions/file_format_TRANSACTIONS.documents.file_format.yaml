@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: w5m0vgxkk8bok
+  id: ctpa80j81gow8
 description: This is the format of the file being uploaded.
 example: PDF
 enum:

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 810h31ip078om
+  id: a4qb9yczxoryc
 description: Indicates what industry the merchant belongs to.
 example: OTHER
 default: OTHER

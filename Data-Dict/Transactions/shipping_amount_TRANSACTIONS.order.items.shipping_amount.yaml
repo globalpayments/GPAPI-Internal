@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: lkc6shhygskrk
+  id: yaqseh23gm7x4
 description: The shipping amount associated with the items being purchased.
 minLength: 1
 maxLength: 50

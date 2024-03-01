@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: p1rscjt6m63qf
+  id: 77fwviob6q0qb
 description: 'The amount that is charged based on one or many aspects of the transactions. These aspects can be the type of card used (debit, credit), the brand (Visa, Mastercard, etc,), how the card details were obtained,the channel (CP vs.CNP).'
 minLength: 1
 maxLength: 50

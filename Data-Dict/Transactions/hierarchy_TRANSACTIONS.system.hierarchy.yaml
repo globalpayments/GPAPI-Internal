@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: moykidvc3vso4
+  id: yackm9yi2frhs
 description: Identifies the location of a merchant  within the merchant's corporate structure on the Global Payments system.
 minLength: 1
 maxLength: 50

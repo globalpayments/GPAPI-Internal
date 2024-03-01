@@ -1,4 +1,4 @@
 type: string
 x-stoplight:
-  id: 3mz3bq7x7w6yl
+  id: mwkl6awqrwcp9
 description: A unique identifier that identifies the transaction when it is funded or being funded.It is only created if Global Payments funds the transaction and is different to the transaction id.

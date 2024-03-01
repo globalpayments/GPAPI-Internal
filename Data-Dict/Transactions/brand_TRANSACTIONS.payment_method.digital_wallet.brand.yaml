@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 60kapbnpi4pl8
+  id: 374mzbn7k7cdk
 description: Indicates the card brand that issued the card.
 example: VISA
 enum:

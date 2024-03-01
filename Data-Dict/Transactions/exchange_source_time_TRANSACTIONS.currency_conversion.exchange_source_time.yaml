@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ljy8xicn25ysk
+  id: hc71m1jn6eng6
 description: The time the base exchange rate was obtained from the source.
 minLength: 1
 maxLength: 50

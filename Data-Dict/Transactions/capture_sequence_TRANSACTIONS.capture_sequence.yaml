@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 2xgagf5wigvxi
+  id: wks0kpb1rcds5
 description: 'Indicates whether the request is the first,a subsequent or the last capture request when capturing multiple amounts separately.'
 example: FIRST
 enum:

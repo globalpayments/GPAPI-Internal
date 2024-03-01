@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: dkbnfka4fpiv2
+  id: 7fww6wfl6kvd6
 description: The amount charged based on the number of items bought.
 minLength: 1
 maxLength: 50
