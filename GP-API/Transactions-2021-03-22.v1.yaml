@@ -374,7 +374,7 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
         id: 0604zdnprk3hk
-  '/transactions/{id}{reference}/reversal':
+  '/transactions/{id}/reversal':
     post:
       operationId: reverseTransaction
       tags:
@@ -405,12 +405,10 @@ paths:
           in: path
           required: true
           schema:
-            $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
-        - name: reference
-          in: path
-          required: true
-          schema:
-            $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
+            oneOf:
+              - $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
+              - $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
+        
       requestBody:
         content:
           application/json:
