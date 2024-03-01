@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: z0miqh4n2p47c
-description: Indicates where a resource object is in it's lifecylce.
+  id: s2pmnvk3f3i9o
+description: Indicates where a resource object is in its life-cycle.
 example: VERIFIED
 enum:
   - VERIFIED

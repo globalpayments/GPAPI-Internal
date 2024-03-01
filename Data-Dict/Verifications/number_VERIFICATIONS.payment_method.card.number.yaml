@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: ntvixr77h12ky
+  id: r7mxy3shrt2su
 description: The card account number used to authorize the transaction. Also known as PAN.
-example: '4263970000005262'
+example: 4263970000005262'
 minLength: 1
 maxLength: 50

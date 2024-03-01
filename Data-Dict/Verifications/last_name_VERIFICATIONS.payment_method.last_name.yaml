@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: bhamy1xz3tk2p
+  id: q8likuclyk53q
 description: Specify the surname of the owner of the payment method.
 example: Mason
 maxLength: 50

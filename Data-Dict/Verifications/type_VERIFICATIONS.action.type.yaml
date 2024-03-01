@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 10vkqfs12g7ka
+  id: bqob2ea662s3b
 description: Indicates the specific action taken.
 example: VERIFY
 enum:

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 9i5mddlqyuy3e
+  id: 62dslb0vttxs6
 description: The result of the AVS address check.
 example: MATCHED
 enum:
