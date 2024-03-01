@@ -454,9 +454,7 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
         id: mmtiph05vqpbr
-    
-
-
+  
   '/transactions/{id}/capture':
     post:
       operationId: captureSaleTransaction
@@ -1681,7 +1679,7 @@ components:
               $ref: ../Data-Dict/Transactions/info_TRANSACTIONS.payment_method.encryption.info.yaml
             type:
               $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.payment_method.encryption.type.yaml
-        'authentication ':
+        'authentication':
           type: object
           x-stoplight:
             id: lgpl7i3zcmwre
@@ -2959,8 +2957,8 @@ components:
       type: object
       description: Information outlining the degree of 3D Secure authentication executed.
       properties:
-        value_result:
-          $ref: ../Data-Dict/Transactions/value_result_TRANSACTIONS.payment_method.authentication.three_ds.value_result.yaml
+        cavv_result:
+          $ref: ../Data-Dict/Transactions/cavv_result_TRANSACTIONS.payment_method.authentication.three_ds.cavv_result.yaml
       x-stoplight:
         id: fgofoe84noxj7
   securitySchemes:
