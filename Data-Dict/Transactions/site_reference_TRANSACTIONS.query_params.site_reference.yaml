@@ -1,0 +1,7 @@
+name: site_reference
+in: query
+description: A merchant defined reference for the location that created the transaction.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

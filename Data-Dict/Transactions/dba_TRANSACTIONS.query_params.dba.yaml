@@ -1,0 +1,7 @@
+name: dba
+in: query
+description: 'The alternate merchant name or doing business as name, that exists on the Global Payments system.'
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

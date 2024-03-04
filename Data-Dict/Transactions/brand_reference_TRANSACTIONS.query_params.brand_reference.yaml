@@ -1,0 +1,7 @@
+name: brand_reference
+in: query
+description: The unique reference created by the brands/schemes to uniquely identify the transaction.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

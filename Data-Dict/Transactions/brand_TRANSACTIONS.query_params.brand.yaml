@@ -1,0 +1,16 @@
+name: brand
+in: query
+description: Indicates the card brand that issued the card.
+schema:
+  type: string
+  example: VISA
+  enum:
+    - VISA
+    - MASTERCARD
+    - AMEX
+    - DINERS
+    - DISCOVER
+    - JCB
+    - CUP
+  minLength: 1
+  maxLength: 50

@@ -1,0 +1,7 @@
+name: payer.reference
+in: query
+description: An integrator's reference to the payer.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

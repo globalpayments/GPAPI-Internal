@@ -1,0 +1,7 @@
+name: user_reference
+in: query
+description: The merchant's user reference for the transaction. This represents the person who processed the transaction on the merchant's behalf like a clerk or cashier reference.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

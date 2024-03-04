@@ -1,0 +1,8 @@
+name: order.reference
+in: query
+description: The merchant's reference for the order the transaction is associated with..
+schema:
+  type: string
+  example: INV#88547
+  minLength: 1
+  maxLength: 50
