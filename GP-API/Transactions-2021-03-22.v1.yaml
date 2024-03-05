@@ -283,9 +283,6 @@ paths:
             Content-Encoding:
               schema:
                 $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
-            X-GP-Idempotency:
-              schema:
-                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
             X-GP-Version:
               schema:
                 $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
