@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: mxxecylhzzoql
+  id: ivaf730zsji31
 description: The total amount of Debit card transactions.
-example: 120
+example: '10000'

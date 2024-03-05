@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: el4j5t4gkewxy
+  id: 4fybwvrdof552
 description: Indicates the specific action taken.
 example: BATCH_SINGLE
 enum:

@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: u8af2ricdcklq
+  id: zedleevcez33y
 description: The total amount of Sale transactions for this brand.
-example: 120
+example: '8000'

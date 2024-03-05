@@ -1,4 +1,5 @@
 type: number
 x-stoplight:
-  id: hk0rfxyors5pz
+  id: api1rpgxl7iox
 description: The number of transactions in the batch.
+example: 126

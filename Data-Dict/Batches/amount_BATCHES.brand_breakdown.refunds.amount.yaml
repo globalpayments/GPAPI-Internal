@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: bpky2ieer8k9o
+  id: zkb978d77btp2
 description: The total amount of Refund transactions for this brand.
-example: "120"
+example: '300'

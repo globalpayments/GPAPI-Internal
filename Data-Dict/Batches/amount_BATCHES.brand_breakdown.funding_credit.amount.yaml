@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: 8mkt2woywkx6k
+  id: g9tl5tghs1hqp
 description: The total amount of Credit card transactions for this brand.
-example: "120"
+example: '300'

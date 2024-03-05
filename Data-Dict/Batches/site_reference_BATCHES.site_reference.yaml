@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: jb9g7lbnc2f95
+  id: favb71q5o3253
 description: A reference for the location that created the batch.
 minLength: 1
 maxLength: 50

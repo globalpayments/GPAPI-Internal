@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: w09yimrgal2gu
+  id: uiknf28hg4k3n
 description: The total amount of Refund transactions.
-example: 120
+example: '300'
