@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: u6jl58ytf2za6
 info:
-  title: Stored Payment Methods
+  title: Payment Methods
   version: 2021 03 22
   description: 'Payment Method storage is the Global Payments service where sensitive information is securely stored in exchange for a Global Payments unique identifier. This identifier, commonly referred to as a token, is then used to create Sale and Refund Transactions.'
   contact:
@@ -634,6 +634,9 @@ components:
       x-stoplight:
         id: bz50s05xhyv42
       type: object
+      required:
+        - reference
+        - card
       properties:
         account_name:
           $ref: ../Data-Dict/Payment_Methods/account_name_PAYMENT_METHODS.account_name.yaml
@@ -656,6 +659,10 @@ components:
           type: object
           x-stoplight:
             id: ascoth1t4x4ox
+          required:
+            - number
+            - expiry_month
+            - expiry_year
           properties:
             number:
               $ref: ../Data-Dict/Payment_Methods/number_PAYMENT_METHODS.card.number.yaml
@@ -665,9 +672,6 @@ components:
               $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
             cvv:
               $ref: ../Data-Dict/Payment_Methods/cvv_PAYMENT_METHODS.card.cvv.yaml
-      required:
-        - reference
-        - card
     SearchRequest:
       title: SearchRequest
       x-stoplight:

@@ -1,0 +1,955 @@
+openapi: 3.1.0
+x-stoplight:
+  id: 51ymthn9ueq9j
+info:
+  title: Stored Payment Methods
+  version: 2021 03 22
+  description: 'Payment Method storage is the Global Payments service where sensitive information is securely stored in exchange for a Global Payments unique identifier. This identifier, commonly referred to as a token, is then used to create Sale and Refund Transactions.'
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - description: Production Environment
+    url: 'https://apis.globalpay.com/ucp'
+paths:
+  /payment-methods:
+    post:
+      summary: Create Payment Method
+      operationId: post-payment-method
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateResponse'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRequest'
+            examples:
+              Store a Card:
+                value:
+                  reference: CustABC_Card_1
+                  usage_mode: MULTIPLE
+                  card:
+                    number: '4263970000005262'
+                    expiry_month: '05'
+                    expiry_year: '25'
+                    cvv: '233'
+              Create Single Use Token:
+                value:
+                  reference: CustABC_Card_1
+                  usage_mode: SINGLE
+                  card:
+                    number: '4263970000005262'
+                    expiry_month: '05'
+                    expiry_year: '25'
+                    cvv: '233'
+              Create a Network Token:
+                value:
+                  reference: CustABC_Card_1
+                  first_name: Jane
+                  last_name: Doe
+                  usage_mode: USE_NETWORK_TOKEN
+                  card:
+                    number: '5186151950000055'
+                    expiry_month: '12'
+                    expiry_year: '25'
+              Create a Token associated with a Payer:
+                value:
+                  account_name: Tokenization
+                  reference: CustABC_Card_1
+                  usage_mode: SINGLE
+                  fingerprint_mode: ALWAYS
+                  name: John's payment method
+                  payer:
+                    id: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                  card:
+                    number: '4263970000005262'
+                    expiry_month: '05'
+                    expiry_year: '25'
+                    cvv: '852'
+        description: ''
+      description: Create a stored payment method on the Global Payments system and return a unique Global Payments ID  that can be used to create future Sale or Refund Transactions.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+      tags:
+        - Create
+      x-stoplight:
+        id: 974jpu2p5y9f1
+    parameters: []
+    get:
+      summary: List Payment Methods
+      operationId: get-payment-methods
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListResponse'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      description: Return a list of stored payment methods.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/page_size'
+        - $ref: '#/components/parameters/order'
+        - $ref: '#/components/parameters/order_by'
+        - $ref: '#/components/parameters/reference'
+        - $ref: '#/components/parameters/status'
+        - $ref: '#/components/parameters/from_time_created'
+        - $ref: '#/components/parameters/to_time_created'
+        - $ref: '#/components/parameters/from_time_last_updated'
+        - $ref: '#/components/parameters/to_time_last_updated'
+        - schema:
+            $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.id.yaml
+          in: query
+          name: id
+      tags:
+        - List Payment Methods
+      x-stoplight:
+        id: g1d9gaoujkanb
+  '/payment-methods/{id}':
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      summary: Get a Payment Method
+      tags:
+        - Get a Payment Method
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetResponse'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      operationId: get-payment-methods-id
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+      description: Return a single view of a stored payment method.
+      x-stoplight:
+        id: nrxayu0wxlcp4
+    patch:
+      summary: Edit a Payment Method
+      operationId: patch-payment-methods-id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PatchResponse'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      description: Change information about a stored payment method such as update the card expiry date or the funding type of card or the bank identifier of the account number.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchRequest'
+            examples:
+              Edit a Stored Card:
+                value:
+                  usage_mode: SINGLE
+                  name: John's payment method
+                  card:
+                    number: '4263970000005262'
+                    expiry_month: '05'
+                    expiry_year: '25'
+      tags:
+        - Edit a Payment Method
+      x-stoplight:
+        id: rvw6iwn64sdu0
+    delete:
+      summary: Delete a Payment Method
+      operationId: delete-payment-methods-id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.id.yaml
+                  status:
+                    $ref: ../Data-Dict/Payment_Methods/status_PAYMENT_METHODS.status.yaml
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: olud7p0gk802o
+                    properties:
+                      id:
+                        $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.action.id.yaml
+                      type:
+                        $ref: ../Data-Dict/Payment_Methods/type_PAYMENT_METHODS.action.type.yaml
+                      time_created:
+                        $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.action.time_created.yaml
+                      result_code:
+                        $ref: ../Data-Dict/Payment_Methods/result_code_PAYMENT_METHODS.action.result_code.yaml
+                      app_id:
+                        $ref: ../Data-Dict/Payment_Methods/app_id_PAYMENT_METHODS.action.app_id.yaml
+                      app_name:
+                        $ref: ../Data-Dict/Payment_Methods/app_name_PAYMENT_METHODS.action.app_name.yaml
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      tags:
+        - Delete a Payment Method
+      description: Delete a stored payment method.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+      x-stoplight:
+        id: 3e47ku7exexaa
+  '/payment-methods{id}/detokenize':
+    parameters:
+      - $ref: '#/components/parameters/id'
+    post:
+      summary: Detokenize a Payment Method
+      operationId: post-payment-methods-id-detokenize
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Detokenize'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      description: Detokenize the stored payment method to get a full payment method information.(Availability in production depends on your live configuration.)
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+      tags:
+        - Detokenize a Payment Method
+      x-stoplight:
+        id: 4y3wjdyllagie
+  /payment-methods/search:
+    post:
+      summary: Search for a Payment Method
+      operationId: post-payment-methods-search
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      description: Return a list of stored payment methods where search criteria is in the message body.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequest'
+            examples:
+              Search for a Payment Method:
+                value:
+                  account_name: Tokenization
+                  card:
+                    number: '4263970000005262'
+                    expiry_month: '05'
+                    expiry_year: '25'
+      tags:
+        - Search for a Payment Method
+      x-stoplight:
+        id: qyid8h04uh6rw
+components:
+  schemas:
+    CreateResponse:
+      title: CreateResponse
+      x-stoplight:
+        id: rtxt9v7n95tbf
+      type: object
+      examples: []
+      properties:
+        id:
+          $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.time_created.yaml
+        status:
+          $ref: ../Data-Dict/Payment_Methods/status_PAYMENT_METHODS.status.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Payment_Methods/merchant_id_PAYMENT_METHODS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Payment_Methods/merchant_name_PAYMENT_METHODS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Payment_Methods/account_id_PAYMENT_METHODS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Payment_Methods/account_name_PAYMENT_METHODS.account_name.yaml
+        fingerprint_presence_indicator:
+          $ref: ../Data-Dict/Payment_Methods/fingerprint_presence_indicator_PAYMENT_METHODS.fingerprint_presence_indicator.yaml
+        fingerprint:
+          $ref: ../Data-Dict/Payment_Methods/fingerprint_PAYMENT_METHODS.fingerprint.yaml
+        reference:
+          $ref: ../Data-Dict/Payment_Methods/reference_PAYMENT_METHODS.reference.yaml
+        usage_mode:
+          $ref: ../Data-Dict/Payment_Methods/usage_mode_PAYMENT_METHODS.usage_mode.yaml
+        name:
+          $ref: ../Data-Dict/Payment_Methods/name_PAYMENT_METHODS.name.yaml
+        payer:
+          type: object
+          x-stoplight:
+            id: qtvb9xng4bcjg
+          properties:
+            id:
+              $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.payer.id.yaml
+        card:
+          type: object
+          x-stoplight:
+            id: ascoth1t4x4ox
+          properties:
+            masked_number_last4:
+              $ref: ../Data-Dict/Payment_Methods/masked_number_last4_PAYMENT_METHODS.card.masked_number_last4.yaml
+            expiry_month:
+              $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
+            expiry_year:
+              $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+            brand:
+              $ref: ../Data-Dict/Payment_Methods/brand_PAYMENT_METHODS.card.brand.yaml
+            network_token:
+              $ref: ../Data-Dict/Payment_Methods/network_token_PAYMENT_METHODS.card.network_token.yaml
+            masked_network_token_last4:
+              $ref: ../Data-Dict/Payment_Methods/masked_network_token_last4_PAYMENT_METHODS.card.masked_network_token_last4.yaml
+            network_token_expiry_month:
+              $ref: ../Data-Dict/Payment_Methods/network_token_expiry_month_PAYMENT_METHODS.card.network_token_expiry_month.yaml
+            network_token_expiry_year:
+              $ref: ../Data-Dict/Payment_Methods/network_token_expiry_year_PAYMENT_METHODS.card.network_token_expiry_year.yaml
+        action:
+          type: object
+          x-stoplight:
+            id: cbg0hn65a0rgk
+          properties:
+            id:
+              $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Payment_Methods/type_PAYMENT_METHODS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Payment_Methods/result_code_PAYMENT_METHODS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Payment_Methods/app_id_PAYMENT_METHODS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Payment_Methods/app_name_PAYMENT_METHODS.action.app_name.yaml
+    Detokenize:
+      title: Detokenize
+      x-stoplight:
+        id: 1nluwbnhzvix4
+      type: object
+      examples: []
+      properties:
+        id:
+          $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.time_created.yaml
+        status:
+          $ref: ../Data-Dict/Payment_Methods/status_PAYMENT_METHODS.status.yaml
+        reference:
+          $ref: ../Data-Dict/Payment_Methods/reference_PAYMENT_METHODS.reference.yaml
+        usage_mode:
+          $ref: ../Data-Dict/Payment_Methods/usage_mode_PAYMENT_METHODS.usage_mode.yaml
+        name:
+          $ref: ../Data-Dict/Payment_Methods/name_PAYMENT_METHODS.name.yaml
+        card:
+          type: object
+          x-stoplight:
+            id: ascoth1t4x4ox
+          properties:
+            number:
+              $ref: ../Data-Dict/Payment_Methods/number_PAYMENT_METHODS.card.number.yaml
+            expiry_month:
+              $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
+            expiry_year:
+              $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+            brand:
+              $ref: ../Data-Dict/Payment_Methods/brand_PAYMENT_METHODS.card.brand.yaml
+        action:
+          type: object
+          x-stoplight:
+            id: t3za5nhcy0byw
+          properties:
+            id:
+              $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Payment_Methods/type_PAYMENT_METHODS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Payment_Methods/result_code_PAYMENT_METHODS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Payment_Methods/app_id_PAYMENT_METHODS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Payment_Methods/app_name_PAYMENT_METHODS.action.app_name.yaml
+    PatchResponse:
+      title: PatchResponse
+      x-stoplight:
+        id: z4ciil9282oay
+      type: object
+      examples: []
+      properties:
+        id:
+          $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.id.yaml
+        status:
+          $ref: ../Data-Dict/Payment_Methods/status_PAYMENT_METHODS.status.yaml
+        fingerprint_presence_indicator:
+          $ref: ../Data-Dict/Payment_Methods/fingerprint_presence_indicator_PAYMENT_METHODS.fingerprint_presence_indicator.yaml
+        fingerprint:
+          $ref: ../Data-Dict/Payment_Methods/fingerprint_PAYMENT_METHODS.fingerprint.yaml
+        usage_mode:
+          $ref: ../Data-Dict/Payment_Methods/usage_mode_PAYMENT_METHODS.usage_mode.yaml
+        name:
+          $ref: ../Data-Dict/Payment_Methods/name_PAYMENT_METHODS.name.yaml
+        card:
+          type: object
+          x-stoplight:
+            id: ascoth1t4x4ox
+          properties:
+            masked_number_last4:
+              $ref: ../Data-Dict/Payment_Methods/masked_number_last4_PAYMENT_METHODS.card.masked_number_last4.yaml
+            expiry_month:
+              $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
+            expiry_year:
+              $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+            brand:
+              $ref: ../Data-Dict/Payment_Methods/brand_PAYMENT_METHODS.card.brand.yaml
+        action:
+          type: object
+          x-stoplight:
+            id: tj3jqmqxg9h8d
+          properties:
+            id:
+              $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Payment_Methods/type_PAYMENT_METHODS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Payment_Methods/result_code_PAYMENT_METHODS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Payment_Methods/app_id_PAYMENT_METHODS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Payment_Methods/app_name_PAYMENT_METHODS.action.app_name.yaml
+    GetResponse:
+      title: GetResponse
+      x-stoplight:
+        id: exjhoniddk5x1
+      type: object
+      examples: []
+      x-examples: {}
+      properties:
+        id:
+          $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.time_created.yaml
+        status:
+          $ref: ../Data-Dict/Payment_Methods/status_PAYMENT_METHODS.status.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Payment_Methods/merchant_id_PAYMENT_METHODS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Payment_Methods/merchant_name_PAYMENT_METHODS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Payment_Methods/account_id_PAYMENT_METHODS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Payment_Methods/account_name_PAYMENT_METHODS.account_name.yaml
+        reference:
+          $ref: ../Data-Dict/Payment_Methods/reference_PAYMENT_METHODS.reference.yaml
+        name:
+          $ref: ../Data-Dict/Payment_Methods/name_PAYMENT_METHODS.name.yaml
+        card:
+          type: object
+          x-stoplight:
+            id: ascoth1t4x4ox
+          properties:
+            number_last4:
+              $ref: ../Data-Dict/Payment_Methods/number_last4_PAYMENT_METHODS.card.number_last4.yaml
+            expiry_month:
+              $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
+            expiry_year:
+              $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+            brand:
+              $ref: ../Data-Dict/Payment_Methods/brand_PAYMENT_METHODS.card.brand.yaml
+        action:
+          type: object
+          x-stoplight:
+            id: 4ljqhrls4efpa
+          properties:
+            id:
+              $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Payment_Methods/type_PAYMENT_METHODS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Payment_Methods/result_code_PAYMENT_METHODS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Payment_Methods/app_id_PAYMENT_METHODS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Payment_Methods/app_name_PAYMENT_METHODS.action.app_name.yaml
+    CreateRequest:
+      title: CreateRequest
+      x-stoplight:
+        id: icvndxsf686ao
+      type: object
+      required:
+        - reference
+        - card
+      properties:
+        account_name:
+          $ref: ../Data-Dict/Payment_Methods/account_name_PAYMENT_METHODS.account_name.yaml
+        reference:
+          $ref: ../Data-Dict/Payment_Methods/reference_PAYMENT_METHODS.reference.yaml
+        usage_mode:
+          $ref: ../Data-Dict/Payment_Methods/usage_mode_PAYMENT_METHODS.usage_mode.yaml
+        fingerprint_mode:
+          $ref: ../Data-Dict/Payment_Methods/fingerprint_mode_PAYMENT_METHODS.fingerprint_mode.yaml
+        name:
+          $ref: ../Data-Dict/Payment_Methods/name_PAYMENT_METHODS.name.yaml
+        payer:
+          type: object
+          x-stoplight:
+            id: dpv4zzyx9b7c9
+          properties:
+            id:
+              $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.payer.id.yaml
+        card:
+          type: object
+          x-stoplight:
+            id: ascoth1t4x4ox
+          required:
+            - number
+            - expiry_month
+            - expiry_year
+          properties:
+            number:
+              $ref: ../Data-Dict/Payment_Methods/number_PAYMENT_METHODS.card.number.yaml
+            expiry_month:
+              $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
+            expiry_year:
+              $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+            cvv:
+              $ref: ../Data-Dict/Payment_Methods/cvv_PAYMENT_METHODS.card.cvv.yaml
+    SearchRequest:
+      title: SearchRequest
+      x-stoplight:
+        id: 94z6vyt1r2oep
+      type: object
+      properties:
+        account_name:
+          $ref: ../Data-Dict/Payment_Methods/account_name_PAYMENT_METHODS.account_name.yaml
+        card:
+          type: object
+          x-stoplight:
+            id: ascoth1t4x4ox
+          properties:
+            number:
+              $ref: ../Data-Dict/Payment_Methods/number_PAYMENT_METHODS.card.number.yaml
+            expiry_month:
+              $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
+            expiry_year:
+              $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+    PatchRequest:
+      title: PatchRequest
+      x-stoplight:
+        id: todvl1fiz7ek4
+      type: object
+      properties:
+        usage_mode:
+          $ref: ../Data-Dict/Payment_Methods/usage_mode_PAYMENT_METHODS.usage_mode.yaml
+        fingerprint_mode:
+          $ref: ../Data-Dict/Payment_Methods/fingerprint_PAYMENT_METHODS.fingerprint.yaml
+        name:
+          $ref: ../Data-Dict/Payment_Methods/name_PAYMENT_METHODS.name.yaml
+        card:
+          type: object
+          x-stoplight:
+            id: ascoth1t4x4ox
+          properties:
+            number:
+              $ref: ../Data-Dict/Payment_Methods/number_PAYMENT_METHODS.card.number.yaml
+            expiry_month:
+              $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
+            expiry_year:
+              $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+            cvv:
+              $ref: ../Data-Dict/Payment_Methods/cvv_PAYMENT_METHODS.card.cvv.yaml
+    SearchResponse:
+      title: SearchResponse
+      x-stoplight:
+        id: pmwuzc8wsu4zv
+      type: object
+      x-examples: {}
+      properties:
+        total_record_count:
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
+        current_page_size:
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Payment_Methods/merchant_id_PAYMENT_METHODS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Payment_Methods/merchant_name_PAYMENT_METHODS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Payment_Methods/account_id_PAYMENT_METHODS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Payment_Methods/account_name_PAYMENT_METHODS.account_name.yaml
+        filter:
+          type: object
+          x-stoplight:
+            id: s4h2md8z3ex4c
+          properties:
+            account_name:
+              $ref: ../Data-Dict/Payment_Methods/account_name_PAYMENT_METHODS.account_name.yaml
+            number:
+              $ref: ../Data-Dict/Payment_Methods/number_PAYMENT_METHODS.card.number.yaml
+            expiry_month:
+              $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
+            expiry_year:
+              $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+        paging:
+          $ref: ../Data-Dict/Shared/Paging.yaml
+        payment_methods:
+          type: array
+          x-stoplight:
+            id: qnffqfjdhsubj
+          items:
+            x-stoplight:
+              id: k3ulmb2jefpbh
+            type: object
+            properties:
+              id:
+                $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.id.yaml
+              time_created:
+                $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.time_created.yaml
+              status:
+                $ref: ../Data-Dict/Payment_Methods/status_PAYMENT_METHODS.status.yaml
+              reference:
+                $ref: ../Data-Dict/Payment_Methods/reference_PAYMENT_METHODS.reference.yaml
+              card:
+                type: object
+                x-stoplight:
+                  id: vjlvltvfr00fb
+                properties:
+                  number_last4:
+                    $ref: ../Data-Dict/Payment_Methods/number_last4_PAYMENT_METHODS.card.number_last4.yaml
+                  brand:
+                    $ref: ../Data-Dict/Payment_Methods/brand_PAYMENT_METHODS.card.brand.yaml
+                  expiry_month:
+                    $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
+                  expiry_year:
+                    $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+        action:
+          type: object
+          x-stoplight:
+            id: yin97rxt8qten
+          properties:
+            id:
+              $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Payment_Methods/type_PAYMENT_METHODS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Payment_Methods/result_code_PAYMENT_METHODS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Payment_Methods/app_id_PAYMENT_METHODS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Payment_Methods/app_name_PAYMENT_METHODS.action.app_name.yaml
+    ListResponse:
+      title: ListResponse
+      x-stoplight:
+        id: x52sam3cmekne
+      type: object
+      x-examples: {}
+      properties:
+        total_record_count:
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
+        current_page_size:
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Payment_Methods/merchant_id_PAYMENT_METHODS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Payment_Methods/merchant_name_PAYMENT_METHODS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Payment_Methods/account_id_PAYMENT_METHODS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Payment_Methods/account_name_PAYMENT_METHODS.account_name.yaml
+        filter:
+          type: object
+          x-stoplight:
+            id: s4h2md8z3ex4c
+          properties:
+            from_time_created:
+              $ref: ../Data-Dict/Shared/from_time_created.yaml
+            to_time_created:
+              $ref: ../Data-Dict/Shared/to_time_created.yaml
+        paging:
+          $ref: ../Data-Dict/Shared/Paging.yaml
+        payment_methods:
+          type: array
+          x-stoplight:
+            id: qnffqfjdhsubj
+          items:
+            x-stoplight:
+              id: k3ulmb2jefpbh
+            type: object
+            properties:
+              id:
+                $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.id.yaml
+              time_created:
+                $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.time_created.yaml
+              status:
+                $ref: ../Data-Dict/Payment_Methods/status_PAYMENT_METHODS.status.yaml
+              reference:
+                $ref: ../Data-Dict/Payment_Methods/reference_PAYMENT_METHODS.reference.yaml
+              card:
+                type: object
+                x-stoplight:
+                  id: vjlvltvfr00fb
+                properties:
+                  number_last4:
+                    $ref: ../Data-Dict/Payment_Methods/number_last4_PAYMENT_METHODS.card.number_last4.yaml
+                  brand:
+                    $ref: ../Data-Dict/Payment_Methods/brand_PAYMENT_METHODS.card.brand.yaml
+                  expiry_month:
+                    $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
+                  expiry_year:
+                    $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+        action:
+          type: object
+          x-stoplight:
+            id: szbuqtbduwic5
+          properties:
+            id:
+              $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Payment_Methods/type_PAYMENT_METHODS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Payment_Methods/result_code_PAYMENT_METHODS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Payment_Methods/app_id_PAYMENT_METHODS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Payment_Methods/app_name_PAYMENT_METHODS.action.app_name.yaml
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  parameters:
+    id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Unique Global Payments generated id used to reference a stored payment method on the Global Payments system. Often referred to as the payment method token. This value can be used instead of payment method details such as a card number and expiry date.
+    page:
+      name: page
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/Shared/page.paging.page.yaml
+    page_size:
+      name: page_size
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
+    order:
+      name: order
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/Shared/order.paging.order.yaml
+    order_by:
+      name: order_by
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
+    reference:
+      name: reference
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/Payment_Methods/reference_PAYMENT_METHODS.reference.yaml
+    status:
+      name: status
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/Payment_Methods/status_PAYMENT_METHODS.status.yaml
+    from_time_created:
+      name: from_time_created
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/Shared/from_time_created.yaml
+    to_time_created:
+      name: to_time_created
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/Shared/to_time_created.yaml
+    from_time_last_updated:
+      name: from_time_last_updated
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/Shared/from_time_last_updated.yaml
+    to_time_last_updated:
+      name: to_time_last_updated
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/Shared/to_time_last_updated.yaml
+security:
+  - bearerAuth: []
+tags:
+  - name: Create
+  - name: Edit a Payment Method
+  - name: Get a Payment Method
+  - name: List Payment Methods
