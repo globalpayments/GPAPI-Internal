@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: cgk0vp8btlia5
+  id: mnq4owl174wep
 description: The payer reference from the payment method provider.
 minLength: 1
 maxLength: 50

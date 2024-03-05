@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: xja2ktpqcerau
+  id: 2tsr1azb0zkdo
 description: |
   This is an array of instruction arrays that is used to tell the platform to automatically execute a subsequent action based on another result during the transaction process.
   * `CARD_BINS-CREDIT-BLOCK` - Block a card if GP categorize it as a CREDIT card. * `TRANSACTION-SUCCESS-ASSESS` - Execute a risk assessment if the transaction is authorized successfully. * `RISK_ASSESSMENT-REJECTED-REVERSE` - Reverse a transaction if the risk assessment has a reject result. * `RISK_ASSESSMENT_ACCEPTED-CAPTURE` - If a Risk Assessment results in accepted then capture the transaction.

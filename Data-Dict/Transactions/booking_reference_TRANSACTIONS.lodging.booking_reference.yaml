@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: xp35qt6xaf2a2
+  id: i0rot0rbx59h7
 description: A reference that identifies the booking reference for a lodging stay.
 minLength: 1
 maxLength: 50

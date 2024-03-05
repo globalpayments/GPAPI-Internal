@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ncppsj6ni87cm
+  id: 28aqgme42lwwf
 description: The name of the owner of the payment method
 example: JANE DOE
 minLength: 1

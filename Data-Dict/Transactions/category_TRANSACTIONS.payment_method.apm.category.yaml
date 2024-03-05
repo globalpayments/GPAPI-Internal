@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: crfgpri0bizux
+  id: jqmo5cfxr5nyx
 description: Indicates the category of the alternate payment method .
 example: E_WALLET
 enum:

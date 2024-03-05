@@ -3,6 +3,6 @@ in: query
 description: The first 6 digits of the card number.
 schema:
   type: string
-  example: 424242'
+  example: '424242'
   minLength: 1
   maxLength: 6

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: wv95g9djgs38g
+  id: lehu2iw5e0a6u
 description: An integrator's reference to the payer.
 minLength: 1
 maxLength: 50

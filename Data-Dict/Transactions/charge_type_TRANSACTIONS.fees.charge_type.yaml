@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: w2b527i7prfoa
+  id: qaa61xczou9c9
 description: This is a code that indicates the Global Payments charge that was applied to this transaction.
 minLength: 1
 maxLength: 50

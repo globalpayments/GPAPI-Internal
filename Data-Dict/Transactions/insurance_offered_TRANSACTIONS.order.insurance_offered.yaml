@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ign5jkuvlkkta
+  id: s6wlmxdk4vmen
 description: Indicates where insurance was offered with the order.
 example: 'NO'
 enum:

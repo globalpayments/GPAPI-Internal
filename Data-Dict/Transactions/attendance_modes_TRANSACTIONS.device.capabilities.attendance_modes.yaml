@@ -1,6 +1,6 @@
 type: array
 x-stoplight:
-  id: hbfcvwmazw59z
+  id: 2sn5ttbbgxpbg
 description: Indicates whether the device is attended or not.
 example:
   - ATTENDED
@@ -10,6 +10,6 @@ items:
     - ATTENDED
     - UNATTENDED
   x-stoplight:
-    id: 10j1f3hr8b9hq
+    id: aj559rmi4o7d3
 minLength: 1
 maxLength: 50

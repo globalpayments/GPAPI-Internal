@@ -1,13 +1,8 @@
 type: string
-x-stoplight:
-  id: 7ogtfpqh42wrd
-description: 'The country where the issuing bank is based, in ISO-3166-1(alpha-2 code) format.'
+description: This is the countty the card is issued in. It represents the country the card's bank is based.The country in ISO-3166-1(alpha-2 code) format.
+
+
+
 example: US
-enum:
-  - US
-  - CA
-  - GB
-  - HK
-  - etc.
-minLength: 1
-maxLength: 50
+minLength: 2
+maxLength: 2

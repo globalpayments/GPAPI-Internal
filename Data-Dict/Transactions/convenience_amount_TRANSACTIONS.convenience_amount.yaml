@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 45xuu4fg1kz7h
+  id: bthcpxptjs5kl
 description: The amount that reflects the charge the merchant applied to the transaction for availing of a more convenient purchase.
 example: '11099'
 minLength: 1

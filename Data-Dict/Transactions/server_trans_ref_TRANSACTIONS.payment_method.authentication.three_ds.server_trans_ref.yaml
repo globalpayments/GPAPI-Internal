@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: en3u5vabp9izi
+  id: xn17ro5lww9ej
 description: The reference created by the 3DSecure provider to identify the specific authentication attempt.
 minLength: 1
 maxLength: 50

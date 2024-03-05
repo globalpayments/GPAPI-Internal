@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: h91wrxij3ure3
+  id: 0wzmnflfz3qc9
 description: The currency of the price of a single specific item being purchased.
 minLength: 1
 maxLength: 50

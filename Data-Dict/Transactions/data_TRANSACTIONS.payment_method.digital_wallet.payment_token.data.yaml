@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 0n3nlriqb0q0p
+  id: gw5j34452d0ga
 description: Digital Wallet provider defined data
 minLength: 1
 maxLength: 50

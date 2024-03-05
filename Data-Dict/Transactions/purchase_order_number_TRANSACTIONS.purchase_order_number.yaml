@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: p53bmc3nnsktz
+  id: 4vxi6k072xyur
 description: Indicates the purchase order reference associated with the transaction.
 minLength: 1
 maxLength: 50

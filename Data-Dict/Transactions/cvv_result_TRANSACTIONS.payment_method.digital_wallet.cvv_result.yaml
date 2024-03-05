@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: q3jn48ew8zm5z
+  id: fybbxionypm4i
 description: The result of the CVV check.
 example: MATCHED
 enum:

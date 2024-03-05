@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: fv175pfwekj1r
+  id: motvn5a7wmli6
 description: A string used to identify the payment method provider being used to execute this transaction.
 example: PAYPAL
 enum:

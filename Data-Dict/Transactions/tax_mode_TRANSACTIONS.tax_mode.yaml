@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: zjps9e378atet
+  id: mfoatkkqalvaa
 description: Indicates if the transaction is exempt from tax or not.
 example: TAX_EXEMPT
 enum:

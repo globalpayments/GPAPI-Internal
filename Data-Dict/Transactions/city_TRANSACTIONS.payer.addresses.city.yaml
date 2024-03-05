@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: kahvvk83ilm6p
+  id: b9d1gswitysnw
 description: The city associated with the address.
 example: Beverly Hills
 minLength: 1

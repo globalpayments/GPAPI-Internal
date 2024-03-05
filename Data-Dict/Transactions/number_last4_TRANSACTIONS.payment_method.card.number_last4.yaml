@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: dbq6t2xtgsb39
+  id: mqztmp2v1l8kw
 description: The last 4 digits of the card number.
-example: 1234'
+example: '1234'
 minLength: 1
 maxLength: 4

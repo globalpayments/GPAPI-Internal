@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: fhiz2dmidwhco
+  id: tczw6dna1c9um
 description: The percentage commission taken for providing the currency conversion.
 minLength: 1
 maxLength: 50

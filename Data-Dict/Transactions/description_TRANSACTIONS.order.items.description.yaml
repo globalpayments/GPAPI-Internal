@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 3u0dltijip28w
+  id: 76bbwkhn0dlp6
 description: A description of the group of items being purchased with the order.
 minLength: 1
 maxLength: 50

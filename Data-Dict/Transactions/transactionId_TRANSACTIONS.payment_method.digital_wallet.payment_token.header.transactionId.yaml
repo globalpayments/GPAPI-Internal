@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: t30k6mttamhvu
+  id: r9u695jhg7f2r
 description: Digital Wallet provider defined transaction id
 minLength: 1
 maxLength: 50

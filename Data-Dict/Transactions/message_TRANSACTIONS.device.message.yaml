@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: p26znnnh86ux7
+  id: 19iq2ytt76ncm
 description: The result message when executing an action on the device. For example synching the device.
 minLength: 1
 maxLength: 50

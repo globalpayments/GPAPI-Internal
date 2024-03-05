@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: j8ai8ldnrhwhk
+  id: el47jl6bhqxsl
 description: First line of the address associated with the card.
 minLength: 1
 maxLength: 50

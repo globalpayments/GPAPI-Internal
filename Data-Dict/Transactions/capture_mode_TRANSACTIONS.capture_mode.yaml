@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 9tk1y0ehmajos
+  id: l45m6ijj6toqi
 description: |
   Indicates whether the transaction is to be captured automatically, later or later using more than 1 partial capture. 
                    * `AUTO` - If a transaction is authorized, funds will exchange between the payer and merchant automatically and as soon as possible. 

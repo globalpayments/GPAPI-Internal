@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: eqqp5tdijphp1
+  id: xemt0vs7dnk3q
 description: Contains the value a merchant wishes to appear on the payer's payment method statement for this transaction.
 minLength: 1
 maxLength: 50

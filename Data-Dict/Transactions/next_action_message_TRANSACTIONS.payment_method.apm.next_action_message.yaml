@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ngsb49sy720gl
+  id: y0f1jsvhs3hjv
 description: The recommended next action to be taken by the merchant based on the response given by the payment method provider.
 minLength: 1
 maxLength: 50

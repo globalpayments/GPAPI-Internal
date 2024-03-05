@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 4v9ve8i1y4fph
+  id: g11kec8x44emo
 description: The phone number.
 minLength: 1
 maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: xm5jh3hip3zte
+  id: r2pzyuq7q237b
 description: The date and time of leg departure
 minLength: 1
 maxLength: 50

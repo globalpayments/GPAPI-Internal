@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: coqathnqlp4dh
+  id: twxyjp2m35p08
 description: AVS result code from the card provider (issuer) .
 minLength: 1
 maxLength: 50

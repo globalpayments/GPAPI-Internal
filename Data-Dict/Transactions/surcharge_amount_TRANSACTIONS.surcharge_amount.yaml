@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 3sye0ugkf3ts7
+  id: 6qo4v50s93cop
 description: The amount that reflects the additional charge the merchant applied to the transaction for using a specific payment method.
 example: '11099'
 minLength: 1

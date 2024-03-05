@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 2o8nvzw1mhukt
+  id: boskb7ae26l9m
 description: 'The markup percentage charged for DCC, Dynamic Currency Conversion.'
 minLength: 1
 maxLength: 50

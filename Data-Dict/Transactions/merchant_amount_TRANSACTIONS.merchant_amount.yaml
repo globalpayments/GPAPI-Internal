@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ly6szj0ysh5jk
+  id: wg42yuxch1qpm
 description: The amount of the transaction in the merchant's currency that is funded to the merchant.
 minLength: 1
 maxLength: 50

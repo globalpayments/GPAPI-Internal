@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: wtqb5seygreh9
+  id: f1kg6bzdwacjv
 description: Merchant defined description for the transaction.
 example: SKU#BLK-MED-G123-GUC
 minLength: 1

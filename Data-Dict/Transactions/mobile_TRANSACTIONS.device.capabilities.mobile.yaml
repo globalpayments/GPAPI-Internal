@@ -1,6 +1,6 @@
 type: array
 x-stoplight:
-  id: hrkb3wcealiu9
+  id: vndvrknvbb0on
 description: Describes the mobile features a device has.
 example:
   - INTEGRATED_CARD_READER
@@ -10,6 +10,6 @@ items:
     - INTEGRATED_CARD_READER
     - SEPARATE_CARD_READER
   x-stoplight:
-    id: 1hpkrj8p5qpp3
+    id: xd29yabz9yba2
 minLength: 1
 maxLength: 50

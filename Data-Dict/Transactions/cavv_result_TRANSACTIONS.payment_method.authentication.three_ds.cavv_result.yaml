@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 0m2ajt6ddqd1m
+  id: yhecis5c56hdg
 description: The result of the three_ds value validation by the brands or issuing bank.
 minLength: 1
 maxLength: 50

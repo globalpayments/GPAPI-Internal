@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: lc6mcgjid2q47
+  id: en3rzytgwum80
 description: The time the payment method provider created the transaction at on their system.
 minLength: 1
 maxLength: 50

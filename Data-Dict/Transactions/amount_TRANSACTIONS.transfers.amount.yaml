@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: 9k38of8a0d2gg
+  id: tkiwj5a7bn1ud
 description: The amount that is being transferred.  Represented in the lowest denomination of the currency (i.e. $100.00 = 10000
-example: 10000'
+example: '10000'
 minLength: 1
 maxLength: 50

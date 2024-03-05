@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ib81h1endrz1l
+  id: lnrn5o45in3s2
 description: Key generated and provided to the PIN pad. This key is used to decrypt the balance information.
 minLength: 1
 maxLength: 50

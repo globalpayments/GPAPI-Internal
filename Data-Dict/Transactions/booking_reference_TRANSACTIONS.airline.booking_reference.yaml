@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 1l0i1mr7oufqc
+  id: 3sn0z3it2tutw
 description: A reference for the airline booking.
 minLength: 1
 maxLength: 50

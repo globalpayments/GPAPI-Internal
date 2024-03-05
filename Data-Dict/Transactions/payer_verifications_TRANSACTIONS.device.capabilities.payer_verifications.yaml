@@ -1,6 +1,6 @@
 type: array
 x-stoplight:
-  id: p9cm0660kbpzn
+  id: vqb1oggwtrg1s
 description: Describes the capabilities a device has to verify a payer.
 example:
   - PINPAD
@@ -11,6 +11,6 @@ items:
     - PAYER_DEVICE
     - CONTACTLESS_SIGNATURE
   x-stoplight:
-    id: bz7t7zufr3yv8
+    id: o9socwcq1cmp0
 minLength: 1
 maxLength: 50

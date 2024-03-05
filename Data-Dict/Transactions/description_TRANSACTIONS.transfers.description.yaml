@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 6wyfnf8r7mxib
+  id: 4p99ukokdnnai
 description: The description of the transfer
 example: Transfer 1
 minLength: 1

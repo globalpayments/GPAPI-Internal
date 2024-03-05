@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: t0iefytlx7grm
+  id: y2m976v2r8fdc
 description: 'This describes the fraud rule and indicates what rule was specifically executed so it is understandable,'
 minLength: 1
 maxLength: 50

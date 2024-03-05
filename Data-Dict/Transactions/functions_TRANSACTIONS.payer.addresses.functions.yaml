@@ -1,6 +1,6 @@
 type: array
 x-stoplight:
-  id: rh6md6zdtpho3
+  id: e3sl0k8nnc66j
 description: |
   Describes the functions that an address can have.
            * `BUSINESS` - The business address of the merchant.
@@ -13,4 +13,4 @@ items:
     - SHIPPING
     - BUSINESS
   x-stoplight:
-    id: 84mcpk9d3ct06
+    id: mjpdtpwzcwhj0

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: m99cq4q3ulg3j
+  id: w69eefoo4dm31
 description: The total amount of the order across all items being purchased exclusive of charges separate to the items being bought.
 minLength: 1
 maxLength: 50

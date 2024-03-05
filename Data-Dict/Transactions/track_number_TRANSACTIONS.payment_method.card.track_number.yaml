@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: akpyfoxrmbqzx
+  id: jwre3mlnh5r3n
 description: The number that identifies the track data type. This field is required if the track data is encrypted.
 minLength: 1
 maxLength: 50

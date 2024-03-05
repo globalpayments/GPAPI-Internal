@@ -1,10 +1,10 @@
 type: array
 x-stoplight:
-  id: jkv831wboeref
+  id: e410aegvvlvzj
 description: Describes the types of charges associated with a transaction.
 example:
   - RESTAURANT
 items:
   type: string
   x-stoplight:
-    id: n294tcdjgiljp
+    id: t0pcmwin38qjv
