@@ -1,0 +1,8 @@
+type: string
+description: >-
+  GP API specific created time indicating when the instance of the resource was
+  created.
+example: '2026-03-10T13:14:48.386Z'
+format: date-time
+minLength: 0
+maxLength: 50

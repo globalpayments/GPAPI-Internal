@@ -5,8 +5,8 @@ info:
   title: Batches
   version: 2021 03 22
   description: >
-    A Batch represents a group of Transactions that commence the funding process
-    together.  
+    A Batch represents a group of transactions that commence the funding process
+    together.  Batches have aggregate amount and count totals of all the transactions in the batch.
 
     Once a batch is closed all transactions assigned to that batch will be
     funded to the merchant.
