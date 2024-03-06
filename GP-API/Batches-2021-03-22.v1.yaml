@@ -434,12 +434,6 @@ components:
                 amount:
                   $ref: >-
                     ../Data-Dict/Batches/amount_BATCHES.host_breakdown.funding_credit.refunds.amount.yaml
-  securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-security:
-  - bearerAuth: []
 tags:
   - name: Get a Batch
   - name: Close a Batch
