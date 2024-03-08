@@ -1,0 +1,7 @@
+name: system.hierarchy
+in: query
+description: Identifies the location of a merchant  within the merchant's corporate structure on the Global Payments system.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

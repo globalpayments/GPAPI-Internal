@@ -1,0 +1,5 @@
+name: response_code
+in: query
+description: The error code of the action if the action resulted in an error.
+schema:
+  type: string

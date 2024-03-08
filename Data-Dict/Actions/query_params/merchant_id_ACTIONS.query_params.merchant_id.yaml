@@ -1,0 +1,8 @@
+name: merchant_id
+in: query
+description: A unique identifier for the merchant set by Global Payments.
+schema:
+  type: string
+  example: MER_c4c0df11039c48a9b63701adeaa296c3
+  minLength: 1
+  maxLength: 50

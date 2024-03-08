@@ -1,0 +1,8 @@
+name: name
+in: query
+description: A meaningful label for the merchant set by Global Payments.
+schema:
+  type: string
+  example: Sandbox_merchant_2
+  minLength: 1
+  maxLength: 50

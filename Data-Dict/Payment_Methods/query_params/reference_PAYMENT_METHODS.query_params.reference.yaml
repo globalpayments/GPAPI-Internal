@@ -1,0 +1,8 @@
+name: reference
+in: query
+description: Merchant defined field to uniquely reference the stored payment method.
+schema:
+  type: string
+  example: CustABC_Card_1
+  minLength: 1
+  maxLength: 50

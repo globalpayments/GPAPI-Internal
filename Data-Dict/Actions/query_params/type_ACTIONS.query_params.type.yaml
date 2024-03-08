@@ -1,0 +1,6 @@
+name: type
+in: query
+description: The type of action that was executed that initialed the activity this notification is providing an update on.
+schema:
+  type: string
+  example: MERCHANT_EDIT

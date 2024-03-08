@@ -1,0 +1,8 @@
+name: expiry_year
+in: query
+description: The 2 digit expiry date year of the card.
+schema:
+  type: string
+  example: 25
+  minLength: 2
+  maxLength: 2

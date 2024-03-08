@@ -1,0 +1,5 @@
+name: primary_mid
+in: query
+description: The primary_mid of the merchant.
+schema:
+  type: string

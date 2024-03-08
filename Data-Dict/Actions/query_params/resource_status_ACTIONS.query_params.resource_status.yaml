@@ -1,0 +1,5 @@
+name: resource_status
+in: query
+description: The status of the resource the action is directly related to.
+schema:
+  type: string

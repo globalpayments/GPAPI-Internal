@@ -1,0 +1,5 @@
+name: industry
+in: query
+description: The industry the merchant is in.
+schema:
+  type: string

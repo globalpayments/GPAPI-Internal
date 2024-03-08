@@ -1,0 +1,5 @@
+name: http_response_code
+in: query
+description: The HTTP response code for the action.
+schema:
+  type: string

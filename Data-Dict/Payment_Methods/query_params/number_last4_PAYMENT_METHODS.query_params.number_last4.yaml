@@ -1,0 +1,7 @@
+name: number_last4
+in: query
+description: Last 4 digits of card number
+schema:
+  type: string
+  minLength: 4
+  maxLength: 4

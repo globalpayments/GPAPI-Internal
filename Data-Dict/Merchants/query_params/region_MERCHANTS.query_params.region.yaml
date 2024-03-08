@@ -1,0 +1,5 @@
+name: region
+in: query
+description: The region the merchant belongs to.
+schema:
+  type: string

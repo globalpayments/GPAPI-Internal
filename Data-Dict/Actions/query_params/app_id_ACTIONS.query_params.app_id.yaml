@@ -1,0 +1,5 @@
+name: app_id
+in: query
+description: The id of the app that is being used to execute and sign the action
+schema:
+  type: string

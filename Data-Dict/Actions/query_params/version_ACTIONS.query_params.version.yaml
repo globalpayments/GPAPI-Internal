@@ -1,0 +1,5 @@
+name: version
+in: query
+description: The version of the API platform the action relates to.
+schema:
+  type: string

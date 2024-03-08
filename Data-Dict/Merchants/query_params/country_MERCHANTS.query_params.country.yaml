@@ -1,0 +1,5 @@
+name: country
+in: query
+description: The country the merchant belongs to.
+schema:
+  type: string

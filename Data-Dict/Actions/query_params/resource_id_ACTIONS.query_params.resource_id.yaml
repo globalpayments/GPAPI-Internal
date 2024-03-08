@@ -1,0 +1,5 @@
+name: resource_id
+in: query
+description: The id of the resource the action is directly related to.
+schema:
+  type: string

@@ -1,0 +1,7 @@
+name: masked_account_number_last4
+in: query
+description: Data relating to a bank transfer directly to or from the Payer's bank account.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

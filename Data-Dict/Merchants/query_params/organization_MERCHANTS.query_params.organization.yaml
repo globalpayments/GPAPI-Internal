@@ -1,0 +1,5 @@
+name: organization
+in: query
+description: The organization this merchant is part of.
+schema:
+  type: string
