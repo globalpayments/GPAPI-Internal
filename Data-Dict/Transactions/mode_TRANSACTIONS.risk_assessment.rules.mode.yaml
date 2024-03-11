@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 0cz4slb9c943j
+  id: 6opvqrl9h48rt
 description: |
   The individual fraud rule mode, indicating whether the impact of running a fraud rule.
   * `ACTIVE` - The fraud rule was executed and the result can HOLD or BLOCK a transaction * `PASSIVE` - The fraud rules was executed but the result cannot affect the status of the transaction. * `OFF`  - The fraud rule was not executed.

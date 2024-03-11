@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 9ymf5j0slxnc4
+  id: obnp0z6pvbx5s
 description: This indicates whether the surcharge is a DEBIT or CREDIT to the merchant
 example: DEBIT
 enum:

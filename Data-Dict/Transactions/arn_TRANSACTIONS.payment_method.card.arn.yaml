@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: fnxq7dtyh0v8q
+  id: yt7xs0mqzrh6l
 description: ARN or Acquirer Reference Number is a Global Payments created reference sent to the card brands to identify transactions. when a transfer of funds is initiated between Global Payments and the card brands.
 minLength: 1
 maxLength: 50

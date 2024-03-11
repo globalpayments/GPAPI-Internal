@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: vzrx2jfp8pcse
+  id: cznr8h6krz79r
 description: The time of the day of the check in.
 minLength: 1
 maxLength: 50

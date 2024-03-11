@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 2wigy2jjk98j4
+  id: 9hiate5et8fg1
 description: This is the countty of the address represented as in ISO-3166-1(alpha-2 code) format.
 example: US
 minLength: 2

@@ -1,0 +1,7 @@
+name: merchant_amount
+in: query
+description: The amount of the transaction in the merchant's currency that is funded to the merchant.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

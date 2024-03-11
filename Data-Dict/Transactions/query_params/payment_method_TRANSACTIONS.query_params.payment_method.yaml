@@ -1,0 +1,16 @@
+name: payment_method
+in: query
+description: >
+    Search by the payment method used to create a transaction.
+                        * `CARD ` - A card was used.
+                        * `DIGITAL_WALLET` - A digital wallet like Appley pay or Google Pay was used.
+                        * `BANK_TRANSFER` - A bank account was used.
+                        * `BNPL` - A Buy Now Pay Later was used.
+                        * `APM` - An Alternate Payment method was used
+                        * `NETWORK_TOKEN` - A network token was used.
+
+schema:
+ type: string
+ example: CARD
+ minLength: 1
+ maxLength: 50

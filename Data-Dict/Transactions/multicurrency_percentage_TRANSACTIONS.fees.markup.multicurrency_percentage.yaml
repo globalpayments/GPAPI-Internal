@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: szdpouvz4y9kd
+  id: 1djy81id1e9lh
 description: The markup percentage charged for Multi-Currency processing.
 minLength: 1
 maxLength: 50

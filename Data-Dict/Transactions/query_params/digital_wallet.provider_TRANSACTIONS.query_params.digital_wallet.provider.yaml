@@ -1,0 +1,11 @@
+name: digital_wallet.provider
+in: query
+description: Identifies the digital wallet provider to the payer.
+schema:
+  type: string
+  example: GOOGLE_PAY
+  enum:
+    - APPLE_PAY
+    - GOOGLE_PAY
+  minLength: 1
+  maxLength: 50

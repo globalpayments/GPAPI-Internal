@@ -1,0 +1,7 @@
+name: payment_method_message
+in: query
+description: The result message that better explains the result code.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

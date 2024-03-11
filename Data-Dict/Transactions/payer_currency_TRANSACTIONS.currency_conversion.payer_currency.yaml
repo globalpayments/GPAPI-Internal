@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: trb1am716atrl
+  id: x881xtm609o0a
 description: The currency of the amount that will affect the payer's account in ISO-4217(alpha-3).
 example: USD
 enum:

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: pwjpbuozj9q7l
+  id: 9lik45l0qvytk
 description: |
   Indicates the behaviour of the payment method token.
   * `SINGLE` - When creating the payment method token, this indicates it is temporary and will be removed once a transaction is executed or after a short period of time

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: fur446aycwf1o
+  id: 37xzg84wadvux
 description: |
   Indicates who initiated the payment method code to execute the transaction.
          * `PAYER` - The consumer who is paying the merchant.

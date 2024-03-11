@@ -1,0 +1,7 @@
+name: payment_method_result
+in: query
+description: The result code associated with the payment method used to process this transaction.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

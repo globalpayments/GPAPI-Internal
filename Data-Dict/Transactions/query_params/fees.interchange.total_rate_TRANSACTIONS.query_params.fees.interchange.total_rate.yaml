@@ -1,0 +1,7 @@
+name: fees.interchange.total_rate
+in: query
+description: This is the total rate applied for interchange fees for this type of transaction
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

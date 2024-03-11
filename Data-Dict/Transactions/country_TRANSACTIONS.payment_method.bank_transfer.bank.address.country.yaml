@@ -1,8 +1,7 @@
 type: string
+x-stoplight:
+  id: 30pyxwwdm8rjr
 description: This is the country the bank is located in  The country in ISO-3166-1(alpha-2 code) format.
-
-
-
 example: US
 minLength: 2
 maxLength: 2

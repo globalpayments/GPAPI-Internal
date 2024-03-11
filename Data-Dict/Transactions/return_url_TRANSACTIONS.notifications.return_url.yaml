@@ -1,4 +1,4 @@
 type: string
 x-stoplight:
-  id: 6qndeoqbiesr2
+  id: m2ygd1t1w9769
 description: 'The merchant URL to return the payer to, once the payer has completed payment using the payment method. This returns control of the payer''s payment experience to the merchant.'

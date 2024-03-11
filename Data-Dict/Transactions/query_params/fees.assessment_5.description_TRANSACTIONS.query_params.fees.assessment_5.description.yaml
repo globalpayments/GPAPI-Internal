@@ -1,0 +1,7 @@
+name: fees.assessment_5.description
+in: query
+description: The description for this assessment charge.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

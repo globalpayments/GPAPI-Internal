@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: fig781zpmvsf1
+  id: l59fmumrgilw2
 description: The number or reference for the payer's bank account.
 example: '23452423'

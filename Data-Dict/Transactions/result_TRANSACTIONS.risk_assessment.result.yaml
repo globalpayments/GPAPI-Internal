@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: h5r6i8c4oksbc
+  id: du3it8tzz059l
 description: The overall result of the fraud rules executed for this transaction.
 example: ACCEPTED
 enum:

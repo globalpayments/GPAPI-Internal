@@ -1,6 +1,6 @@
 type: array
 x-stoplight:
-  id: g2i1ef97mrt97
+  id: 7uhou383azhgg
 description: Indicates the allowed entry modes for a specific transaction.
 example:
   - CHIP
@@ -13,4 +13,4 @@ items:
     - MANUAL
     - SWIPE
   x-stoplight:
-    id: xobptp9cxbmfi
+    id: vr9hoi1ltk6k6

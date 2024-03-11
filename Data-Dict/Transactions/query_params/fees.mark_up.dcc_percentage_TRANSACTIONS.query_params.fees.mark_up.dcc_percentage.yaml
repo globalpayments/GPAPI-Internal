@@ -1,0 +1,7 @@
+name: fees.mark_up.dcc_percentage
+in: query
+description: 'The markup percentage charged for DCC, Dynamic Currency Conversion.'
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

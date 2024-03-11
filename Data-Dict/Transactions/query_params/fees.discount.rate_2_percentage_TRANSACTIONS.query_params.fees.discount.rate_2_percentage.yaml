@@ -1,0 +1,7 @@
+name: fees.discount.rate_2_percentage
+in: query
+description: The discount percentage charged based on the rate number.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

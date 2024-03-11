@@ -1,0 +1,7 @@
+name: fees.interchange.percentage
+in: query
+description: The percentage of the transaction amount charged as interchange for this transaction.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

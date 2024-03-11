@@ -1,0 +1,8 @@
+name: batch_id
+in: query
+description: A Global Payments created reference that uniquely identifies the batch.
+schema:
+  type: string
+  example: BAT_234234234
+  minLength: 1
+  maxLength: 50

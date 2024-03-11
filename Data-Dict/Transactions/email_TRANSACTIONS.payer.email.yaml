@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: tfmzkjdsq4dsz
+  id: sgijqqc39iwr3
 description: The email address of the payer.
 minLength: 1
 maxLength: 50

@@ -1,4 +1,4 @@
 type: string
 x-stoplight:
-  id: hk96ur2s7wygf
+  id: f3cmizkd5qaec
 description: The merchant URL that will receive the notification when the customer has completed the authentication challenge process.

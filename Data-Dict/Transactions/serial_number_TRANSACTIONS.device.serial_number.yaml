@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: lmzif1qdc0b5u
+  id: bvp3elkrj3uek
 description: A unique identifier for the physical device. This value persists with the device even if it is repurposed.
 minLength: 1
 maxLength: 50

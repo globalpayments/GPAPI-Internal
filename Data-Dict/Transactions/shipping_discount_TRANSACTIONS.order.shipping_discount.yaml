@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: f6vzbg6dawan6
+  id: 018ht30vp3ltl
 description: The total shipping discount amount incurred for the order.
 minLength: 1
 maxLength: 50

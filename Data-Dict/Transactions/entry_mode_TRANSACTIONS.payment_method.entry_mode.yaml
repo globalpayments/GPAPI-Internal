@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 8dpywjix5mmqp
+  id: jap8a2gglaflx
 description: |
   Indicates how the payment method information was obtained by the Merchant for this transaction. 
                            * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail. 

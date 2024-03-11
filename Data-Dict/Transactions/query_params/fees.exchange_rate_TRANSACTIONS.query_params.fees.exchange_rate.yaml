@@ -1,0 +1,7 @@
+name: fees.exchange_rate
+in: query
+description: The exchange rate used to convert the total fee amount in one currency to the currency of the merchant.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

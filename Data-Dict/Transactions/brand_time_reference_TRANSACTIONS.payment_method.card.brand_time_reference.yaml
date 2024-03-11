@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 5izpi70tcia06
+  id: lou1idg9vqyi4
 description: The time returned by the card brand indicating when the transaction was processed on the brand's system.
 minLength: 1
 maxLength: 50

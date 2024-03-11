@@ -1,0 +1,7 @@
+name: fees.interchange.per_item_flat_amount_decimal
+in: query
+description: The amount charged based on the number of items bought.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

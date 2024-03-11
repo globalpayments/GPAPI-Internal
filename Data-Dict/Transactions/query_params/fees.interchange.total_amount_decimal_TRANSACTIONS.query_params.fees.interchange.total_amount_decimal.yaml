@@ -1,0 +1,7 @@
+name: fees.interchange.total_amount_decimal
+in: query
+description: The total interchange amount represented as a decimal of the lowest denomination of the currency.e.g. 1050.4 is $10.50 plus 0.4 of a cent.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

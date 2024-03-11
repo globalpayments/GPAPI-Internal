@@ -1,0 +1,8 @@
+name: to_time_created_reference
+in: query
+description: 'The end time to search for in a range, using the merchant''s time submitted to Global Payments when the transaction was created.'
+schema:
+  type: string
+  example: '2026-05-10'
+  minLength: 1
+  maxLength: 10

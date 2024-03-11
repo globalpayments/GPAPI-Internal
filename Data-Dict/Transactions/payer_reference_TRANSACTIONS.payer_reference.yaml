@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ym89xbai27dw7
+  id: 45up46e8mta2v
 description: 'The merchant''s payer, or customer, reference for the transaction. This represents the person or company who is paying for goods and services provided by the merchant.'
 minLength: 1
 maxLength: 50

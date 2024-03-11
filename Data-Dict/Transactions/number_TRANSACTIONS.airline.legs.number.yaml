@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: dsfov5mnjp1ek
+  id: l3qoxib5pk64g
 description: The leg number of the airline booking.
 minLength: 1
 maxLength: 50

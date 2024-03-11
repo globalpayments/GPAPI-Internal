@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: l0ggb7sg9npme
+  id: wmbjb1o9ruqje
 description: The numeric value printed on the physical card.
 example: 852'
 minLength: 1

@@ -1,0 +1,7 @@
+name: fees.mark_up.multicurrency_percentage
+in: query
+description: The markup percentage charged for Multi-Currency processing.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

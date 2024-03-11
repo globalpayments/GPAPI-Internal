@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 3fjpx19ei1t77
+  id: fqtfq45fqvwq3
 description: CVV result code from the card provider (issuer) .
 minLength: 1
 maxLength: 50

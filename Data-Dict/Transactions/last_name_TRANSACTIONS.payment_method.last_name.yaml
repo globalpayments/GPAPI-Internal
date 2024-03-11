@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 8v86amle8vxlm
+  id: 1n64csm3y5umy
 description: The last name of the owner of the payment method
 example: DOE
 minLength: 1

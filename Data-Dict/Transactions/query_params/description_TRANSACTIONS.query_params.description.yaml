@@ -1,0 +1,8 @@
+name: description
+in: query
+description: Merchant defined description for the transaction.
+schema:
+  type: string
+  example: SKU#BLK-MED-G123-GUC
+  minLength: 1
+  maxLength: 50

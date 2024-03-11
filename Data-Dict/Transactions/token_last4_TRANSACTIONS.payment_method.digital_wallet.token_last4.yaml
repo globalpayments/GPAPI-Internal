@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: cwwd1x2bph40s
+  id: 8zkny573hs5ey
 description: The last 4 digits of the digital wallet token.
 example: '1234'
 minLength: 1

@@ -1,0 +1,7 @@
+name: system.tid
+in: query
+description: Merchant device or point of integration Identifier from the Global Payments system.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50
