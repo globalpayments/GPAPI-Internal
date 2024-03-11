@@ -118,23 +118,23 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page_size
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order_by
-        - $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.query_params.id.yaml
-        - $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.query_params.type.yaml
-        - $ref: ../Data-Dict/Transactions/channel_TRANSACTIONS.query_params.channel.yaml
-        - $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.query_params.amount.yaml
-        - $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.query_params.currency.yaml
-        - $ref: ../Data-Dict/Transactions/number_first6_TRANSACTIONS.query_params.number_first6.yaml
-        - $ref: ../Data-Dict/Transactions/number_last4_TRANSACTIONS.query_params.number_last4.yaml
-        - $ref: ../Data-Dict/Transactions/token_first6_TRANSACTIONS.query_params.token_first6.yaml
-        - $ref: ../Data-Dict/Transactions/token_last4_TRANSACTIONS.query_params.token_last4.yaml
-        - $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.query_params.account_name.yaml
-        - $ref: ../Data-Dict/Transactions/brand_TRANSACTIONS.query_params.brand.yaml
-        - $ref: ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.query_params.brand_reference.yaml
-        - $ref: ../Data-Dict/Transactions/authcode_TRANSACTIONS.query_params.authcode.yaml
-        - $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.query_params.reference.yaml
-        - $ref: ../Data-Dict/Transactions/status_TRANSACTIONS.query_params.status.yaml
-        - $ref: ../Data-Dict/Transactions/from_time_created_TRANSACTIONS.query_params.from_time_created.yaml
-        - $ref: ../Data-Dict/Transactions/to_time_created_TRANSACTIONS.query_params.to_time_created.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/id_TRANSACTIONS.query_params.id.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/type_TRANSACTIONS.query_params.type.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/channel_TRANSACTIONS.query_params.channel.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/amount_TRANSACTIONS.query_params.amount.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/currency_TRANSACTIONS.query_params.currency.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/number_first6_TRANSACTIONS.query_params.number_first6.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/number_last4_TRANSACTIONS.query_params.number_last4.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/token_first6_TRANSACTIONS.query_params.token_first6.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/token_last4_TRANSACTIONS.query_params.token_last4.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/account_name_TRANSACTIONS.query_params.account_name.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/brand_TRANSACTIONS.query_params.brand.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/brand_reference_TRANSACTIONS.query_params.brand_reference.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/authcode_TRANSACTIONS.query_params.authcode.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/reference_TRANSACTIONS.query_params.reference.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/status_TRANSACTIONS.query_params.status.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/from_time_created_TRANSACTIONS.query_params.from_time_created.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/to_time_created_TRANSACTIONS.query_params.to_time_created.yaml
         - name: country
           in: query
           schema:
@@ -143,17 +143,17 @@ paths:
           in: query
           schema:
             $ref: ../Data-Dict/Transactions/batch_id_TRANSACTIONS.batch_id.yaml
-        - $ref: ../Data-Dict/Transactions/order.reference_TRANSACTIONS.query_params.order.reference.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/order.reference_TRANSACTIONS.query_params.order.reference.yaml
         - name: entry_mode
           in: query
           schema:
             $ref: ../Data-Dict/Transactions/entry_mode_TRANSACTIONS.payment_method.entry_mode.yaml
-        - $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.query_params.name.yaml
-        - $ref: ../Data-Dict/Transactions/account_id_TRANSACTIONS.query_params.account_id.yaml
-        - $ref: ../Data-Dict/Transactions/site_reference_TRANSACTIONS.query_params.site_reference.yaml
-        - $ref: ../Data-Dict/Transactions/system.mid_TRANSACTIONS.query_params.system.mid.yaml
-        - $ref: ../Data-Dict/Transactions/payer.reference_TRANSACTIONS.query_params.payer.reference.yaml
-        - $ref: ../Data-Dict/Transactions/system.hierarchy_TRANSACTIONS.query_params.system.hierarchy.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/name_TRANSACTIONS.query_params.name.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/account_id_TRANSACTIONS.query_params.account_id.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/site_reference_TRANSACTIONS.query_params.site_reference.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/system.mid_TRANSACTIONS.query_params.system.mid.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/payer.reference_TRANSACTIONS.query_params.payer.reference.yaml
+        - $ref: ../Data-Dict/Transactions/query_params/system.hierarchy_TRANSACTIONS.query_params.system.hierarchy.yaml
         - schema:
             type: string
           in: query
