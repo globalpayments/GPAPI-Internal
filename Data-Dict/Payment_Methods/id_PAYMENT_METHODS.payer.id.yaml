@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: jgqf3z222j54r
+  id: f97ntddrygbfg
 description: Unique identifier for the Payer on the Global Payments system.
 example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
 minLength: 1

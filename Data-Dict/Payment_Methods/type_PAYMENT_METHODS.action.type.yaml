@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 45a5n747jrejp
+  id: tg0yjwlou03dq
 description: Indicates the specific action taken.
 example: PAYMENT_METHOD_CREATE
 enum:

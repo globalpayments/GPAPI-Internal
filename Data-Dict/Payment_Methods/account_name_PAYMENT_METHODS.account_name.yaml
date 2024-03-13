@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: iyxsxdjdagugf
+  id: 5ec038248fa6c
 description: A meaningful label for the merchant account set by Global Payments.
 example: Tokenization
 minLength: 1

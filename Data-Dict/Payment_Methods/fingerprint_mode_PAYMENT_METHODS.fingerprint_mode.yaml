@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: rhriwh68uiho8
+  id: ig8mmbny0gh94
 description: |
   Indicates whether to execute the fingerprint signature functionality.
   * `ALWAYS` - Always check and create the fingerprint value regardless of the result of the card authorization.
