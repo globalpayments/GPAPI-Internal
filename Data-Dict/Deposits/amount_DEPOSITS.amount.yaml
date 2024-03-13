@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: nvdzu64quo04u
-description: The amount that should be credited or debited. It is always represented in the lowest denomiation of the related currency.
-example: "500"
+  id: q18i0fn4fbsbh
+description: 'The amount that should be credited or debited to a bank account, for a deposit. It is always represented in the lowest denomination of the related currency.'
+example: 500

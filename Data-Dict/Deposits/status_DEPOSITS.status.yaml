@@ -1,8 +1,8 @@
 type: string
 x-stoplight:
-  id: byvfuvk51rqdj
+  id: vmexprp9wj803
 description: |
-  Indicates where a resource object is in it's lifecycle. *`FUNDED` - Deposit Funded to bank account
+  Indicates where a resource object is in its life-cycle. *`FUNDED` - Deposit Funded to bank account
   *`IRREG` - Deposit not funded by Global Payments
   *`RESERVED `-  Deposit on reserve.
 

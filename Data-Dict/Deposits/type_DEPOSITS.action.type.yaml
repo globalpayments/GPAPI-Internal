@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: z099h2chk03kh
+  id: fnugvxzwph1zw
 description: Indicates the specific action taken.
 example: DEPOSIT_SINGLE
 enum:

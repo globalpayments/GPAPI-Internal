@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: z6m96ycdeitn2
+  id: uygnta2mrsv98
 description: Identifies the location of a merchant within the merchant's corporate hierarchical structure.
 minLength: 1
 maxLength: 50
