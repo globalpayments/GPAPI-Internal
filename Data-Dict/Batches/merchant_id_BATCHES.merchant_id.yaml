@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: tyduhfv4eg450
+  id: 8f2x66r2xvkse
 description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.'
 example: MER_A6A1EC44522F96630ABEA17A
 minLength: 1

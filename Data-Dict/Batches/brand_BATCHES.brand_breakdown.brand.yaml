@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 1f4rhyz2f977o
+  id: ezy012ikzzedb
 description: Indicates the card brand that this batch summary pertains to.
 example: VISA
 enum:

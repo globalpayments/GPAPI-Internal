@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: vklkm248frrp6
+  id: 2comsmgnbq2wr
 description: A meaningful label that better identifies the merchant.
 example: ABC INDUSTRIES
 minLength: 1

@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: aax59b4vx57st
+  id: pp8x84kr51ljx
 description: The total amount of Debit card transactions for this brand.
 example: '8000'
