@@ -1,9 +1,11 @@
 type: string
-description: >
+x-stoplight:
+  id: x7yipjr5f1vz3
+description: |
   If enabled, this field indicates whether the payment method has been seen before or is new.
 
-    * `EXISTS` - Indicates that the payment method was seen on the platform before by this merchant.
-    * `NEW` - Indicates that the payment method was not seen on the platform before by this merchant.
+   *`EXISTS` - Indicates that the payment method was seen on the platform before by this merchant.
+   *`NEW `- Indicates that the payment method was not seen on the platform before by this merchant.
 enum:
- - EXISTS
- - NEW
+  - EXISTS
+  - NEW

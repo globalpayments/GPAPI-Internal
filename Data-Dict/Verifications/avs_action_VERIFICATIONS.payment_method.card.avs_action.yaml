@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: vlrhxqdofykmw
+  id: tjkizc7j3t7ok
 description: The recommended AVS action to be taken by the agent processing the card transaction.
 example: PROMPT
 enum:

@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: esp25lum4dkj9
+  id: swj04nf64m212
 description: The unique reference created by the brands/schemes to uniquely identify the transaction.
 maxLength: 50

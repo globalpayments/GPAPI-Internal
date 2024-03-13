@@ -2,9 +2,9 @@ type: string
 description: >
   Indicates whether to execute the fingerprint signature functionality.
 
-    * `ALWAYS` - Always check and create the fingerprint value regardless of the result of the card authorization.
+  * `ALWAYS` - Always check and create the fingerprint value regardless of the result of the card authorization.
 
-    * `ON_SUCCESS` - Always check and create the fingerprint value when the card authorization is successful.
+  * `ON_SUCCESS` - Always check and create the fingerprint value when the card authorization is successful.
 enum:
  - ALWAYS
  - ON_SUCCESS

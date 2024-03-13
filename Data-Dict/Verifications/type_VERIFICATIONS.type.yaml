@@ -1,0 +1,12 @@
+type: string
+x-stoplight:
+  id: 85jjnzvvxs87q
+description: |
+  Indications this is a  VERIFICATION.
+                   * `VERIFICATION`
+example: VERIFICATION
+default: VERIFICATION
+enum:
+  - VERIFICATION
+minLength: 1
+maxLength: 50
