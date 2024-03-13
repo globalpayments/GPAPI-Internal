@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: j5uv9czh6za76
 description: This is a descriptiion of the action that has been executed.
 minLength: 1
 maxLength: 50

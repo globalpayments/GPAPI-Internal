@@ -1,4 +1,2 @@
 type: string
-x-stoplight:
-  id: han6pnghs39fs
 description: The URL to the QR Code image that can be rendered to the user.

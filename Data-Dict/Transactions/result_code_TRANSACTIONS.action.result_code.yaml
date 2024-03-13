@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 8syi89thr56pq
 description: The result of the action executed.
 example: SUCCESS
 enum:

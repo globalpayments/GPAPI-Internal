@@ -1,4 +1,2 @@
 type: number
-x-stoplight:
-  id: ohk809xdxnla2
 description: The time in seconds that the QR Code or redirect url is valid for.

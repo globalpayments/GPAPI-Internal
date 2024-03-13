@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: hmh319yyc7zdc
 description: Masked card number with the front 6 and last 4 digits visible.
 example: 426397xxxxxx5262
 minLength: 1

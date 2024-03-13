@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 202cynzknfj04
 description: Postal code of the address associated with the card.
 minLength: 1
 maxLength: 50

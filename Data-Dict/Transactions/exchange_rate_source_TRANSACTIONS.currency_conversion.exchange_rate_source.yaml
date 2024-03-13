@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 0ofjgyra1nt2i
 description: The source of the base exchange rate was obtained to execute the currency conversion.
 minLength: 1
 maxLength: 50

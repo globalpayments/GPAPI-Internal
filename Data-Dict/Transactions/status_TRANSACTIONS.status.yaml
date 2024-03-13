@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 69drvh0yat0g0
 description: |
   Indicates where a transaction is in its lifecycle. 
                       * `FOR_REVIEW `- A Transaction is being created with key information like amount and goods and services being purchased.It must be reviewed and subsequently actioned before going for authorization. This status is used if the transaction needs to be shown to the payer before proceeding to authorization.

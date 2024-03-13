@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: fmsu788wsuho0
 description: The total amount incurred for handling the order.
 minLength: 1
 maxLength: 50

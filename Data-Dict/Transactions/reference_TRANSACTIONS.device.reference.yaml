@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: zpkhqflo9gsbg
 description: The integrator submitted reference or identifier for the device.
 minLength: 1
 maxLength: 50

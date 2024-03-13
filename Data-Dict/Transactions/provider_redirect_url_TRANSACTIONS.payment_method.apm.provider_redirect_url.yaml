@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: rs87794pxmqi7
 description: URL to redirect the payer from the merchant's system to the payment method system.
 minLength: 1
 maxLength: 50

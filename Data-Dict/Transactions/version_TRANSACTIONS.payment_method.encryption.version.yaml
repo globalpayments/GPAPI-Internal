@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 2cfz8hw32mitb
 description: The version of encryption being used.
 minLength: 1
 maxLength: 50

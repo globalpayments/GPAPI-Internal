@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 912z290p3jzcx
 description: A four-digit number used to classify the merchant into an industry or market segment.
 minLength: 1
 maxLength: 50

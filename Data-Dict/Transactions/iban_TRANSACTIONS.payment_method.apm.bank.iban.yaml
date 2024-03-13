@@ -1,4 +1,2 @@
 type: string
-x-stoplight:
-  id: 3cx8upvasoi4j
 description: The international identifier of the bank account.

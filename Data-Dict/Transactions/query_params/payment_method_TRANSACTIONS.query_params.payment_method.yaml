@@ -1,6 +1,6 @@
 name: payment_method
 in: query
-description: >
+description: ">
     Search by the payment method used to create a transaction.
                         * `CARD ` - A card was used.
                         * `DIGITAL_WALLET` - A digital wallet like Appley pay or Google Pay was used.

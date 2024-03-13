@@ -1,5 +1,3 @@
 type: string
-x-stoplight:
-  id: 1xriuiwhad3ip
 description: The time the deferred transaction was first executed
 example: '2026-05-03T21:23:39.718Z'

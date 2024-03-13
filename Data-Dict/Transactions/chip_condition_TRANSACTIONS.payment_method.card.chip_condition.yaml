@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: umtlrk5ji9gm2
 description: |
   Indicates if a fallback mechanism was used to obtain the card information when EMV/chip did not work as expected. 
                        * `PREV_SUCCESS` - indicates the previous transaction with this card was a success. 

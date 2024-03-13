@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: ltrdt0fys4uce
 description: null
 minLength: 1
 maxLength: 50

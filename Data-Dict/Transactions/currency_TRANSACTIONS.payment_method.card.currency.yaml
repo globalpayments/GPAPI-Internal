@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 82nupzvzp5h1d
 description: The currency associated with the country of issuing bank.
 example: USD
 enum:

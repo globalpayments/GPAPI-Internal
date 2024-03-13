@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: ssds1nmhfhz8j
 description: The amount of the transaction that is funded to the partner fund management account.
 minLength: 1
 maxLength: 50

@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: fpqsjsph5kuek
 description: Digital Wallet provider defined data
 minLength: 1
 maxLength: 50

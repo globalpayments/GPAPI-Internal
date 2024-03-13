@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: ks6jd98ip9ksl
 description: null
 minLength: 1
 maxLength: 50

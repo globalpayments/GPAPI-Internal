@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: kz1dorp4f6lsa
 description: The merchant's reference for the order the transaction is associated with..
 minLength: 1
 maxLength: 50

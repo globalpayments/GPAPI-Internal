@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: hja4i3zpj7t4v
 description: An indication of the degree of the authentication process and importantly the liability shift away from the merchant obtained for this transaction. It is determined during the 3D Secure process.
 minLength: 1
 maxLength: 50

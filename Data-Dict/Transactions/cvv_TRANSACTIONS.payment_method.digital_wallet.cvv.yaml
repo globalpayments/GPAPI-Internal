@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: fpmv3krmgntuo
 description: The numeric value printed on the physical card.
 example: '852'
 minLength: 1

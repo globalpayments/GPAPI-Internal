@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: w3gzz9ku7wb67
 description: A label on the GP API platform that further identifies the instance of the resource. This is intended to be unique but GP API does not polic its uniqueness.
 example: my_reference
 minLength: 1

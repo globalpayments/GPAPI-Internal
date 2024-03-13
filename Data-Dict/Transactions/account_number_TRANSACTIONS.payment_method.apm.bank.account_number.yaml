@@ -1,4 +1,2 @@
 type: string
-x-stoplight:
-  id: 9c9ijh2fyf39k
 description: The local identifier of the bank account.

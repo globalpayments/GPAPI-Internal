@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: hgqn3f8e1io80
 description: The merchant's description of the order the transaction is associated with..
 minLength: 1
 maxLength: 50

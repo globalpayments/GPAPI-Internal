@@ -1,7 +1,5 @@
 type: string
-x-stoplight:
-  id: 9hiate5et8fg1
-description: This is the countty of the address represented as in ISO-3166-1(alpha-2 code) format.
+description: This is the country of the address represented as in ISO-3166-1(alpha-2 code) format.
 example: US
 minLength: 2
 maxLength: 2

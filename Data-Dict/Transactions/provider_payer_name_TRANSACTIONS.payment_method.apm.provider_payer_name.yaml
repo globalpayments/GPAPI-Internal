@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: qh10tcvjyo8em
 description: A name of the payer from the payment method system.
 minLength: 1
 maxLength: 50

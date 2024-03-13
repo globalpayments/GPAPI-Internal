@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: hhlhk5taiq1c6
 description: The currency of the amount in ISO-4217(alpha-3).
 example: USD
 enum:

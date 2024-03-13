@@ -1,4 +1,2 @@
 type: string
-x-stoplight:
-  id: 567xrmisl0a6i
 description: URL to redirect the payer from the merchant's system to the payment method system.

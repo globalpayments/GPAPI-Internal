@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: o99faa8kxlo6v
 description: Masked network token but last 4 digits of the network token are visible.
 minLength: 4
 maxLength: 4

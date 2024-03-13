@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 891o9566gi4ns
 description: The description for this assessment charge.
 minLength: 1
 maxLength: 50

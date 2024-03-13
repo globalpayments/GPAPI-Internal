@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: unhorm0pjevuo
 description: Data from magnetic stripe of a card.
 minLength: 1
 maxLength: 50

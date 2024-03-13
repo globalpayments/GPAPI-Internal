@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: xmhelb0w40k11
 description: The phone number.
 minLength: 1
 maxLength: 50

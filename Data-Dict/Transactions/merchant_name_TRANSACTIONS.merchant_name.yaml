@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: acd3vioc4nho9
 description: A meaningful label that better identifies the merchant.
 example: ABC INDUSTRIES
 minLength: 1

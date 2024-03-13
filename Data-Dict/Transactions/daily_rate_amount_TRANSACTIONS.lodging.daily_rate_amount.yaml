@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: j1m4k87xv8x5q
 description: The amount charged for one nights lodging.
 minLength: 1
 maxLength: 50

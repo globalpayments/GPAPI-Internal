@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 5xprfigjvtvtr
 description: The first 6 digits of the digital wallet token.
 example: '424242'
 minLength: 1

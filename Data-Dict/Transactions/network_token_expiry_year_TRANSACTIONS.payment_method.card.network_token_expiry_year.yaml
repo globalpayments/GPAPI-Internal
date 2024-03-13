@@ -1,5 +1,3 @@
 type: string
-x-stoplight:
-  id: d1wgckgw8g9i6
 description: The 2 digit expiry date year of the network token.
 example: '29'

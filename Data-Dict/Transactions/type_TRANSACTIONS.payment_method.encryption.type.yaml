@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: wv045inlholsr
 description: |
   Indicates the encryption encoding format used to encrypt the data.
 

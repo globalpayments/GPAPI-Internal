@@ -1,6 +1,4 @@
 type: array
-x-stoplight:
-  id: bijkpebee448m
 description: |
   Describes the functions that an address can have.
            * `BUSINESS` - The business address of the merchant.
@@ -12,5 +10,3 @@ items:
   enum:
     - SHIPPING
     - BUSINESS
-  x-stoplight:
-    id: i1fog870pm7uc

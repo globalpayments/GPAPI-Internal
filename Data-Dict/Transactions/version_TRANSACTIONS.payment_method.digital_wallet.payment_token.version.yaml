@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: eka0w88n8h1rz
 description: Digital Wallet provider defined version.
 minLength: 1
 maxLength: 50

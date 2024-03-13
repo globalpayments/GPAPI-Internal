@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: ibhg8vyztuiq6
 description: Third line of the address
 example: foyer
 minLength: 1

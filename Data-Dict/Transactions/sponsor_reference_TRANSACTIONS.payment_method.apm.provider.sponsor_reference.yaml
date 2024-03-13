@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: oivgld3se6868
 description: null
 minLength: 1
 maxLength: 50

@@ -1,6 +1,4 @@
 type: array
-x-stoplight:
-  id: lthcwwbeqb2gb
 description: Describes the instruction a device can indicate to the clerk in the case of fraud.
 example:
   - PICK_UP_CARD
@@ -8,7 +6,5 @@ items:
   type: string
   enum:
     - PICK_UP_CARD
-  x-stoplight:
-    id: 28m8wi0p93e6k
 minLength: 1
 maxLength: 50

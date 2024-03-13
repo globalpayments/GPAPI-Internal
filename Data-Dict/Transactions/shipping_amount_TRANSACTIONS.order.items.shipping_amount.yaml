@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 2kd72w2eakuy5
 description: The shipping amount associated with the items being purchased.
 minLength: 1
 maxLength: 50

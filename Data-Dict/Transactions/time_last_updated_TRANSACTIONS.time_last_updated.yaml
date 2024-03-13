@@ -1,5 +1,3 @@
 type: string
-x-stoplight:
-  id: 8pjzdlk5x6g3k
 description: Global Payments generated time indicating when the object was last updated in ISO-8601 format.
 example: '2026-05-03T21:23:39.718Z'

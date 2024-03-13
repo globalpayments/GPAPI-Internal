@@ -1,6 +1,4 @@
 type: array
-x-stoplight:
-  id: uofazdmygo1b8
 description: Describes the data the device can process when it receives a response for a card authorization.
 example:
   - AVS
@@ -11,7 +9,5 @@ items:
     - CVV
     - BRAND_REFERENCE
     - MASKED_NUMBER_LAST4
-  x-stoplight:
-    id: b2l8j60oafjpv
 minLength: 1
 maxLength: 50

@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: ku417mw9bzuzo
 description: Digital Wallet provider defined transaction id
 minLength: 1
 maxLength: 50

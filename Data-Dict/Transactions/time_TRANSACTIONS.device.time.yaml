@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: u141118n4i1z9
 description: The time from the device in ISO8601 format.
 minLength: 1
 maxLength: 50

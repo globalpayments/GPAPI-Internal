@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: taudzy437znkt
 description: null
 minLength: 1
 maxLength: 50

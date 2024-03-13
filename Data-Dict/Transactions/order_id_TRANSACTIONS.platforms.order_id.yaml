@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: c12ef8wynntcg
 description: This ts the platform order id.
 minLength: 1
 maxLength: 50

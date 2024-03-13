@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: j3qmgep1o8xcl
 description: A reference that identifies the booking reference for a lodging stay.
 minLength: 1
 maxLength: 50

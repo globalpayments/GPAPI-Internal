@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: cslf572j004lz
 description: The currency of the price of a single specific item being purchased.
 minLength: 1
 maxLength: 50

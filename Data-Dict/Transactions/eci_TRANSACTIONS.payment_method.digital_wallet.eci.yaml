@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: qvndardxozaki
 description: An indication of the degree of the authentication process when using digital wallets.
 minLength: 1
 maxLength: 50
