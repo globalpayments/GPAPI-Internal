@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: xnysvkf0ykpt0
+  id: kfmny482r6f4r
 description: A list of evidence provided by the Merchant that relate to the Dispute.
 example: '2021-05-03T21:23:39.718Z'
 format: date-time

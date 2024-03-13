@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: 3cslqrjjoqn31
+  id: ngmzksnp0hob1
 description: Merchant field to document remarks about the original Transaction.
 example: MY-TRANS-REMARKS

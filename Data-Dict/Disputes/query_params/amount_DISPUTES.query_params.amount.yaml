@@ -1,8 +1,6 @@
 name: amount
 in: query
-description: The amount that is being disputed. 
-It is usually the same amount as the original transaction but in some cases if may be different. 
-For example if there is a dispute about one item and not all items bought as part of the disputed transaction. In that case the disputed amount would be less than the amount of the original transaction.
+description: The amount that is being disputed.It is usually the same amount as the original transaction but in some cases if may be different. For example if there is a dispute about one item and not all items bought as part of the disputed transaction. In that case the disputed amount would be less than the amount of the original transaction.
 schema:
  type: string
  example: "11099"

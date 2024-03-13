@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: url91lf0ri383
+  id: upjpp1xw8dnff
 description: The document represented as a base64 encoded string.
 example: R0lGODlhigPCAXAAACwAAAAAigPCAYf
 minLength: 1

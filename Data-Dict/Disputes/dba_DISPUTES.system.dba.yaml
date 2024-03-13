@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: hvp3mqsvpmwfj
+  id: gk6vk1lp3e4im
 description: The alternate name the merchant may be known as.
 example: MERCHANT XYZ INC
 minLength: 1

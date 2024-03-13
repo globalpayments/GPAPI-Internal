@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: p6n6iok45qyt9
+  id: iodbwcptqj4bz
 description: Indicates the specific action taken.
 example: DISPUTE_SINGLE
 enum:

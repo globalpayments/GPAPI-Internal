@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: u9y8muzxwyz0w
+  id: 0fqu31ytlg5xb
 description: Textual explanation of the reason for the dispute.
 minLength: 1
 maxLength: 500

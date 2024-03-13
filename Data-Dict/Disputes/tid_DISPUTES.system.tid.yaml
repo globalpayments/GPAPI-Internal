@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: n1m4g66igq96p
+  id: svs4x025zzyfc
 description: Terminal Identifier from Global Payments system for some features.
 minLength: 1
 maxLength: 50

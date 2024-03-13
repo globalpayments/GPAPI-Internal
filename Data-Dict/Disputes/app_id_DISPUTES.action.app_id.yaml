@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 4outdezvamjgy
+  id: kyde89o9z4578
 description: The id of the app that was used to create the token.
 example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
 minLength: 1

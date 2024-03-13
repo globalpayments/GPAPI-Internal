@@ -1,11 +1,11 @@
 type: string
 x-stoplight:
-  id: 7q4j3pn827uo2
+  id: ki6fpnxaeil9k
 description: Indicates the result of the dispute
 example: PENDING
 enum:
   - PENDING
-  - FULFILED
+  - FULFILLED
   - WON
   - LOST
   - ACCEPTED

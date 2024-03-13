@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 0k9vetuz7u8tw
+  id: p16vaa4pc4ds8
 description: The currency of the last adjustment amount in ISO-4217(alpha-3)
 example: USD
 minLength: 3

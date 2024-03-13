@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: mkit9hx9o9z4b
-description: Indicated where the dispute is in the lifecycle.
+  id: b6t8z21ihje0t
+description: Indicated where the dispute is in the life-cycle.
 example: UNDER_REVIEW
 enum:
   - UNDER_REVIEW

@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: 508wtkgfzm9kb
+  id: 1bw13w4f5nias
 description: The last amount the merchant has been financially impacted by this Dispute.
-example: 1999
+example: 1999'

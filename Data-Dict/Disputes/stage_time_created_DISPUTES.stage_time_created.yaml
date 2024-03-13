@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: iu1fyy1ffnolv
+  id: bt999rh0zt8xw
 description: Time the current Dispute stage was created.
 example: '2021-02-22T10:24:43.999Z'
 format: date-time
