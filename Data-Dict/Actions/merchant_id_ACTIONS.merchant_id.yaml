@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: zw804utoihc9o
+  id: q2wxpabicqt76
 description: A unique identifier for the merchant set by Global Payments.
 example: MER_c4c0df11039c48a9b63701adeaa296c3
 minLength: 1

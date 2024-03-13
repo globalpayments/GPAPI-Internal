@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: bpa39s5yp34uw
+  id: ebd05zp4nra57
 description: The name of the app the user gave to the application.
 example: my_lovely_app

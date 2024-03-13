@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: yzv2r4whpzweb
+  id: z34jht0hjr4nb
 description: The type of action that was executed that initialed the activity this notification is providing an update on.
 example: MERCHANT_EDIT
