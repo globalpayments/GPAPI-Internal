@@ -1,0 +1,7 @@
+name: three_ds.eci
+in: query
+description: An indication of the degree of the authentication and liability shift obtained for this transaction. It is determined during the 3D Secure process.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

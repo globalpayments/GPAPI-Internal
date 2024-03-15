@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: fpra4z8nuc2ih
+  id: c7iz00qea1v9n
 description: 'Optional text provided by the ACS/Issuer to the customer during a frictionless transaction that was not authenticated. For example, a customer care phone number to call.'
 minLength: 1
 maxLength: 50

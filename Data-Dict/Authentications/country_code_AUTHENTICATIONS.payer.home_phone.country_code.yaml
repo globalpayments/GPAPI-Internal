@@ -1,6 +1,10 @@
 type: string
-x-stoplight:
-  id: ybyld0zj82kko
-description: he country in ISO-3166-1(alpha-2 code) format.
+description: >
+  The country code that is used when dialling the phone number from another country. 
+
+  For example 
+  for USA or Canada  it would be +1
+  for England it would be +44
+  for Germany it would be +49
 minLength: 1
 maxLength: 50

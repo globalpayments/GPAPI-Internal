@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 1x33lhjlpc775
-description: 'Time difference between UTC time and the customer''''s browser local time, in minutes.'
+  id: 3st69j9lrxqi9
+description: 'Time difference between UTC time and the customer''s browser local time, in minutes.'
 minLength: 1
 maxLength: 50

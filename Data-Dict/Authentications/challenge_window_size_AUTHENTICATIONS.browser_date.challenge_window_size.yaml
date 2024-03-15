@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: x6j9gv8fcnfyx
+  id: 3nyg20yaof03d
 description: |
   Dimensions of the challenge window that has been displayed to the customer. The ACS shall reply with content that is formatted to appropriately.        
      * `WINDOWED_250X400`

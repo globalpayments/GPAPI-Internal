@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: oizw8y7ybqadb
+  id: slci8aq2pj92l
 description: |
   Indicates whether a transaction qualifies as an authenticated transaction or account verification.
       * `AUTHENTICATION_SUCCESSFUL`

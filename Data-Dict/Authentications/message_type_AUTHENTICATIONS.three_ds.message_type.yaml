@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: f5tflzas9qtmy
+  id: 2jbnrzi0izmoj
 description: |
   Indicates what is the authentication value format used.
       * `PAREQ`

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: cvzxxi2sr76yf
+  id: mw8il1n0elbk7
 description: Exact content of the HTTP user-agent header sent by the browser.
 minLength: 1
 maxLength: 50

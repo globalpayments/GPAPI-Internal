@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: vdo87cl6tmfkt
+  id: aqr4y25r3391m
 description: Data that documents and supports a specific authentication process.
 minLength: 1
 maxLength: 50

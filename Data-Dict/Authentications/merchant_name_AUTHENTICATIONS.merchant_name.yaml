@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: sdylo9263capr
-description: A meaningful label that better identifes the merchant.
+  id: gtzzxk47krro6
+description: A meaningful label that better identifies the merchant.
 example: ABC INDUSTRIES
 minLength: 1
 maxLength: 50

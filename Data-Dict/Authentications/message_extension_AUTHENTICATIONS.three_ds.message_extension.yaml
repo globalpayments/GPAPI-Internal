@@ -1,4 +1,4 @@
 type: string
 x-stoplight:
-  id: ftwxhjw5mw9uf
+  id: d00xgk3cv1l6y
 description: Scheme specific data elements used to to carry additional data. Message extension is sent based on rules set by each scheme and may not always be present in the response.

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 2goiyvtoo7cxm
+  id: xkil80s34jiba
 description: |
   Length of time the customer has had an account with the merchant.
       * `NO_ACCOUNT`

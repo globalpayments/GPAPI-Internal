@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: hgbrqtfff7gkm
+  id: au8c2lbor45js
 description: |
   Indicates the type of authentication method the Issuer will use to challenge the customer.
         * `STATIC_CHALLENGE`

@@ -1,5 +1,4 @@
-title: landline_phone_AUTHENTICATIONS.payer.landline_phone
-x-stoplight:
-  id: vh639giqlm1ky
 type: string
+x-stoplight:
+  id: lo8fxzwqaf2y4
 description: The landline phone number.

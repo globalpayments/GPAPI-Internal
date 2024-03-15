@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 2j2dqr5m1347y
+  id: ls6y75zyhfh4c
 description: |
   Indicates whether there has been suspicious activity on this customer's account, including fraudulent activity.        
       * `SUSPICIOUS_ACTIVITY`

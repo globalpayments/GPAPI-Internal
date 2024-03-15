@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: wvdxo19ceh4fh
+  id: 4hsg96x0hymhg
 description: |
   Indicates if the payer is enrolled for 3DS with this card.
      * `ENROLLED`

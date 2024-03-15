@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 96130a5x8x6co
-description: URL to redirect the payer from the merchant's system to the payment method's system. This is used to determine or execute a challenge to the payer.
+  id: yfjtszmuf84xa
+description: URL to redirect the payer from the merchant's system to the payment method system. This is used to determine or execute a challenge to the payer.
 minLength: 1
 maxLength: 50

@@ -1,0 +1,16 @@
+name: three_ds.liability_shift
+in: query
+description: |
+  Indicates if the merchant has achieved a liability shift. If YES then the merchant has a liability shift and it's recommended to proceed and execute a card authorization.        
+      * `YES`
+      * `NO`
+      * `UNSURE`
+schema:
+  type: string
+  enum:
+    - 'YES'
+    - 'NO'
+    - UNSURE
+    - ''
+  minLength: 1
+  maxLength: 50

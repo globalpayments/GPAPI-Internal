@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: zt8ywdepj9o11
-description: hether the browser can execute JavaScript.
+  id: aey1pj0xejgtp
+description: whether the browser can execute JavaScript.
 example: 'YES'
 enum:
   - 'YES'

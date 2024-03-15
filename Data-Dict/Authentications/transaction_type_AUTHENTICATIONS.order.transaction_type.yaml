@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 157q20y5hlnom
+  id: d9ocodjki8aa2
 description: |
   The order category being authenticated.        
       * `GOODS_SERVICE_PURCHASE`

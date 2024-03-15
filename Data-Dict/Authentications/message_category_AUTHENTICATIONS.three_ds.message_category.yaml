@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 8ksfpo6w9pfpt
+  id: k7u98v9tav77f
 description: |
   Indicates the reason category the authentication was initiated. 
                    * `PAYMENT_AUTHENTICATION` - The authentication relates to a payment.

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: wy2cdtrk49kfk
+  id: 8vm04f0tct3sr
 description: |
   Method used by the customer previously to authenticate.
       * `FRICTIONLESS_AUTHENTICATION`

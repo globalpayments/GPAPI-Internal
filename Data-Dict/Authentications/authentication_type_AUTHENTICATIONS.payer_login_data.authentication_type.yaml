@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 81h3qct8jkdrw
+  id: 7g6rk4n8vebwb
 description: |
   Method used by the customer to previously authenticate with the merchant.
       * `NOT_AUTHENTICATED`

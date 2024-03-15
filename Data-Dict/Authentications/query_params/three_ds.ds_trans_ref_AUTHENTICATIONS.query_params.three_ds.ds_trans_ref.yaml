@@ -1,0 +1,7 @@
+name: three_ds.ds_trans_ref
+in: query
+description: The reference created by the 3DSecure Directory Server to identify the specific authentication attempt.
+schema:
+  type: string
+  minLength: 1
+  maxLength: 50

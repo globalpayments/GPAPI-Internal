@@ -1,6 +1,6 @@
 type: string
 description: >
-  Indicates whether the shipping address matches the billing address.
+   Indicates whether the shipping address matches the billing address.
     * `YES`
     * `NO`
 example: YES

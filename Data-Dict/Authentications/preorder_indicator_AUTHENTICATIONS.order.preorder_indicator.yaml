@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: fzc37ogsckplr
+  id: qunoi9l4sf4ym
 description: |
   Indicates whether the customer is paying for merchandise that will be available at a future date.
        * `MERCHANDISE_AVAILABLE`

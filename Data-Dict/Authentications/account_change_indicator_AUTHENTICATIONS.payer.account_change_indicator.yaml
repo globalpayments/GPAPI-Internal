@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 6cfg2ax21dvm8
+  id: r6e185rrt14rd
 description: |
   Length of time since the account has changed.
       * `THIS_TRANSACTION`

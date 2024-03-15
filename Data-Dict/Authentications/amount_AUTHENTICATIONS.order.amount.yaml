@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 72wrm4tju4wzz
+  id: ld7px0s0lr8ty
 description: The total amount of the order.
 minLength: 1
 maxLength: 50

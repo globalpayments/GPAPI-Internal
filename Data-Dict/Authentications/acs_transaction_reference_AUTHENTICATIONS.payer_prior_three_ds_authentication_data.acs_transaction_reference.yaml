@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: os7dvj2rjxrm0
+  id: wueo09fklotvm
 description: ACS Transaction ID for a prior 3DS authenticated transaction.
 minLength: 1
 maxLength: 50

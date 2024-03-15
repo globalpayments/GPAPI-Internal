@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: fsb724wa93e72
+  id: xu1uron4jiphw
 description: The version range supported by the Access Control Server (Issuer).
 minLength: 1
 maxLength: 50

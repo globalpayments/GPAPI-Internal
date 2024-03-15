@@ -1,6 +1,0 @@
-title: name_AUTHENTICATIONS.payment_method.name
-x-stoplight:
-  id: gzxbvg87izcqz
-type: string
-description: The name of the Payment Method
-example: John's Payment Method

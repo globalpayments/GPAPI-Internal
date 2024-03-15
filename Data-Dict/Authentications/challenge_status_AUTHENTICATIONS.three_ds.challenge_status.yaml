@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: d0ijv6ys1ea6q
+  id: 4yoenduljedg2
 description: |
   Indicates whether a challenge is required due to local/regional mandates or another variable.
     * `MANDATED`

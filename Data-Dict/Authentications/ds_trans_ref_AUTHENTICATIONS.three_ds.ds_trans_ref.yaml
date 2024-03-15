@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: fonrqqtjthhhj
+  id: r2lodmym0qthk
 description: The reference created by the 3DSecure Directory Server to identify the specific authentication attempt.
 minLength: 1
 maxLength: 50

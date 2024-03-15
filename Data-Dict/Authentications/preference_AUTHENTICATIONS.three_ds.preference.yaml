@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: oorebcqdbmkrf
+  id: y2fgffr8ij23z
 description: |
   Indicates whether a challenge is requested for this transaction. The Issuer may override whatever preference is specified in this field.  
                    * `NO_PREFERENCE` - No preference as to whether the customer is challenged 

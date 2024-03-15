@@ -1,6 +1,0 @@
-title: challenge_result_value_AUTHENTICATIONS.three_ds.challenge_result_value
-x-stoplight:
-  id: o8r9ww23hn9jk
-type: string
-maxLength: 10000
-description: The value retrieved from the ACS once 3DS authentication stpe completed and is needed to obtain the result of the authentication.

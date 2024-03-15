@@ -1,12 +1,12 @@
 type: string
 x-stoplight:
-  id: 02j2vbxm2h021
+  id: e5z5c709wqkxm
 description: |
   Indicates the type of system used to initiate the authentication.
      * `BROWSER`
      * `MERCHANT_INITIATED`
      * `MOBILE_SDK`
-example: MOBILE_SDK
+example: BROWSER
 enum:
   - BROWSER
   - MERCHANT_INITIATED

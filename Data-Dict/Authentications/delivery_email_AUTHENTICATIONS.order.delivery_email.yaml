@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 8zuhesfnndvq4
+  id: frld5p7kt6749
 description: 'For ELECTRONIC_DELIVERY, the email address to which the merchandise was delivered. The field must be submitted in the form name@host.domain.'
 minLength: 1
 maxLength: 100

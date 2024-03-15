@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 9eluhi06lxahh
+  id: n4fzko5fqiydx
 description: Merchant defined time the order was created.
 minLength: 1
 maxLength: 50

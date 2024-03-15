@@ -1,11 +1,11 @@
 type: string
 x-stoplight:
-  id: edka8i8mhgv42
+  id: hxqzlr4mz12at
 description: |
   Indicates how the payment method information was obtained by the Merchant for this transaction. 
-    * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail. 
-    * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser. 
-    * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only. 
+                           * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail. 
+                           * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser. 
+                           * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only. 
                           
 example: ECOM
 enum:

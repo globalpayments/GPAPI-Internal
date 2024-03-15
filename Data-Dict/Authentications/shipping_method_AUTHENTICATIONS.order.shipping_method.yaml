@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: t0tti6kse9f1y
+  id: y7km9ei4irm1f
 description: |
   Indicates shipping method chosen for the transaction. Must be specific to this transaction, not generally to the merchant. If one or more items are included in the sale, use the Shipping Indicator code for the physical goods. If all the goods are digital, use the Shipping Method code that describes the most expensive item.
       * `BILLING_ADDRESS`

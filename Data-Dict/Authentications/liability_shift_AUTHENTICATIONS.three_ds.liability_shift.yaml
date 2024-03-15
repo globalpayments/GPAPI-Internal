@@ -1,8 +1,8 @@
 type: string
 x-stoplight:
-  id: mji8n8j88tixt
+  id: 9i2h7q78ds8j1
 description: |
-  Indicates if the merchant has achieved a liabiliy shift. If YES then the merchant has a liability shift and it's recommended to proceed and execute a card authorization.        
+  Indicates if the merchant has achieved a liability shift. If YES then the merchant has a liability shift and it's recommended to proceed and execute a card authorization.        
       * `YES`
       * `NO`
       * `UNSURE`

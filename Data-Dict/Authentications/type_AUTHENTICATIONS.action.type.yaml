@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 37dva11812wmi
+  id: ud5wfpivtabhg
 description: Indicates the specific action taken.
 example: CHECK_AVAILABILITY
 enum:

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 2ul7kmneapjsd
+  id: 9jkuapoc1gfje
 description: |
   The type of order being authenticated.
       * `FIRST_TIME_ORDER`

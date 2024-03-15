@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: jh5tihje84o2v
+  id: as0s3ls9lbg6r
 description: |
   Indicates the delivery timeframe for the order.
        * `ELECTRONIC_DELIVERY`

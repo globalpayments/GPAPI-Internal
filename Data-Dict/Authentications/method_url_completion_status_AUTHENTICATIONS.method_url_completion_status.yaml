@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: a14q729sv1u16
+  id: i8am0tiilfjhy
 description: |
   Indicates whether the 3DS Method was completed successfully.
     * `YES`

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: x2pqoh5a8edpx
+  id: c8bc01sj01twd
 description: |
   Enables the communication of trusted beneficiary/whitelist status between the ACS, the DS and the 3DS Requestor (Merchant).
       * `WHITELISTED_BY_CARDHOLDER`

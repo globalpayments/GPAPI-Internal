@@ -1,0 +1,6 @@
+name: order_by
+in: query
+description: The value to order the search list results by.
+schema:
+  type: string
+  example: TIME_CREATED

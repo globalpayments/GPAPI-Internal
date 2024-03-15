@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 695qxntukxgrw
+  id: 5pcbc97m3gim2
 description: HTTP accept headers as sent by the browser.
 minLength: 1
-maxLength: 100
+maxLength: 50
