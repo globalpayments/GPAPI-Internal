@@ -1,6 +1,6 @@
 type: string
 description: |
-  Indicates whether the card is a debit or credit card. 
+  Indicates how the card is funded:
                              * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount. 
                              * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
                              * `FOOD_STAMP` - indicates the card is an, Electronic Benefits Transfer, for food stamps.
