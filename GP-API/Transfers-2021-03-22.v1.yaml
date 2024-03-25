@@ -1,0 +1,301 @@
+openapi: 3.1.0
+x-stoplight:
+  id: qtf53s11zgr8d
+info:
+  title: Transfers
+  description: Transfers represent the movement of funds from one Global Merchant Account to another.
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Transfer Funds
+    description: Move funds from one merchant's account to another.
+  - name: Reverse a Split
+    description: Reverse a split transaction.
+paths:
+  '/merchants/{id}/transfers':
+    post:
+      operationId: post-transfers-pushfund
+      tags:
+        - Transfer Funds
+      summary: Move funds from one merchant's fund management account to another merchant's fund management account.
+      description: Move funds from one merchant's fund management account to another merchant's fund management account.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ../Data-Dict/Transfers/merchant_id_TRANSFERS.merchant_id.yaml
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/create_request'
+        required: true
+        description: ''
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/create_response_updated'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      x-stoplight:
+        id: 0gsx1vx1se9f3
+  '/transfers/{id}/reversal':
+    post:
+      operationId: reverseExistingSplit
+      tags:
+        - Reverse a Split
+      summary: Reverse a split transaction.
+      description: This will reverse a split transaction. The funds from the split will be returned to the merchant that processed the payment method.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ../Data-Dict/Transfers/merchant_id_TRANSFERS.merchant_id.yaml
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/split_amount_request'
+        required: false
+        description: ''
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Idempotency:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/split_amount_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      x-stoplight:
+        id: f6db3atcvmpui
+components:
+  schemas:
+    split_amount_request:
+      type: object
+      x-stoplight:
+        id: 0rgjzyq6cnk4k
+      properties:
+        amount:
+          $ref: ../Data-Dict/Transfers/amount_TRANSFERS.amount.yaml
+    split_amount_response:
+      type: object
+      x-stoplight:
+        id: a53ie50odqmss
+      properties:
+        id:
+          $ref: ../Data-Dict/Transfers/id_TRANSFERS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Transfers/time_created_TRANSFERS.time_created.yaml
+        status:
+          $ref: ../Data-Dict/Transfers/status_TRANSFERS.status.yaml
+        currency:
+          $ref: ../Data-Dict/Transfers/currency_TRANSFERS.currency.yaml
+        country:
+          $ref: ../Data-Dict/Transfers/country_TRANSFERS.country.yaml
+        merchant_amount:
+          $ref: ../Data-Dict/Transfers/merchant_amount_TRANSFERS.merchant_amount.yaml
+        amount:
+          $ref: ../Data-Dict/Transfers/amount_TRANSFERS.amount.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Transfers/merchant_id_TRANSFERS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Transfers/merchant_name_TRANSFERS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Transfers/account_id_TRANSFERS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Transfers/account_name_TRANSFERS.account_name.yaml
+        payment_method:
+          type: object
+          properties:
+            result:
+              $ref: ../Data-Dict/Transfers/result_TRANSFERS.payment_method.result.yaml
+            message:
+              $ref: ../Data-Dict/Transfers/message_TRANSFERS.payment_method.message.yaml
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Transfers/id_TRANSFERS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Transfers/type_TRANSFERS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Transfers/time_created_TRANSFERS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Transfers/result_code_TRANSFERS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Transfers/app_id_TRANSFERS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Transfers/app_name_TRANSFERS.action.app_name.yaml
+    create_request:
+      title: create_request
+      x-stoplight:
+        id: 7na9bv37t3vxp
+      type: object
+      properties:
+        account_id:
+          $ref: ../Data-Dict/Transfers/account_id_TRANSFERS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Transfers/account_name_TRANSFERS.account_name.yaml
+        recipient_account_id:
+          $ref: ../Data-Dict/Transfers/recipient_account_id_TRANSFERS.recipient_account_id.yaml
+        recipient_account_name:
+          $ref: ../Data-Dict/Transfers/recipient_account_name_TRANSFERS.recipient_account_name.yaml
+        reference:
+          $ref: ../Data-Dict/Transfers/reference_TRANSFERS.reference.yaml
+        amount:
+          $ref: ../Data-Dict/Transfers/amount_TRANSFERS.amount.yaml
+        description:
+          $ref: ../Data-Dict/Transfers/description_TRANSFERS.description.yaml
+        usable_balance_mode:
+          $ref: ../Data-Dict/Transfers/usable_balance_mode_TRANSFERS.usable_balance_mode.yaml
+      required:
+        - recipient_account_id
+        - reference
+        - amount
+        - description
+        - usable_balance_mode
+    create_response_updated:
+      title: create_response_updated
+      x-stoplight:
+        id: 7qnzpd7h52ckf
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Transfers/id_TRANSFERS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Transfers/time_created_TRANSFERS.time_created.yaml
+        time_last_updated:
+          $ref: ../Data-Dict/Transfers/time_last_updated_TRANSFERS.time_last_updated.yaml
+        type:
+          $ref: ../Data-Dict/Transfers/type_TRANSFERS.type.yaml
+        status:
+          $ref: ../Data-Dict/Transfers/status_TRANSFERS.status.yaml
+        amount:
+          $ref: ../Data-Dict/Transfers/amount_TRANSFERS.amount.yaml
+        usable_balance_mode:
+          $ref: ../Data-Dict/Transfers/usable_balance_mode_TRANSFERS.usable_balance_mode.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Transfers/merchant_id_TRANSFERS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Transfers/merchant_name_TRANSFERS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Transfers/account_id_TRANSFERS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Transfers/account_name_TRANSFERS.account_name.yaml
+        recipient_merchant_id:
+          $ref: ../Data-Dict/Transfers/recipient_merchant_id_TRANSFERS.recipient_merchant_id.yaml
+        recipient_merchant_name:
+          $ref: ../Data-Dict/Transfers/recipient_merchant_name_TRANSFERS.recipient_merchant_name.yaml
+        recipient_account_id:
+          $ref: ../Data-Dict/Transfers/recipient_account_id_TRANSFERS.recipient_account_id.yaml
+        reecipient_account_name:
+          $ref: ../Data-Dict/Transfers/recipient_account_name_TRANSFERS.recipient_account_name.yaml
+        reference:
+          $ref: ../Data-Dict/Transfers/reference_TRANSFERS.reference.yaml
+        description:
+          $ref: ../Data-Dict/Transfers/description_TRANSFERS.description.yaml
+        provider:
+          type: object
+          x-stoplight:
+            id: qckt3gxwg8czx
+          properties:
+            result:
+              $ref: ../Data-Dict/Transfers/result_TRANSFERS.provider.result.yaml
+            message:
+              $ref: ../Data-Dict/Transfers/message_TRANSFERS.provider.message.yaml
+        action:
+          type: object
+          x-stoplight:
+            id: kqn4g1zzmfu15
+          properties:
+            id:
+              $ref: ../Data-Dict/Transfers/id_TRANSFERS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Transfers/type_TRANSFERS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Transfers/time_created_TRANSFERS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Transfers/result_code_TRANSFERS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Transfers/app_id_TRANSFERS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Transfers/app_name_TRANSFERS.action.app_name.yaml

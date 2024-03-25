@@ -2,4 +2,4 @@ type: string
 x-stoplight:
   id: ty6e639syvcrq
 description: The gateway provider response code for the requested transfer
-example: 0
+example: '0'
