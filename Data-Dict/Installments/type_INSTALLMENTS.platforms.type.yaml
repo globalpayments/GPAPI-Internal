@@ -1,0 +1,15 @@
+type: string
+x-stoplight:
+  id: 99xivb4n6nrq0
+description: |
+  Indicators the platform the data relates to
+     * `PORTICO`
+     * `ECOM`
+     * `TRANSIT`
+example: PORTICO
+enum:
+  - PORTICO
+  - ECOM
+  - TRANSIT
+minLength: 1
+maxLength: 50

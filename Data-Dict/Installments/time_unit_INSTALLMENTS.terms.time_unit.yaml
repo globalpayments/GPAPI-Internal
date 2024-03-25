@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 0n4yh8z497up2
+description: 'This field indicates if installment.term.time_unit_number is days, months or years'
+example: MONTH

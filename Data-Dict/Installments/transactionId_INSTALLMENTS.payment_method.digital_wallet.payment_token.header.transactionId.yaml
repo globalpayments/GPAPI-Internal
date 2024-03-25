@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: mwp5vu1br9xoa
+description: Digital Wallet provider defined transaction id
+minLength: 1
+maxLength: 50

@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 43o0t3zoy0dmv
+description: Digital Wallet provider defined ephemeral public key.
+minLength: 1
+maxLength: 50

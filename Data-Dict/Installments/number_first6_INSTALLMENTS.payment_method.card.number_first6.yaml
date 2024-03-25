@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 23il9z1rsd2zi
+description: The first 6 digits of the card number.
+example: '424242'
+minLength: 1
+maxLength: 6

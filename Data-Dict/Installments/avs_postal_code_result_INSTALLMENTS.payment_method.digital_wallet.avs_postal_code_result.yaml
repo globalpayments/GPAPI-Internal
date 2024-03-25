@@ -1,0 +1,11 @@
+type: string
+x-stoplight:
+  id: ia8g1etwnz5zo
+description: The result of the AVS postal code check.
+example: MATCHED
+enum:
+  - MATCHED
+  - NOT_MATCHED
+  - NOT_CHECKED
+minLength: 1
+maxLength: 50

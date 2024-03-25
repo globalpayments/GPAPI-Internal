@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: mjpnn439e4w9d
+description: The name of the issuing bank that issued the card.
+minLength: 1
+maxLength: 50

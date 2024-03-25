@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: dp288knhfehwi
+description: Identifies the digital wallet provider to the payer.
+example: GOOGLE_PAY
+enum:
+  - APPLE_PAY
+  - GOOGLE_PAY
+minLength: 1
+maxLength: 50

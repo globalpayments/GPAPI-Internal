@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: fe2n5x57kw9be
+description: This field indicates the installment program the merchant is participating in.
+example: SIP

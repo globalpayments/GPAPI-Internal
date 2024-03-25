@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: hbcddlgczrom7
+description: The type of installment request.
+example: INSTALLMENT_QUERY
+enum:
+  - INSTALLMENT_QUERY

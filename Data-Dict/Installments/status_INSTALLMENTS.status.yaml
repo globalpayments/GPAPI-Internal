@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: q5mnl9r5jo446
+description: Indicates the status of the installment.
+example: AVAILABLE
+enum:
+  - AVAILABLE
+  - NOT_AVAILABLE

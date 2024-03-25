@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: tc3v7fs0yc17g
+description: The result message that better explains the result code.
+minLength: 1
+maxLength: 50

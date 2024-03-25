@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: hf3kv3zuv4m4c
+description: This is the countty the card is issued in. It represents the country the card's bank is based.The country in ISO-3166-1(alpha-2 code) format.
+example: US
+minLength: 2
+maxLength: 2

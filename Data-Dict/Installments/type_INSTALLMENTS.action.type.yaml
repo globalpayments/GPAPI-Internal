@@ -1,0 +1,28 @@
+type: string
+x-stoplight:
+  id: mo9uyjq0uivjs
+description: Indicates the specific action taken.
+example: AUTHORIZE
+enum:
+  - ADJUST
+  - AUTHORIZE
+  - CAPTURE
+  - CONFIRM
+  - FORCE
+  - INCREMENT
+  - INITIATE
+  - MULTIPLE_CAPTURE
+  - PREAUTHORIZE
+  - PREAUTHORIZE_MULTIPLE_CAPTURE
+  - REAUTHORIZATION
+  - REDIRECT_FROM
+  - REDIRECT_TO
+  - REFUND
+  - RELEASE
+  - REVERSE
+  - SPLIT
+  - STATUS_NOTIFICATION
+  - TRANSACTION_LIST
+  - TRANSACTION_SINGLE
+minLength: 1
+maxLength: 50
