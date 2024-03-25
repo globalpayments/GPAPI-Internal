@@ -3,6 +3,8 @@ x-stoplight:
   id: 24rzg2usnq10h
 description: The currency of the gift card amount in ISO-4217(alpha-3)
 enum:
-  - null
+  - EUR
+  - USD
+  - CAD
 minLength: 3
 maxLength: 3

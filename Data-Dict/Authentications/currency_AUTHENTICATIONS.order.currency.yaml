@@ -6,5 +6,6 @@ example: USD
 enum:
   - USD
   - EUR
+  - CAD
 minLength: 3
 maxLength: 3

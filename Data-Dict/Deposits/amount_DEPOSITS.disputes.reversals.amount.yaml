@@ -2,4 +2,4 @@ type: string
 x-stoplight:
   id: hlbn21hshq3v1
 description: The total amount across one or more items.
-example: 120
+example: '120'
