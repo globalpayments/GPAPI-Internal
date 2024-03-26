@@ -2,4 +2,4 @@ type: string
 x-stoplight:
   id: vbsak05o62qrg
 description: The merchants highest ticket amount.
-example: 5000
+example: '5000'

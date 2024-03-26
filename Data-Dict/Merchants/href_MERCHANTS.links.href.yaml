@@ -1,0 +1,6 @@
+title: href_MERCHANTS.links.href
+x-stoplight:
+  id: 7aizpy4k2d98p
+type: string
+maxLength: 2048
+description: An href link to the resources or resource actions as indicated in the corresponding rel value.

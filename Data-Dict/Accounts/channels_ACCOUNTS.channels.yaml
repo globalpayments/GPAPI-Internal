@@ -2,7 +2,7 @@ type: array
 x-stoplight:
   id: 6munjhv93stbi
 description: An array of transaction channels configured for this account.
-example: CNP
+example: [CNP]
 items:
   type: string
   enum:

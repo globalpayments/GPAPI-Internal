@@ -39,8 +39,6 @@ paths:
             schema:
               $ref: '#/components/schemas/create_request'
             examples:
-              Merchant Boarding - Simulate KYC Failure:
-                $ref: ./models/examples.v1.yaml#/components/examples/merchant.create_merchant_simulate_verification_failure
               Merchant Boarding - CA:
                 value:
                   name: '{{$randomUserName}}'
@@ -145,10 +143,10 @@ paths:
                         postal_code: R2J 1Z6
                         country: CA
                       contact_phone:
-                        country_code: ''
+                        country_code: '1'
                         subscriber_number: '8008675309'
                       work_phone:
-                        country_code: ''
+                        country_code: '1'
                         subscriber_number: '8008675309'
                   products:
                     - id: PRO_FMA_PUSH-FUNDS_PP
@@ -272,7 +270,7 @@ paths:
                     - id: PRO_TRA_CNP-US-CARD_PP
                     - id: PRO_TRA_CP-US-CARD-A920_SP
                       device:
-                        quantity: 1
+                        quantity: '1'
                         manufacturer_model: A920
                         account_name_format: SERIAL_NUMBER
                   notifications:
@@ -345,7 +343,7 @@ paths:
                       reference: '1111'
                       bank_transfer:
                         account_holder_type: PERSONAL
-                        account_type: GENERALLEDGER
+                        account_type: CHECKING
                         account_number: '58643458'
                         bank:
                           code: '772255'
@@ -360,7 +358,7 @@ paths:
                     - functions:
                         - APPLICANT
                       first_name: QA_TestUK_MER24042301
-                      middle_name: MN
+                      middle_name: M
                       last_name: ApplicantLast_Name
                       email: '{{$randomEmail}}'
                       date_of_birth: '1996-05-09'
@@ -396,7 +394,7 @@ paths:
                     - functions:
                         - BENEFICIAL_OWNER
                       first_name: QA_TestUK_MER24042301
-                      middle_name: MN
+                      middle_name: M
                       last_name: ApplicantLast_Name
                       email: '{{$randomEmail}}'
                       date_of_birth: '1996-05-09'
@@ -431,7 +429,7 @@ paths:
                     - functions:
                         - BENEFICIAL_OWNER
                       first_name: QA_TestUK_MER24042301
-                      middle_name: MN
+                      middle_name: M
                       last_name: ApplicantLast_Name
                       email: '{{$randomEmail}}'
                       date_of_birth: '1996-05-09'
@@ -467,11 +465,83 @@ paths:
                     - id: PRO_FMA_PUSH-FUNDS_PP
                     - id: PRO_TRA_CP_PPP
                       device:
-                        quantity: 1
+                        quantity: '1'
                         manufacturer_model: MiuraM020
                         account_name_format: SERIAL_NUMBER
                   notifications:
                     status_url: 'https://www.example.com/notifications/status'
+              Merchant Boarding - Simulate KYC Failure:
+                value:
+                  name: unique merchant name
+                  legal_name: Business Legal Name
+                  type: MERCHANT
+                  dba: Doing Business As
+                  merchant_category_code: '5999'
+                  website: 'https://example.com/'
+                  description: Merchant Business Description
+                  currency: USD
+                  tax_id_reference: '123456789'
+                  notification_email: merchantsupport@partner.com
+                  addresses:
+                    - functions:
+                        - BUSINESS
+                      line_1: 1 Business Address
+                      city: Atlanta
+                      state: GA
+                      postal_code: '30346'
+                      country: US
+                  payment_processing_statistics:
+                    total_monthly_sales_amount: '3000000'
+                    average_ticket_sales_amount: '50000'
+                    highest_ticket_sales_amount: '60000'
+                  pricing_profile: test
+                  payment_methods:
+                    - functions:
+                        - PRIMARY_PAYOUT
+                      name: Bank Account Holder Name
+                      bank_transfer:
+                        account_holder_type: PERSONAL
+                        account_type: CHECKING
+                        account_number: '123456789'
+                        bank:
+                          name: Bank Name
+                          code: '124002971'
+                  persons:
+                    - functions:
+                        - APPLICANT
+                        - BENEFICIAL_OWNER
+                      first_name: First
+                      last_name: Last
+                      email: uniqueemail@address.com
+                      date_of_birth: '1971-01-01'
+                      national_id_reference: '123456789'
+                      job_title: Owner
+                      equity_percentage: '25'
+                      address:
+                        line_1: 1 Business Address
+                        city: Atlanta
+                        state: GA
+                        postal_code: '30346'
+                        country: US
+                      contact_phone:
+                        country_code: '01'
+                        subscriber_number: '8008675309'
+                      work_phone:
+                        country_code: '01'
+                        subscriber_number: '8008675309'
+                  products:
+                    - quantity: 1
+                      id: PRO_TRA_CP-US-CARD-A920_SP
+                    - quantity: 1
+                      id: PRO_TRA_CNP_US_BANK-TRANSFER_PP
+                    - quantity: 1
+                      id: PRO_FMA_PUSH-FUNDS_PP
+                    - quantity: 1
+                      id: PRO_TRA_CNP-US-CARD_PP
+                    - quantity: 1
+                      id: PRO_TRA_CNP-US-SPLIT-TRN_PP
+                  notifications:
+                    status_url: 'https://www.webhooknotificationurl.com/'
         description: ''
       responses:
         '200':
@@ -555,26 +625,11 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
-        - name: id
-          in: query
-          schema:
-            $ref: ../Data-Dict/Merchants/id_MERCHANTS.id.yaml
-        - name: status
-          in: query
-          schema:
-            $ref: ../Data-Dict/Merchants/status_MERCHANTS.status.yaml
-        - name: name
-          in: query
-          schema:
-            $ref: ../Data-Dict/Merchants/name_MERCHANTS.name.yaml
-        - name: from_time_created
-          in: query
-          schema:
-            $ref: ../Data-Dict/from_time_created.yaml
-        - name: to_time_created
-          in: query
-          schema:
-            $ref: ../Data-Dict/to_time_created.yaml
+        - $ref: ../Data-Dict/Merchants/query_params/id_MERCHANTS.query_params.id.yaml
+        - $ref: ../Data-Dict/Merchants/query_params/status_MERCHANTS.query_params.status.yaml
+        - $ref: ../Data-Dict/Merchants/query_params/name_MERCHANTS.query_params.name.yaml
+        - $ref: ../Data-Dict/Merchants/query_params/from_time_created_MERCHANTS.query_params.from_time_created.yaml
+        - $ref: ../Data-Dict/Merchants/query_params/to_time_created_MERCHANTS.query_params.to_time_created.yaml
       responses:
         '200':
           description: OK
@@ -592,9 +647,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Get_merchants_response'
-              examples:
-                Get Merchants:
-                  $ref: ./models/examples.v1.yaml#/components/examples/merchants
+              examples: {}
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -637,26 +690,6 @@ paths:
             schema:
               $ref: '#/components/schemas/edit_request'
             examples:
-              Edit Applicant Info:
-                $ref: ./models/examples.v1.yaml#/components/examples/merchant.edit.persons_applicant
-              Edit Business Addresses:
-                $ref: ./models/examples.v1.yaml#/components/examples/merchant.edit.addresses_business
-              Edit Shipping Address:
-                $ref: ./models/examples.v1.yaml#/components/examples/merchant.edit.addresses_shipping
-              Edit Fees Payment Method:
-                $ref: ./models/examples.v1.yaml#/components/examples/merchant.edit.payment_methods_gross_billing
-              Edit Payment Processing Statistics:
-                $ref: ./models/examples.v1.yaml#/components/examples/merchant.edit.payment_processing_statistics
-              Edit a Merchant Activation/Renewal Payment Method:
-                $ref: ./models/examples.v1.yaml#/components/examples/merchant.edit.payment_method_account_activation_bank_account
-              Add a Beneficial Owner:
-                $ref: ./models/examples.v1.yaml#/components/examples/merchant.edit.persons_beneficial_owner
-              Remove a Merchant from Partner:
-                $ref: ./models/examples.v1.yaml#/components/examples/merchant.remove_merchant_from_partner
-              Renew or Change Pricing Profile Subscription Using a Card:
-                $ref: ./models/examples.v1.yaml#/components/examples/merchant.renew_pricing_profile_subscription_card
-              Renew or Change Pricing Profile Subscription Using a Bank Account:
-                $ref: ./models/examples.v1.yaml#/components/examples/merchant.renew_pricing_profile_subscription_bank
               Edit primary pay out bank account:
                 value:
                   payment_methods:
@@ -665,8 +698,8 @@ paths:
                       name: primary bank name
                       reference: '1234567'
                       bank_transfer:
-                        account_holder_type: Personal
-                        account_type: GeneralLedger
+                        account_holder_type: PERSONAL
+                        account_type: CHECKING
                         account_number: '1234567'
                         bank:
                           name: bank name
@@ -682,6 +715,198 @@ paths:
                             country: US
                       notifications:
                         status_url: 'https://www.webhooknotificationurl.com/'
+              Edit Applicant Info:
+                value:
+                  persons:
+                    - functions:
+                        - APPLICANT
+                      first_name: First
+                      middle_name: M
+                      last_name: Last
+                      email: unique@email.com
+                      contact_phone:
+                        country_code: '01'
+                        subscriber_number: '5558675309'
+                      work_phone:
+                        country_code: '01'
+                        subscriber_number: '5558675309'
+                  notifications:
+                    status_url: 'https://www.webhooknotificationurl.com/'
+              Edit Business Addresses:
+                value:
+                  addresses:
+                    - functions:
+                        - BUSINESS
+                      line_1: 1 Business Address
+                      line_2: Suite 2
+                      line_3: '1234'
+                      city: Mesa
+                      state: AZ
+                      postal_code: '85201'
+                      country: US
+                  notifications:
+                    status_url: 'https://www.webhooknotificationurl.com/'
+              Edit Shipping Address:
+                value:
+                  addresses:
+                    - functions:
+                        - SHIPPING
+                      line_1: 1 Shipping Address
+                      line_2: suite 2
+                      line_3: '1234'
+                      city: Mesa
+                      state: AZ
+                      postal_code: '85201'
+                      country: US
+                  persons:
+                    - functions:
+                        - APPLICANT
+                      address:
+                        line_1: 1 Applicant Address
+                        line_2: Apt B
+                        line_3: '1234'
+                        city: Mesa
+                        state: AZ
+                        postal_code: '85201'
+                        country: US
+                  notifications:
+                    status_url: 'https://www.webhooknotificationurl.com/'
+              Edit Fees Payment Method:
+                value:
+                  payment_methods:
+                    - functions:
+                        - FEES
+                      name: Primary Bank Name
+                      reference: '123456'
+                      bank_transfer:
+                        account_holder_type: PERSONAL
+                        account_type: CHECKING
+                        account_number: '123456789'
+                        bank:
+                          name: bank name
+                          code: '123456'
+                          international_code: '123546'
+                          address:
+                            line_1: 1 Bank Account Address
+                            line_2: Suite 1
+                            line_3: '1234'
+                            city: Mesa
+                            state: AZ
+                            postal_code: '85284'
+                            country: US
+                  notifications:
+                    status_url: 'https://www.webhooknotificationurl.com/'
+              Edit Payment Processing Statistics:
+                value:
+                  payment_processing_statistics:
+                    total_monthly_sales_amount: '300000'
+                    average_ticket_sales_amount: '500'
+                    highest_ticket_sales_amount: '350000'
+              Edit a Merchant Activation/Renewal Payment Method:
+                value:
+                  payment_methods:
+                    - functions:
+                        - ACCOUNT_ACTIVATION_FEE
+                      name: Bank Account Name
+                      reference: '123546'
+                      bank_transfer:
+                        account_holder_type: PERSONAL
+                        account_type: CHECKING
+                        account_number: '1234567'
+                        bank:
+                          name: Bank Name
+                          code: '1234567'
+                          international_code: '1234567'
+                          address:
+                            line_1: 1 Bank Account Address
+                            line_2: Suite 1
+                            line_3: '1234'
+                            city: Mesa
+                            state: AZ
+                            postal_code: '85284'
+                            country: US
+                  notifications:
+                    status_url: 'https://www.webhooknotificationurl.com/'
+              Add a Beneficial Owner:
+                value:
+                  persons:
+                    - functions:
+                        - BENEFICIAL_OWNER
+                      first_name: John
+                      middle_name: Q
+                      last_name: Doe
+                      email: johnqdoe@mail.com
+                      date_of_birth: '1996-01-03'
+                      national_id_reference: '123654789'
+                      job_title: owner
+                      equity_percentage: '25'
+                      address:
+                        line_1: 123 Owner Street
+                        line_2: Suite B
+                        line_3: '1234'
+                        city: Atlanta
+                        state: GA
+                        postal_code: '30301'
+                        country: US
+                      contact_phone:
+                        country_code: '01'
+                        subscriber_number: '8018675309'
+                      work_phone:
+                        country_code: '01'
+                        subscriber_number: '8018675309'
+                      notifications:
+                        status_url: 'https://www.webhooknotificationurl.com/'
+              Remove a Merchant from Partner:
+                value:
+                  status: INACTIVE
+                  status_change_reason: REMOVE_PARTNERSHIP
+                  notifications:
+                    status_url: 'https://www.webhooknotificationurl.com/'
+              Renew or Change Pricing Profile Subscription Using a Card:
+                value:
+                  pricing_profile: test
+                  payment_method:
+                    name: Card Holder Name
+                    reference: '1234'
+                    card:
+                      number: '4111111111111111'
+                      expiry_month: '01'
+                      expiry_year: '25'
+                      cvv: '999'
+                      address:
+                        line_1: 1 Business Address
+                        line_2: Suite 2
+                        line_3: '1234'
+                        city: Atlanta
+                        state: GA
+                        postal_code: '30346'
+                        country: US
+                  notifications:
+                    status_url: 'https://webhook.site/dc2b6bd7-8e11-4a95-9374-011e97177754'
+              Renew or Change Pricing Profile Subscription Using a Bank Account:
+                value:
+                  pricing_profile: test
+                  payment_methods:
+                    - name: Bank Account Holder Name
+                      reference: '1234'
+                      bank_transfer:
+                        account_holder_type: PERSONAL
+                        account_type: CHECKING
+                        account_number: '123456789'
+                        bank:
+                          name: Bank Name
+                          code: '124002971'
+                          international_code: '124002971'
+                          address:
+                            line_1: 1 Business Address
+                            line_2: Suite 2
+                            line_3: '1234'
+                            city: Atlanta
+                            state: GA
+                            postal_code: '30346'
+                            country: US
+                        notifications:
+                          status_url: 'https://www.webhooknotificationurl.com/'
         description: ''
       responses:
         '200':
@@ -1443,6 +1668,21 @@ components:
               $ref: ../Data-Dict/Merchants/app_name_MERCHANTS.action.app_name.yaml
       x-stoplight:
         id: xi9jf4hltrgnz
+      examples:
+        - id: MER_31087d9c-e68c-4389-9f13-39378e166ea5
+          name: Unique Username
+          status: ACTIVE
+          type: MERCHANT
+          time_created: '2019-08-24T14:15:22Z'
+          time_last_updated: '2019-08-24T14:15:22Z'
+          status_description: Merchant Boarding in progress
+          action:
+            id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type: MERCHANT_CREATE
+            time_created: '2021-05-03T21:23:39.718Z'
+            result_code: SUCCESS
+            app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name: my_lovely_app
     Get_merchants_response:
       title: Get_merchants_list_response
       x-stoplight:
@@ -1450,9 +1690,9 @@ components:
       type: object
       properties:
         total_record_count:
-          $ref: ../Data-Dict/total_record_count.yaml
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
         current_page_size:
-          $ref: ../Data-Dict/current_page_size.yaml
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
         merchant_id:
           $ref: ../Data-Dict/Merchants/id_MERCHANTS.id.yaml
         merchant_name:
@@ -1467,22 +1707,22 @@ components:
             id: 0zwoiibcgbbf7
           properties:
             from_time_created:
-              $ref: ../Data-Dict/from_stage_time_created.yaml
+              $ref: ../Data-Dict/Shared/from_time_created.yaml
             to_time_created:
-              $ref: ../Data-Dict/to_time_created.yaml
+              $ref: ../Data-Dict/Shared/to_time_created.yaml
         paging:
           type: object
           x-stoplight:
             id: 4vzkwwxv74fg3
           properties:
             page_size:
-              $ref: ../Data-Dict/page_size.paging.page_size.yaml
+              $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
             page:
-              $ref: ../Data-Dict/page.paging.page.yaml
+              $ref: ../Data-Dict/Shared/page.paging.page.yaml
             order:
-              $ref: ../Data-Dict/order.paging.order.yaml
+              $ref: ../Data-Dict/Shared/order.paging.order.yaml
             order_by:
-              $ref: ../Data-Dict/order_by.paging.order_by.yaml
+              $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
         merchants:
           type: array
           x-stoplight:
@@ -1508,9 +1748,9 @@ components:
                   type: object
                   properties:
                     rel:
-                      $ref: ../Data-Dict/rel.links.rel.yaml
+                      $ref: ../Data-Dict/Merchants/rel_MERCHANTS.links.rel.yaml
                     href:
-                      $ref: ../Data-Dict/href.links.href.yaml
+                      $ref: ../Data-Dict/Merchants/href_MERCHANTS.links.href.yaml
         action:
           type: object
           x-stoplight:
@@ -1528,6 +1768,35 @@ components:
               $ref: ../Data-Dict/Merchants/app_id_MERCHANTS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Merchants/app_name_MERCHANTS.action.app_name.yaml
+      examples:
+        - total_record_count: 1000
+          current_page_size: 564
+          merchant_id: MER_31087d9c-e68c-4389-9f13-39378e166ea5
+          merchant_name: Unique Username
+          account_id: FMA_86920f927028745yt34d077d88beb29b
+          account_name: funds_management
+          filter:
+            from_time_created: '2022-05-01'
+            to_time_created: '2023-05-01'
+          paging:
+            page_size: 5
+            page: 1
+            order: ASC
+            order_by: TIME_CREATED
+          merchants:
+            - id: MER_31087d9c-e68c-4389-9f13-39378e166ea5
+              name: Unique Username
+              status: ACTIVE
+              links:
+                - rel: SELF
+                  href: string
+          action:
+            id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type: MERCHANT_CREATE
+            time_created: '2021-05-03T21:23:39.718Z'
+            result_code: SUCCESS
+            app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name: my_lovely_app
     edit_request:
       title: edit_request
       x-stoplight:
@@ -1791,38 +2060,38 @@ components:
             type: object
             properties:
               reference:
-                $ref: ../Data-Dict/reference.address.reference.yaml
+                $ref: ../Data-Dict/Merchants/reference_MERCHANTS.persons.addresses.reference.yaml
               line_1:
-                $ref: ../Data-Dict/line_1.address.line_1.yaml
+                $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.persons.addresses.line_1.yaml
               line_2:
-                $ref: ../Data-Dict/line_2.address.line_2.yaml
+                $ref: ../Data-Dict/Merchants/line_2_MERCHANTS.persons.addresses.line_2.yaml
               line_3:
-                $ref: ../Data-Dict/line_3.address.line_3.yaml
+                $ref: ../Data-Dict/Merchants/line_3_MERCHANTS.persons.addresses.line_3.yaml
               city:
-                $ref: ../Data-Dict/city.address.city.yaml
+                $ref: ../Data-Dict/Merchants/city_MERCHANTS.persons.addresses.city.yaml
               state:
-                $ref: ../Data-Dict/state.address.state.yaml
+                $ref: ../Data-Dict/Merchants/state_MERCHANTS.persons.addresses.state.yaml
               country:
-                $ref: ../Data-Dict/country.address.country.yaml
+                $ref: ../Data-Dict/Merchants/country_MERCHANTS.persons.addresses.country.yaml
               postal_code:
-                $ref: ../Data-Dict/postal_code.address.postal_code.yaml
+                $ref: ../Data-Dict/Merchants/postal_code_MERCHANTS.persons.addresses.postal_code.yaml
         action:
           type: object
           x-stoplight:
             id: 8r6ag040mxg4q
           properties:
             id:
-              $ref: ../Data-Dict/id_address.action_id.yaml
+              $ref: ../Data-Dict/Merchants/id_MERCHANTS.action.id.yaml
             type:
-              $ref: ../Data-Dict/type_address.action_type.yaml
+              $ref: ../Data-Dict/Merchants/type_MERCHANTS.action.type.yaml
             time_created:
-              $ref: ../Data-Dict/time_created_address.action_time_created.yaml
+              $ref: ../Data-Dict/Merchants/time_created_MERCHANTS.action.time_created.yaml
             result_code:
-              $ref: ../Data-Dict/result_code_address.action_result_code.yaml
+              $ref: ../Data-Dict/Merchants/result_code_MERCHANTS.action.result_code.yaml
             app_id:
-              $ref: ../Data-Dict/app_id_address.action_app_id.yaml
+              $ref: ../Data-Dict/Merchants/app_id_MERCHANTS.action.app_id.yaml
             app_name:
-              $ref: ../Data-Dict/app_name_address_app_name.yaml
+              $ref: ../Data-Dict/Merchants/app_name_MERCHANTS.action.app_name.yaml
     Merchant_create_notification:
       title: Merchant_create_notification
       x-stoplight:
@@ -1920,6 +2189,45 @@ components:
               $ref: ../Data-Dict/Merchants/app_id_MERCHANTS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Merchants/app_name_MERCHANTS.action.app_name.yaml
+      examples:
+        - id: MER_31087d9c-e68c-4389-9f13-39378e166ea5
+          name: Unique Username
+          status: ACTIVE
+          type: MERCHANT
+          time_created: '2019-08-24T14:15:22Z'
+          time_last_updated: '2019-08-24T14:15:22Z'
+          email: example@email.com
+          address:
+            line_1: 123 Merchant Street
+            line_2: Suite 2
+            line_3: foyer
+            city: Beverly Hills
+            state: CA
+            postal_code: '90210'
+            country: US
+          contact_phone:
+            country_code: US
+            subscriber_number: string
+          products:
+            - id: PRO_31087d9c-e68c-4389-9f13-39378e166ea5
+              name: ACH Processing
+              account:
+                id: FMA_02ca6d0284b743449a28aadfb702c71c
+                type: FUND_MANAGEMENT
+                name: '718586025_753619'
+                status: ACTIVE
+                channel:
+                  - CNP
+                time_created: '2019-08-24T14:15:22Z'
+                permissions:
+                  - APP_GET_Single_Key
+          action:
+            id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type: MERCHANT_CREATE
+            time_created: '2021-05-03T21:23:39.718Z'
+            result_code: SUCCESS
+            app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name: my_lovely_app
     Merchant_edit_notification:
       title: Merchant_edit_notification
       x-stoplight:

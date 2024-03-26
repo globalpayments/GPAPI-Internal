@@ -2,4 +2,4 @@ type: string
 x-stoplight:
   id: qfu6pvh79npbd
 description: The total monthly sales of the merchant.
-example: 2000000
+example: '2000000'

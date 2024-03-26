@@ -2,5 +2,5 @@ type: string
 x-stoplight:
   id: 07cneizehclhn
 description: This is the business's company registration number.
-example: "153759456"
+example: '153759456'
 maxLength: 55

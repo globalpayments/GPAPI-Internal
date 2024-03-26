@@ -1,0 +1,11 @@
+title: rel_MERCHANTS.links.rel
+x-stoplight:
+  id: qia50d9eso3ll
+enum:
+  - SELF
+  - ACCOUNTS
+description: |
+  Describes the relationship the associated link href value has to the current resource. 
+  * `SELF`- indicates a link to the current resource. 
+
+  * `ACCOUNTS` -  indicates a link to the current resource's list of accounts

@@ -6,7 +6,8 @@ description: |
     * `APPLICANT` - The person who is applying to Global Payments or payment processing services. 
     * `BENEFICIAL_OWNER` - An owner of the company with 25% or more stake in a company. 
     * `PAYMENT_METHOD_OWNER` - The person who owns the payment methods used to transfer funds from the Global Payments merchant account to the funds management payment methods.
-example: [APPLICANT]
+example: 
+  - APPLICANT
 items:
   type: string
   enum:

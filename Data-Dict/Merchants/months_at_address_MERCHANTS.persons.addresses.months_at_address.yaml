@@ -2,6 +2,6 @@ type: string
 x-stoplight:
   id: eax0y45c56t5r
 description: The number of months at the address provided.
-example: 48
+example: '48'
 minLength: 0
 maxLength: 50
