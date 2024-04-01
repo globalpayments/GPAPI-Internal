@@ -23,8 +23,8 @@ components:
       in: header
       schema:
         type: string
-        example: Bearer CdqyD9r7orAGau004u5NecG03JPy
-        default: Bearer CdqyD9r7orAGau004u5NecG03JPy
+        example: Bearer G3FA4TuYGCBiCWs4YpzrALGCYXZJ
+        default: Bearer G3FA4TuYGCBiCWs4YpzrALGCYXZJ
       description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
       required: true
     Content-type:
@@ -61,7 +61,6 @@ components:
       schema:
         type: string
       description: 'The signature of the notification message to the merchant''s URL endpoint. Use this value to validate that the notification came from Global Payments. It is calculated as follows:  When ipresent n the query string is:     When present in the message body:'
-
     X-GP-Version:
       name: X-GP-Version
       in: header
@@ -73,7 +72,6 @@ components:
         minLength: 1
         maxLength: 50
       description: The version of the API to execute the request.
-
     page:
       name: page
       in: query
@@ -83,11 +81,7 @@ components:
         maxLength: 1000
         default: 1
         example: 1
-      description: >-
-        Indicates the page sequence to return in the response. The number of records
-        presented on each page is determined by page_size field.1 means the first
-        page, 2 the second and so on.
-    
+      description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
     page_size:
       name: page_size
       in: query
@@ -97,9 +91,7 @@ components:
         minLength: 1
         maxLength: 1000
         default: 5
-      description: >-
-        The total number of records to return in a single page for a list.   page:
-     
+      description: 'The total number of records to return in a single page for a list.   page:'
     order:
       name: order
       in: query
@@ -110,8 +102,7 @@ components:
           - ASC
           - DESC
         default: DESC
-      description: 'The direction of the ordering of the entire list, ASC or DESC'    
-
+      description: 'The direction of the ordering of the entire list, ASC or DESC'
     order_by:
       name: order_by
       in: query
@@ -119,5 +110,4 @@ components:
         type: string
         example: TIME_CREATED
         default: TIME_CREATED
-      description: >-
-        The field to order the list by.                
+      description: 'The field to order the list by.                '
