@@ -1,10 +1,5 @@
 title: Installments-2021-03-22.v1
 x-stoplight:
   id: o5vrunzpqt05a
-type: object
-properties:
-  id:
-    type: string
-    x-stoplight:
-      id: oqtyu7y9o1bek
-description: Installments allows merchants to find out what split payments options are available to use.
+description: Installments allow you to find out what installment options are availble to your customers for a specific transaction.
+type: string
