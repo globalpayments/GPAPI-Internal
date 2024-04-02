@@ -305,7 +305,7 @@ paths:
                       postal_code: B23 7SJ
                       country: GB
                       phone:
-                        country_code: ''
+                        country_code: '44'
                         subscriber_number: '777777777'
                     - functions:
                         - PREVIOUS_BUSINESS
@@ -1133,6 +1133,14 @@ components:
       type: object
       x-stoplight:
         id: 6c71v5guioe67
+      required:
+        - name
+        - legal_name
+        - dba
+        - website
+        - description
+        - addresses
+        - persons
       properties:
         name:
           $ref: ../Data-Dict/Merchants/name_MERCHANTS.name.yaml
@@ -1204,6 +1212,19 @@ components:
                 $ref: ../Data-Dict/Merchants/postal_code_MERCHANTS.addresses.postal_code.yaml
               country:
                 $ref: ../Data-Dict/Merchants/country_MERCHANTS.addresses.country.yaml
+              phone:
+                type: object
+                x-stoplight:
+                  id: pqn2dusznndjb
+                properties:
+                  country_code:
+                    $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.addresses.phone.country_code.yaml
+                    x-stoplight:
+                      id: ua5fi5khanjl9
+                  subscriber_number:
+                    $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.addresses.phone.subscriber_number.yaml
+                    x-stoplight:
+                      id: mdggzxhs2lrfm
         payment_processing_statistics:
           type: object
           properties:
@@ -1398,14 +1419,6 @@ components:
           properties:
             status_url:
               $ref: ../Data-Dict/Merchants/status_url_MERCHANTS.notifications.status_url.yaml
-      required:
-        - name
-        - legal_name
-        - dba
-        - website
-        - description
-        - addresses
-        - persons
     get_merchant_single_response:
       type: object
       x-stoplight:
