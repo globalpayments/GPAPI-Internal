@@ -27,138 +27,52 @@ paths:
               schema:
                 type: object
                 properties:
-                  id:
-                    $ref: ../Data-Dict/Installments/id_INSTALLMENTS.id.yaml
-                    x-stoplight:
-                      id: cg6e9247jgdjb
-                  time_created:
-                    $ref: ../Data-Dict/Installments/time_created_INSTALLMENTS.time_created.yaml
-                    x-stoplight:
-                      id: f2tw2a8qhuvvy
-                  type:
-                    $ref: ../Data-Dict/Installments/type_INSTALLMENTS.type.yaml
-                    x-stoplight:
-                      id: z60sy0vo3tr0e
-                  status:
-                    $ref: ../Data-Dict/Installments/status_INSTALLMENTS.status.yaml
-                    x-stoplight:
-                      id: yo9ly8uvj1a7g
-                  channel:
-                    $ref: ../Data-Dict/Installments/channel_INSTALLMENTS.channel.yaml
-                    x-stoplight:
-                      id: 54pt5oxwnxgrt
-                  amount:
-                    $ref: ../Data-Dict/Installments/amount_INSTALLMENTS.amount.yaml
-                    x-stoplight:
-                      id: peu7esln7e0gh
-                  currency:
-                    $ref: ../Data-Dict/Installments/currency_INSTALLMENTS.currency.yaml
-                    x-stoplight:
-                      id: dg9jmzeqfbcho
-                  country:
-                    $ref: ../Data-Dict/Installments/country_INSTALLMENTS.country.yaml
-                    x-stoplight:
-                      id: hb1vzevp9s8pn
                   merchant_id:
-                    $ref: ../Data-Dict/Installments/merchant_id_INSTALLMENTS.merchant_id.yaml
-                    x-stoplight:
-                      id: sw6s5dgb2f8nm
-                  merchant_name:
-                    $ref: ../Data-Dict/Links/merchant_name_LINKS.merchant_name.yaml
-                    x-stoplight:
-                      id: qkd1ll0wryml8
-                  account_name:
-                    $ref: ../Data-Dict/Links/account_name_LINKS.account_name.yaml
-                    x-stoplight:
-                      id: 2mgnxm3yz3cyj
+                    type: string
+                  account_id:
+                    type: string
+                  channel:
+                    type: string
+                  amount:
+                    type: string
+                  currency:
+                    type: string
+                  country:
+                    type: string
                   reference:
-                    $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.reference.yaml
-                    x-stoplight:
-                      id: sbd9l84ce9y57
+                    type: string
                   program:
-                    $ref: ../Data-Dict/Installments/program_INSTALLMENTS.program.yaml
-                    x-stoplight:
-                      id: m0zpqjn9rp08n
-                  terms:
-                    type: object
-                    x-stoplight:
-                      id: lphsjdty3ctqz
-                    properties:
-                      id:
-                        $ref: ../Data-Dict/Installments/id_INSTALLMENTS.terms.id.yaml
-                        x-stoplight:
-                          id: qovajl29yh94k
-                      time_unit:
-                        $ref: ../Data-Dict/Installments/time_unit_INSTALLMENTS.terms.time_unit.yaml
-                        x-stoplight:
-                          id: 0usl0qf888y3s
-                      time_unit_numbers:
-                        $ref: ../Data-Dict/Installments/time_unit_numbers_INSTALLMENTS.terms.time_unit_numbers.yaml
-                        x-stoplight:
-                          id: wnqeaz4suryd3
+                    type: string
                   payment_method:
                     type: object
-                    x-stoplight:
-                      id: nan994lgspktj
                     properties:
-                      result:
-                        $ref: ../Data-Dict/Installments/result_INSTALLMENTS.payment_method.result.yaml
-                        x-stoplight:
-                          id: 7irg8cs6x5kc8
-                      message:
-                        $ref: ../Data-Dict/Installments/message_INSTALLMENTS.payment_method.message.yaml
-                        x-stoplight:
-                          id: 1cjm8etgsyyk5
                       entry_mode:
-                        $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
-                        x-stoplight:
-                          id: wjitv4kxx3toe
+                        type: string
                       card:
                         type: object
-                        x-stoplight:
-                          id: omi0wteqt4x4o
                         properties:
-                          brand:
-                            $ref: ../Data-Dict/Installments/brand_INSTALLMENTS.payment_method.card.brand.yaml
-                            x-stoplight:
-                              id: d78j5km8inq6a
-                          masked_number_last4:
-                            $ref: ../Data-Dict/Installments/masked_number_last4_INSTALLMENTS.payment_method.card.masked_number_last4.yaml
-                            x-stoplight:
-                              id: 28vwfhdv6p06e
-                          authcode:
-                            $ref: ../Data-Dict/Installments/authcode_INSTALLMENTS.payment_method.card.authcode.yaml
-                            x-stoplight:
-                              id: ud1lqf7u58ve9
-                          brand_reference:
-                            $ref: ../Data-Dict/Installments/brand_reference_INSTALLMENTS.payment_method.card.brand_reference.yaml
-                            x-stoplight:
-                              id: iny55ps5o34el
-                  action:
-                    type: object
-                    x-stoplight:
-                      id: 6tmem6oy3g1nv
-                    properties:
-                      '':
-                        $ref: ../Data-Dict/Installments/id_INSTALLMENTS.action.id.yaml
-                        x-stoplight:
-                          id: gb1aef130bwab
-                      type:
-                        $ref: ../Data-Dict/Installments/type_INSTALLMENTS.action.type.yaml
-                        x-stoplight:
-                          id: 3xvpr8sb6drfk
-                      time_created:
-                        $ref: ../Data-Dict/Installments/time_created_INSTALLMENTS.action.time_created.yaml
-                        x-stoplight:
-                          id: 167qaus1hd6ou
-                      result_code:
-                        $ref: ../Data-Dict/Installments/result_code_INSTALLMENTS.action.result_code.yaml
-                        x-stoplight:
-                          id: e78jyhar4vnhz
-                      app_id:
-                        $ref: ../Data-Dict/Installments/app_id_INSTALLMENTS.action.app_id.yaml
-                        x-stoplight:
-                          id: 84tqm57hjm9v2
+                          number:
+                            type: string
+                          expiry_month:
+                            type: string
+                          expiry_year:
+                            type: string
+                x-examples:
+                  Example 1:
+                    merchant_id: MER_5f74ce576da3417f9f7f3a03f59ee0a0
+                    account_id: TRA_065bd008015542efa80a6d8e34dd0098
+                    channel: CP
+                    amount: '360601'
+                    currency: USD
+                    country: US
+                    reference: TRANS-20180114123459878
+                    program: SIP
+                    payment_method:
+                      entry_mode: ECOM
+                      card:
+                        number: '4156453334445512'
+                        expiry_month: '12'
+                        expiry_year: '25'
         '404':
           description: User Not Found
       operationId: create-installment
@@ -234,60 +148,4 @@ paths:
                           x-stoplight:
                             id: m6po9lfkad1q4
 components:
-  schemas:
-    User:
-      title: User
-      type: object
-      description: ''
-      examples:
-        - id: 142
-          firstName: Alice
-          lastName: Smith
-          email: alice.smith@gmail.com
-          dateOfBirth: '1997-10-31'
-          emailVerified: true
-          signUpDate: '2019-08-24'
-      properties:
-        id:
-          type: integer
-          description: Unique identifier for the given user.
-          x-stoplight:
-            id: v3lypnc5cfszz
-        firstName:
-          type: string
-          x-stoplight:
-            id: zxdjb7x75vl1m
-        lastName:
-          type: string
-          x-stoplight:
-            id: 4l28fbf900dra
-        email:
-          type: string
-          format: email
-          x-stoplight:
-            id: 1rd7hsflz54de
-        dateOfBirth:
-          type: string
-          format: date
-          example: '1997-10-31'
-          x-stoplight:
-            id: nkykif3ej43ur
-        emailVerified:
-          type: boolean
-          description: Set to true if the user's email has been verified.
-          x-stoplight:
-            id: oq7xfo0dhk66g
-        createDate:
-          type: string
-          format: date
-          description: The date that the user was created.
-          x-stoplight:
-            id: ug890qe5ejb1m
-      required:
-        - id
-        - firstName
-        - lastName
-        - email
-        - emailVerified
-      x-stoplight:
-        id: uyxclwaq13lfz
+  schemas: {}
