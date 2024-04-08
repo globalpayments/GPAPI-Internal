@@ -44,6 +44,30 @@ paths:
         id: 2pbqjcuwxcie3
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                merchant_id:
+                  $ref: ../Data-Dict/Installments/merchant_id_INSTALLMENTS.merchant_id.yaml
+                  x-stoplight:
+                    id: gbek35dbm3ygr
+                account_id:
+                  $ref: ../Data-Dict/Installments/account_id_INSTALLMENTS.account_id.yaml
+                  x-stoplight:
+                    id: k8pdvb273hvah
+                channel:
+                  $ref: ../Data-Dict/Installments/channel_INSTALLMENTS.channel.yaml
+                  x-stoplight:
+                    id: uydgxk0vk0jic
+                amount:
+                  $ref: ../Data-Dict/Installments/amount_INSTALLMENTS.amount.yaml
+                  x-stoplight:
+                    id: w794nwxet8inu
 components:
   schemas:
     User:
