@@ -47,6 +47,118 @@ paths:
                     $ref: ../Data-Dict/Installments/channel_INSTALLMENTS.channel.yaml
                     x-stoplight:
                       id: 54pt5oxwnxgrt
+                  amount:
+                    $ref: ../Data-Dict/Installments/amount_INSTALLMENTS.amount.yaml
+                    x-stoplight:
+                      id: peu7esln7e0gh
+                  currency:
+                    $ref: ../Data-Dict/Installments/currency_INSTALLMENTS.currency.yaml
+                    x-stoplight:
+                      id: dg9jmzeqfbcho
+                  country:
+                    $ref: ../Data-Dict/Installments/country_INSTALLMENTS.country.yaml
+                    x-stoplight:
+                      id: hb1vzevp9s8pn
+                  merchant_id:
+                    $ref: ../Data-Dict/Installments/merchant_id_INSTALLMENTS.merchant_id.yaml
+                    x-stoplight:
+                      id: sw6s5dgb2f8nm
+                  merchant_name:
+                    $ref: ../Data-Dict/Links/merchant_name_LINKS.merchant_name.yaml
+                    x-stoplight:
+                      id: qkd1ll0wryml8
+                  account_name:
+                    $ref: ../Data-Dict/Links/account_name_LINKS.account_name.yaml
+                    x-stoplight:
+                      id: 2mgnxm3yz3cyj
+                  reference:
+                    $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.reference.yaml
+                    x-stoplight:
+                      id: sbd9l84ce9y57
+                  program:
+                    $ref: ../Data-Dict/Installments/program_INSTALLMENTS.program.yaml
+                    x-stoplight:
+                      id: m0zpqjn9rp08n
+                  terms:
+                    type: object
+                    x-stoplight:
+                      id: lphsjdty3ctqz
+                    properties:
+                      id:
+                        $ref: ../Data-Dict/Installments/id_INSTALLMENTS.terms.id.yaml
+                        x-stoplight:
+                          id: qovajl29yh94k
+                      time_unit:
+                        $ref: ../Data-Dict/Installments/time_unit_INSTALLMENTS.terms.time_unit.yaml
+                        x-stoplight:
+                          id: 0usl0qf888y3s
+                      time_unit_numbers:
+                        $ref: ../Data-Dict/Installments/time_unit_numbers_INSTALLMENTS.terms.time_unit_numbers.yaml
+                        x-stoplight:
+                          id: wnqeaz4suryd3
+                  payment_method:
+                    type: object
+                    x-stoplight:
+                      id: nan994lgspktj
+                    properties:
+                      result:
+                        $ref: ../Data-Dict/Installments/result_INSTALLMENTS.payment_method.result.yaml
+                        x-stoplight:
+                          id: 7irg8cs6x5kc8
+                      message:
+                        $ref: ../Data-Dict/Installments/message_INSTALLMENTS.payment_method.message.yaml
+                        x-stoplight:
+                          id: 1cjm8etgsyyk5
+                      entry_mode:
+                        $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
+                        x-stoplight:
+                          id: wjitv4kxx3toe
+                      card:
+                        type: object
+                        x-stoplight:
+                          id: omi0wteqt4x4o
+                        properties:
+                          brand:
+                            $ref: ../Data-Dict/Installments/brand_INSTALLMENTS.payment_method.card.brand.yaml
+                            x-stoplight:
+                              id: d78j5km8inq6a
+                          masked_number_last4:
+                            $ref: ../Data-Dict/Installments/masked_number_last4_INSTALLMENTS.payment_method.card.masked_number_last4.yaml
+                            x-stoplight:
+                              id: 28vwfhdv6p06e
+                          authcode:
+                            $ref: ../Data-Dict/Installments/authcode_INSTALLMENTS.payment_method.card.authcode.yaml
+                            x-stoplight:
+                              id: ud1lqf7u58ve9
+                          brand_reference:
+                            $ref: ../Data-Dict/Installments/brand_reference_INSTALLMENTS.payment_method.card.brand_reference.yaml
+                            x-stoplight:
+                              id: iny55ps5o34el
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: 6tmem6oy3g1nv
+                    properties:
+                      '':
+                        $ref: ../Data-Dict/Installments/id_INSTALLMENTS.action.id.yaml
+                        x-stoplight:
+                          id: gb1aef130bwab
+                      type:
+                        $ref: ../Data-Dict/Installments/type_INSTALLMENTS.action.type.yaml
+                        x-stoplight:
+                          id: 3xvpr8sb6drfk
+                      time_created:
+                        $ref: ../Data-Dict/Installments/time_created_INSTALLMENTS.action.time_created.yaml
+                        x-stoplight:
+                          id: 167qaus1hd6ou
+                      result_code:
+                        $ref: ../Data-Dict/Installments/result_code_INSTALLMENTS.action.result_code.yaml
+                        x-stoplight:
+                          id: e78jyhar4vnhz
+                      app_id:
+                        $ref: ../Data-Dict/Installments/app_id_INSTALLMENTS.action.app_id.yaml
+                        x-stoplight:
+                          id: 84tqm57hjm9v2
         '404':
           description: User Not Found
       operationId: create-installment
@@ -95,6 +207,32 @@ paths:
                   $ref: ../Data-Dict/Installments/program_INSTALLMENTS.program.yaml
                   x-stoplight:
                     id: p1fh2gzzcdfar
+                payment_method:
+                  type: object
+                  x-stoplight:
+                    id: e6s3xsj2tzjsv
+                  properties:
+                    entry_mode:
+                      $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
+                      x-stoplight:
+                        id: y29er06rdatif
+                    card:
+                      type: object
+                      x-stoplight:
+                        id: ejnuk0mrxwzsj
+                      properties:
+                        number:
+                          $ref: ../Data-Dict/Installments/number_INSTALLMENTS.payment_method.card.number.yaml
+                          x-stoplight:
+                            id: 3sal7v9097xdm
+                        expiry_month:
+                          $ref: ../Data-Dict/Installments/expiry_month_INSTALLMENTS.payment_method.card.expiry_month.yaml
+                          x-stoplight:
+                            id: j3kpjiv8kurw4
+                        expiry_year:
+                          $ref: ../Data-Dict/Installments/expiry_year_INSTALLMENTS.payment_method.card.expiry_year.yaml
+                          x-stoplight:
+                            id: m6po9lfkad1q4
 components:
   schemas:
     User:
