@@ -68,6 +68,22 @@ paths:
                   $ref: ../Data-Dict/Installments/amount_INSTALLMENTS.amount.yaml
                   x-stoplight:
                     id: w794nwxet8inu
+                currency:
+                  $ref: ../Data-Dict/Installments/currency_INSTALLMENTS.currency.yaml
+                  x-stoplight:
+                    id: lltobcl338mwc
+                country:
+                  $ref: ../Data-Dict/Installments/country_INSTALLMENTS.country.yaml
+                  x-stoplight:
+                    id: xq42nth4qkmy4
+                reference:
+                  $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.reference.yaml
+                  x-stoplight:
+                    id: rctbn0oufuv42
+                program:
+                  $ref: ../Data-Dict/Installments/program_INSTALLMENTS.program.yaml
+                  x-stoplight:
+                    id: p1fh2gzzcdfar
 components:
   schemas:
     User:
