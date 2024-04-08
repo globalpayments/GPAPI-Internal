@@ -25,17 +25,28 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/User'
-              examples:
-                Get User Alice Smith:
-                  value:
-                    id: 142
-                    firstName: Alice
-                    lastName: Smith
-                    email: alice.smith@gmail.com
-                    dateOfBirth: '1997-10-31'
-                    emailVerified: true
-                    signUpDate: '2019-08-24'
+                type: object
+                properties:
+                  id:
+                    $ref: ../Data-Dict/Installments/id_INSTALLMENTS.id.yaml
+                    x-stoplight:
+                      id: cg6e9247jgdjb
+                  time_created:
+                    $ref: ../Data-Dict/Installments/time_created_INSTALLMENTS.time_created.yaml
+                    x-stoplight:
+                      id: f2tw2a8qhuvvy
+                  type:
+                    $ref: ../Data-Dict/Installments/type_INSTALLMENTS.type.yaml
+                    x-stoplight:
+                      id: z60sy0vo3tr0e
+                  status:
+                    $ref: ../Data-Dict/Installments/status_INSTALLMENTS.status.yaml
+                    x-stoplight:
+                      id: yo9ly8uvj1a7g
+                  channel:
+                    $ref: ../Data-Dict/Installments/channel_INSTALLMENTS.channel.yaml
+                    x-stoplight:
+                      id: 54pt5oxwnxgrt
         '404':
           description: User Not Found
       operationId: create-installment
