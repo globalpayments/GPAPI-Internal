@@ -21,7 +21,7 @@ paths:
       tags: []
       responses:
         '200':
-          description: User Found
+          description: ''
           content:
             application/json:
               schema:
@@ -229,5 +229,38 @@ paths:
                           $ref: ../Data-Dict/Installments/expiry_year_INSTALLMENTS.payment_method.card.expiry_year.yaml
                           x-stoplight:
                             id: m6po9lfkad1q4
+            examples:
+              SIP Example:
+                value:
+                  merchant_id: MER_A6A1EC44522F96630ABEA17A
+                  account_id: TRA_86920f927028745yt34d077d88beb29b
+                  channel: CP
+                  amount: '11099'
+                  currency: USD
+                  country: US
+                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  program: SIP
+                  payment_method:
+                    entry_mode: ECOM
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '12'
+                      expiry_year: '29'
+              MIPP Example:
+                value:
+                  merchant_id: MER_A6A1EC44522F96630ABEA17A
+                  account_id: TRA_86920f927028745yt34d077d88beb29b
+                  channel: CP
+                  amount: '11099'
+                  currency: USD
+                  country: US
+                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  program: MIPP
+                  payment_method:
+                    entry_mode: ECOM
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '12'
+                      expiry_year: '29'
 components:
   schemas: {}
