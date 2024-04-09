@@ -100,11 +100,11 @@ paths:
                   merchant_id:
                     $ref: ../Data-Dict/Installments/merchant_id_INSTALLMENTS.merchant_id.yaml
                   merchant_name:
-                    type: string
+                    $ref: ../Data-Dict/Installments/merchant_name_INSTALLMENTS.merchant_name.yaml
                   account_id:
                     $ref: ../Data-Dict/Installments/account_id_INSTALLMENTS.account_id.yaml
                   account_name:
-                    type: string
+                    $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
                   reference:
                     $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.reference.yaml
                   program:
