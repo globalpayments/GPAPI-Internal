@@ -4,7 +4,7 @@ x-stoplight:
 info:
   title: Installments-2021-03-22.v1
   version: 2021 03 22
-  description: Installments allow you to find out which installment payment plans are available to your customers for a specific transaction.
+  description: 'Installments allow you to find out which installment payment plans are available to your customers for a specific transaction. '
   contact:
     name: API Integrations
     email: api.integrations@globalpay.com
@@ -155,6 +155,43 @@ paths:
                         $ref: ../Data-Dict/Installments/app_id_INSTALLMENTS.action.app_id.yaml
                       app_name:
                         $ref: ../Data-Dict/Installments/app_name_INSTALLMENTS.action.app_name.yaml
+              examples:
+                Example 1:
+                  value:
+                    id: INS_hAxxDJ3C4pWKh039jkGNqQ8xF1Oa4w
+                    time_created: '2019-08-24T14:15:22Z'
+                    type: INSTALLMENT_QUERY
+                    status: AVAILABLE
+                    channel: CP
+                    amount: '11099'
+                    currency: USD
+                    country: US
+                    merchant_id: MER_A6A1EC44522F96630ABEA17A
+                    merchant_name: ABC INDUSTRIES
+                    account_id: TRA_86920f927028745yt34d077d88beb29b
+                    account_name: transaction_processing
+                    reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                    program: SIP
+                    terms:
+                      - id: 1
+                        time_unit: MONTH
+                        time_unit_numbers: 1
+                    payment_method:
+                      result: string
+                      message: string
+                      entry_mode: ECOM
+                      card:
+                        brand: VISA
+                        masked_number_last4: xxxxxxxxxxxx5262
+                        authcode: string
+                        brand_reference: string
+                    action:
+                      id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type: AUTHORIZE
+                      time_created: '2026-05-03T21:23:39.718Z'
+                      result_code: SUCCESS
+                      app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name: my_lovely_app
         '404':
           description: User Not Found
       operationId: create-installment
