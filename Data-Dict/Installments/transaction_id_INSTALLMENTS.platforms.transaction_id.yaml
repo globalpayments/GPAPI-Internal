@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
   id: yy7ohadjiuvgo
-description: This ts the platform transaction id.
-example: 200068246839
+description: This is the platform transaction id.
+example: "200068246839"
 minLength: 1
 maxLength: 50

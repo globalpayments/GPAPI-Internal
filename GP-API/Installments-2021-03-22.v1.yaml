@@ -4,7 +4,7 @@ x-stoplight:
 info:
   title: Installments-2021-03-22.v1
   version: 2021 03 22
-  description: 'Installments allow you to find out which installment payment plans are available to your customers for a specific transaction. '
+  description: 'Installments represent the installment payment programs that are available to your customers for a specific transaction. Portico supports installment payment programs in both Asia Pacific and Mexico. These programs allow the cardholder to select the terms and the number of payments.  The merchant''s transaction settles for the full amount, but the cardholder gets billed a flat amount for a set number of months.'
   contact:
     name: API Integrations
     email: api.integrations@globalpay.com
@@ -173,9 +173,9 @@ paths:
                     reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
                     program: SIP
                     terms:
-                      - id: 1
+                      - id: "1"
                         time_unit: MONTH
-                        time_unit_numbers: 1
+                        time_unit_numbers: ["3","6"]
                     payment_method:
                       result: string
                       message: string
@@ -208,12 +208,8 @@ paths:
             schema:
               type: object
               properties:
-                merchant_id:
-                  $ref: ../Data-Dict/Installments/merchant_id_INSTALLMENTS.merchant_id.yaml
-                  x-stoplight:
-                    id: gbek35dbm3ygr
-                account_id:
-                  $ref: ../Data-Dict/Installments/account_id_INSTALLMENTS.account_id.yaml
+                account_name:
+                  $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
                   x-stoplight:
                     id: k8pdvb273hvah
                 channel:
@@ -269,7 +265,6 @@ paths:
             examples:
               SIP Example:
                 value:
-                  merchant_id: MER_A6A1EC44522F96630ABEA17A
                   account_id: TRA_86920f927028745yt34d077d88beb29b
                   channel: CP
                   amount: '11099'
@@ -285,7 +280,6 @@ paths:
                       expiry_year: '29'
               MIPP Example:
                 value:
-                  merchant_id: MER_A6A1EC44522F96630ABEA17A
                   account_id: TRA_86920f927028745yt34d077d88beb29b
                   channel: CP
                   amount: '11099'

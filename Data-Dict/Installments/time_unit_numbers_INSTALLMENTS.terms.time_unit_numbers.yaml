@@ -2,10 +2,11 @@ type: array
 x-stoplight:
   id: 0nailv7de74nb
 description: This field indicates the total number of payments to be made over the course of the installment payment plan.
-example: 1
+example: ["3","6"]
 items:
   type: string
   x-stoplight:
     id: uui6mna1kat8x
 minLength: 1
 maxLength: 99
+title: ''
