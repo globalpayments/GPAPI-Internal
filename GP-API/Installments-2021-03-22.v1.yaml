@@ -173,9 +173,11 @@ paths:
                     reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
                     program: SIP
                     terms:
-                      - id: "1"
+                      - id: '1'
                         time_unit: MONTH
-                        time_unit_numbers: ["3","6"]
+                        time_unit_numbers:
+                          - '3'
+                          - '6'
                     payment_method:
                       result: string
                       message: string
@@ -265,7 +267,7 @@ paths:
             examples:
               SIP Example:
                 value:
-                  account_id: TRA_86920f927028745yt34d077d88beb29b
+                  account_name: Transaction_Processing
                   channel: CP
                   amount: '11099'
                   currency: USD
@@ -280,7 +282,7 @@ paths:
                       expiry_year: '29'
               MIPP Example:
                 value:
-                  account_id: TRA_86920f927028745yt34d077d88beb29b
+                  account_name: Transaction_Processing
                   channel: CP
                   amount: '11099'
                   currency: USD
