@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: a3sv1hopqpohp
 info:
-  title: Installments-2021-03-22.v1
+  title: Installments
   version: 2021 03 22
   description: 'Installments represent the installment payment programs that are available to your customers for a specific transaction. Portico supports installment payment programs in both Asia Pacific and Mexico. These programs allow the cardholder to select the terms and the number of payments.  The merchant''s transaction settles for the full amount, but the cardholder gets billed a flat amount for a set number of months.'
   contact:
@@ -18,7 +18,8 @@ paths:
     parameters: []
     post:
       summary: Create an installment plan
-      tags: []
+      tags:
+        - Create an Installment
       responses:
         '200':
           description: ''
