@@ -625,11 +625,26 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
-        - $ref: ../Data-Dict/Merchants/query_params/id_MERCHANTS.query_params.id.yaml
-        - $ref: ../Data-Dict/Merchants/query_params/status_MERCHANTS.query_params.status.yaml
-        - $ref: ../Data-Dict/Merchants/query_params/name_MERCHANTS.query_params.name.yaml
-        - $ref: ../Data-Dict/Merchants/query_params/from_time_created_MERCHANTS.query_params.from_time_created.yaml
-        - $ref: ../Data-Dict/Merchants/query_params/to_time_created_MERCHANTS.query_params.to_time_created.yaml
+        - name: id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Merchants/query_params/id_MERCHANTS.query_params.id.yaml
+        - name: status
+          in: query
+          schema:
+            $ref: ../Data-Dict/Merchants/query_params/status_MERCHANTS.query_params.status.yaml
+        - name: name
+          in: query
+          schema:
+            $ref: ../Data-Dict/Merchants/query_params/name_MERCHANTS.query_params.name.yaml
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Merchants/query_params/from_time_created_MERCHANTS.query_params.from_time_created.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Merchants/query_params/to_time_created_MERCHANTS.query_params.to_time_created.yaml
       responses:
         '200':
           description: OK
