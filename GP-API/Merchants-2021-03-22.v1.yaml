@@ -1,4 +1,4 @@
-openapi: 3.0.3
+openapi: 3.1.0
 x-stoplight:
   id: hlm4vagqptzjl
 info:
@@ -628,23 +628,23 @@ paths:
         - name: id
           in: query
           schema:
-            $ref: ../Data-Dict/Merchants/query_params/id_MERCHANTS.query_params.id.yaml
+            $ref: ../Data-Dict/Merchants/id_MERCHANTS.id.yaml
         - name: status
           in: query
           schema:
-            $ref: ../Data-Dict/Merchants/query_params/status_MERCHANTS.query_params.status.yaml
+            $ref: ../Data-Dict/Merchants/status_MERCHANTS.status.yaml
         - name: name
           in: query
           schema:
-            $ref: ../Data-Dict/Merchants/query_params/name_MERCHANTS.query_params.name.yaml
+            $ref: ../Data-Dict/Merchants/name_MERCHANTS.name.yaml
         - name: from_time_created
           in: query
           schema:
-            $ref: ../Data-Dict/Merchants/query_params/from_time_created_MERCHANTS.query_params.from_time_created.yaml
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
         - name: to_time_created
           in: query
           schema:
-            $ref: ../Data-Dict/Merchants/query_params/to_time_created_MERCHANTS.query_params.to_time_created.yaml
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
       responses:
         '200':
           description: OK
@@ -1127,19 +1127,20 @@ paths:
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-        - schema: {}
+        - name: postal_code
           in: query
-          name: postal_code
           required: true
           description: The postal code related to the home/building of the applicant.
-        - schema: {}
+          schema: {}
+    
+        - name: line_1
           in: query
-          name: line_1
           description: The number related to the home/building of the applicant.
-        - schema: {}
+          schema: {}
+        - name: line_2
           in: query
-          name: line_2
           description: The name given to the home/building of the applicant.
+          schema: {}
       x-stoplight:
         id: wh6ve9erm4oa3
 components:
