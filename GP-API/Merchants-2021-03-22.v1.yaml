@@ -305,7 +305,7 @@ paths:
                       postal_code: B23 7SJ
                       country: GB
                       phone:
-                        country_code: ''
+                        country_code: '44'
                         subscriber_number: '777777777'
                     - functions:
                         - PREVIOUS_BUSINESS
@@ -625,11 +625,26 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
-        - $ref: ../Data-Dict/Merchants/query_params/id_MERCHANTS.query_params.id.yaml
-        - $ref: ../Data-Dict/Merchants/query_params/status_MERCHANTS.query_params.status.yaml
-        - $ref: ../Data-Dict/Merchants/query_params/name_MERCHANTS.query_params.name.yaml
-        - $ref: ../Data-Dict/Merchants/query_params/from_time_created_MERCHANTS.query_params.from_time_created.yaml
-        - $ref: ../Data-Dict/Merchants/query_params/to_time_created_MERCHANTS.query_params.to_time_created.yaml
+        - name: id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Merchants/id_MERCHANTS.id.yaml
+        - name: status
+          in: query
+          schema:
+            $ref: ../Data-Dict/Merchants/status_MERCHANTS.status.yaml
+        - name: name
+          in: query
+          schema:
+            $ref: ../Data-Dict/Merchants/name_MERCHANTS.name.yaml
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
       responses:
         '200':
           description: OK
@@ -1112,19 +1127,20 @@ paths:
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-        - schema: {}
+        - name: postal_code
           in: query
-          name: postal_code
           required: true
           description: The postal code related to the home/building of the applicant.
-        - schema: {}
+          schema: {}
+    
+        - name: line_1
           in: query
-          name: line_1
           description: The number related to the home/building of the applicant.
-        - schema: {}
+          schema: {}
+        - name: line_2
           in: query
-          name: line_2
           description: The name given to the home/building of the applicant.
+          schema: {}
       x-stoplight:
         id: wh6ve9erm4oa3
 components:
@@ -1133,6 +1149,14 @@ components:
       type: object
       x-stoplight:
         id: 6c71v5guioe67
+      required:
+        - name
+        - legal_name
+        - dba
+        - website
+        - description
+        - addresses
+        - persons
       properties:
         name:
           $ref: ../Data-Dict/Merchants/name_MERCHANTS.name.yaml
@@ -1204,6 +1228,19 @@ components:
                 $ref: ../Data-Dict/Merchants/postal_code_MERCHANTS.addresses.postal_code.yaml
               country:
                 $ref: ../Data-Dict/Merchants/country_MERCHANTS.addresses.country.yaml
+              phone:
+                type: object
+                x-stoplight:
+                  id: pqn2dusznndjb
+                properties:
+                  country_code:
+                    $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.addresses.phone.country_code.yaml
+                    x-stoplight:
+                      id: ua5fi5khanjl9
+                  subscriber_number:
+                    $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.addresses.phone.subscriber_number.yaml
+                    x-stoplight:
+                      id: mdggzxhs2lrfm
         payment_processing_statistics:
           type: object
           properties:
@@ -1398,14 +1435,6 @@ components:
           properties:
             status_url:
               $ref: ../Data-Dict/Merchants/status_url_MERCHANTS.notifications.status_url.yaml
-      required:
-        - name
-        - legal_name
-        - dba
-        - website
-        - description
-        - addresses
-        - persons
     get_merchant_single_response:
       type: object
       x-stoplight:
