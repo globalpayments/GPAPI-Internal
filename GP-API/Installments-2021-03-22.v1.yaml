@@ -17,7 +17,7 @@ paths:
   /installments:
     parameters: []
     post:
-      summary: Create an installment plan
+      summary: Confirm installment plans available
       tags:
         - Create an Installment
       responses:
@@ -198,7 +198,7 @@ paths:
         '404':
           description: User Not Found
       operationId: create-installment
-      description: Create an installment plan if one is available for a card.
+      description: Confirm which installments plans are available to the cardholder for a specific transaction.
       x-stoplight:
         id: 2pbqjcuwxcie3
       parameters:
