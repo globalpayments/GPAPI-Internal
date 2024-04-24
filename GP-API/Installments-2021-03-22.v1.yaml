@@ -1,10 +1,10 @@
-openapi: 3.1.0
+openapi: 3.0.3
 x-stoplight:
   id: a3sv1hopqpohp
 info:
   title: Installments
   version: 2021 03 22
-  description: 'Installments represent the installment payment programs that are available to your customers for a specific transaction. Portico supports installment payment programs in both Asia Pacific and Mexico. These programs allow the cardholder to select the terms and the number of payments.  The merchant''s transaction settles for the full amount, but the cardholder gets billed a flat amount for a set number of months.'
+  description: 'Installments represent the installment payment programs that are available to your customers for a specific transaction. We support installment payment programs in both Asia Pacific and Mexico. These programs allow the cardholder to select the terms and the number of payments.  The merchant''s transaction settles for the full amount, but the cardholder gets billed a flat amount for a set number of months.'
   contact:
     name: API Integrations
     email: api.integrations@globalpay.com
