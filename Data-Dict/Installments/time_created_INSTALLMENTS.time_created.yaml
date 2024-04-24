@@ -3,3 +3,4 @@ x-stoplight:
   id: 2vd4z13kk2l4e
 description: Global Payments time indicating when the object was created in ISO-8601 format.
 format: date-time
+example: '2026-05-03T21:23:39.718Z'

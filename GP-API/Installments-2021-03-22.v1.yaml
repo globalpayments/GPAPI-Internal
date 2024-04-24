@@ -190,7 +190,7 @@ paths:
                         brand_reference: string
                     action:
                       id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
-                      type: AUTHORIZE
+                      type: INSTALLMENT_QUERY
                       time_created: '2026-05-03T21:23:39.718Z'
                       result_code: SUCCESS
                       app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
