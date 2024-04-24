@@ -1,0 +1,8 @@
+title: merchant_name_INSTALLMENTS.merchant_name
+x-stoplight:
+  id: 6psrbgz153e2b
+type: string
+description: A meaningful label that better identifies the merchant.
+example: ABC INDUSTRIES
+minLength: 1
+maxLength: 50
