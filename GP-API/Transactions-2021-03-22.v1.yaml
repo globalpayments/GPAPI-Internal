@@ -106,6 +106,26 @@ paths:
                       cvv_indicator: PRESENT
                       avs_address: Flat 123
                       avs_postal_code: '50001'
+              CNP Standalone Refund:
+                value:
+                  account_name: transaction_processing
+                  type: REFUND
+                  channel: CNP
+                  amount: '1999'
+                  currency: USD
+                  reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
+                  country: US
+                  payment_method:
+                    name: James Mason
+                    entry_mode: ECOM
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '05'
+                      expiry_year: '25'
+                      cvv: '852'
+                      cvv_indicator: PRESENT
+                      avs_address: Flat 123
+                      avs_postal_code: '50001'
         required: true
         description: ''
       responses:
@@ -2918,9 +2938,4 @@ components:
           $ref: ../Data-Dict/Transactions/cavv_result_TRANSACTIONS.payment_method.authentication.three_ds.cavv_result.yaml
       x-stoplight:
         id: fgofoe84noxj7
-  securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-security:
-  - bearerAuth: []
+
