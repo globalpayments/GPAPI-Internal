@@ -62,6 +62,50 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/create_request'
+            examples:
+              CNP ECOM Auto Capture:
+                value:
+                  account_name: transaction_processing
+                  type: SALE
+                  channel: CNP
+                  amount: '1999'
+                  currency: USD
+                  reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
+                  country: US
+                  payment_method:
+                    name: James Mason
+                    entry_mode: ECOM
+                    authentication:
+                      id: AUT_d455464a-115c-46b7-9622-6829e0326e23
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '05'
+                      expiry_year: '25'
+                      cvv: '852'
+                      cvv_indicator: PRESENT
+                      avs_address: Flat 123
+                      avs_postal_code: '50001'
+              CNP MOTO Capture Later:
+                value:
+                  account_name: transaction_processing
+                  type: SALE
+                  channel: CNP
+                  capture_mode: LATER
+                  amount: '1999'
+                  currency: USD
+                  reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
+                  country: US
+                  payment_method:
+                    name: James Mason
+                    entry_mode: MOTO
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '05'
+                      expiry_year: '25'
+                      cvv: '852'
+                      cvv_indicator: PRESENT
+                      avs_address: Flat 123
+                      avs_postal_code: '50001'
         required: true
         description: ''
       responses:
