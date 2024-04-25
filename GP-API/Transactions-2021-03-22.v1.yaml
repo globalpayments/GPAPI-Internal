@@ -3,7 +3,7 @@ x-stoplight:
   id: i6u0eaf9k9p3f
 info:
   title: Transactions
-  description: 'Transactions represent the transfer, or the attempt to transfer funds between the Payer and the Merchant using a specific payment method. A Sale transaction represents movement of funds from Payer to Merchant and a Refund from Merchant to Payer.'
+  description: 'Transactions represent the transfer, or the attempt to transfer funds between the Payer and the Merchant using a specific payment method.'
   contact:
     name: API Integrations
     url: 'https://developer.globalpay.com/?gp-api=true'
@@ -2938,4 +2938,3 @@ components:
           $ref: ../Data-Dict/Transactions/cavv_result_TRANSACTIONS.payment_method.authentication.three_ds.cavv_result.yaml
       x-stoplight:
         id: fgofoe84noxj7
-
