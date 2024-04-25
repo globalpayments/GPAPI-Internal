@@ -76,7 +76,7 @@ paths:
                     name: James Mason
                     entry_mode: ECOM
                     authentication:
-                      id: AUT_d455464a-115c-46b7-9622-6829e0326e23
+                      id: AUT_59180d47-7e74-4460-b15d-bd29bc386a0f
                     card:
                       number: '4263970000005262'
                       expiry_month: '05'
