@@ -63,7 +63,7 @@ paths:
             schema:
               $ref: '#/components/schemas/create_request'
             examples:
-              CNP ECOM Auto Capture:
+              CNP Sale - ECOM - Auto Capture:
                 value:
                   account_name: transaction_processing
                   type: SALE
@@ -85,7 +85,7 @@ paths:
                       cvv_indicator: PRESENT
                       avs_address: Flat 123
                       avs_postal_code: '50001'
-              CNP MOTO Capture Later:
+              CNP Sale - MOTO  - Capture Later:
                 value:
                   account_name: transaction_processing
                   type: SALE
@@ -126,6 +126,983 @@ paths:
                       cvv_indicator: PRESENT
                       avs_address: Flat 123
                       avs_postal_code: '50001'
+              Card Present Sale - Chip:
+                value:
+                  account_name: Transaction_Processing
+                  type: SALE
+                  channel: CP
+                  capture_mode: AUTO
+                  amount: '1999'
+                  currency: USD
+                  reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
+                  country: US
+                  ip_address: 123.123.123.123
+                  site_reference: Site-1324
+                  payment_method:
+                    name: James Mason
+                    entry_mode: CHIP
+                    card:
+                      track: '%B4012002000060016^VI TEST CREDIT^251210118039000000000396?;4012002000060016=25121011803939600000?'
+                      tag: 9F4005F000F0A0019F02060000000025009F03060000000000009F2608D90A06501B48564E82027C005F3401019F360200029F0702FF009F0802008C9F0902008C9F34030403029F2701809F0D05F0400088009F0E0508000000009F0F05F0400098005F280208409F390105FFC605DC4000A800FFC7050010000000FFC805DC4004F8009F3303E0B8C89F1A0208409F350122950500000080005F2A0208409A031409109B02E8009F21030811539C01009F37045EED3A8E4F07A00000000310109F0607A00000000310108407A00000000310109F100706010A03A400029F410400000001
+                      funding: DEBIT
+                      chip_condition: ''
+                      pin_block: ''
+                      brand_reference: ''
+              Card Present Sale - Swipe:
+                value:
+                  account_name: transaction_processing
+                  type: SALE
+                  channel: CP
+                  country: US
+                  capture_mode: AUTO
+                  total_capture_count: 0
+                  authorization_mode: PARTIAL
+                  amount: '11099'
+                  currency: USD
+                  gratuity_amount: '11099'
+                  cashback_amount: '11099'
+                  surcharge_amount: '11099'
+                  surcharge_type: DEBIT
+                  convenience_amount: '11099'
+                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  description: SKU#BLK-MED-G123-GUC
+                  language: fr_CA
+                  ip_address: string
+                  site_reference: string
+                  user_reference: string
+                  payer_reference: string
+                  merchant_category_code: string
+                  order:
+                    reference: INV#88547
+                    description: string
+                    amount: string
+                    amount_label: string
+                    currency: string
+                    item_amount: string
+                    item_quantity: 0
+                    insurance_offered: 'NO'
+                    insurance_amount: string
+                    handling_amount: string
+                    tax_amount: string
+                    tax_amount_label: string
+                    shipping_amount: string
+                    shipping_discount: string
+                    items:
+                      - total_amount: string
+                        reference: string
+                        label: string
+                        category: string
+                        amount: string
+                        description: string
+                        quantity: string
+                        unit_amount: string
+                        unit_currency: string
+                        tax_amount: string
+                        shipping_amount: string
+                        shipping_discount: string
+                        url: string
+                  currency_conversion:
+                    id: CCS_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
+                  initiator: PAYER
+                  stored_credential:
+                    model: RECURRING
+                    reason: INCREMENTAL
+                    sequence: SUBSEQUENT
+                  notifications:
+                    return_url: string
+                    status_url: string
+                    challenge_return_url: string
+                    three_ds_method_return_url: string
+                    decoupled_challenge_return_url: string
+                  payer:
+                    id: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                  payment_method:
+                    id: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+                    first_name: JANE
+                    last_name: DOE
+                    name: JANE DOE
+                    entry_mode: ECOM
+                    narrative: string
+                    storage_mode: ALWAYS
+                    fingerprint_mode: ALWAYS
+                    encryption:
+                      method: KTB
+                      version: string
+                      info: string
+                      type: ASCII
+                    authentication:
+                      id: AUT_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
+                      three_ds:
+                        message_version: string
+                        eci: string
+                        value: string
+                        server_trans_ref: string
+                        ds_trans_ref: string
+                        exempt_status: LOW_VALUE
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '12'
+                      expiry_year: '29'
+                      track: string
+                      track_number: string
+                      tag: string
+                      chip_condition: PREV_SUCCESS
+                      pin_block: string
+                      account_type: string
+                      cvv: 852'
+                      cvv_indicator: PRESENT
+                      avs_address: string
+                      avs_postal_code: string
+                      funding: CREDIT
+                      authcode: string
+                      brand_reference: string
+                    digital_wallet:
+                      token: string
+                      token_format: CARD_NUMBER
+                      cryptogram: string
+                      provider: GOOGLE_PAY
+                      expiry_month: '424242'
+                      expiry_year: '29'
+                      eci: string
+                      cvv: '852'
+                      cvv_indicator: PRESENT
+                      avs_address: string
+                      avs_postal_code: string
+                    apm:
+                      provider: PAYPAL
+                      category: E_WALLET
+                      countries:
+                        - string
+                      brand: null
+                      payment_code_initiator: PAYER
+                      payment_code: string
+                    bank_transfer:
+                      account_number: '23452423'
+                      number_type: CHECKING
+                      check_reference: string
+                      sec_code: CCD
+                      bank:
+                        code: string
+                        name: string
+                        address:
+                          line_1: 123 Merchant Street
+                          line_2: Suite 2
+                          line_3: foyer
+                          city: Beverly Hills
+                          state: CA
+                          postal_code: '90210'
+                          country: US
+                    redirect_http_method: POST
+                    redirect_data: string
+                    qr_code: string
+                    qr_code_image_url: string
+                    qr_code_time_expired_at: string
+                    redirect_url: string
+                  device:
+                    time: string
+                    sequence_number: string
+                    serial_number: string
+                    gratuity_prompt_mode: PROMPT
+                    print_receipt_mode: BOTH
+                    entry_modes:
+                      - CHIP
+                      - SWIPE
+                    capabilities:
+                      entry_modes:
+                        - CHIP
+                      payer_verifications:
+                        - PINPAD
+                      mobile:
+                        - INTEGRATED_CARD_READER
+                      enabled_response:
+                        - AVS
+                      authorization_modes:
+                        - PARTIAL
+                      fraud:
+                        - PICK_UP_CARD
+                      display_line_count: 0
+                  lodging:
+                    booking_reference: string
+                    duration_days: 0
+                    room_tax_amount: string
+                    date_checked_in: string
+                    date_checked_out: string
+                    daily_rate_amount: string
+                    charge_items:
+                      - types:
+                          - RESTAURANT
+                        amount: string
+                        payment_method_program_codes:
+                          - ASSURED_RESERVATION
+                  risk_assessment:
+                    - mode: ACTIVE
+                      rules:
+                        - reference: 5c52428c-1f73-4fdf-ae53-ff62857f89d8
+                          mode: ACTIVE
+              Card Present Refund - Chip:
+                value:
+                  account_name: transaction_processing
+                  type: SALE
+                  channel: CP
+                  country: US
+                  capture_mode: AUTO
+                  total_capture_count: 0
+                  authorization_mode: PARTIAL
+                  amount: '11099'
+                  currency: USD
+                  gratuity_amount: '11099'
+                  cashback_amount: '11099'
+                  surcharge_amount: '11099'
+                  surcharge_type: DEBIT
+                  convenience_amount: '11099'
+                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  description: SKU#BLK-MED-G123-GUC
+                  language: fr_CA
+                  ip_address: string
+                  site_reference: string
+                  user_reference: string
+                  payer_reference: string
+                  merchant_category_code: string
+                  order:
+                    reference: INV#88547
+                    description: string
+                    amount: string
+                    amount_label: string
+                    currency: string
+                    item_amount: string
+                    item_quantity: 0
+                    insurance_offered: 'NO'
+                    insurance_amount: string
+                    handling_amount: string
+                    tax_amount: string
+                    tax_amount_label: string
+                    shipping_amount: string
+                    shipping_discount: string
+                    items:
+                      - total_amount: string
+                        reference: string
+                        label: string
+                        category: string
+                        amount: string
+                        description: string
+                        quantity: string
+                        unit_amount: string
+                        unit_currency: string
+                        tax_amount: string
+                        shipping_amount: string
+                        shipping_discount: string
+                        url: string
+                  currency_conversion:
+                    id: CCS_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
+                  initiator: PAYER
+                  stored_credential:
+                    model: RECURRING
+                    reason: INCREMENTAL
+                    sequence: SUBSEQUENT
+                  notifications:
+                    return_url: string
+                    status_url: string
+                    challenge_return_url: string
+                    three_ds_method_return_url: string
+                    decoupled_challenge_return_url: string
+                  payer:
+                    id: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                  payment_method:
+                    id: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+                    first_name: JANE
+                    last_name: DOE
+                    name: JANE DOE
+                    entry_mode: ECOM
+                    narrative: string
+                    storage_mode: ALWAYS
+                    fingerprint_mode: ALWAYS
+                    encryption:
+                      method: KTB
+                      version: string
+                      info: string
+                      type: ASCII
+                    authentication:
+                      id: AUT_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
+                      three_ds:
+                        message_version: string
+                        eci: string
+                        value: string
+                        server_trans_ref: string
+                        ds_trans_ref: string
+                        exempt_status: LOW_VALUE
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '12'
+                      expiry_year: '29'
+                      track: string
+                      track_number: string
+                      tag: string
+                      chip_condition: PREV_SUCCESS
+                      pin_block: string
+                      account_type: string
+                      cvv: 852'
+                      cvv_indicator: PRESENT
+                      avs_address: string
+                      avs_postal_code: string
+                      funding: CREDIT
+                      authcode: string
+                      brand_reference: string
+                    digital_wallet:
+                      token: string
+                      token_format: CARD_NUMBER
+                      cryptogram: string
+                      provider: GOOGLE_PAY
+                      expiry_month: '424242'
+                      expiry_year: '29'
+                      eci: string
+                      cvv: '852'
+                      cvv_indicator: PRESENT
+                      avs_address: string
+                      avs_postal_code: string
+                    apm:
+                      provider: PAYPAL
+                      category: E_WALLET
+                      countries:
+                        - string
+                      brand: null
+                      payment_code_initiator: PAYER
+                      payment_code: string
+                    bank_transfer:
+                      account_number: '23452423'
+                      number_type: CHECKING
+                      check_reference: string
+                      sec_code: CCD
+                      bank:
+                        code: string
+                        name: string
+                        address:
+                          line_1: 123 Merchant Street
+                          line_2: Suite 2
+                          line_3: foyer
+                          city: Beverly Hills
+                          state: CA
+                          postal_code: '90210'
+                          country: US
+                    redirect_http_method: POST
+                    redirect_data: string
+                    qr_code: string
+                    qr_code_image_url: string
+                    qr_code_time_expired_at: string
+                    redirect_url: string
+                  device:
+                    time: string
+                    sequence_number: string
+                    serial_number: string
+                    gratuity_prompt_mode: PROMPT
+                    print_receipt_mode: BOTH
+                    entry_modes:
+                      - CHIP
+                      - SWIPE
+                    capabilities:
+                      entry_modes:
+                        - CHIP
+                      payer_verifications:
+                        - PINPAD
+                      mobile:
+                        - INTEGRATED_CARD_READER
+                      enabled_response:
+                        - AVS
+                      authorization_modes:
+                        - PARTIAL
+                      fraud:
+                        - PICK_UP_CARD
+                      display_line_count: 0
+                  lodging:
+                    booking_reference: string
+                    duration_days: 0
+                    room_tax_amount: string
+                    date_checked_in: string
+                    date_checked_out: string
+                    daily_rate_amount: string
+                    charge_items:
+                      - types:
+                          - RESTAURANT
+                        amount: string
+                        payment_method_program_codes:
+                          - ASSURED_RESERVATION
+                  risk_assessment:
+                    - mode: ACTIVE
+                      rules:
+                        - reference: 5c52428c-1f73-4fdf-ae53-ff62857f89d8
+                          mode: ACTIVE
+              Sale with Payment Method Token:
+                value:
+                  account_name: transaction_processing
+                  type: SALE
+                  channel: CP
+                  country: US
+                  capture_mode: AUTO
+                  total_capture_count: 0
+                  authorization_mode: PARTIAL
+                  amount: '11099'
+                  currency: USD
+                  gratuity_amount: '11099'
+                  cashback_amount: '11099'
+                  surcharge_amount: '11099'
+                  surcharge_type: DEBIT
+                  convenience_amount: '11099'
+                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  description: SKU#BLK-MED-G123-GUC
+                  language: fr_CA
+                  ip_address: string
+                  site_reference: string
+                  user_reference: string
+                  payer_reference: string
+                  merchant_category_code: string
+                  order:
+                    reference: INV#88547
+                    description: string
+                    amount: string
+                    amount_label: string
+                    currency: string
+                    item_amount: string
+                    item_quantity: 0
+                    insurance_offered: 'NO'
+                    insurance_amount: string
+                    handling_amount: string
+                    tax_amount: string
+                    tax_amount_label: string
+                    shipping_amount: string
+                    shipping_discount: string
+                    items:
+                      - total_amount: string
+                        reference: string
+                        label: string
+                        category: string
+                        amount: string
+                        description: string
+                        quantity: string
+                        unit_amount: string
+                        unit_currency: string
+                        tax_amount: string
+                        shipping_amount: string
+                        shipping_discount: string
+                        url: string
+                  currency_conversion:
+                    id: CCS_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
+                  initiator: PAYER
+                  stored_credential:
+                    model: RECURRING
+                    reason: INCREMENTAL
+                    sequence: SUBSEQUENT
+                  notifications:
+                    return_url: string
+                    status_url: string
+                    challenge_return_url: string
+                    three_ds_method_return_url: string
+                    decoupled_challenge_return_url: string
+                  payer:
+                    id: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                  payment_method:
+                    id: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+                    first_name: JANE
+                    last_name: DOE
+                    name: JANE DOE
+                    entry_mode: ECOM
+                    narrative: string
+                    storage_mode: ALWAYS
+                    fingerprint_mode: ALWAYS
+                    encryption:
+                      method: KTB
+                      version: string
+                      info: string
+                      type: ASCII
+                    authentication:
+                      id: AUT_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
+                      three_ds:
+                        message_version: string
+                        eci: string
+                        value: string
+                        server_trans_ref: string
+                        ds_trans_ref: string
+                        exempt_status: LOW_VALUE
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '12'
+                      expiry_year: '29'
+                      track: string
+                      track_number: string
+                      tag: string
+                      chip_condition: PREV_SUCCESS
+                      pin_block: string
+                      account_type: string
+                      cvv: 852'
+                      cvv_indicator: PRESENT
+                      avs_address: string
+                      avs_postal_code: string
+                      funding: CREDIT
+                      authcode: string
+                      brand_reference: string
+                    digital_wallet:
+                      token: string
+                      token_format: CARD_NUMBER
+                      cryptogram: string
+                      provider: GOOGLE_PAY
+                      expiry_month: '424242'
+                      expiry_year: '29'
+                      eci: string
+                      cvv: '852'
+                      cvv_indicator: PRESENT
+                      avs_address: string
+                      avs_postal_code: string
+                    apm:
+                      provider: PAYPAL
+                      category: E_WALLET
+                      countries:
+                        - string
+                      brand: null
+                      payment_code_initiator: PAYER
+                      payment_code: string
+                    bank_transfer:
+                      account_number: '23452423'
+                      number_type: CHECKING
+                      check_reference: string
+                      sec_code: CCD
+                      bank:
+                        code: string
+                        name: string
+                        address:
+                          line_1: 123 Merchant Street
+                          line_2: Suite 2
+                          line_3: foyer
+                          city: Beverly Hills
+                          state: CA
+                          postal_code: '90210'
+                          country: US
+                    redirect_http_method: POST
+                    redirect_data: string
+                    qr_code: string
+                    qr_code_image_url: string
+                    qr_code_time_expired_at: string
+                    redirect_url: string
+                  device:
+                    time: string
+                    sequence_number: string
+                    serial_number: string
+                    gratuity_prompt_mode: PROMPT
+                    print_receipt_mode: BOTH
+                    entry_modes:
+                      - CHIP
+                      - SWIPE
+                    capabilities:
+                      entry_modes:
+                        - CHIP
+                      payer_verifications:
+                        - PINPAD
+                      mobile:
+                        - INTEGRATED_CARD_READER
+                      enabled_response:
+                        - AVS
+                      authorization_modes:
+                        - PARTIAL
+                      fraud:
+                        - PICK_UP_CARD
+                      display_line_count: 0
+                  lodging:
+                    booking_reference: string
+                    duration_days: 0
+                    room_tax_amount: string
+                    date_checked_in: string
+                    date_checked_out: string
+                    daily_rate_amount: string
+                    charge_items:
+                      - types:
+                          - RESTAURANT
+                        amount: string
+                        payment_method_program_codes:
+                          - ASSURED_RESERVATION
+                  risk_assessment:
+                    - mode: ACTIVE
+                      rules:
+                        - reference: 5c52428c-1f73-4fdf-ae53-ff62857f89d8
+                          mode: ACTIVE
+              Sale using a Stored Card (Credential On File):
+                value:
+                  account_name: transaction_processing
+                  type: SALE
+                  channel: CP
+                  country: US
+                  capture_mode: AUTO
+                  total_capture_count: 0
+                  authorization_mode: PARTIAL
+                  amount: '11099'
+                  currency: USD
+                  gratuity_amount: '11099'
+                  cashback_amount: '11099'
+                  surcharge_amount: '11099'
+                  surcharge_type: DEBIT
+                  convenience_amount: '11099'
+                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  description: SKU#BLK-MED-G123-GUC
+                  language: fr_CA
+                  ip_address: string
+                  site_reference: string
+                  user_reference: string
+                  payer_reference: string
+                  merchant_category_code: string
+                  order:
+                    reference: INV#88547
+                    description: string
+                    amount: string
+                    amount_label: string
+                    currency: string
+                    item_amount: string
+                    item_quantity: 0
+                    insurance_offered: 'NO'
+                    insurance_amount: string
+                    handling_amount: string
+                    tax_amount: string
+                    tax_amount_label: string
+                    shipping_amount: string
+                    shipping_discount: string
+                    items:
+                      - total_amount: string
+                        reference: string
+                        label: string
+                        category: string
+                        amount: string
+                        description: string
+                        quantity: string
+                        unit_amount: string
+                        unit_currency: string
+                        tax_amount: string
+                        shipping_amount: string
+                        shipping_discount: string
+                        url: string
+                  currency_conversion:
+                    id: CCS_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
+                  initiator: PAYER
+                  stored_credential:
+                    model: RECURRING
+                    reason: INCREMENTAL
+                    sequence: SUBSEQUENT
+                  notifications:
+                    return_url: string
+                    status_url: string
+                    challenge_return_url: string
+                    three_ds_method_return_url: string
+                    decoupled_challenge_return_url: string
+                  payer:
+                    id: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                  payment_method:
+                    id: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+                    first_name: JANE
+                    last_name: DOE
+                    name: JANE DOE
+                    entry_mode: ECOM
+                    narrative: string
+                    storage_mode: ALWAYS
+                    fingerprint_mode: ALWAYS
+                    encryption:
+                      method: KTB
+                      version: string
+                      info: string
+                      type: ASCII
+                    authentication:
+                      id: AUT_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
+                      three_ds:
+                        message_version: string
+                        eci: string
+                        value: string
+                        server_trans_ref: string
+                        ds_trans_ref: string
+                        exempt_status: LOW_VALUE
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '12'
+                      expiry_year: '29'
+                      track: string
+                      track_number: string
+                      tag: string
+                      chip_condition: PREV_SUCCESS
+                      pin_block: string
+                      account_type: string
+                      cvv: 852'
+                      cvv_indicator: PRESENT
+                      avs_address: string
+                      avs_postal_code: string
+                      funding: CREDIT
+                      authcode: string
+                      brand_reference: string
+                    digital_wallet:
+                      token: string
+                      token_format: CARD_NUMBER
+                      cryptogram: string
+                      provider: GOOGLE_PAY
+                      expiry_month: '424242'
+                      expiry_year: '29'
+                      eci: string
+                      cvv: '852'
+                      cvv_indicator: PRESENT
+                      avs_address: string
+                      avs_postal_code: string
+                    apm:
+                      provider: PAYPAL
+                      category: E_WALLET
+                      countries:
+                        - string
+                      brand: null
+                      payment_code_initiator: PAYER
+                      payment_code: string
+                    bank_transfer:
+                      account_number: '23452423'
+                      number_type: CHECKING
+                      check_reference: string
+                      sec_code: CCD
+                      bank:
+                        code: string
+                        name: string
+                        address:
+                          line_1: 123 Merchant Street
+                          line_2: Suite 2
+                          line_3: foyer
+                          city: Beverly Hills
+                          state: CA
+                          postal_code: '90210'
+                          country: US
+                    redirect_http_method: POST
+                    redirect_data: string
+                    qr_code: string
+                    qr_code_image_url: string
+                    qr_code_time_expired_at: string
+                    redirect_url: string
+                  device:
+                    time: string
+                    sequence_number: string
+                    serial_number: string
+                    gratuity_prompt_mode: PROMPT
+                    print_receipt_mode: BOTH
+                    entry_modes:
+                      - CHIP
+                      - SWIPE
+                    capabilities:
+                      entry_modes:
+                        - CHIP
+                      payer_verifications:
+                        - PINPAD
+                      mobile:
+                        - INTEGRATED_CARD_READER
+                      enabled_response:
+                        - AVS
+                      authorization_modes:
+                        - PARTIAL
+                      fraud:
+                        - PICK_UP_CARD
+                      display_line_count: 0
+                  lodging:
+                    booking_reference: string
+                    duration_days: 0
+                    room_tax_amount: string
+                    date_checked_in: string
+                    date_checked_out: string
+                    daily_rate_amount: string
+                    charge_items:
+                      - types:
+                          - RESTAURANT
+                        amount: string
+                        payment_method_program_codes:
+                          - ASSURED_RESERVATION
+                  risk_assessment:
+                    - mode: ACTIVE
+                      rules:
+                        - reference: 5c52428c-1f73-4fdf-ae53-ff62857f89d8
+                          mode: ACTIVE
+              CNP ECOM - APM (Alternative Payment Method):
+                value:
+                  account_name: transaction_processing
+                  type: SALE
+                  channel: CP
+                  country: US
+                  capture_mode: AUTO
+                  total_capture_count: 0
+                  authorization_mode: PARTIAL
+                  amount: '11099'
+                  currency: USD
+                  gratuity_amount: '11099'
+                  cashback_amount: '11099'
+                  surcharge_amount: '11099'
+                  surcharge_type: DEBIT
+                  convenience_amount: '11099'
+                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  description: SKU#BLK-MED-G123-GUC
+                  language: fr_CA
+                  ip_address: string
+                  site_reference: string
+                  user_reference: string
+                  payer_reference: string
+                  merchant_category_code: string
+                  order:
+                    reference: INV#88547
+                    description: string
+                    amount: string
+                    amount_label: string
+                    currency: string
+                    item_amount: string
+                    item_quantity: 0
+                    insurance_offered: 'NO'
+                    insurance_amount: string
+                    handling_amount: string
+                    tax_amount: string
+                    tax_amount_label: string
+                    shipping_amount: string
+                    shipping_discount: string
+                    items:
+                      - total_amount: string
+                        reference: string
+                        label: string
+                        category: string
+                        amount: string
+                        description: string
+                        quantity: string
+                        unit_amount: string
+                        unit_currency: string
+                        tax_amount: string
+                        shipping_amount: string
+                        shipping_discount: string
+                        url: string
+                  currency_conversion:
+                    id: CCS_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
+                  initiator: PAYER
+                  stored_credential:
+                    model: RECURRING
+                    reason: INCREMENTAL
+                    sequence: SUBSEQUENT
+                  notifications:
+                    return_url: string
+                    status_url: string
+                    challenge_return_url: string
+                    three_ds_method_return_url: string
+                    decoupled_challenge_return_url: string
+                  payer:
+                    id: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                  payment_method:
+                    id: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+                    first_name: JANE
+                    last_name: DOE
+                    name: JANE DOE
+                    entry_mode: ECOM
+                    narrative: string
+                    storage_mode: ALWAYS
+                    fingerprint_mode: ALWAYS
+                    encryption:
+                      method: KTB
+                      version: string
+                      info: string
+                      type: ASCII
+                    authentication:
+                      id: AUT_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
+                      three_ds:
+                        message_version: string
+                        eci: string
+                        value: string
+                        server_trans_ref: string
+                        ds_trans_ref: string
+                        exempt_status: LOW_VALUE
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '12'
+                      expiry_year: '29'
+                      track: string
+                      track_number: string
+                      tag: string
+                      chip_condition: PREV_SUCCESS
+                      pin_block: string
+                      account_type: string
+                      cvv: 852'
+                      cvv_indicator: PRESENT
+                      avs_address: string
+                      avs_postal_code: string
+                      funding: CREDIT
+                      authcode: string
+                      brand_reference: string
+                    digital_wallet:
+                      token: string
+                      token_format: CARD_NUMBER
+                      cryptogram: string
+                      provider: GOOGLE_PAY
+                      expiry_month: '424242'
+                      expiry_year: '29'
+                      eci: string
+                      cvv: '852'
+                      cvv_indicator: PRESENT
+                      avs_address: string
+                      avs_postal_code: string
+                    apm:
+                      provider: PAYPAL
+                      category: E_WALLET
+                      countries:
+                        - string
+                      brand: null
+                      payment_code_initiator: PAYER
+                      payment_code: string
+                    bank_transfer:
+                      account_number: '23452423'
+                      number_type: CHECKING
+                      check_reference: string
+                      sec_code: CCD
+                      bank:
+                        code: string
+                        name: string
+                        address:
+                          line_1: 123 Merchant Street
+                          line_2: Suite 2
+                          line_3: foyer
+                          city: Beverly Hills
+                          state: CA
+                          postal_code: '90210'
+                          country: US
+                    redirect_http_method: POST
+                    redirect_data: string
+                    qr_code: string
+                    qr_code_image_url: string
+                    qr_code_time_expired_at: string
+                    redirect_url: string
+                  device:
+                    time: string
+                    sequence_number: string
+                    serial_number: string
+                    gratuity_prompt_mode: PROMPT
+                    print_receipt_mode: BOTH
+                    entry_modes:
+                      - CHIP
+                      - SWIPE
+                    capabilities:
+                      entry_modes:
+                        - CHIP
+                      payer_verifications:
+                        - PINPAD
+                      mobile:
+                        - INTEGRATED_CARD_READER
+                      enabled_response:
+                        - AVS
+                      authorization_modes:
+                        - PARTIAL
+                      fraud:
+                        - PICK_UP_CARD
+                      display_line_count: 0
+                  lodging:
+                    booking_reference: string
+                    duration_days: 0
+                    room_tax_amount: string
+                    date_checked_in: string
+                    date_checked_out: string
+                    daily_rate_amount: string
+                    charge_items:
+                      - types:
+                          - RESTAURANT
+                        amount: string
+                        payment_method_program_codes:
+                          - ASSURED_RESERVATION
+                  risk_assessment:
+                    - mode: ACTIVE
+                      rules:
+                        - reference: 5c52428c-1f73-4fdf-ae53-ff62857f89d8
+                          mode: ACTIVE
         required: true
         description: ''
       responses:
