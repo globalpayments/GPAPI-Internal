@@ -4,3 +4,4 @@ x-stoplight:
 description: Indicates to Global Payments where the merchant wants to receive notifications of certain events that occur on the Global Payments system.
 minLength: 1
 maxLength: 255
+example: https://www.example.com/notifications/status
