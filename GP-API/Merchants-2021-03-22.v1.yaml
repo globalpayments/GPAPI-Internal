@@ -1132,7 +1132,6 @@ paths:
           required: true
           description: The postal code related to the home/building of the applicant.
           schema: {}
-    
         - name: line_1
           in: query
           description: The number related to the home/building of the applicant.
@@ -1439,6 +1438,13 @@ components:
       type: object
       x-stoplight:
         id: gvomov2jqwyc0
+      required:
+        - type
+        - dba
+        - website
+        - tax_id_reference
+        - persons
+        - addresses
       properties:
         id:
           $ref: ../Data-Dict/Merchants/id_MERCHANTS.id.yaml
@@ -1464,6 +1470,15 @@ components:
           $ref: ../Data-Dict/Merchants/notification_email_MERCHANTS.notification_email.yaml
         pricing_profile:
           $ref: ../Data-Dict/Merchants/pricing_profile_MERCHANTS.pricing_profile.yaml
+        notifications:
+          type: object
+          x-stoplight:
+            id: 3uhwgcs8g9aik
+          properties:
+            status_url:
+              $ref: ../Data-Dict/Merchants/status_url_MERCHANTS.notifications.status_url.yaml
+              x-stoplight:
+                id: 5rzd5tzy9ndeq
         persons:
           type: array
           items:
@@ -1599,10 +1614,12 @@ components:
                 properties:
                   account_holder_type:
                     $ref: ../Data-Dict/Merchants/account_holder_type_MERCHANTS.payment_methods.bank_transfer.account_holder_type.yaml
+                  masked_number_last4:
+                    $ref: ../Data-Dict/Merchants/masked_number_last4_MERCHANTS.payment_methods.bank_transfer.masked_number_last4.yaml
+                    x-stoplight:
+                      id: v8ofof3dkf3qs
                   account_type:
                     $ref: ../Data-Dict/Merchants/account_type_MERCHANTS.payment_methods.bank_transfer.account_type.yaml
-                  account_number:
-                    $ref: ../Data-Dict/Merchants/account_number_MERCHANTS.payment_methods.bank_transfer.account_number.yaml
                   bank:
                     type: object
                     x-stoplight:
@@ -1656,13 +1673,6 @@ components:
               $ref: ../Data-Dict/Merchants/app_id_MERCHANTS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Merchants/app_name_MERCHANTS.action.app_name.yaml
-      required:
-        - type
-        - dba
-        - website
-        - tax_id_reference
-        - persons
-        - addresses
     create_response:
       type: object
       properties:
