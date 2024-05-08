@@ -27,6 +27,15 @@ components:
         default: Bearer 0RLg8ukYnucjHgHcKRDxvlq6uUEx
       description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
       required: true
+    Authorization_Partner:
+      name: Authorization
+      in: header
+      schema:
+        type: string
+        example: Bearer 0RLg8ukYnucjHgHcKRDxvlq6uUEx
+        default: Bearer 0RLg8ukYnucjHgHcKRDxvlq6uUEx
+      description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+      required: true
     Content-type:
       name: Content-type
       in: header
