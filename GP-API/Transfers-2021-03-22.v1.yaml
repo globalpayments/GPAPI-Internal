@@ -88,7 +88,7 @@ paths:
       operationId: reverseExistingSplit
       tags:
         - Reverse a Split
-      summary: Reverse a split transaction.
+      summary: Reverse a Transfer
       description: This will reverse a split transaction. The funds from the split will be returned to the merchant that processed the payment method.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
@@ -165,24 +165,54 @@ components:
           $ref: ../Data-Dict/Transfers/id_TRANSFERS.id.yaml
         time_created:
           $ref: ../Data-Dict/Transfers/time_created_TRANSFERS.time_created.yaml
+        time_last_updated:
+          $ref: ../Data-Dict/Transfers/time_last_updated_TRANSFERS.time_last_updated.yaml
+          x-stoplight:
+            id: sj70w01pvj1de
+        type:
+          $ref: ../Data-Dict/Transfers/type_TRANSFERS.type.yaml
+          x-stoplight:
+            id: a6c3ej96hwkhv
         status:
           $ref: ../Data-Dict/Transfers/status_TRANSFERS.status.yaml
-        currency:
-          $ref: ../Data-Dict/Transfers/currency_TRANSFERS.currency.yaml
-        country:
-          $ref: ../Data-Dict/Transfers/country_TRANSFERS.country.yaml
-        merchant_amount:
-          $ref: ../Data-Dict/Transfers/merchant_amount_TRANSFERS.merchant_amount.yaml
         amount:
           $ref: ../Data-Dict/Transfers/amount_TRANSFERS.amount.yaml
+        usable_balance_mode:
+          $ref: ../Data-Dict/Transfers/usable_balance_mode_TRANSFERS.usable_balance_mode.yaml
+          x-stoplight:
+            id: qga3nd0plez4q
+        country:
+          $ref: ../Data-Dict/Transfers/country_TRANSFERS.country.yaml
+        currency:
+          $ref: ../Data-Dict/Transfers/currency_TRANSFERS.currency.yaml
         merchant_id:
           $ref: ../Data-Dict/Transfers/merchant_id_TRANSFERS.merchant_id.yaml
         merchant_name:
           $ref: ../Data-Dict/Transfers/merchant_name_TRANSFERS.merchant_name.yaml
-        account_id:
-          $ref: ../Data-Dict/Transfers/account_id_TRANSFERS.account_id.yaml
         account_name:
           $ref: ../Data-Dict/Transfers/account_name_TRANSFERS.account_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Transfers/account_id_TRANSFERS.account_id.yaml
+        recipient_merchant_id:
+          $ref: ../Data-Dict/Transfers/recipient_merchant_id_TRANSFERS.recipient_merchant_id.yaml
+          x-stoplight:
+            id: niv9aa8qwn86t
+        recipient_merchant_name:
+          $ref: ../Data-Dict/Transfers/recipient_merchant_name_TRANSFERS.recipient_merchant_name.yaml
+          x-stoplight:
+            id: hbcfp19rs78wo
+        recipient_account_id:
+          $ref: ../Data-Dict/Transfers/recipient_account_id_TRANSFERS.recipient_account_id.yaml
+          x-stoplight:
+            id: mlg8hgafubtok
+        recipient_account_name:
+          $ref: ../Data-Dict/Transfers/recipient_account_name_TRANSFERS.recipient_account_name.yaml
+          x-stoplight:
+            id: kcp98wg3aep2g
+        reference:
+          $ref: ../Data-Dict/Transfers/reference_TRANSFERS.reference.yaml
+          x-stoplight:
+            id: a7yet3pq5cl34
         payment_method:
           type: object
           properties:
