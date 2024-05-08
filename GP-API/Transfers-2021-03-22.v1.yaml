@@ -86,10 +86,8 @@ paths:
   '/transfers/{id}/reversal':
     post:
       operationId: reverseExistingSplit
-      tags:
-        - Reverse a Split
       summary: Reverse a Transfer
-      description: This will reverse a split transaction. The funds from the split will be returned to the merchant that processed the payment method.
+      description: This will reverse a Transfer. The funds from the transfer will be returned to the initiating merchant.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -147,6 +145,8 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
         id: f6db3atcvmpui
+      tags:
+        - Reverse A Transfer
 components:
   schemas:
     split_amount_request:
