@@ -48,7 +48,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreateRequest'
+              $ref: '#/components/schemas/Updateedcreaterequest'
             examples:
               Store a Card:
                 value:
@@ -78,7 +78,7 @@ paths:
                     number: '5186151950000055'
                     expiry_month: '12'
                     expiry_year: '25'
-              Create a Token associated with a Payer:
+              Create a Token Associated With a Payer:
                 value:
                   account_name: Tokenization
                   reference: CustABC_Card_1
@@ -659,6 +659,45 @@ components:
           type: object
           x-stoplight:
             id: ascoth1t4x4ox
+          required:
+            - number
+            - expiry_month
+            - expiry_year
+          properties:
+            number:
+              $ref: ../Data-Dict/Payment_Methods/number_PAYMENT_METHODS.card.number.yaml
+            expiry_month:
+              $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
+            expiry_year:
+              $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+            cvv:
+              $ref: ../Data-Dict/Payment_Methods/cvv_PAYMENT_METHODS.card.cvv.yaml
+    Updateedcreaterequest:
+      title: CreateRequest
+      x-stoplight:
+        id: vogzevxc5ufrg
+      type: object
+      required:
+        - reference
+        - card
+      properties:
+        account_name:
+          $ref: ../Data-Dict/Payment_Methods/account_name_PAYMENT_METHODS.account_name.yaml
+        reference:
+          $ref: ../Data-Dict/Payment_Methods/reference_PAYMENT_METHODS.reference.yaml
+        usage_mode:
+          $ref: ../Data-Dict/Payment_Methods/usage_mode_PAYMENT_METHODS.usage_mode.yaml
+        fingerprint_mode:
+          $ref: ../Data-Dict/Payment_Methods/fingerprint_mode_PAYMENT_METHODS.fingerprint_mode.yaml
+        name:
+          $ref: ../Data-Dict/Payment_Methods/name_PAYMENT_METHODS.name.yaml
+        payer:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.payer.id.yaml
+        card:
+          type: object
           required:
             - number
             - expiry_month
