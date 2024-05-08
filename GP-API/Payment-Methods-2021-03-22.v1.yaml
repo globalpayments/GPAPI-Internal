@@ -560,6 +560,10 @@ components:
               $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
             brand:
               $ref: ../Data-Dict/Payment_Methods/brand_PAYMENT_METHODS.card.brand.yaml
+            brand_reference:
+              $ref: ../Data-Dict/Payment_Methods/brand_reference_PAYMENT_METHODS.card.brand_reference.yaml
+              x-stoplight:
+                id: 50pmvdub3v2m9
         action:
           type: object
           x-stoplight:
@@ -779,6 +783,10 @@ components:
               $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
             cvv:
               $ref: ../Data-Dict/Payment_Methods/cvv_PAYMENT_METHODS.card.cvv.yaml
+            brand_reference:
+              $ref: ../Data-Dict/Payment_Methods/brand_reference_PAYMENT_METHODS.card.brand_reference.yaml
+              x-stoplight:
+                id: xib7qtrf6d8h4
     SearchResponse:
       title: SearchResponse
       x-stoplight:
