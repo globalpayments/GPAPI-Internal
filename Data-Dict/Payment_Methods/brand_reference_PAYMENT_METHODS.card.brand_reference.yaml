@@ -4,3 +4,4 @@ x-stoplight:
 description: The unique reference created by the brands/schemes to uniquely identify the transaction.
 minLength: 1
 maxLength: 50
+example: "000000321000010"
