@@ -616,6 +616,22 @@ components:
               $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
             brand:
               $ref: ../Data-Dict/Payment_Methods/brand_PAYMENT_METHODS.card.brand.yaml
+            brand_reference:
+              $ref: ../Data-Dict/Payment_Methods/brand_reference_PAYMENT_METHODS.card.brand_reference.yaml
+              x-stoplight:
+                id: l9roay2j3c9jy
+            network_token:
+              $ref: ../Data-Dict/Payment_Methods/network_token_PAYMENT_METHODS.card.network_token.yaml
+              x-stoplight:
+                id: g0v447rigpx77
+            network_token_expiry_month:
+              $ref: ../Data-Dict/Installments/network_token_expiry_month_INSTALLMENTS.payment_method.card.network_token_expiry_month.yaml
+              x-stoplight:
+                id: kdgyxxu6nxfsl
+            network_token_expiry_year:
+              $ref: ../Data-Dict/Payment_Methods/network_token_expiry_year_PAYMENT_METHODS.card.network_token_expiry_year.yaml
+              x-stoplight:
+                id: 4o2s81qawlxc2
         action:
           type: object
           x-stoplight:
