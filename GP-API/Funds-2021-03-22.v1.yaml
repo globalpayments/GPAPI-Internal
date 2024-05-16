@@ -1,4 +1,4 @@
-openapi: 3.0.3
+openapi: 3.1.0
 x-stoplight:
   id: xa5400mqutk9m
 info:
@@ -112,7 +112,7 @@ paths:
       summary: Credit Or Debit a Funds Management Account (FMA)
       x-stoplight:
         id: bev4447rqreh6
-  '/merchants/{id}/accounts/{account_id}':
+  '/merchants/{id}/funds/{account_id}':
     parameters:
       - schema:
           type: string
@@ -120,6 +120,60 @@ paths:
         in: path
         required: true
         example: MER_880c34767b184d5e82b10e767201e648
+      - schema:
+          type: string
+        name: account_id
+        in: path
+        required: true
+        example: FMA_d354e9296a91465299d51d3ec4423e47
+    get:
+      summary: Get a Fund
+      tags:
+        - getFund
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/funds_response'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      operationId: getFund
+      x-stoplight:
+        id: 9doufg91qvmvf
+      description: Get info about a Funding event on the Global Payments system using the unique id created by Global Payments for that Fund.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
 components:
   schemas:
     funds_create:
@@ -158,6 +212,10 @@ components:
           $ref: ../Data-Dict/Funds/status_FUNDS.status.yaml
         amount:
           $ref: ../Data-Dict/Funds/amount_FUNDS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Funds/currency_FUNDS.currency.yaml
+        payment_method:
+          $ref: ../Data-Dict/Funds/payment_method_FUNDS.payment_method.yaml
         merchant_id:
           $ref: ../Data-Dict/Funds/merchant_id_FUNDS.merchant_id.yaml
         merchant_name:
@@ -166,10 +224,6 @@ components:
           $ref: ../Data-Dict/Funds/account_id_FUNDS.account_id.yaml
         account_name:
           $ref: ../Data-Dict/Funds/account_name_FUNDS.account_name.yaml
-        currency:
-          $ref: ../Data-Dict/Funds/currency_FUNDS.currency.yaml
-        payment_method:
-          $ref: ../Data-Dict/Funds/payment_method_FUNDS.payment_method.yaml
         provider:
           type: object
           x-stoplight:
