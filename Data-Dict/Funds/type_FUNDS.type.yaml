@@ -3,6 +3,6 @@ description: Indicates whether to debit the amount to a bank account/payout card
 example: DEBIT
 enum:
  - DEBIT
- - CERDIT
+ - CREDIT
 minLength: 1
 maxLength: 50
