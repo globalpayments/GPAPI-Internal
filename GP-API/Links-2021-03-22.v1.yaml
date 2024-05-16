@@ -693,6 +693,20 @@ paths:
                     items:
                       type: object
                       properties:
+                        amount:
+                          $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.amount.yaml
+                        channel:
+                          $ref: ../Data-Dict/Transactions/channel_TRANSACTIONS.channel.yaml
+                        country:
+                          $ref: ../Data-Dict/Links/country_LINKS.transactions.country.yaml
+                          x-stoplight:
+                            id: feq2b9l0n1n0h
+                        currency:
+                          $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.currency.yaml
+                        allowed_payment_methods:
+                          $ref: ../Data-Dict/Links/allowed_payment_methods_LINKS.transactions.allowed_payment_methods.yaml
+                          x-stoplight:
+                            id: cztjjb95vwpxl
                         id:
                           $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
                         time_created:
@@ -701,12 +715,6 @@ paths:
                           $ref: ../Data-Dict/Transactions/status_TRANSACTIONS.status.yaml
                         type:
                           $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.type.yaml
-                        channel:
-                          $ref: ../Data-Dict/Transactions/channel_TRANSACTIONS.channel.yaml
-                        amount:
-                          $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.amount.yaml
-                        currency:
-                          $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.currency.yaml
                         reference:
                           $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
                   action:
