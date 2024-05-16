@@ -473,6 +473,10 @@ paths:
               properties:
                 merchant_id:
                   $ref: ../Data-Dict/Links/merchant_id_LINKS.merchant_id.yaml
+                account_name:
+                  $ref: ../Data-Dict/Links/account_name_LINKS.account_name.yaml
+                  x-stoplight:
+                    id: w4v5orv5ou2no
                 account_id:
                   $ref: ../Data-Dict/Links/account_id_LINKS.account_id.yaml
                 type:
