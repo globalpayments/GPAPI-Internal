@@ -128,8 +128,6 @@ paths:
         example: FMA_d354e9296a91465299d51d3ec4423e47
     get:
       summary: Get a Fund
-      tags:
-        - getFund
       responses:
         '200':
           description: OK
@@ -165,7 +163,7 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
-      operationId: getFund
+      operationId: Get a Fund
       x-stoplight:
         id: 9doufg91qvmvf
       description: Get info about a Funding event on the Global Payments system using the unique id created by Global Payments for that Fund.
@@ -174,6 +172,8 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+      tags:
+        - Get a Fund
 components:
   schemas:
     funds_create:
