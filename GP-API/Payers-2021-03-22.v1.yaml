@@ -71,7 +71,6 @@ paths:
         - Create a Payer
     parameters: []
   '/payers/{id}':
-
     patch:
       summary: Edit a Payer
       operationId: patch-payer-id
@@ -110,7 +109,7 @@ paths:
           in: path
           required: true
           schema:
-            $ref: ../Data-Dict/Payers/id_PAYERS.id.yaml    
+            $ref: ../Data-Dict/Payers/id_PAYERS.id.yaml
       requestBody:
         content:
           application/json:
@@ -137,6 +136,21 @@ paths:
         id: ta0s3kf13ev3o
       tags:
         - Edit a Payer
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Get a Payer
+      tags:
+        - Get a Payer
+      responses: {}
+      operationId: get-payers-id
+      x-stoplight:
+        id: soldga2kfnkol
+      description: Get Details about a single Payer
 components:
   schemas:
     CreateResponse:
