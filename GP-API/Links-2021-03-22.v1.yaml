@@ -668,18 +668,26 @@ paths:
                     $ref: ../Data-Dict/Links/type_LINKS.type.yaml
                   usage_mode:
                     $ref: ../Data-Dict/Links/usage_mode_LINKS.usage_mode.yaml
+                  usage_limit:
+                    $ref: ../Data-Dict/Links/usage_limit_LINKS.usage_limit.yaml
+                    x-stoplight:
+                      id: bv7mdlzkd02u2
                   reference:
                     $ref: ../Data-Dict/Links/reference_LINKS.reference.yaml
                   name:
                     $ref: ../Data-Dict/Links/name_LINKS.name.yaml
-                  usage_count:
-                    $ref: ../Data-Dict/Links/usage_count_LINKS.usage_count.yaml
-                    x-stoplight:
-                      id: sq8d0e5s07k6a
                   description:
                     $ref: ../Data-Dict/Links/description_LINKS.description.yaml
                   shippable:
                     $ref: ../Data-Dict/Links/shippable_LINKS.shippable.yaml
+                  shipping_amount:
+                    $ref: ../Data-Dict/Links/shipping_amount_LINKS.shipping_amount.yaml
+                    x-stoplight:
+                      id: 0azlh4m21w78y
+                  usage_count:
+                    $ref: ../Data-Dict/Links/usage_count_LINKS.usage_count.yaml
+                    x-stoplight:
+                      id: sq8d0e5s07k6a
                   viewed_count:
                     $ref: ../Data-Dict/Links/viewed_count_LINKS.viewed_count.yaml
                   expiration_date:
