@@ -1,0 +1,198 @@
+openapi: 3.0.3
+x-stoplight:
+  id: xa5400mqutk9m
+info:
+  title: Funds
+  description: 'Funds represents the capability to move funds between a Global Payments Funds Management Account (FMA) and a business bank account or debit card. '
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Credit Or Debit a Funds Management Account (FMA)
+    description: 'Deposit funds to a business bank account or debit card, or add funds to a Funds Management Account.'
+  - name: Add Or Update a Funds Payout Card
+    description: Add or update the debit card to which account funds will be paid out to. Must be a Visa or Mastercard.
+paths:
+  '/merchants/{id}/settlement/funds':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    post:
+      operationId: fundMerchant
+      tags:
+        - Credit Or Debit a Funds Management Account (FMA)
+      description: Used to deposit funds to a connected business bank account or debit card. Can also be used to add funds to a Global Payments Funds Management Account (FMA) from a connected business bank account.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - name: id
+          in: path
+          required: true
+          example: MER_880c34767b184d5e82b10e767201e648
+          schema:
+            $ref: ../Data-Dict/Funds/merchant_id_FUNDS.merchant_id.yaml
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/funds_create'
+            examples:
+              Instant Payout (Debit) to Card:
+                value:
+                  account_name: '718556837_989567'
+                  account_id: FMA_bde109d70fb24d78b25fd364317dd9dc
+                  type: DEBIT
+                  amount: '500'
+                  currency: USD
+                  payment_method: CARD
+              Credit a Funds Management Account (FMA):
+                value:
+                  account_name: '718556837_989567'
+                  account_id: FMA_bde109d70fb24d78b25fd364317dd9dc
+                  type: CREDIT
+                  amount: '500'
+                  currency: USD
+                  payment_method: BANK_TRANSFER
+              Debit a Funds Management Account (FMA):
+                value:
+                  account_name: '718556837_989567'
+                  account_id: FMA_bde109d70fb24d78b25fd364317dd9dc
+                  type: DEBIT
+                  amount: '500'
+                  currency: USD
+                  payment_method: BANK_TRANSFER
+        description: ''
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/funds_response'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      summary: Credit Or Debit a Funds Management Account (FMA)
+      x-stoplight:
+        id: bev4447rqreh6
+  '/merchants/{id}/accounts/{account_id}':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+        example: MER_880c34767b184d5e82b10e767201e648
+components:
+  schemas:
+    funds_create:
+      title: funds_create
+      x-stoplight:
+        id: kykuwxqnhku38
+      type: object
+      properties:
+        account_name:
+          $ref: ../Data-Dict/Funds/account_name_FUNDS.account_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Funds/account_id_FUNDS.account_id.yaml
+        type:
+          $ref: ../Data-Dict/Funds/type_FUNDS.type.yaml
+        amount:
+          $ref: ../Data-Dict/Funds/amount_FUNDS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Funds/currency_FUNDS.currency.yaml
+        payment_method:
+          $ref: ../Data-Dict/Funds/payment_method_FUNDS.payment_method.yaml
+    funds_response:
+      title: funds_response
+      x-stoplight:
+        id: ubdkdc5nle60h
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Funds/id_FUNDS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Funds/time_created_FUNDS.time_created.yaml
+        time_last_updated:
+          $ref: ../Data-Dict/Funds/time_last_updated_FUNDS.time_last_updated.yaml
+        type:
+          $ref: ../Data-Dict/Funds/type_FUNDS.type.yaml
+        status:
+          $ref: ../Data-Dict/Funds/status_FUNDS.status.yaml
+        amount:
+          $ref: ../Data-Dict/Funds/amount_FUNDS.amount.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Funds/merchant_id_FUNDS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Funds/merchant_name_FUNDS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Funds/account_id_FUNDS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Funds/account_name_FUNDS.account_name.yaml
+        currency:
+          $ref: ../Data-Dict/Funds/currency_FUNDS.currency.yaml
+        payment_method:
+          $ref: ../Data-Dict/Funds/payment_method_FUNDS.payment_method.yaml
+        provider:
+          type: object
+          x-stoplight:
+            id: jwrxruprzjn6f
+          properties:
+            result:
+              $ref: ../Data-Dict/Funds/result_FUNDS.provider.result.yaml
+            message:
+              $ref: ../Data-Dict/Funds/message_FUNDS.provider.message.yaml
+        action:
+          type: object
+          x-stoplight:
+            id: f0tm90zcfha5j
+          properties:
+            id:
+              $ref: ../Data-Dict/Funds/id_FUNDS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Funds/type_FUNDS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Funds/time_created_FUNDS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Funds/result_code_FUNDS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Funds/app_id_FUNDS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Funds/app_name_FUNDS.action.app_name.yaml
