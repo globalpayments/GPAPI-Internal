@@ -462,11 +462,6 @@ paths:
               type: object
               required:
                 - type
-                - channel
-                - amount
-                - currency
-                - country
-                - allowed_payment_methods
                 - usage_mode
                 - name
                 - description
@@ -489,16 +484,37 @@ paths:
                   $ref: ../Data-Dict/Links/ip_address_LINKS.ip_address.yaml
                 ip_subnet_mask:
                   $ref: ../Data-Dict/Links/ip_subnet_mask_LINKS.ip_subnet_mask.yaml
-                channel:
-                  $ref: ../Data-Dict/Links/channel_LINKS.channel.yaml
-                amount:
-                  $ref: ../Data-Dict/Links/amount_LINKS.amount.yaml
-                currency:
-                  $ref: ../Data-Dict/Links/currency_LINKS.currency.yaml
-                country:
-                  $ref: ../Data-Dict/Links/country_LINKS.country.yaml
-                allowed_payment_methods:
-                  $ref: ../Data-Dict/Links/allowed_payment_methods_LINKS.allowed_payment_methods.yaml
+                transactions:
+                  type: object
+                  x-stoplight:
+                    id: 3isvuekskti2k
+                  required:
+                    - allowed_payment_methods
+                    - amount
+                    - channel
+                    - currency
+                    - country
+                  properties:
+                    allowed_payment_methods:
+                      $ref: ../Data-Dict/Links/allowed_payment_methods_LINKS.allowed_payment_methods.yaml
+                      x-stoplight:
+                        id: n272b8lfqgxli
+                    amount:
+                      $ref: ../Data-Dict/Links/amount_LINKS.transactions.amount.yaml
+                      x-stoplight:
+                        id: 5bfwarp5bymnl
+                    channel:
+                      $ref: ../Data-Dict/Links/channel_LINKS.transactions.channel.yaml
+                      x-stoplight:
+                        id: n21jhlnzz8dlm
+                    currency:
+                      $ref: ../Data-Dict/Links/currency_LINKS.transactions.currency.yaml
+                      x-stoplight:
+                        id: mohlg9ryuxxx8
+                    country:
+                      $ref: ../Data-Dict/Links/country_LINKS.transactions.country.yaml
+                      x-stoplight:
+                        id: xuxd7lq0moibl
                 usage_mode:
                   $ref: ../Data-Dict/Links/usage_mode_LINKS.usage_mode.yaml
                 usage_limit:
