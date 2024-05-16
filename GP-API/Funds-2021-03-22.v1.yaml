@@ -163,7 +163,7 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
-      operationId: Get a Fund
+      operationId: getFund
       x-stoplight:
         id: 9doufg91qvmvf
       description: Get info about a Funding event on the Global Payments system using the unique id created by Global Payments for that Fund.
