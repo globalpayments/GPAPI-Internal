@@ -707,16 +707,49 @@ paths:
                           $ref: ../Data-Dict/Links/allowed_payment_methods_LINKS.transactions.allowed_payment_methods.yaml
                           x-stoplight:
                             id: cztjjb95vwpxl
-                        id:
-                          $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
-                        time_created:
-                          $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.time_created.yaml
-                        status:
-                          $ref: ../Data-Dict/Transactions/status_TRANSACTIONS.status.yaml
-                        type:
-                          $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.type.yaml
-                        reference:
-                          $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
+                        transaction_list:
+                          type:
+                            - array
+                            - 'null'
+                          x-stoplight:
+                            id: 38v5h9nrj905j
+                          items:
+                            x-stoplight:
+                              id: gurz4z2rs6d5r
+                            type: object
+                            properties:
+                              id:
+                                $ref: ../Data-Dict/Links/id_LINKS.transactions.id.yaml
+                                x-stoplight:
+                                  id: e79v5rw2c1y5d
+                              time_created:
+                                $ref: ../Data-Dict/Links/time_created_LINKS.transactions.time_created.yaml
+                                x-stoplight:
+                                  id: t2ne207voi86x
+                              status:
+                                $ref: ../Data-Dict/Links/status_LINKS.transactions.status.yaml
+                                x-stoplight:
+                                  id: rqu1yf5kgoil6
+                              type:
+                                $ref: ../Data-Dict/Links/type_LINKS.transactions.type.yaml
+                                x-stoplight:
+                                  id: 9ngaam0yxbfq2
+                              channel:
+                                $ref: ../Data-Dict/Links/channel_LINKS.transactions.channel.yaml
+                                x-stoplight:
+                                  id: ogajnfec1rs0v
+                              amount:
+                                $ref: ../Data-Dict/Links/amount_LINKS.transactions.amount.yaml
+                                x-stoplight:
+                                  id: 8lxcjinx1rkdz
+                              currency:
+                                $ref: ../Data-Dict/Links/currency_LINKS.transactions.currency.yaml
+                                x-stoplight:
+                                  id: 5xtn8f3f1m8u2
+                              reference:
+                                $ref: ../Data-Dict/Links/reference_LINKS.transactions.reference.yaml
+                                x-stoplight:
+                                  id: 8mp9yw4i8cejj
                   action:
                     type: object
                     properties:
