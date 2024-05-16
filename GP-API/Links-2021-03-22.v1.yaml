@@ -650,8 +650,6 @@ paths:
                       app_id: v2yRaFOLwFaQc0fSZTCyAdQCBNByGpVK
                       app_name: QA_CERT_Testing_012
                 properties:
-                  id:
-                    $ref: ../Data-Dict/Links/id_LINKS.id.yaml
                   merchant_id:
                     $ref: ../Data-Dict/Links/merchant_id_LINKS.merchant_id.yaml
                   merchant_name:
@@ -660,22 +658,24 @@ paths:
                     $ref: ../Data-Dict/Links/account_id_LINKS.account_id.yaml
                   account_name:
                     $ref: ../Data-Dict/Links/account_name_LINKS.account_name.yaml
+                  id:
+                    $ref: ../Data-Dict/Links/id_LINKS.id.yaml
                   url:
                     $ref: ../Data-Dict/Links/url_LINKS.url.yaml
                   status:
                     $ref: ../Data-Dict/Links/status_LINKS.status.yaml
                   type:
                     $ref: ../Data-Dict/Links/type_LINKS.type.yaml
-                  allowed_payment_methods:
-                    $ref: ../Data-Dict/Links/allowed_payment_methods_LINKS.allowed_payment_methods.yaml
                   usage_mode:
                     $ref: ../Data-Dict/Links/usage_mode_LINKS.usage_mode.yaml
-                  usage_count:
-                    $ref: ../Data-Dict/Links/usage_count_LINKS.usage_count.yaml
                   reference:
                     $ref: ../Data-Dict/Links/reference_LINKS.reference.yaml
                   name:
                     $ref: ../Data-Dict/Links/name_LINKS.name.yaml
+                  usage_count:
+                    $ref: ../Data-Dict/Links/usage_count_LINKS.usage_count.yaml
+                    x-stoplight:
+                      id: sq8d0e5s07k6a
                   description:
                     $ref: ../Data-Dict/Links/description_LINKS.description.yaml
                   shippable:
