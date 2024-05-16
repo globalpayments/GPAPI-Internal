@@ -70,6 +70,19 @@ paths:
       tags:
         - Create a Payer
     parameters: []
+    get:
+      summary: Get a List of Payers
+      tags:
+        - Get a List of Payers
+      responses: {}
+      operationId: get-payers
+      x-stoplight:
+        id: o3uu3f1dnwl2h
+      description: 'Return a list of stored Payers '
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
   '/payers/{id}':
     patch:
       summary: Edit a Payer
@@ -146,11 +159,39 @@ paths:
       summary: Get a Payer
       tags:
         - Get a Payer
-      responses: {}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateResponse'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       operationId: get-payers-id
       x-stoplight:
         id: soldga2kfnkol
       description: Get Details about a single Payer
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
 components:
   schemas:
     CreateResponse:
@@ -543,53 +584,73 @@ components:
               $ref: ../Data-Dict/Shared/to_time_created.yaml
         paging:
           $ref: ../Data-Dict/Shared/Paging.yaml
-        payment_methods:
+        payers:
           type: array
           x-stoplight:
-            id: qnffqfjdhsubj
+            id: yffjyqmk9llrz
           items:
             x-stoplight:
-              id: k3ulmb2jefpbh
+              id: jgc1zpzqxnyti
             type: object
             properties:
               id:
-                $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.id.yaml
-              time_created:
-                $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.time_created.yaml
-              status:
-                $ref: ../Data-Dict/Payment_Methods/status_PAYMENT_METHODS.status.yaml
+                $ref: ../Data-Dict/Payers/id_PAYERS.id.yaml
+                x-stoplight:
+                  id: r8um6fuu3zdsx
+              first_name:
+                $ref: ../Data-Dict/Payers/first_name_PAYERS.first_name.yaml
+                x-stoplight:
+                  id: no2fqwbduu3wi
+              last_name:
+                $ref: ../Data-Dict/Payers/last_name_PAYERS.last_name.yaml
+                x-stoplight:
+                  id: 431rhan27d27p
               reference:
-                $ref: ../Data-Dict/Payment_Methods/reference_PAYMENT_METHODS.reference.yaml
-              card:
+                $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
+                x-stoplight:
+                  id: m1xicyk3f95qj
+              payment_methods:
                 type: object
                 x-stoplight:
-                  id: vjlvltvfr00fb
+                  id: wsf9vbf3a86ze
                 properties:
-                  number_last4:
-                    $ref: ../Data-Dict/Payment_Methods/number_last4_PAYMENT_METHODS.card.number_last4.yaml
-                  brand:
-                    $ref: ../Data-Dict/Payment_Methods/brand_PAYMENT_METHODS.card.brand.yaml
-                  expiry_month:
-                    $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
-                  expiry_year:
-                    $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+                  id:
+                    $ref: ../Data-Dict/Payers/id_PAYERS.payment_methods.id.yaml
+                    x-stoplight:
+                      id: m3tzrh5g4g486
+                  default:
+                    $ref: ../Data-Dict/Payers/default_PAYERS.payment_methods.default.yaml
+                    x-stoplight:
+                      id: qlkykpyfuc8ow
         action:
           type: object
           x-stoplight:
-            id: szbuqtbduwic5
+            id: huvb7yr6ua9km
           properties:
             id:
-              $ref: ../Data-Dict/Payment_Methods/id_PAYMENT_METHODS.action.id.yaml
+              $ref: ../Data-Dict/Payers/id_PAYERS.action.id.yaml
+              x-stoplight:
+                id: u8q1m1us9t8qu
             type:
-              $ref: ../Data-Dict/Payment_Methods/type_PAYMENT_METHODS.action.type.yaml
+              $ref: ../Data-Dict/Payers/type_PAYERS.action.type.yaml
+              x-stoplight:
+                id: pqv5jw0nyabvv
             time_created:
-              $ref: ../Data-Dict/Payment_Methods/time_created_PAYMENT_METHODS.action.time_created.yaml
+              $ref: ../Data-Dict/Payers/time_created_PAYERS.action.time_created.yaml
+              x-stoplight:
+                id: 8genco1fbff3s
             result_code:
-              $ref: ../Data-Dict/Payment_Methods/result_code_PAYMENT_METHODS.action.result_code.yaml
+              $ref: ../Data-Dict/Payers/result_code_PAYERS.action.result_code.yaml
+              x-stoplight:
+                id: aly23lybxchwv
             app_id:
-              $ref: ../Data-Dict/Payment_Methods/app_id_PAYMENT_METHODS.action.app_id.yaml
+              $ref: ../Data-Dict/Payers/app_id_PAYERS.action.app_id.yaml
+              x-stoplight:
+                id: 55xbg0q02k3sb
             app_name:
-              $ref: ../Data-Dict/Payment_Methods/app_name_PAYMENT_METHODS.action.app_name.yaml
+              $ref: ../Data-Dict/Payers/app_name_PAYERS.action.app_name.yaml
+              x-stoplight:
+                id: jq79qklh37ym5
   securitySchemes:
     bearerAuth:
       type: http
