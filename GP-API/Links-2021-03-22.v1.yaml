@@ -22,26 +22,11 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
-        - name: page
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/page.paging.page.yaml
-        - name: page_size
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
-        - name: order_by
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
-        - name: order
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/order.paging.order.yaml
-        - name: id
-          in: query
-          schema:
-            $ref: ../Data-Dict/Links/id_LINKS.id.yaml
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page_size
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order_by
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order
+        - $ref: ../Data-Dict/Payment_Methods/query_params/id_PAYMENT_METHODS.query_params.id.yaml
         - name: from_time_created
           in: query
           schema:
@@ -74,9 +59,7 @@ paths:
             type: string
           in: query
           name: country
-        - schema:
-            type: string
-          in: query
+        - in: query
           name: amount
         - schema:
             type: string
