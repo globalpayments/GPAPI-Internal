@@ -289,6 +289,22 @@ paths:
                                       $ref: ../Data-Dict/Links/type_LINKS.transactions.type.yaml
                                       x-stoplight:
                                         id: lkh6fqcs8ql8b
+                                    channel:
+                                      $ref: ../Data-Dict/Links/channel_LINKS.transactions.channel.yaml
+                                      x-stoplight:
+                                        id: kf61c79t9ztab
+                                    amount:
+                                      $ref: ../Data-Dict/Links/amount_LINKS.transactions.amount.yaml
+                                      x-stoplight:
+                                        id: vkp4bybomsel1
+                                    currency:
+                                      $ref: ../Data-Dict/Links/currency_LINKS.transactions.currency.yaml
+                                      x-stoplight:
+                                        id: ycl4tacx9z3py
+                                    reference:
+                                      $ref: ../Data-Dict/Links/reference_LINKS.transactions.reference.yaml
+                                      x-stoplight:
+                                        id: ilfbr5xl56zkl
                   action:
                     type: object
                     properties:
