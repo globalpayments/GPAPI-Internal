@@ -234,15 +234,15 @@ paths:
                             type: object
                             properties:
                               amount:
-                                $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.amount.yaml
+                                $ref: ../Data-Dict/Links/amount_LINKS.transactions.amount.yaml
                               channel:
-                                $ref: ../Data-Dict/Transactions/channel_TRANSACTIONS.channel.yaml
+                                $ref: ../Data-Dict/Links/channel_LINKS.transactions.channel.yaml
                               country:
                                 $ref: ../Data-Dict/Links/country_LINKS.transactions.country.yaml
                                 x-stoplight:
                                   id: gutc68kxrqtta
                               currency:
-                                $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.currency.yaml
+                                $ref: ../Data-Dict/Links/currency_LINKS.transactions.currency.yaml
                               allowed_payment_methods:
                                 $ref: ../Data-Dict/Links/allowed_payment_methods_LINKS.transactions.allowed_payment_methods.yaml
                                 x-stoplight:
