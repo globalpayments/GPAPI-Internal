@@ -26,7 +26,6 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page_size
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order_by
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order
-        - $ref: ../Data-Dict/Payment_Methods/query_params/id_PAYMENT_METHODS.query_params.id.yaml
         - name: from_time_created
           in: query
           schema:
@@ -35,44 +34,50 @@ paths:
           in: query
           schema:
             $ref: ../Data-Dict/Shared/to_time_created.yaml
-        - schema:
-            type: string
+        - name: id
           in: query
-          name: status
-        - schema:
-            type: string
+          schema:
+            $ref: ../Data-Dict/Links/id_LINKS.id.yaml
+        - name: status
           in: query
-          name: usage_mode
-        - schema:
-            type: string
+          schema:
+            $ref: ../Data-Dict/Links/status_LINKS.status.yaml
+        - name: usage_mode
           in: query
-          name: name
-        - schema:
-            type: string
+          schema:
+            $ref: ../Data-Dict/Links/usage_mode_LINKS.usage_mode.yaml
+        - name: name
           in: query
-          name: description
-        - schema:
-            type: string
+          schema:
+            $ref: ../Data-Dict/Links/name_LINKS.name.yaml
+        - name: description
           in: query
-          name: reference
-        - schema:
-            type: string
+          schema:
+            $ref: ../Data-Dict/Links/description_LINKS.description.yaml
+        - name: reference
           in: query
-          name: country
-        - in: query
-          name: amount
-        - schema:
-            type: string
+          schema:
+            $ref: ../Data-Dict/Links/reference_LINKS.reference.yaml
+        - name: country
           in: query
-          name: currency
-        - schema:
-            type: string
+          schema:
+            $ref: ../Data-Dict/Links/country_LINKS.transactions.country.yaml
+        - name: amount
           in: query
-          name: shippable
-        - schema:
-            type: string
+          schema:
+            $ref: ../Data-Dict/Links/amount_LINKS.transactions.amount.yaml
+        - name: currency
           in: query
-          name: expriation_date
+          schema:
+            $ref: ../Data-Dict/Links/currency_LINKS.transactions.currency.yaml
+        - name: shippable
+          in: query
+          schema:
+            $ref: ../Data-Dict/Links/shippable_LINKS.shippable.yaml
+        - name: expiration_date
+          in: query
+          schema:
+            $ref: ../Data-Dict/Links/expriation_date_LINKS.expriation_date.yaml
       responses:
         '200':
           description: OK
