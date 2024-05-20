@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
   id: lh2okc5cxyegh
-description: The account name for the account that sent a transfer.
+description: A meaningful label for the merchant account set by Global Payments.
 example: '718575802_978769'
