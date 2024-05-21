@@ -5,5 +5,7 @@ description: Indicates the specific action taken.
 example: FUNDS
 enum:
   - FUNDS
+  - FUNDS_LIST
+  - FUNDS_SINGLE
 minLength: 1
 maxLength: 50

@@ -112,7 +112,7 @@ paths:
       summary: Credit Or Debit a Funds Management Account (FMA)
       x-stoplight:
         id: bev4447rqreh6
-  '/merchants/{id}/funds/{account_id}':
+  '/merchants/{id}/funds/{FND_id}':
     parameters:
       - schema:
           type: string
@@ -122,10 +122,9 @@ paths:
         example: MER_880c34767b184d5e82b10e767201e648
       - schema:
           type: string
-        name: account_id
+        name: FND_id
         in: path
         required: true
-        example: FMA_d354e9296a91465299d51d3ec4423e47
     get:
       summary: Get a Fund
       responses:
@@ -172,6 +171,18 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - name: id
+          in: path
+          required: true
+          example: MER_880c34767b184d5e82b10e767201e648
+          schema:
+            $ref: ../Data-Dict/Funds/merchant_id_FUNDS.merchant_id.yaml
+        - name: FND_id
+          in: path
+          required: true
+          example: FND_ZkGPrJiuVRMCh10VEyInhn0fbTKdfT
+          schema:
+            $ref: ../Data-Dict/Funds/id_FUNDS.id.yaml
       tags:
         - Get a Fund
 components:
