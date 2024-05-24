@@ -3,4 +3,4 @@ x-stoplight:
   id: 62uimvbz8ng3f
 description: The full card tag data for an EMV/chip card transaction.
 minLength: 1
-maxLength: 50
+maxLength: 500

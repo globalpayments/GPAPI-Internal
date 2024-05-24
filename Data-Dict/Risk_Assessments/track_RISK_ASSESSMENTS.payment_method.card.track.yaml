@@ -3,4 +3,4 @@ x-stoplight:
   id: effe3q4ae890t
 description: Data from magnetic stripe of a card
 minLength: 1
-maxLength: 500
+maxLength: 200
