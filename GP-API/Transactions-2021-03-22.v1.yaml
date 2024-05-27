@@ -1651,7 +1651,8 @@ paths:
     post:
       tags:
         - Release a Transaction
-      summary: Release a Transaction
+      summary: >
+        This request will return a transaction to it's previous state before it was set to to PENDING_REVIEW (HELD). 
       operationId: post-transactions-id-release
       description: |-
         If a transaction is set to PENDING_REVIEW (Held), the release request will return the transaction to its original status. 
