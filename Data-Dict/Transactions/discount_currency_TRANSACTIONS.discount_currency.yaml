@@ -7,6 +7,9 @@ enum:
   - GBP
   - CAD
   - CHF
+  - HKD
+  - SGD
+  - MOP
   - etc.
 minLength: 3
 maxLength: 3

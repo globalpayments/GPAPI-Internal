@@ -8,5 +8,7 @@ enum:
   - IDEAL
   - GIROPAY
   - OPEN_BANKING
+  - ALIPAY
+  - WECHAT
 minLength: 1
 maxLength: 50
