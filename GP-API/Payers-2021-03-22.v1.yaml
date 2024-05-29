@@ -70,19 +70,6 @@ paths:
       tags:
         - Create a Payer
     parameters: []
-    get:
-      summary: Get a List of Payers
-      tags:
-        - Get a List of Payers
-      responses: {}
-      operationId: get-payers
-      x-stoplight:
-        id: o3uu3f1dnwl2h
-      description: 'Return a list of stored Payers '
-      parameters:
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
   '/payers/{id}':
     patch:
       summary: Edit a Payer
@@ -152,9 +139,12 @@ paths:
     parameters:
       - schema:
           type: string
+          example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+          maxLength: 50
         name: id
         in: path
         required: true
+        description: Unique identifier for the Payer on the Global Payments system.
     get:
       summary: Get a Payer
       tags:
