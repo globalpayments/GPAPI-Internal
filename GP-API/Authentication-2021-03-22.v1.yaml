@@ -128,15 +128,54 @@ paths:
     get:
       summary: Get List of Authentications
       tags: []
-      responses: {}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/list_response'
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+        '500':
+          description: Internal Server Error
+        '501':
+          description: Not Implemented
+        '502':
+          description: Bad Gateway
+        '504':
+          description: Gateway Timeout
       operationId: get-authentications
       x-stoplight:
         id: aa5if3loes4lx
       description: Return a list of Authentication Responses.
       parameters:
-        - schema:
-            type: string
-          in: header
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ./Payment-Methods-2021-03-22.v1.yaml#/components/parameters/page
+        - $ref: ./Payment-Methods-2021-03-22.v1.yaml#/components/parameters/page_size
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order_by
+        - $ref: ../Data-Dict/Authentications/query_params/from_time_created_AUTHENTICATIONS.query_params.from_time_created.yaml
+        - $ref: ../Data-Dict/Authentications/query_params/to_time_created_AUTHENTICATIONS.query_params.to_time_created.yaml
+        - $ref: ../Data-Dict/Authentications/query_params/id_AUTHENTICATIONS.query_params.id.yaml
+        - $ref: ../Data-Dict/Authentications/query_params/amount_AUTHENTICATIONS.query_params.amount.yaml
+        - $ref: ../Data-Dict/Authentications/query_params/currency_AUTHENTICATIONS.query_params.currency.yaml
+        - $ref: ../Data-Dict/Authentications/query_params/country_AUTHENTICATIONS.query_params.country.yaml
+        - $ref: ../Data-Dict/Authentications/query_params/source_AUTHENTICATIONS.query_params.source.yaml
+        - $ref: ../Data-Dict/Authentications/query_params/three_ds.ds_trans_ref_AUTHENTICATIONS.query_params.three_ds.ds_trans_ref.yaml
+        - $ref: ../Data-Dict/Authentications/query_params/three_ds.server_trans_ref_AUTHENTICATIONS.query_params.three_ds.server_trans_ref.yaml
+        - $ref: ../Data-Dict/Authentications/query_params/three_ds.liability_shift_AUTHENTICATIONS.query_params.three_ds.liability_shift.yaml
+        - $ref: ../Data-Dict/Authentications/query_params/three_ds.authentication_value_AUTHENTICATIONS.query_params.three_ds.authentication_value.yaml
+        - $ref: ../Data-Dict/Authentications/query_params/three_ds.eci_AUTHENTICATIONS.query_params.three_ds.eci.yaml
+        - $ref: ../Data-Dict/Authentications/query_params/three_ds.message_version_AUTHENTICATIONS.query_params.three_ds.message_version.yaml
   '/authentications/{id}/initiate':
     post:
       operationId: initiate3DS
