@@ -1033,35 +1033,6 @@ components:
   schemas:
     create_request:
       type: object
-      x-examples:
-        Example 1:
-          name: '{{$randomCompanyName}}'
-          type: MERCHANT
-          email: '{{$randomEmail}}'
-          address:
-            line_1: '{{$randomStreetName}}'
-            line_2: MARFORD HILL2
-            city: '{{$randomCity}}'
-            state: ''
-            postal_code: LL12 8TA
-            country: '{{$randomCountryCode}}'
-          order:
-            reference: 'Optional ref-{{$randomLoremSlug}}'
-            items:
-              - product_id: 'PRO_{{$guid}}'
-                product_name: '{{$randomProductName}}'
-                mid: '{{$randomPhoneNumber}}- Mandatory'
-                tid: '{{$randomPhoneNumber}}- Mandatory'
-                merchant_category_code: '{{}}'
-                account_name: optional default=
-                app_id: optional default=Create new app
-                currencies: optional default=GBP
-                country: optional default=GB
-          contact_phone:
-            country_code: '826'
-            subscriber_number: '{{$randomPhoneNumber}}'
-          notifications:
-            status_url: 'https://en1n057kub0ha.x.pipedream.net/'
       required:
         - name
       properties:
@@ -1095,33 +1066,33 @@ components:
                   product_id:
                     $ref: ../Data-Dict/Merchants/id_MERCHANTS.products.id.yaml
                   product_name:
-                    type: string
+                    $ref: ../Data-Dict/Orders/product_name_ORDERS.items.product_name.yaml
                   mid:
-                    type: string
+                    $ref: ../Data-Dict/Transactions/mid_TRANSACTIONS.system.mid.yaml
                   tid:
-                    type: string
+                    $ref: ../Data-Dict/Transactions/tid_TRANSACTIONS.system.tid.yaml
                   merchant_category_code:
-                    type: string
+                    $ref: ../Data-Dict/Merchants/merchant_category_code_MERCHANTS.merchant_category_code.yaml
                   account_name:
-                    type: string
+                    $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.account_name.yaml
                   app_id:
-                    type: string
+                    $ref: ../Data-Dict/Batches/app_id_BATCHES.action.app_id.yaml
                   currencies:
-                    type: string
+                    $ref: ../Data-Dict/Accounts/currencies_ACCOUNTS.currencies.yaml
                   country:
-                    type: string
+                    $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.country.yaml
         contact_phone:
           type: object
           properties:
             country_code:
-              type: string
+              $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.addresses.phone.country_code.yaml
             subscriber_number:
-              type: string
+              $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.addresses.phone.subscriber_number.yaml
         notifications:
           type: object
           properties:
             status_url:
-              type: string
+              $ref: ../Data-Dict/Merchants/status_url_MERCHANTS.notifications.status_url.yaml
     get_merchant_single_response:
       type: object
       x-stoplight:
@@ -1730,18 +1701,7 @@ components:
           properties:
             status_url:
               $ref: ../Data-Dict/Merchants/status_url_MERCHANTS.notifications.status_url.yaml
-    documents_request:
-      title: documents_request
-      x-stoplight:
-        id: miebvg6rjmsyy
-      type: object
-      properties:
-        function:
-          $ref: ../Data-Dict/Documents/function_DOCUMENTS.function.yaml
-        b64_content:
-          $ref: ../Data-Dict/Documents/b64_content_DOCUMENTS.b64_content.yaml
-        format:
-          $ref: ../Data-Dict/Documents/format_DOCUMENTS.format.yaml
+    
     documents_response:
       title: documents_response
       x-stoplight:
