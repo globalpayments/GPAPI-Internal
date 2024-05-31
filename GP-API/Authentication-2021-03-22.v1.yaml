@@ -438,6 +438,21 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/authentication/{id}':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Get Single Authentication
+      tags: []
+      responses: {}
+      operationId: get-authentications-id
+      x-stoplight:
+        id: hs3wu3vp12z6j
+      description: Return a single Authentication Response.
 components:
   schemas:
     create_request:
