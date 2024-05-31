@@ -2,9 +2,9 @@ type: string
 x-stoplight:
   id: 2wpewy4touqk8
 description: whether the browser can execute Java.
-example: 'YES'
+example: 'TRUE'
 enum:
-  - 'YES'
-  - 'NO'
+  - 'TRUE'
+  - 'FALSE'
 minLength: 1
 maxLength: 50

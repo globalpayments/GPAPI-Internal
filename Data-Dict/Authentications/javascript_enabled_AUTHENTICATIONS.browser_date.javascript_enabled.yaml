@@ -2,9 +2,9 @@ type: string
 x-stoplight:
   id: aey1pj0xejgtp
 description: whether the browser can execute JavaScript.
-example: 'YES'
+example: 'TRUE'
 enum:
-  - 'YES'
-  - 'NO'
+  - 'TRUE'
+  - 'FALSE'
 minLength: 1
 maxLength: 50
