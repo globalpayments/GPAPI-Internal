@@ -722,6 +722,8 @@ paths:
       requestBody:
         content:
           application/json:
+            schema:
+              $ref: '#/components/schemas/change_amount_request'
             examples:
               Indicate Amount to Refund:
                 value:
@@ -799,8 +801,9 @@ paths:
               - $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
       requestBody:
         content:
-          application/json: {}
-        required: false
+          application/json:
+            schema:
+              $ref: '#/components/schemas/change_amount_request'
       responses:
         '200':
           description: OK
