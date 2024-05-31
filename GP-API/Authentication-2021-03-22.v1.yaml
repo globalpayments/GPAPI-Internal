@@ -693,12 +693,22 @@ components:
       type: object
       x-stoplight:
         id: vavcsfmfiar36
+      required:
+        - three_ds
+        - merchant_contact_url
+        - payment_method
+        - order
+        - browser_data
       properties:
         three_ds:
           type: object
           properties:
             source:
               $ref: ../Data-Dict/Authentications/source_AUTHENTICATIONS.three_ds.source.yaml
+            preference:
+              $ref: ../Data-Dict/Authentications/preference_AUTHENTICATIONS.three_ds.preference.yaml
+              x-stoplight:
+                id: 1jb3gu5zldrc1
         merchant_contact_url:
           $ref: ../Data-Dict/Authentications/merchant_contact_url_AUTHENTICATIONS.merchant_contact_url.yaml
         payment_method:
@@ -800,8 +810,6 @@ components:
               $ref: ../Data-Dict/Authentications/timezone_AUTHENTICATIONS.browser_date.timezone.yaml
         method_url_completion_status:
           $ref: ../Data-Dict/Authentications/method_url_completion_status_AUTHENTICATIONS.method_url_completion_status.yaml
-        preference:
-          $ref: ../Data-Dict/Authentications/preference_AUTHENTICATIONS.three_ds.preference.yaml
         message_category:
           $ref: ../Data-Dict/Authentications/message_category_AUTHENTICATIONS.three_ds.message_category.yaml
         stored_credential:
@@ -912,12 +920,6 @@ components:
               $ref: ../Data-Dict/Authentications/frequency_AUTHENTICATIONS.recurring_authorization_data.frequency.yaml
             expiry_date:
               $ref: ../Data-Dict/Authentications/expiry_date_AUTHENTICATIONS.recurring_authorization_data.expiry_date.yaml
-      required:
-        - three_ds
-        - merchant_contact_url
-        - payment_method
-        - order
-        - browser_data
     initiate_response:
       type: object
       x-stoplight:
