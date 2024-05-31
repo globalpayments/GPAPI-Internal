@@ -6,3 +6,5 @@ example: PAYER_CREATE
 enum:
   - PAYER_CREATE
   - PAYER_EDIT
+  - PAYER_SINGLE
+  - PAYER_LIST
