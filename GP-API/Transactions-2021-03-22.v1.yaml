@@ -1081,7 +1081,9 @@ paths:
             $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
       requestBody:
         content:
-          application/json: {}
+          application/json:
+            schema:
+              $ref: '#/components/schemas/change_amount_request'
         required: false
       responses:
         '200':
