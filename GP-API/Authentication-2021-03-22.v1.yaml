@@ -1114,118 +1114,6 @@ components:
                 id: 9uahad0hldjrt
     single_response:
       type: object
-      properties:
-        id:
-          type: string
-        time_created:
-          type: string
-        status:
-          type: string
-        merchant_id:
-          type: string
-        merchant_name:
-          type: string
-        account_id:
-          type: string
-        account_name:
-          type: string
-        channel:
-          type: string
-        amount:
-          type: string
-        currency:
-          type: string
-        country:
-          type: string
-        source:
-          type: string
-        payment_method:
-          type: object
-          properties:
-            result:
-              type: string
-            message:
-              type: string
-            entry_mode:
-              type: string
-            fingerprint:
-              type: string
-            fingerprint_presence_indicator:
-              type: string
-            name:
-              type: string
-            card:
-              type: object
-              properties:
-                funding:
-                  type: string
-                brand:
-                  type: string
-                authcode:
-                  type: string
-                brand_reference:
-                  type: string
-                masked_number_first6last4:
-                  type: string
-                cvv_indicator:
-                  type: string
-                cvv_result:
-                  type: string
-                avs_address_result:
-                  type: string
-                avs_postal_code_result:
-                  type: string
-            three_ds:
-              type: object
-              properties:
-                acs_trans_ref:
-                  type: string
-                ds_trans_ref:
-                  type: string
-                server_trans_ref:
-                  type: string
-                liability_shift:
-                  type: string
-                value:
-                  type: string
-                eci:
-                  type: string
-                status:
-                  type: string
-                status_reason:
-                  type: string
-                message_category:
-                  type: string
-                message_version:
-                  type: string
-                challenge_status:
-                  type: string
-        action_create_id:
-          type: string
-        system:
-          type: object
-          properties:
-            mid:
-              type: string
-            tid:
-              type: string
-            name:
-              type: string
-        action:
-          type: object
-          properties:
-            id:
-              type: string
-            type:
-              type: string
-            time_created:
-              type: string
-            result_code:
-              type: string
-            app_id:
-              type: string
-            app_name:
-              type: string
       x-examples:
         Example 1:
           id: ''
@@ -1281,6 +1169,118 @@ components:
             result_code: ''
             app_id: ''
             app_name: ''
+      properties:
+        id:
+          $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Authentications/time_created_AUTHENTICATIONS.time_created.yaml
+        status:
+          $ref: ../Data-Dict/Authentications/status_AUTHENTICATIONS.status.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Authentications/merchant_id_AUTHENTICATIONS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Authentications/merchant_name_AUTHENTICATIONS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Authentications/account_id_AUTHENTICATIONS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Authentications/account_name_AUTHENTICATIONS.account_name.yaml
+        channel:
+          $ref: ../Data-Dict/Authentications/channel_AUTHENTICATIONS.channel.yaml
+        amount:
+          $ref: ../Data-Dict/Authentications/amount_AUTHENTICATIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Authentications/currency_AUTHENTICATIONS.currency.yaml
+        country:
+          $ref: ../Data-Dict/Authentications/country_AUTHENTICATIONS.country.yaml
+        source:
+          $ref: ../Data-Dict/Authentications/source_AUTHENTICATIONS.source.yaml
+        payment_method:
+          type: object
+          properties:
+            result:
+              type: string
+            message:
+              type: string
+            entry_mode:
+              type: string
+            fingerprint:
+              type: string
+            fingerprint_presence_indicator:
+              type: string
+            name:
+              type: string
+            card:
+              type: object
+              properties:
+                funding:
+                  type: string
+                brand:
+                  type: string
+                authcode:
+                  type: string
+                brand_reference:
+                  type: string
+                masked_number_first6last4:
+                  type: string
+                cvv_indicator:
+                  type: string
+                cvv_result:
+                  type: string
+                avs_address_result:
+                  type: string
+                avs_postal_code_result:
+                  type: string
+            three_ds:
+              type: object
+              properties:
+                acs_trans_ref:
+                  $ref: ../Data-Dict/Authentications/acs_trans_ref_AUTHENTICATIONS.three_ds.acs_trans_ref.yaml
+                ds_trans_ref:
+                  $ref: ../Data-Dict/Authentications/ds_trans_ref_AUTHENTICATIONS.three_ds.ds_trans_ref.yaml
+                server_trans_ref:
+                  $ref: ../Data-Dict/Authentications/server_trans_ref_AUTHENTICATIONS.three_ds.server_trans_ref.yaml
+                liability_shift:
+                  $ref: ../Data-Dict/Authentications/liability_shift_AUTHENTICATIONS.three_ds.liability_shift.yaml
+                value:
+                  $ref: ../Data-Dict/Authentications/authentication_value_AUTHENTICATIONS.three_ds.authentication_value.yaml
+                eci:
+                  $ref: ../Data-Dict/Authentications/eci_AUTHENTICATIONS.three_ds.eci.yaml
+                status:
+                  $ref: ../Data-Dict/Authentications/status_AUTHENTICATIONS.three_ds.status.yaml
+                status_reason:
+                  $ref: ../Data-Dict/Authentications/status_reason_AUTHENTICATIONS.three_ds.status_reason.yaml
+                message_category:
+                  $ref: ../Data-Dict/Authentications/message_category_AUTHENTICATIONS.three_ds.message_category.yaml
+                message_version:
+                  $ref: ../Data-Dict/Authentications/message_version_AUTHENTICATIONS.three_ds.message_version.yaml
+                challenge_status:
+                  $ref: ../Data-Dict/Authentications/challenge_status_AUTHENTICATIONS.three_ds.challenge_status.yaml
+        action_create_id:
+          type: string
+        system:
+          type: object
+          properties:
+            mid:
+              type: string
+            tid:
+              type: string
+            name:
+              type: string
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Actions/id_ACTIONS.id.yaml
+            type:
+              $ref: ../Data-Dict/Actions/type_ACTIONS.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Actions/time_created_ACTIONS.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Actions/result_code_ACTIONS.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Actions/app_id_ACTIONS.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Actions/app_name_ACTIONS.app_name.yaml
   securitySchemes:
     bearerAuth:
       type: http
