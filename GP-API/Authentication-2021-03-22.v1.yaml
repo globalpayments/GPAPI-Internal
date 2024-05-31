@@ -119,11 +119,7 @@ paths:
                   application/json:
                     schema:
                       $ref: '#/components/schemas/3ds_callback'
-              description: >-
-                The endpoint which will receive 3DS challenge return notification
-                messages. These notifications indicate that the payer has completed
-                the 3DS authentication challenge and the result of the challenge can
-                be obtained.
+              description: The endpoint which will receive 3DS challenge return notification messages. These notifications indicate that the payer has completed the 3DS authentication challenge and the result of the challenge can be obtained.
               responses:
                 '200':
                   description: OK
@@ -367,11 +363,7 @@ paths:
                   application/json:
                     schema:
                       $ref: '#/components/schemas/3ds_callback'
-              description: >-
-                The endpoint which will receive 3DS challenge return notification
-                messages. These notifications indicate that the payer has completed
-                the 3DS authentication challenge and the result of the challenge can
-                be obtained.
+              description: The endpoint which will receive 3DS challenge return notification messages. These notifications indicate that the payer has completed the 3DS authentication challenge and the result of the challenge can be obtained.
               responses:
                 '200':
                   description: OK
@@ -1120,6 +1112,175 @@ components:
               $ref: ../Data-Dict/Authentications/app_name_AUTHENTICATIONS.action.app_name.yaml
               x-stoplight:
                 id: 9uahad0hldjrt
+    single_response:
+      type: object
+      properties:
+        id:
+          type: string
+        time_created:
+          type: string
+        status:
+          type: string
+        merchant_id:
+          type: string
+        merchant_name:
+          type: string
+        account_id:
+          type: string
+        account_name:
+          type: string
+        channel:
+          type: string
+        amount:
+          type: string
+        currency:
+          type: string
+        country:
+          type: string
+        source:
+          type: string
+        payment_method:
+          type: object
+          properties:
+            result:
+              type: string
+            message:
+              type: string
+            entry_mode:
+              type: string
+            fingerprint:
+              type: string
+            fingerprint_presence_indicator:
+              type: string
+            name:
+              type: string
+            card:
+              type: object
+              properties:
+                funding:
+                  type: string
+                brand:
+                  type: string
+                authcode:
+                  type: string
+                brand_reference:
+                  type: string
+                masked_number_first6last4:
+                  type: string
+                cvv_indicator:
+                  type: string
+                cvv_result:
+                  type: string
+                avs_address_result:
+                  type: string
+                avs_postal_code_result:
+                  type: string
+            three_ds:
+              type: object
+              properties:
+                acs_trans_ref:
+                  type: string
+                ds_trans_ref:
+                  type: string
+                server_trans_ref:
+                  type: string
+                liability_shift:
+                  type: string
+                value:
+                  type: string
+                eci:
+                  type: string
+                status:
+                  type: string
+                status_reason:
+                  type: string
+                message_category:
+                  type: string
+                message_version:
+                  type: string
+                challenge_status:
+                  type: string
+        action_create_id:
+          type: string
+        system:
+          type: object
+          properties:
+            mid:
+              type: string
+            tid:
+              type: string
+            name:
+              type: string
+        action:
+          type: object
+          properties:
+            id:
+              type: string
+            type:
+              type: string
+            time_created:
+              type: string
+            result_code:
+              type: string
+            app_id:
+              type: string
+            app_name:
+              type: string
+      x-examples:
+        Example 1:
+          id: ''
+          time_created: ''
+          status: ''
+          merchant_id: ''
+          merchant_name: ''
+          account_id: ''
+          account_name: ''
+          channel: ''
+          amount: ''
+          currency: ''
+          country: ''
+          source: ''
+          payment_method:
+            result: ''
+            message: ''
+            entry_mode: ''
+            fingerprint: ''
+            fingerprint_presence_indicator: ''
+            name: Jane
+            card:
+              funding: ''
+              brand: ''
+              authcode: ''
+              brand_reference: ''
+              masked_number_first6last4: ''
+              cvv_indicator: ''
+              cvv_result: ''
+              avs_address_result: ''
+              avs_postal_code_result: ''
+            three_ds:
+              acs_trans_ref: ''
+              ds_trans_ref: ''
+              server_trans_ref: ''
+              liability_shift: ''
+              value: ''
+              eci: ''
+              status: ''
+              status_reason: ''
+              message_category: ''
+              message_version: ''
+              challenge_status: ''
+          action_create_id: ''
+          system:
+            mid: ''
+            tid: ''
+            name: ''
+          action:
+            id: ''
+            type: ''
+            time_created: ''
+            result_code: ''
+            app_id: ''
+            app_name: ''
   securitySchemes:
     bearerAuth:
       type: http
