@@ -1281,6 +1281,208 @@ components:
               $ref: ../Data-Dict/Actions/app_id_ACTIONS.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Actions/app_name_ACTIONS.app_name.yaml
+    list_response:
+      type: object
+      x-examples:
+        Example 1:
+          current_page_size: ''
+          merchant_id: ''
+          merchant_name: ''
+          account_id: ''
+          account_name: ''
+          filter:
+            from_time_created: ''
+            to_time_created: ''
+          paging:
+            page_size: ''
+            page: ''
+            order: ''
+            order_by: ''
+          authentications:
+            id: ''
+            time_created: ''
+            status: ''
+            channel: ''
+            amount: ''
+            currency: ''
+            country: ''
+            source: ''
+            payment_method:
+              result: ''
+              message: ''
+              entry_mode: ''
+              fingerprint: ''
+              fingerprint_presence_indicator: ''
+              name: ''
+              card:
+                funding: ''
+                brand: ''
+                authcode: ''
+                brand_reference: ''
+                masked_number_first6last4: ''
+                cvv_indicator: ''
+                cvv_result: ''
+                avs_address_result: ''
+                avs_postal_code_result: ''
+              three_ds:
+                acs_trans_ref: ''
+                ds_trans_ref: ''
+                server_trans_ref: ''
+                liability_shift: ''
+                value: ''
+                eci: ''
+                status: ''
+                status_reason: ''
+                message_category: ''
+                message_version: ''
+                challenge_status: ''
+            action_create_id: ''
+            system:
+              mid: ''
+              tid: ''
+              name: ''
+          action:
+            id: ''
+            type: ''
+            time_created: ''
+            result_code: ''
+            app_id: ''
+            app_name: ''
+      properties:
+        current_page_size:
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Authentications/merchant_id_AUTHENTICATIONS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Authentications/merchant_name_AUTHENTICATIONS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Authentications/account_id_AUTHENTICATIONS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Authentications/account_name_AUTHENTICATIONS.account_name.yaml
+        filter:
+          type: object
+          properties:
+            from_time_created:
+              $ref: ../Data-Dict/Shared/from_time_created.yaml
+            to_time_created:
+              $ref: ../Data-Dict/Shared/to_time_created.yaml
+        paging:
+          type: object
+          properties:
+            page_size:
+              $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
+            page:
+              $ref: ../Data-Dict/Shared/page.paging.page.yaml
+            order:
+              $ref: ../Data-Dict/Shared/order.paging.order.yaml
+            order_by:
+              $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
+        authentications:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.id.yaml
+            time_created:
+              $ref: ../Data-Dict/Authentications/time_created_AUTHENTICATIONS.time_created.yaml
+            status:
+              $ref: ../Data-Dict/Authentications/status_AUTHENTICATIONS.status.yaml
+            channel:
+              $ref: ../Data-Dict/Authentications/channel_AUTHENTICATIONS.channel.yaml
+            amount:
+              $ref: ../Data-Dict/Authentications/amount_AUTHENTICATIONS.amount.yaml
+            currency:
+              $ref: ../Data-Dict/Authentications/currency_AUTHENTICATIONS.currency.yaml
+            country:
+              $ref: ../Data-Dict/Authentications/country_AUTHENTICATIONS.country.yaml
+            source:
+              $ref: ../Data-Dict/Authentications/source_AUTHENTICATIONS.source.yaml
+            payment_method:
+              type: object
+              properties:
+                result:
+                  type: string
+                message:
+                  type: string
+                entry_mode:
+                  type: string
+                fingerprint:
+                  type: string
+                fingerprint_presence_indicator:
+                  type: string
+                name:
+                  type: string
+                card:
+                  type: object
+                  properties:
+                    funding:
+                      type: string
+                    brand:
+                      type: string
+                    authcode:
+                      type: string
+                    brand_reference:
+                      type: string
+                    masked_number_first6last4:
+                      type: string
+                    cvv_indicator:
+                      type: string
+                    cvv_result:
+                      type: string
+                    avs_address_result:
+                      type: string
+                    avs_postal_code_result:
+                      type: string
+                three_ds:
+                  type: object
+                  properties:
+                    acs_trans_ref:
+                      $ref: ../Data-Dict/Authentications/acs_trans_ref_AUTHENTICATIONS.three_ds.acs_trans_ref.yaml
+                    ds_trans_ref:
+                      $ref: ../Data-Dict/Authentications/ds_trans_ref_AUTHENTICATIONS.three_ds.ds_trans_ref.yaml
+                    server_trans_ref:
+                      $ref: ../Data-Dict/Authentications/server_trans_ref_AUTHENTICATIONS.three_ds.server_trans_ref.yaml
+                    liability_shift:
+                      $ref: ../Data-Dict/Authentications/liability_shift_AUTHENTICATIONS.three_ds.liability_shift.yaml
+                    value:
+                      $ref: ../Data-Dict/Authentications/authentication_value_AUTHENTICATIONS.three_ds.authentication_value.yaml
+                    eci:
+                      $ref: ../Data-Dict/Authentications/eci_AUTHENTICATIONS.three_ds.eci.yaml
+                    status:
+                      $ref: ../Data-Dict/Authentications/status_AUTHENTICATIONS.three_ds.status.yaml
+                    status_reason:
+                      $ref: ../Data-Dict/Authentications/status_reason_AUTHENTICATIONS.three_ds.status_reason.yaml
+                    message_category:
+                      $ref: ../Data-Dict/Authentications/message_category_AUTHENTICATIONS.three_ds.message_category.yaml
+                    message_version:
+                      $ref: ../Data-Dict/Authentications/message_version_AUTHENTICATIONS.three_ds.message_version.yaml
+                    challenge_status:
+                      $ref: ../Data-Dict/Authentications/challenge_status_AUTHENTICATIONS.three_ds.challenge_status.yaml
+            action_create_id:
+              type: string
+            system:
+              type: object
+              properties:
+                mid:
+                  type: string
+                tid:
+                  type: string
+                name:
+                  type: string
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Actions/id_ACTIONS.id.yaml
+            type:
+              $ref: ../Data-Dict/Actions/type_ACTIONS.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Actions/time_created_ACTIONS.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Actions/result_code_ACTIONS.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Actions/app_id_ACTIONS.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Actions/app_name_ACTIONS.app_name.yaml
   securitySchemes:
     bearerAuth:
       type: http
