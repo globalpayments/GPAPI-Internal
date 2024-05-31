@@ -1290,38 +1290,38 @@ components:
           type: object
           properties:
             result:
-              type: string
+              $ref: ../Data-Dict/Authentications/result_AUTHENTICATIONS.payment_method.result.yaml
             message:
-              type: string
+              $ref: ../Data-Dict/Authentications/message_AUTHENTICATIONS.payment_method.message.yaml
             entry_mode:
-              type: string
+              $ref: ../Data-Dict/Authentications/entry_mode_AUTHENTICATIONS.payment_method.entry_mode.yaml
             fingerprint:
-              type: string
+              $ref: ../Data-Dict/Authentications/fingerprint_AUTHENTICATIONS.payment_method.fingerprint.yaml
             fingerprint_presence_indicator:
-              type: string
+              $ref: ../Data-Dict/Authentications/fingerprint_presence_indicator_AUTHENTICATIONS.payment_method.fingerprint_presence_indicator.yaml
             name:
-              type: string
+              $ref: ../Data-Dict/Authentications/name_AUTHENTICATIONS.payment_method.name.yaml
             card:
               type: object
               properties:
                 funding:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/funding_AUTHENTICATIONS.payment_method.card.funding.yaml
                 brand:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/brand_AUTHENTICATIONS.payment_method.card.brand.yaml
                 authcode:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/authcode_AUTHENTICATIONS.payment_method.card.authcode.yaml
                 brand_reference:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/brand_reference_AUTHENTICATIONS.payment_method.card.brand_reference.yaml
                 masked_number_first6last4:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/masked_number_first6last4_AUTHENTICATIONS.payment_method.card.masked_number_first6last4.yaml
                 cvv_indicator:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/cvv_indicator_AUTHENTICATIONS.payment_method.card.cvv_indicator.yaml
                 cvv_result:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/cvv_result_AUTHENTICATIONS.payment_method.card.cvv_result.yaml
                 avs_address_result:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/avs_address_result_AUTHENTICATIONS.payment_method.card.avs_address_result.yaml
                 avs_postal_code_result:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/avs_postal_code_result_AUTHENTICATIONS.payment_method.card.avs_postal_code_result.yaml
             three_ds:
               type: object
               properties:
@@ -1348,16 +1348,16 @@ components:
                 challenge_status:
                   $ref: ../Data-Dict/Authentications/challenge_status_AUTHENTICATIONS.three_ds.challenge_status.yaml
         action_create_id:
-          type: string
+          $ref: ../Data-Dict/Authentications/action_create_id_AUTHENTICATIONS.action_create_id.yaml
         system:
           type: object
           properties:
             mid:
-              type: string
+              $ref: ../Data-Dict/Authentications/mid_AUTHENTICATIONS.system.mid.yaml
             tid:
-              type: string
+              $ref: ../Data-Dict/Authentications/tid_AUTHENTICATIONS.system.tid.yaml
             name:
-              type: string
+              $ref: ../Data-Dict/Authentications/name_AUTHENTICATIONS.system.name.yaml
         action:
           type: object
           properties:
@@ -1492,38 +1492,38 @@ components:
               type: object
               properties:
                 result:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/result_AUTHENTICATIONS.payment_method.result.yaml
                 message:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/message_AUTHENTICATIONS.payment_method.message.yaml
                 entry_mode:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/entry_mode_AUTHENTICATIONS.payment_method.entry_mode.yaml
                 fingerprint:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/fingerprint_AUTHENTICATIONS.payment_method.fingerprint.yaml
                 fingerprint_presence_indicator:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/fingerprint_presence_indicator_AUTHENTICATIONS.payment_method.fingerprint_presence_indicator.yaml
                 name:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/name_AUTHENTICATIONS.payment_method.name.yaml
                 card:
                   type: object
                   properties:
                     funding:
-                      type: string
+                      $ref: ../Data-Dict/Authentications/funding_AUTHENTICATIONS.payment_method.card.funding.yaml
                     brand:
-                      type: string
+                      $ref: ../Data-Dict/Authentications/brand_AUTHENTICATIONS.payment_method.card.brand.yaml
                     authcode:
-                      type: string
+                      $ref: ../Data-Dict/Authentications/authcode_AUTHENTICATIONS.payment_method.card.authcode.yaml
                     brand_reference:
-                      type: string
+                      $ref: ../Data-Dict/Authentications/brand_reference_AUTHENTICATIONS.payment_method.card.brand_reference.yaml
                     masked_number_first6last4:
-                      type: string
+                      $ref: ../Data-Dict/Authentications/masked_number_first6last4_AUTHENTICATIONS.payment_method.card.masked_number_first6last4.yaml
                     cvv_indicator:
-                      type: string
+                      $ref: ../Data-Dict/Authentications/cvv_indicator_AUTHENTICATIONS.payment_method.card.cvv_indicator.yaml
                     cvv_result:
-                      type: string
+                      $ref: ../Data-Dict/Authentications/cvv_result_AUTHENTICATIONS.payment_method.card.cvv_result.yaml
                     avs_address_result:
-                      type: string
+                      $ref: ../Data-Dict/Authentications/avs_address_result_AUTHENTICATIONS.payment_method.card.avs_address_result.yaml
                     avs_postal_code_result:
-                      type: string
+                      $ref: ../Data-Dict/Authentications/avs_postal_code_result_AUTHENTICATIONS.payment_method.card.avs_postal_code_result.yaml
                 three_ds:
                   type: object
                   properties:
@@ -1550,16 +1550,16 @@ components:
                     challenge_status:
                       $ref: ../Data-Dict/Authentications/challenge_status_AUTHENTICATIONS.three_ds.challenge_status.yaml
             action_create_id:
-              type: string
+              $ref: ../Data-Dict/Authentications/action_create_id_AUTHENTICATIONS.action_create_id.yaml
             system:
               type: object
               properties:
                 mid:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/mid_AUTHENTICATIONS.system.mid.yaml
                 tid:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/tid_AUTHENTICATIONS.system.tid.yaml
                 name:
-                  type: string
+                  $ref: ../Data-Dict/Authentications/name_AUTHENTICATIONS.system.name.yaml
         action:
           type: object
           properties:
