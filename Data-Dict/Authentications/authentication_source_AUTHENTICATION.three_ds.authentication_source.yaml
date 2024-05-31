@@ -1,0 +1,8 @@
+title: authentication_source_AUTHENTICATION.three_ds.authentication_source
+x-stoplight:
+  id: 27fk59a6wo6vd
+enum:
+  - BROWSER
+  - MERCHANT_INITIATED
+  - MOBILE_SDK
+description: Indicates the type of channel used to initiate the transaction.
