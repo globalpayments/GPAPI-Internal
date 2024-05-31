@@ -255,6 +255,18 @@ paths:
           in: query
           schema:
             $ref: ../Data-Dict/Shared/to_time_created.yaml
+        - name: id
+          in: path
+          required: true
+          example: MER_880c34767b184d5e82b10e767201e648
+          schema:
+            $ref: ../Data-Dict/Funds/merchant_id_FUNDS.merchant_id.yaml
+        - name: FMA_id
+          in: path
+          required: true
+          example: FMA_bde109d70fb24d78b25fd364317dd9dc
+          schema:
+            $ref: ../Data-Dict/Funds/account_id_FUNDS.account_id.yaml
 components:
   schemas:
     funds_create:
