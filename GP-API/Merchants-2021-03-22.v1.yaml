@@ -21,7 +21,6 @@ tags:
   - name: Get Merchant info
   - name: Get Merchants
   - name: Upload Merchant Documentation
-  - name: Cathal
 paths:
   /merchants:
     post:
@@ -1029,65 +1028,407 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
         id: 7bl958mcijszd
+  '/merchants/{id}/documents':
+    post:
+      operationId: UploadMerchantDocumentation
+      tags:
+        - Upload Merchant Documentation
+      description: Upload documentation related to a Merchant.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - name: id
+          in: path
+          description: This is the merchant id to uniquely identify the entity on the Global Payments system.
+          required: true
+          schema:
+            $ref: ../Data-Dict/Merchants/id_MERCHANTS.id.yaml
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/documents_request'
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/documents_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      x-stoplight:
+        id: lc8z75eugmedh
+  /addresses:
+    get:
+      summary: Your GET endpoint
+      tags:
+        - Address Lookup
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema: {}
+            Content-Encoding:
+              schema: {}
+            X-GP-Version:
+              schema: {}
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/address_lookup_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      operationId: AddressLookup
+      description: This method will return addresses within a postal code region with the designated house number
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - name: postal_code
+          in: query
+          required: true
+          description: The postal code related to the home/building of the applicant.
+          schema: {}
+        - name: line_1
+          in: query
+          description: The number related to the home/building of the applicant.
+          schema: {}
+        - name: line_2
+          in: query
+          description: The name given to the home/building of the applicant.
+          schema: {}
+      x-stoplight:
+        id: wh6ve9erm4oa3
 components:
   schemas:
     create_request:
       type: object
+      x-stoplight:
+        id: 6c71v5guioe67
       required:
         - name
+        - legal_name
+        - dba
+        - website
+        - description
+        - addresses
+        - persons
       properties:
         name:
-          $ref: ../Data-Dict/Merchants/id_MERCHANTS.id.yaml
-        address:
-          type: object
-          properties:
-            line_1:
-              $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.addresses.line_1.yaml
-            line_2:
-              $ref: ../Data-Dict/Merchants/line_2_MERCHANTS.addresses.line_2.yaml
-            city:
-              $ref: ../Data-Dict/Merchants/city_MERCHANTS.addresses.city.yaml
-            state:
-              $ref: ../Data-Dict/Merchants/state_MERCHANTS.addresses.state.yaml
-            postal_code:
-              $ref: ../Data-Dict/Merchants/postal_code_MERCHANTS.addresses.postal_code.yaml
-            country:
-              $ref: ../Data-Dict/Merchants/country_MERCHANTS.addresses.country.yaml
-        order:
-          type: object
-          properties:
-            reference:
-              $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.order.reference.yaml
-            items:
-              type: array
-              items:
+          $ref: ../Data-Dict/Merchants/name_MERCHANTS.name.yaml
+        type:
+          $ref: ../Data-Dict/Merchants/type_MERCHANTS.type.yaml
+        legal_name:
+          $ref: ../Data-Dict/Merchants/legal_name_MERCHANTS.legal_name.yaml
+        dba:
+          $ref: ../Data-Dict/Merchants/dba_MERCHANTS.dba.yaml
+        merchant_category_code:
+          $ref: ../Data-Dict/Merchants/merchant_category_code_MERCHANTS.merchant_category_code.yaml
+        website:
+          $ref: ../Data-Dict/Merchants/website_MERCHANTS.website.yaml
+        description:
+          $ref: ../Data-Dict/Merchants/description_MERCHANTS.description.yaml
+        registration_number:
+          $ref: ../Data-Dict/Merchants/registration_number_MERCHANTS.registration_number.yaml
+        currency:
+          $ref: ../Data-Dict/Merchants/currency_MERCHANTS.currency.yaml
+        ip_address:
+          $ref: ../Data-Dict/Merchants/ip_address_MERCHANTS.ip_address.yaml
+        notification_email:
+          $ref: ../Data-Dict/Merchants/notification_email_MERCHANTS.notification_email.yaml
+        legal_entity:
+          $ref: ../Data-Dict/Merchants/legal_entity_MERCHANTS.legal_entity.yaml
+        tax_id_reference:
+          $ref: ../Data-Dict/Merchants/tax_id_reference_MERCHANTS.tax_id_reference.yaml
+        reference:
+          $ref: ../Data-Dict/Merchants/reference_MERCHANTS.reference.yaml
+        language:
+          $ref: ../Data-Dict/Merchants/language_MERCHANTS.language.yaml
+        attestations:
+          type: array
+          x-stoplight:
+            id: kcr2tt27414gh
+          items:
+            x-stoplight:
+              id: ib2352b7ji0tm
+            type: object
+            properties:
+              name:
+                $ref: ../Data-Dict/Merchants/name_MERCHANTS.attestations.name.yaml
+              ip_address:
+                $ref: ../Data-Dict/Merchants/ip_address_MERCHANTS.attestations.ip_address.yaml
+              time_of_attestation:
+                $ref: ../Data-Dict/Merchants/time_of_attestation_MERCHANTS.attestations.time_of_attestation.yaml
+        addresses:
+          type: array
+          items:
+            x-stoplight:
+              id: zk8w3pr4pij12
+            type: object
+            properties:
+              functions:
+                $ref: ../Data-Dict/Merchants/functions_MERCHANTS.addresses.functions.yaml
+              line_1:
+                $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.addresses.line_1.yaml
+              line_2:
+                $ref: ../Data-Dict/Merchants/line_2_MERCHANTS.addresses.line_2.yaml
+              line_3:
+                $ref: ../Data-Dict/Merchants/line_3_MERCHANTS.addresses.line_3.yaml
+              months_at_address:
+                $ref: ../Data-Dict/Merchants/months_at_address_MERCHANTS.persons.addresses.months_at_address.yaml
+              city:
+                $ref: ../Data-Dict/Merchants/city_MERCHANTS.addresses.city.yaml
+              state:
+                $ref: ../Data-Dict/Merchants/state_MERCHANTS.addresses.state.yaml
+              postal_code:
+                $ref: ../Data-Dict/Merchants/postal_code_MERCHANTS.addresses.postal_code.yaml
+              country:
+                $ref: ../Data-Dict/Merchants/country_MERCHANTS.addresses.country.yaml
+              phone:
                 type: object
+                x-stoplight:
+                  id: pqn2dusznndjb
                 properties:
-                  product_id:
-                    $ref: ../Data-Dict/Merchants/id_MERCHANTS.products.id.yaml
-                  product_name:
-                    $ref: ../Data-Dict/Orders/product_name_ORDERS.items.product_name.yaml
-                  mid:
-                    $ref: ../Data-Dict/Transactions/mid_TRANSACTIONS.system.mid.yaml
-                  tid:
-                    $ref: ../Data-Dict/Transactions/tid_TRANSACTIONS.system.tid.yaml
-                  merchant_category_code:
-                    $ref: ../Data-Dict/Merchants/merchant_category_code_MERCHANTS.merchant_category_code.yaml
-                  account_name:
-                    $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.account_name.yaml
-                  app_id:
-                    $ref: ../Data-Dict/Batches/app_id_BATCHES.action.app_id.yaml
-                  currencies:
-                    $ref: ../Data-Dict/Accounts/currencies_ACCOUNTS.currencies.yaml
-                  country:
-                    $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.country.yaml
-        contact_phone:
+                  country_code:
+                    $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.addresses.phone.country_code.yaml
+                    x-stoplight:
+                      id: ua5fi5khanjl9
+                  subscriber_number:
+                    $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.addresses.phone.subscriber_number.yaml
+                    x-stoplight:
+                      id: mdggzxhs2lrfm
+        payment_processing_statistics:
           type: object
           properties:
-            country_code:
-              $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.addresses.phone.country_code.yaml
-            subscriber_number:
-              $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.addresses.phone.subscriber_number.yaml
+            total_monthly_sales_amount:
+              $ref: ../Data-Dict/Merchants/total_monthly_sales_amount_MERCHANTS.payment_processing_statistics.total_monthly_sales_amount.yaml
+            average_ticket_sales_amount:
+              $ref: ../Data-Dict/Merchants/average_ticket_sales_amount_MERCHANTS.payment_processing_statistics.average_ticket_sales_amount.yaml
+            highest_ticket_sales_amount:
+              $ref: ../Data-Dict/Merchants/highest_ticket_sales_amount_MERCHANTS.payment_processing_statistics.highest_ticket_sales_amount.yaml
+        pricing_profile:
+          $ref: ../Data-Dict/Merchants/pricing_profile_MERCHANTS.pricing_profile.yaml
+        payment_methods:
+          type: array
+          items:
+            x-stoplight:
+              id: r5n2pmdga1uc6
+            type: object
+            properties:
+              functions:
+                $ref: ../Data-Dict/Merchants/functions_MERCHANTS.payment_methods.functions.yaml
+              name:
+                $ref: ../Data-Dict/Merchants/name_MERCHANTS.payment_methods.name.yaml
+              reference:
+                $ref: ../Data-Dict/Merchants/reference_MERCHANTS.payment_methods.reference.yaml
+              card:
+                type: object
+                x-stoplight:
+                  id: ykan3fosisu9x
+                properties:
+                  number:
+                    $ref: ../Data-Dict/Merchants/number_MERCHANTS.payment_methods.card.number.yaml
+                  expiry_month:
+                    $ref: ../Data-Dict/Merchants/expiry_month_MERCHANTS.payment_methods.card.expiry_month.yaml
+                  expiry_year:
+                    $ref: ../Data-Dict/Merchants/expiry_year_MERCHANTS.payment_methods.card.expiry_year.yaml
+                  cvv:
+                    $ref: ../Data-Dict/Merchants/cvv_MERCHANTS.payment_methods.card.cvv.yaml
+                  address:
+                    type: object
+                    x-stoplight:
+                      id: 8s7o9fcm70jje
+                    properties:
+                      line_1:
+                        $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.payment_methods.card.address.line_1.yaml
+                      line_2:
+                        $ref: ../Data-Dict/Merchants/line_2_MERCHANTS.payment_methods.card.address.line_2.yaml
+                      line_3:
+                        $ref: ../Data-Dict/Merchants/line_3_MERCHANTS.payment_methods.card.address.line_3.yaml
+                      city:
+                        $ref: ../Data-Dict/Merchants/city_MERCHANTS.payment_methods.card.address.city.yaml
+                      state:
+                        $ref: ../Data-Dict/Merchants/state_MERCHANTS.payment_methods.card.address.state.yaml
+                      postal_code:
+                        $ref: ../Data-Dict/Merchants/postal_code_MERCHANTS.payment_methods.card.address.postal_code.yaml
+                      country:
+                        $ref: ../Data-Dict/Merchants/country_MERCHANTS.payment_methods.card.address.country.yaml
+              bank_transfer:
+                type: object
+                x-stoplight:
+                  id: uhzsaxdwc5c5p
+                properties:
+                  account_holder_type:
+                    $ref: ../Data-Dict/Merchants/account_holder_type_MERCHANTS.payment_methods.bank_transfer.account_holder_type.yaml
+                  account_type:
+                    $ref: ../Data-Dict/Merchants/account_type_MERCHANTS.payment_methods.bank_transfer.account_type.yaml
+                  account_number:
+                    $ref: ../Data-Dict/Merchants/account_number_MERCHANTS.payment_methods.bank_transfer.account_number.yaml
+                  bank:
+                    type: object
+                    x-stoplight:
+                      id: 3a9vstffuw12d
+                    properties:
+                      name:
+                        $ref: ../Data-Dict/Merchants/name_MERCHANTS.payment_methods.bank_transfer.bank.name.yaml
+                      cin:
+                        $ref: ../Data-Dict/Merchants/cin_MERCHANTS.payment_methods.bank_transfer.bank.cin.yaml
+                      code:
+                        $ref: ../Data-Dict/Merchants/code_MERCHANTS.payment_methods.bank_transfer.bank.code.yaml
+                      international_code:
+                        $ref: ../Data-Dict/Merchants/international_code_MERCHANTS.payment_methods.bank_transfer.bank.international_code.yaml
+                      address:
+                        type: object
+                        x-stoplight:
+                          id: 3c3u94i08cdor
+                        properties:
+                          line_1:
+                            $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.payment_methods.bank_transfer.bank.address.line_1.yaml
+                          line_2:
+                            $ref: ../Data-Dict/Merchants/line_2_MERCHANTS.payment_methods.bank_transfer.bank.address.line_2.yaml
+                          line_3:
+                            $ref: ../Data-Dict/Merchants/line_3_MERCHANTS.payment_methods.bank_transfer.bank.address.line_3.yaml
+                          city:
+                            $ref: ../Data-Dict/Merchants/city_MERCHANTS.payment_methods.bank_transfer.bank.address.city.yaml
+                          state:
+                            $ref: ../Data-Dict/Merchants/state_MERCHANTS.payment_methods.bank_transfer.bank.address.state.yaml
+                          postal_code:
+                            $ref: ../Data-Dict/Merchants/postal_code_MERCHANTS.payment_methods.bank_transfer.bank.address.postal_code.yaml
+                          country:
+                            $ref: ../Data-Dict/Merchants/country_MERCHANTS.payment_methods.bank_transfer.bank.address.country.yaml
+        persons:
+          type: array
+          items:
+            x-stoplight:
+              id: zl9na8nthpc2m
+            type: object
+            properties:
+              functions:
+                $ref: ../Data-Dict/Merchants/functions_MERCHANTS.persons.functions.yaml
+              first_name:
+                $ref: ../Data-Dict/Merchants/first_name_MERCHANTS.persons.first_name.yaml
+              middle_name:
+                $ref: ../Data-Dict/Merchants/middle_name_MERCHANTS.persons.middle_name.yaml
+              last_name:
+                $ref: ../Data-Dict/Merchants/last_name_MERCHANTS.persons.last_name.yaml
+              email:
+                $ref: ../Data-Dict/Merchants/email_MERCHANTS.persons.email.yaml
+              date_of_birth:
+                $ref: ../Data-Dict/Merchants/date_of_birth_MERCHANTS.persons.date_of_birth.yaml
+              job_title:
+                $ref: ../Data-Dict/Merchants/job_title_MERCHANTS.persons.job_title.yaml
+              equity_percentage:
+                $ref: ../Data-Dict/Merchants/equity_percentage_MERCHANTS.persons.equity_percentage.yaml
+              national_id_reference:
+                $ref: ../Data-Dict/Merchants/national_id_reference_MERCHANTS.persons.national_id_reference.yaml
+              birth_country:
+                $ref: ../Data-Dict/Merchants/birth_country_MERCHANTS.persons.birth_country.yaml
+              citizenship_country:
+                $ref: ../Data-Dict/Merchants/citizenship_country_MERCHANTS.persons.citizenship_country.yaml
+              address:
+                type: object
+                x-stoplight:
+                  id: j1621cjvea0dh
+                properties:
+                  line_1:
+                    $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.persons.addresses.line_1.yaml
+                  line_2:
+                    $ref: ../Data-Dict/Merchants/line_2_MERCHANTS.persons.addresses.line_2.yaml
+                  line_3:
+                    $ref: ../Data-Dict/Merchants/line_3_MERCHANTS.persons.addresses.line_3.yaml
+                  months_at_address:
+                    $ref: ../Data-Dict/Merchants/months_at_address_MERCHANTS.persons.addresses.months_at_address.yaml
+                  city:
+                    $ref: ../Data-Dict/Merchants/city_MERCHANTS.persons.addresses.city.yaml
+                  state:
+                    $ref: ../Data-Dict/Merchants/state_MERCHANTS.persons.addresses.state.yaml
+                  postal_code:
+                    $ref: ../Data-Dict/Merchants/postal_code_MERCHANTS.persons.addresses.postal_code.yaml
+                  country:
+                    $ref: ../Data-Dict/Merchants/country_MERCHANTS.persons.addresses.country.yaml
+              contact_phone:
+                type: object
+                x-stoplight:
+                  id: z08ib94ptu59m
+                properties:
+                  country_code:
+                    $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.persons.contact_phone.country_code.yaml
+                  subscriber_number:
+                    $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.persons.contact_phone.subscriber_number.yaml
+              work_phone:
+                type: object
+                x-stoplight:
+                  id: pxde6fbsf93xy
+                properties:
+                  country_code:
+                    $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.persons.work_phone.country_code.yaml
+                  subscriber_number:
+                    $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.persons.work_phone.subscriber_number.yaml
+        products:
+          type: array
+          items:
+            x-stoplight:
+              id: hq1y5561wngur
+            type: object
+            properties:
+              quantity:
+                $ref: ../Data-Dict/Merchants/quantity_MERCHANTS.products.quantity.yaml
+              id:
+                $ref: ../Data-Dict/Merchants/id_MERCHANTS.products.id.yaml
+              device:
+                type: object
+                x-stoplight:
+                  id: v1wzgw970h8wo
+                properties:
+                  quantity:
+                    $ref: ../Data-Dict/Merchants/quantity_MERCHANTS.products.device.quantity.yaml
+                  manufacturer_model:
+                    $ref: ../Data-Dict/Merchants/manufacturer_model_MERCHANTS.products.device.manufacturer_model.yaml
+                  account_name_format:
+                    $ref: ../Data-Dict/Merchants/account_name_format_MERCHANTS.products.device.account_name_format.yaml
         notifications:
           type: object
           properties:
@@ -1701,7 +2042,18 @@ components:
           properties:
             status_url:
               $ref: ../Data-Dict/Merchants/status_url_MERCHANTS.notifications.status_url.yaml
-    
+    documents_request:
+      title: documents_request
+      x-stoplight:
+        id: miebvg6rjmsyy
+      type: object
+      properties:
+        function:
+          $ref: ../Data-Dict/Documents/function_DOCUMENTS.function.yaml
+        b64_content:
+          $ref: ../Data-Dict/Documents/b64_content_DOCUMENTS.b64_content.yaml
+        format:
+          $ref: ../Data-Dict/Documents/format_DOCUMENTS.format.yaml
     documents_response:
       title: documents_response
       x-stoplight:
