@@ -1,0 +1,8 @@
+title: parent_resource_id_FUNDS.parent_resource_id
+x-stoplight:
+  id: bx6cwn965hj59
+type: string
+description: 'The resource id of the initial funding action referenced. '
+minLength: 1
+maxLength: 50
+example: FND_zeSDfZ9OfM8IWgInQXImc8azdqE2es

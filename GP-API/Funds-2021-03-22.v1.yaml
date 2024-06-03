@@ -185,6 +185,88 @@ paths:
             $ref: ../Data-Dict/Funds/id_FUNDS.id.yaml
       tags:
         - Get a Fund
+  '/merchants/{id}/accounts/{FMA_id}/funds':
+    parameters:
+        - name: id
+          in: path
+          required: true
+          example: MER_880c34767b184d5e82b10e767201e648
+          schema:
+            $ref: ../Data-Dict/Funds/merchant_id_FUNDS.merchant_id.yaml
+        - name: FMA_id
+          in: path
+          required: true
+          example: FMA_bde109d70fb24d78b25fd364317dd9dc
+          schema:
+            $ref: ../Data-Dict/Funds/account_id_FUNDS.account_id.yaml
+    get:
+      summary: List Funds
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/list_funds_response'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      operationId: listFunds
+      x-stoplight:
+        id: e0pf0t32id52f
+      tags:
+        - List Funds
+      description: 'Get a list of Funds recently processed, using criteria passed in the query string. Page through the result set to access all records.'
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
+        - name: id
+          in: path
+          required: true
+          example: MER_880c34767b184d5e82b10e767201e648
+          schema:
+            $ref: ../Data-Dict/Funds/merchant_id_FUNDS.merchant_id.yaml
+        - name: FMA_id
+          in: path
+          required: true
+          example: FMA_bde109d70fb24d78b25fd364317dd9dc
+          schema:
+            $ref: ../Data-Dict/Funds/account_id_FUNDS.account_id.yaml
 components:
   schemas:
     funds_create:
@@ -261,3 +343,179 @@ components:
               $ref: ../Data-Dict/Funds/app_id_FUNDS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Funds/app_name_FUNDS.action.app_name.yaml
+    list_funds_response:
+      title: list_funds_response
+      x-stoplight:
+        id: 3k2nt2sz00rqo
+      type: object
+      properties:
+        total_record_count:
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
+          x-stoplight:
+            id: nfoio7duxag4h
+        current_page_size:
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
+          x-stoplight:
+            id: xq2rdn64w91vl
+        merchant_id:
+          $ref: ../Data-Dict/Funds/merchant_id_FUNDS.merchant_id.yaml
+          x-stoplight:
+            id: k8i8v4a8tuz6k
+        merchant_name:
+          $ref: ../Data-Dict/Funds/merchant_name_FUNDS.merchant_name.yaml
+          x-stoplight:
+            id: 3995rflq8vfd7
+        account_id:
+          $ref: ../Data-Dict/Funds/account_id_FUNDS.account_id.yaml
+          x-stoplight:
+            id: nibu6r5p0rpey
+        account_name:
+          $ref: ../Data-Dict/Funds/account_name_FUNDS.account_name.yaml
+          x-stoplight:
+            id: ziiamc9mqxx0t
+        filter:
+          type: object
+          x-stoplight:
+            id: mvr69fhmtrsdi
+          properties:
+            from_time_created:
+              $ref: ../Data-Dict/Shared/from_time_created.yaml
+              x-stoplight:
+                id: ooee3rhcsmpbs
+            to_time_created:
+              $ref: ../Data-Dict/Shared/to_time_created.yaml
+              x-stoplight:
+                id: 3yf6t1b4m44ps
+        paging:
+          type: object
+          x-stoplight:
+            id: jkebb2ifj1hxb
+          properties:
+            page_size:
+              $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
+              x-stoplight:
+                id: zbro63rcunbvk
+            page:
+              $ref: ../Data-Dict/Shared/page.paging.page.yaml
+              x-stoplight:
+                id: bcpy85bzqvwr7
+            order:
+              $ref: ../Data-Dict/Shared/order.paging.order.yaml
+              x-stoplight:
+                id: d8tn49s7mu11g
+            order_by:
+              $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
+              x-stoplight:
+                id: ruezfrmxnwnwf
+        funds:
+          type: array
+          x-stoplight:
+            id: qzx8gkr06rfko
+          items:
+            $ref: '#/components/schemas/funds_list_real_time_item'
+            x-stoplight:
+              id: v85bfl2jall1a
+        action:
+          type: object
+          x-stoplight:
+            id: my0yfbph7juc9
+          properties:
+            id:
+              $ref: ../Data-Dict/Funds/id_FUNDS.action.id.yaml
+              x-stoplight:
+                id: 0omrwvhj5gwz4
+            type:
+              $ref: ../Data-Dict/Funds/type_FUNDS.action.type.yaml
+              x-stoplight:
+                id: 52tqon73jst47
+            time_created:
+              $ref: ../Data-Dict/Funds/time_created_FUNDS.action.time_created.yaml
+              x-stoplight:
+                id: hsavg0pslohd3
+            result_code:
+              $ref: ../Data-Dict/Funds/result_code_FUNDS.action.result_code.yaml
+              x-stoplight:
+                id: af2cyiz9i6k1m
+            app_id:
+              $ref: ../Data-Dict/Funds/app_id_FUNDS.action.app_id.yaml
+              x-stoplight:
+                id: w9gsz4ya1cjdv
+            app_name:
+              $ref: ../Data-Dict/Funds/app_name_FUNDS.action.app_name.yaml
+              x-stoplight:
+                id: u6ckrvtn22yk2
+    funds_list_real_time_item:
+      title: funds_list_real_time_item
+      x-stoplight:
+        id: ojvn2o6iz7wnn
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Funds/id_FUNDS.id.yaml
+          x-stoplight:
+            id: ar2dce50g9f2z
+        time_created:
+          $ref: ../Data-Dict/Funds/time_created_FUNDS.time_created.yaml
+          x-stoplight:
+            id: vxed9i1hj4gr4
+        time_last_updated:
+          $ref: ../Data-Dict/Funds/time_last_updated_FUNDS.time_last_updated.yaml
+          x-stoplight:
+            id: f4ao9lv44mo6r
+        type:
+          $ref: ../Data-Dict/Funds/type_FUNDS.type.yaml
+          x-stoplight:
+            id: i1f5oqfkllf6w
+        status:
+          $ref: ../Data-Dict/Funds/status_FUNDS.status.yaml
+          x-stoplight:
+            id: 0ulkfu9309jcx
+        amount:
+          $ref: ../Data-Dict/Funds/amount_FUNDS.amount.yaml
+          x-stoplight:
+            id: e0i4gvmbbz46z
+        currency:
+          $ref: ../Data-Dict/Funds/currency_FUNDS.currency.yaml
+          x-stoplight:
+            id: xhfhrvqvkhsby
+        payment_method:
+          $ref: ../Data-Dict/Funds/payment_method_FUNDS.payment_method.yaml
+          x-stoplight:
+            id: 7aqfqxh491re7
+        merchant_id:
+          $ref: ../Data-Dict/Funds/merchant_id_FUNDS.merchant_id.yaml
+          x-stoplight:
+            id: 5dziuk84g7pjf
+        merchant_name:
+          $ref: ../Data-Dict/Funds/merchant_name_FUNDS.merchant_name.yaml
+          x-stoplight:
+            id: 1zmlzwhxnqhgw
+        account_id:
+          $ref: ../Data-Dict/Funds/account_id_FUNDS.account_id.yaml
+          x-stoplight:
+            id: wcvek69obydc1
+        account_name:
+          $ref: ../Data-Dict/Funds/account_name_FUNDS.account_name.yaml
+          x-stoplight:
+            id: 975f1iapd83yr
+        provider:
+          type: object
+          x-stoplight:
+            id: 5pgho9w4h7u2t
+          properties:
+            result:
+              $ref: ../Data-Dict/Funds/result_FUNDS.provider.result.yaml
+              x-stoplight:
+                id: yiwmmk0hbev49
+            message:
+              $ref: ../Data-Dict/Funds/message_FUNDS.provider.message.yaml
+              x-stoplight:
+                id: ydsjy7mkuer71
+        action_create_id:
+          $ref: ../Data-Dict/Funds/action_create_id_FUNDS.action_create_id.yaml
+          x-stoplight:
+            id: z36el1w4hfrea
+        parent_resource_id:
+          $ref: ../Data-Dict/Funds/parent_resource_id_FUNDS.parent_resource_id.yaml
+          x-stoplight:
+            id: 6wtgisqilmb8h

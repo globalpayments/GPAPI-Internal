@@ -16,94 +16,65 @@ servers:
     description: Production Environment
 tags:
   - name: Create a Sale or Refund
-    description: >
-      Create a Sale or Refund transaction that attempts to transfer funds between the Payer and the Merchant using a specific Payment Method. 
-      The Sale transaction can be flagged for automatic capture or flagged as requiring a separate capture action later.  
-      (Availability of standalone refunds, where there is not a link directly to a previous Sale transaction, depends on your live configuration.)
-  
+    description: |
+      Create a Sale or Refund transaction that attempts to transfer funds between the Payer and the Merchant using a specific Payment Method.  The Sale transaction can be flagged for automatic capture or flagged as requiring a separate capture action later.   (Availability of standalone refunds, where there is not a link directly to a previous Sale transaction, depends on your live configuration.)
   - name: List Transactions
-    description: >
+    description: |
       Get a list of transactions recently processed, using criteria passed in the query string. Page through the result set to access all records.
-  
   - name: Get a Transaction
-    description: >
+    description: |
       Get a single view of a transaction using the transaction id.
-  
   - name: Refund a Sale
-    description: >
-      Create a Refund transaction from a previous Sale. The payment method associated with the original Sale is used to refund the Payer.
-      If the amount is not specified in the refund request, the full amount of the Sale will be refunded.
-  
+    description: |
+      Create a Refund transaction from a previous Sale. The payment method associated with the original Sale is used to refund the Payer. If the amount is not specified in the refund request, the full amount of the Sale will be refunded.
   - name: Reverse a Sale or Refund
-    description: >
-      Cancel a transaction before it has been sent for funding. Transactions can be reversed in full or partially reversed. 
-      An attempt to restore Payer's spending limit is always made. 
-      If no amount is included in the request body, the full value of the transaction will be reversed.  
-      
+    description: |
+      Cancel a transaction before it has been sent for funding. Transactions can be reversed in full or partially reversed.  An attempt to restore Payer's spending limit is always made.  If no amount is included in the request body, the full value of the transaction will be reversed.  
       In timeout scenarios, the reference field can be used in place of the id in the URL to execute a reversal also. (Availability of partial reversals depends on your live configuration.)
-  
   - name: Capture a Sale
-    description: >
-      Capture a Sale transaction that has a status of PREAUTHORIZED to receive funds for that transaction. 
-      If the amount is not specified in the capture request, the full amount of the Sale at that timw will be captured. 
-      Also it can be captured in multiple segments to facilitate split shipment. (Availability of multiple captures in production depends on your live configuration.)
-  
+    description: |
+      Capture a Sale transaction that has a status of PREAUTHORIZED to receive funds for that transaction.  If the amount is not specified in the capture request, the full amount of the Sale at that timw will be captured.  Also it can be captured in multiple segments to facilitate split shipment. (Availability of multiple captures in production depends on your live configuration.)
   - name: Increment an Auth
-    description: >
-      Increment the amount for an existing transaction. Use this action to add a charge to an existing transaction before it is batched. 
-      This action does not change the status of a transaction, if successful it increases the amount of the existing transaction.  (Availability in production depends on your live configuration.)'
-  
+    description: |
+      Increment the amount for an existing transaction. Use this action to add a charge to an existing transaction before it is batched.  This action does not change the status of a transaction, if successful it increases the amount of the existing transaction.  (Availability in production depends on your live configuration.)'
   - name: Adjust a CP Sale
-    description: >
-      Adjusts an existing Customer Present (CP) transaction with new information. This action does not change the status of a transaction, only the data it contains.
-      A common example is to add add a gratuity amount to the transaction before the transaction is batched.
-  
+    description: |
+      Adjusts an existing Customer Present (CP) transaction with new information. This action does not change the status of a transaction, only the data it contains. A common example is to add add a gratuity amount to the transaction before the transaction is batched.
   - name: ReAuth a Reversed Sale
-    description: >
+    description: |
       This action be to used to refresh the authorization associated with a transaction to get a more recent authcode or reauthorize a transaction reversed in error. (Availability in production depends on your live configuration.)
-  
   - name: Confirm a Transaction
-    description: >
+    description: |
       For certain transactions created using non-card based payment methods (for example, PayPal), merchants are required to confirm that the transaction has completed  in order for funds to be transferred.
-  
   - name: Split a Transaction Amount
-    description: >
+    description: |
       Transfer part of a transaction amount, executed by a merchant, to the partner account
-  
   - name: List Settled Transactions
-    description: >
+    description: |
       Get a list of settled or funded transactions  Page through the result set to access all records.
-  
   - name: Synchronize a Device
-    description: >
+    description: |
       Synchronize a physical device to successfully transaction process.
-  
   - name: Challenge a Disputed Transaction
-    description: >
+    description: |
       Upload a document to support a transaction. This may used to respond to a chargeback or retrieval request.
-  
   - name: Hold a Transaction
-    description: >
-        This request will change the transaction status to PENDING_REVIEW (HELD). 
-  
+    description: |
+      This request will change the transaction status to PENDING_REVIEW (HELD). 
   - name: Release a Transaction
-    description: >
-        This request will change the transaction status to PENDING_REVIEW (HELD). 
-
+    description: |
+      This request will change the transaction status to PENDING_REVIEW (HELD). 
 paths:
   /transactions:
     post:
       operationId: createSaleOrRefundTransaction
       tags:
         - Create a Sale or Refund
-      summary: >
+      summary: |
         Create a Sale or Refund transaction that attempts to transfer funds between the Payer and the Merchant using a specific Payment Method. 
-      description: >
-        Create a Sale or Refund transaction that attempts to transfer funds between the Payer and the Merchant using a specific Payment Method. 
-        The Sale transaction can be flagged for automatic capture (default) or flagged as requiring a separate capture action later. 
-        
+      description: |
+        Create a Sale or Refund transaction that attempts to transfer funds between the Payer and the Merchant using a specific Payment Method.  The Sale transaction can be flagged for automatic capture (default) or flagged as requiring a separate capture action later. 
         Availability of refunds that do not link directly to a previous Sale transaction depends on your live configuration.
-
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -562,12 +533,10 @@ paths:
       operationId: getSaleAndRefundTransactions
       tags:
         - List Transactions
-      summary: >
+      summary: |
         Get a list of transactions recently processed, using criteria passed in the query string. Page through the result set to access all records.
-
-      description: >
-        Get a list of transactions recently processed, using criteria passedin the query string. Page through the result set to access all records.
-
+      description: |
+        Get a list of transactions recently processed, using criteria passed in the query string. Page through the result set to access all records.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -647,9 +616,9 @@ paths:
       operationId: getSingleSaleOrRefundTransaction
       tags:
         - Get a Transaction
-      summary: >
+      summary: |
         Get a single view of a transaction using the transaction id.
-      description: >
+      description: |
         Get a single view of a transaction using the transaction id.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
@@ -701,13 +670,10 @@ paths:
       operationId: createRefundTransactionFromSale
       tags:
         - Refund a Sale
-      summary: >
+      summary: |
         Create a Refund transaction from a previous Sale.
-      
-      description: > 
-        Create a Refund transaction from a previous Sale. The payment method associated with the original Sale is used to refund the Payer.
-        If the amount is not specified in the refund request, the full amount of the Sale will be refunded.
-      
+      description: |
+        Create a Refund transaction from a previous Sale. The payment method associated with the original Sale is used to refund the Payer. If the amount is not specified in the refund request, the full amount of the Sale will be refunded.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -777,14 +743,14 @@ paths:
         Cancel a transaction before funds are exchanged.
       description: |
         Transactions can be reversed in full or partially reversed. 
-        
+
         An attempt to restore Payer's spending limit is always made. 
-        
+
         If no amount is included in the request body, the full value of the transaction will be reversed.  
-      
+
         In timeout scenarios, where the integrator does not recieve a response at all, the reference field
         can be used in place of the id in the URL
-       
+
         Availability of partial reversals depends on your live configuration.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
@@ -848,14 +814,11 @@ paths:
       operationId: captureSaleTransaction
       tags:
         - Capture a Sale
-      summary: >
+      summary: |
         Capture a Sale transaction that has a status of PREAUTHORIZED to receive funds for that transaction.
-
-      description: > 
+      description: |
         Capture a Sale transaction that has a status of PREAUTHORIZED to receive funds for that transaction. 
-      
         The transaction can be captured for a different amount than what was authorized but if no amount specified the full amount will be captured.
-      
         Also it can be captured in multiple segments to facilitate split shipment. (Availability of multiple captures in production depends on your live configuration.)
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
@@ -918,16 +881,12 @@ paths:
       operationId: incrementExistingTransaction
       tags:
         - Increment an Auth
-      summary: >
+      summary: |
         Increment the amount of an existing transaction. 
-
-      description: > 
+      description: |
         Increment the amount for an existing transaction. 
-        
         Use this action to add a charge to an existing transaction before it is batched. 
-        
-        This action does not change the status of a transaction and if successful it increases the amount 
-        of the existing transaction.  (Availability in production depends on your live configuration.)'
+        This action does not change the status of a transaction and if successful it increases the amount  of the existing transaction.  (Availability in production depends on your live configuration.)'
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -989,14 +948,10 @@ paths:
       operationId: adjustSaleTransaction
       tags:
         - Adjust a CP Sale
-      summary: >
+      summary: |
         Adjust an existing Customer Present (CP) transaction. 
-      
-      description: >
-        Adjusts an existing Customer Present (CP) transaction with new information. This action does not change the status of a transaction, only the data it contains.
-        A common example is to add a gratuity amount to the transaction before the transaction is batched.
-
-
+      description: |
+        Adjusts an existing Customer Present (CP) transaction with new information. This action does not change the status of a transaction, only the data it contains. A common example is to add a gratuity amount to the transaction before the transaction is batched.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -1058,16 +1013,11 @@ paths:
       operationId: reauthSaleTransaction
       tags:
         - ReAuth a Reversed Sale
-      summary: >
+      summary: |
         This action is used to refresh the authorization associated with a transaction.
-      
-      description: >
-        This action is used to refresh the authorization associated with a transaction, 
-        when the transaction was authorized a long time ago.  It gets a more recent authcode.
-        
-        It can also be used to reauthorize a transaction that was reversed in error. 
-        (Availability in production depends on your live configuration.)
-
+      description: |
+        This action is used to refresh the authorization associated with a transaction,  when the transaction was authorized a long time ago.  It gets a more recent authcode.
+        It can also be used to reauthorize a transaction that was reversed in error.  (Availability in production depends on your live configuration.)
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -1129,10 +1079,9 @@ paths:
       operationId: confirmTransaction
       tags:
         - Confirm a Transaction
-      summary: >
+      summary: |
         For certain transactions created using non-card based payment methods (for example, PayPal), merchants are required to confirm that the transaction has completed in order for funds to be transferred.
-
-      description: >
+      description: |
         For certain transactions created using non-card based payment methods (for example, PayPal), merchants are required to confirm that the transaction has completed in order for funds to be transferred.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
@@ -1195,9 +1144,9 @@ paths:
       operationId: splitTransaction
       tags:
         - Split a Transaction Amount
-      summary: >
+      summary: |
         Transfer part of a transaction amount, executed by a merchant, to the partner account.
-      description: >
+      description: |
         Transfer part of a transaction amount, executed by a merchant, to the partner account.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
@@ -1270,9 +1219,9 @@ paths:
       operationId: synchronizeDevice
       tags:
         - Synchronize a Device
-      summary: >
+      summary: |
         Synchronize a physical device to successfully transaction process.
-      description: >
+      description: |
         Synchronize a physical device to successfully transaction process.(Availability in production depends on your live configuration.)
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
@@ -1330,10 +1279,9 @@ paths:
       operationId: getSettledTransactions
       tags:
         - List Settled Transactions
-      summary: >
+      summary: |
         Get a list of funded transactions using filter criteria passed in the query string. Page through the result set to access all records.
-      description: G
-        Get a list of funded transactions using criteria passed in the query string. Page through the result set to access all records.
+      description: G Get a list of funded transactions using criteria passed in the query string. Page through the result set to access all records.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -1492,9 +1440,9 @@ paths:
       operationId: ChallengeDispute
       tags:
         - Challenge a Disputed Transaction
-      summary: >
+      summary: |
         Upload documentation to challenge a disputed transaction. (Availability in production depends on your live configuration.)
-      description: >
+      description: |
         Upload documentation to challenge a disputed transaction. (Availability in production depends on your live configuration.)
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
@@ -1567,15 +1515,11 @@ paths:
     post:
       tags:
         - Hold a Transaction
-      summary: >
+      summary: |
         This request will change the transaction status to PENDING_REVIEW (HELD). 
-
-      description: >
-        This request will change the transaction status to PENDING_REVIEW (HELD). If the transaction was successful and due to be included in the next settlement file,
-        this will prevent its inclusion until such a time that the transaction is released. 
-        
-        If you're using Delayed Capture (the original capture_mode is set to LATER), the transaction must be released and then captured before it will be batched.
-        This functionality is only available for Card Not Present (CNP) transactions in the UK, US, CA and EU.
+      description: |
+        This request will change the transaction status to PENDING_REVIEW (HELD). If the transaction was successful and due to be included in the next settlement file, this will prevent its inclusion until such a time that the transaction is released. 
+        If you're using Delayed Capture (the original capture_mode is set to LATER), the transaction must be released and then captured before it will be batched. This functionality is only available for Card Not Present (CNP) transactions in the UK, US, CA and EU.
       operationId: post-transactions-id-hold
       responses:
         '200':
@@ -1656,7 +1600,7 @@ paths:
     post:
       tags:
         - Release a Transaction
-      summary: >
+      summary: |
         This request will return a transaction to it's previous state before it was set to to PENDING_REVIEW (HELD). 
       operationId: post-transactions-id-release
       description: |-
@@ -1717,7 +1661,6 @@ paths:
                         $ref: ../Data-Dict/Transactions/app_id_TRANSACTIONS.action.app_id.yaml
                       app_name:
                         $ref: ../Data-Dict/Transactions/app_name_TRANSACTIONS.action.app_name.yaml
-      
       requestBody:
         content:
           application/json:
@@ -1732,7 +1675,6 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
-
       x-stoplight:
         id: m858b4ks8wtxy
 components:
@@ -3165,7 +3107,7 @@ components:
           type: string
           x-stoplight:
             id: 9ai1nzryhg9wf
-          description: 'Indicates where the document is in its lifecycle.'
+          description: Indicates where the document is in its lifecycle.
           enum:
             - UPLOADED
         name:
