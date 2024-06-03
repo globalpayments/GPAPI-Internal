@@ -545,33 +545,118 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page_size
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order_by
-        - $ref: ../Data-Dict/Transactions/query_params/id_TRANSACTIONS.query_params.id.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/type_TRANSACTIONS.query_params.type.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/channel_TRANSACTIONS.query_params.channel.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/amount_TRANSACTIONS.query_params.amount.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/currency_TRANSACTIONS.query_params.currency.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/number_first6_TRANSACTIONS.query_params.number_first6.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/number_last4_TRANSACTIONS.query_params.number_last4.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/token_first6_TRANSACTIONS.query_params.token_first6.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/token_last4_TRANSACTIONS.query_params.token_last4.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/account_name_TRANSACTIONS.query_params.account_name.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/brand_TRANSACTIONS.query_params.brand.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/brand_reference_TRANSACTIONS.query_params.brand_reference.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/authcode_TRANSACTIONS.query_params.authcode.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/reference_TRANSACTIONS.query_params.reference.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/status_TRANSACTIONS.query_params.status.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/from_time_created_TRANSACTIONS.query_params.from_time_created.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/to_time_created_TRANSACTIONS.query_params.to_time_created.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/country_TRANSACTIONS.query_params.country.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/batch_id_TRANSACTIONS.query_params.batch_id.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/order.reference_TRANSACTIONS.query_params.order.reference.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/entry_mode_TRANSACTIONS.query_params.entry_mode.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/name_TRANSACTIONS.query_params.name.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/account_id_TRANSACTIONS.query_params.account_id.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/site_reference_TRANSACTIONS.query_params.site_reference.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/system.mid_TRANSACTIONS.query_params.system.mid.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/payer.reference_TRANSACTIONS.query_params.payer.reference.yaml
-        - $ref: ../Data-Dict/Transactions/query_params/system.hierarchy_TRANSACTIONS.query_params.system.hierarchy.yaml
+        - name: id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
+        - name: type
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.type.yaml
+        - name: channel
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/channel_TRANSACTIONS.channel.yaml
+        - name: amount
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.amount.yaml
+        - name: currency
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.currency.yaml
+        - name: number_first6
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/number_first6_TRANSACTIONS.payment_method.card.number_first6.yaml
+        - name: number_last4
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/number_last4_TRANSACTIONS.payment_method.card.number_last4.yaml
+        - name: number_last4
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/number_last4_TRANSACTIONS.payment_method.card.number_last4.yaml
+        - name: token_first6
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/token_first6_TRANSACTIONS.payment_method.digital_wallet.token_first6.yaml
+        - name: token_last4
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/token_last4_TRANSACTIONS.payment_method.digital_wallet.token_last4.yaml
+        - name: account_name
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.account_name.yaml
+        - name: brand
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/brand_TRANSACTIONS.payment_method.card.brand.yaml
+        - name: brand_reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.card.brand_reference.yaml
+        - name: authcode
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/authcode_TRANSACTIONS.payment_method.card.authcode.yaml
+        - name: reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
+        - name: status
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/status_TRANSACTIONS.status.yaml
+        - name: country
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.country.yaml
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
+        - name: batch_id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/batch_id_TRANSACTIONS.batch_id.yaml
+        - name: order.reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.order.reference.yaml
+        - name: entry_mode
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/entry_mode_TRANSACTIONS.payment_method.entry_mode.yaml
+        - name: name
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.payment_method.name.yaml
+        - name: account_id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/account_id_TRANSACTIONS.account_id.yaml
+        - name: site_reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/site_reference_TRANSACTIONS.site_reference.yaml
+        - name: system.mid
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/mid_TRANSACTIONS.system.mid.yaml
+        - name: payer.reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.payer.reference.yaml
+        - name: system.hierarchy
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/hierarchy_TRANSACTIONS.system.hierarchy.yaml
         - schema:
             type: string
           in: query
@@ -2809,6 +2894,8 @@ components:
         id: t3q5o1rbwbmmt
     transactions_single_real_time:
       type: object
+      x-stoplight:
+        id: jrqrcy1ufb3ds
       properties:
         id:
           $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
@@ -2867,8 +2954,23 @@ components:
           $ref: '#/components/schemas/payment_method_single_real_time_response'
         system:
           $ref: '#/components/schemas/system'
-      x-stoplight:
-        id: jrqrcy1ufb3ds
+        action:
+          type: object
+          x-stoplight:
+            id: 11c4x1e4srmja
+          properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Transactions/result_code_TRANSACTIONS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Transactions/app_id_TRANSACTIONS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Transactions/app_name_TRANSACTIONS.action.app_name.yaml
     payment_method_single_real_time_response:
       type: object
       properties:
