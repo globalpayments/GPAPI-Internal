@@ -112,6 +112,24 @@ paths:
       summary: Credit Or Debit a Funds Management Account (FMA)
       x-stoplight:
         id: bev4447rqreh6
+      callbacks:
+        Bank Transfer Return Notification:
+          '{$request.body#/notifications.status_url}':
+            post:
+              parameters:
+                - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+                - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+                - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+                - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+              requestBody:
+                content:
+                  application/json:
+                    schema:
+                      $ref: '#/components/schemas/bank_transfer_return_notification'
+              description: The Funds reject notification message that will be sent to the merchant status URL.
+              responses:
+                '200':
+                  description: OK
   '/merchants/{id}/funds/{FND_id}':
     parameters:
       - schema:
@@ -187,18 +205,18 @@ paths:
         - Get a Fund
   '/merchants/{id}/accounts/{FMA_id}/funds':
     parameters:
-        - name: id
-          in: path
-          required: true
-          example: MER_880c34767b184d5e82b10e767201e648
-          schema:
-            $ref: ../Data-Dict/Funds/merchant_id_FUNDS.merchant_id.yaml
-        - name: FMA_id
-          in: path
-          required: true
-          example: FMA_bde109d70fb24d78b25fd364317dd9dc
-          schema:
-            $ref: ../Data-Dict/Funds/account_id_FUNDS.account_id.yaml
+      - name: id
+        in: path
+        required: true
+        example: MER_880c34767b184d5e82b10e767201e648
+        schema:
+          $ref: ../Data-Dict/Funds/merchant_id_FUNDS.merchant_id.yaml
+      - name: FMA_id
+        in: path
+        required: true
+        example: FMA_bde109d70fb24d78b25fd364317dd9dc
+        schema:
+          $ref: ../Data-Dict/Funds/account_id_FUNDS.account_id.yaml
     get:
       summary: List Funds
       responses:
@@ -519,3 +537,102 @@ components:
           $ref: ../Data-Dict/Funds/parent_resource_id_FUNDS.parent_resource_id.yaml
           x-stoplight:
             id: 6wtgisqilmb8h
+    bank_transfer_return_notification:
+      title: bank_transfer_return_notification
+      x-stoplight:
+        id: 9dlfiaznpcf1m
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Funds/id_FUNDS.id.yaml
+          x-stoplight:
+            id: nbtez61zpqalw
+        time_created:
+          $ref: ../Data-Dict/Funds/time_created_FUNDS.time_created.yaml
+          x-stoplight:
+            id: y70qe36400sk9
+        time_last_updated:
+          $ref: ../Data-Dict/Funds/time_last_updated_FUNDS.time_last_updated.yaml
+          x-stoplight:
+            id: vgpb8adsxejd3
+        type:
+          $ref: ../Data-Dict/Funds/type_FUNDS.type.yaml
+          x-stoplight:
+            id: g710irdnhiqyv
+        status:
+          $ref: ../Data-Dict/Funds/status_FUNDS.status.yaml
+          x-stoplight:
+            id: ketd4if5xls4s
+        amount:
+          $ref: ../Data-Dict/Funds/amount_FUNDS.amount.yaml
+          x-stoplight:
+            id: 4ff2qvf4omcen
+        currency:
+          $ref: ../Data-Dict/Funds/currency_FUNDS.currency.yaml
+          x-stoplight:
+            id: liz2bc576z9d9
+        payment_method:
+          $ref: ../Data-Dict/Funds/payment_method_FUNDS.payment_method.yaml
+          x-stoplight:
+            id: sjvyy6v0hg9l1
+        merchant_id:
+          $ref: ../Data-Dict/Funds/merchant_id_FUNDS.merchant_id.yaml
+          x-stoplight:
+            id: hn0pjs2jlpcl1
+        merchant_name:
+          $ref: ../Data-Dict/Funds/merchant_name_FUNDS.merchant_name.yaml
+          x-stoplight:
+            id: iyap9gie8a4j9
+        account_id:
+          $ref: ../Data-Dict/Funds/account_id_FUNDS.account_id.yaml
+          x-stoplight:
+            id: 1d44otj6o7sj1
+        account_name:
+          $ref: ../Data-Dict/Funds/account_name_FUNDS.account_name.yaml
+          x-stoplight:
+            id: p5mz3ujdr9fja
+        return_fee_amount:
+          type: string
+          x-stoplight:
+            id: t00dtabagoj7p
+        reason_code:
+          type: string
+          x-stoplight:
+            id: jmccnasleue6e
+        reason_description:
+          type: string
+          x-stoplight:
+            id: 6ew5qslouuhmi
+        action_create_id:
+          $ref: ../Data-Dict/Funds/action_create_id_FUNDS.action_create_id.yaml
+          x-stoplight:
+            id: 4y3avddl1enlt
+        action:
+          type: object
+          x-stoplight:
+            id: grnckm6pcgsz5
+          properties:
+            id:
+              $ref: ../Data-Dict/Funds/id_FUNDS.action.id.yaml
+              x-stoplight:
+                id: 907j4rzodncx7
+            type:
+              x-stoplight:
+                id: u4kcbwzqents0
+              type: string
+            time_created:
+              $ref: ../Data-Dict/Funds/time_created_FUNDS.time_created.yaml
+              x-stoplight:
+                id: o0jrmxex0kz7t
+            result_code:
+              $ref: ../Data-Dict/Funds/result_code_FUNDS.action.result_code.yaml
+              x-stoplight:
+                id: qnwbkc7ztxbk7
+        app_id:
+          $ref: ../Data-Dict/Funds/app_id_FUNDS.action.app_id.yaml
+          x-stoplight:
+            id: ahab85ecfoezm
+        app_name:
+          $ref: ../Data-Dict/Funds/app_name_FUNDS.action.app_name.yaml
+          x-stoplight:
+            id: prwpz2okbwp03
