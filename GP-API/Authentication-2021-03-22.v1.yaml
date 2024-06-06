@@ -159,23 +159,62 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-        - $ref: ./Payment-Methods-2021-03-22.v1.yaml#/components/parameters/page
-        - $ref: ./Payment-Methods-2021-03-22.v1.yaml#/components/parameters/page_size
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page_size
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order_by
-        - $ref: ../Data-Dict/Authentications/query_params/from_time_created_AUTHENTICATIONS.query_params.from_time_created.yaml
-        - $ref: ../Data-Dict/Authentications/query_params/to_time_created_AUTHENTICATIONS.query_params.to_time_created.yaml
-        - $ref: ../Data-Dict/Authentications/query_params/id_AUTHENTICATIONS.query_params.id.yaml
-        - $ref: ../Data-Dict/Authentications/query_params/amount_AUTHENTICATIONS.query_params.amount.yaml
-        - $ref: ../Data-Dict/Authentications/query_params/currency_AUTHENTICATIONS.query_params.currency.yaml
-        - $ref: ../Data-Dict/Authentications/query_params/country_AUTHENTICATIONS.query_params.country.yaml
-        - $ref: ../Data-Dict/Authentications/query_params/source_AUTHENTICATIONS.query_params.source.yaml
-        - $ref: ../Data-Dict/Authentications/query_params/three_ds.ds_trans_ref_AUTHENTICATIONS.query_params.three_ds.ds_trans_ref.yaml
-        - $ref: ../Data-Dict/Authentications/query_params/three_ds.server_trans_ref_AUTHENTICATIONS.query_params.three_ds.server_trans_ref.yaml
-        - $ref: ../Data-Dict/Authentications/query_params/three_ds.liability_shift_AUTHENTICATIONS.query_params.three_ds.liability_shift.yaml
-        - $ref: ../Data-Dict/Authentications/query_params/three_ds.authentication_value_AUTHENTICATIONS.query_params.three_ds.authentication_value.yaml
-        - $ref: ../Data-Dict/Authentications/query_params/three_ds.eci_AUTHENTICATIONS.query_params.three_ds.eci.yaml
-        - $ref: ../Data-Dict/Authentications/query_params/three_ds.message_version_AUTHENTICATIONS.query_params.three_ds.message_version.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
+        - name: id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.id.yaml
+        - name: amount
+          in: query
+          schema:
+            $ref: ../Data-Dict/Authentications/amount_AUTHENTICATIONS.amount.yaml
+        - name: country
+          in: query
+          schema:
+            $ref: ../Data-Dict/Authentications/country_AUTHENTICATIONS.country.yaml
+        - name: currency
+          in: query
+          schema:
+            $ref: ../Data-Dict/Authentications/currency_AUTHENTICATIONS.currency.yaml
+        - name: source
+          in: query
+          schema:
+            $ref: ../Data-Dict/Authentications/source_AUTHENTICATIONS.source.yaml
+        - name: three_ds.ds_trans_ref
+          in: query
+          schema:
+            $ref: ../Data-Dict/Authentications/ds_trans_ref_AUTHENTICATIONS.three_ds.ds_trans_ref.yaml
+        - name: three_ds.server_trans_ref
+          in: query
+          schema:
+            $ref: ../Data-Dict/Authentications/server_trans_ref_AUTHENTICATIONS.three_ds.server_trans_ref.yaml
+        - name: three_ds.liability_shift
+          in: query
+          schema:
+            $ref: ../Data-Dict/Authentications/liability_shift_AUTHENTICATIONS.three_ds.liability_shift.yaml
+        - name: three_ds.authentication_value
+          in: query
+          schema:
+            $ref: ../Data-Dict/Authentications/authentication_value_AUTHENTICATIONS.three_ds.authentication_value.yaml
+        - name: three_ds.eci
+          in: query
+          schema:
+            $ref: ../Data-Dict/Authentications/eci_AUTHENTICATIONS.three_ds.eci.yaml
+        - name: three_ds.message_version
+          in: query
+          schema:
+            $ref: ../Data-Dict/Authentications/message_version_AUTHENTICATIONS.three_ds.message_version.yaml    
   '/authentications/{id}/initiate':
     post:
       operationId: initiate3DS
@@ -275,8 +314,8 @@ paths:
                     accept_header: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
                     color_depth: TWENTY_FOUR_BITS
                     ip: 123.123.123.123
-                    java_enabled: 'YES'
-                    javascript_enabled: 'YES'
+                    java_enabled: 'TRUE'
+                    javascript_enabled: 'TRUE'
                     language: en-US
                     screen_height: '1080'
                     screen_width: '1920'
@@ -359,8 +398,8 @@ paths:
                     accept_header: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
                     color_depth: TWENTY_FOUR_BITS
                     ip: 123.123.123.123
-                    java_enabled: 'YES'
-                    javascript_enabled: 'YES'
+                    java_enabled: 'TRUE'
+                    javascript_enabled: 'TRUE'
                     language: en-US
                     screen_height: '1080'
                     screen_width: '1920'
@@ -530,6 +569,11 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.id.yaml
 components:
   schemas:
     create_request:
@@ -1364,17 +1408,17 @@ components:
           type: object
           properties:
             id:
-              $ref: ../Data-Dict/Actions/id_ACTIONS.id.yaml
+              $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.action.id.yaml
             type:
-              $ref: ../Data-Dict/Actions/type_ACTIONS.type.yaml
+              $ref: ../Data-Dict/Authentications/type_AUTHENTICATIONS.action.type.yaml
             time_created:
-              $ref: ../Data-Dict/Actions/time_created_ACTIONS.time_created.yaml
+              $ref: ../Data-Dict/Authentications/time_created_AUTHENTICATIONS.action.time_created.yaml
             result_code:
               $ref: ../Data-Dict/Actions/result_code_ACTIONS.result_code.yaml
             app_id:
-              $ref: ../Data-Dict/Actions/app_id_ACTIONS.app_id.yaml
+              $ref: ../Data-Dict/Authentications/app_id_AUTHENTICATIONS.action.app_id.yaml
             app_name:
-              $ref: ../Data-Dict/Actions/app_name_ACTIONS.app_name.yaml
+              $ref: ../Data-Dict/Authentications/app_name_AUTHENTICATIONS.action.app_name.yaml
     list_response:
       type: object
       x-examples:
@@ -1566,17 +1610,17 @@ components:
           type: object
           properties:
             id:
-              $ref: ../Data-Dict/Actions/id_ACTIONS.id.yaml
+              $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.action.id.yaml
             type:
-              $ref: ../Data-Dict/Actions/type_ACTIONS.type.yaml
+              $ref: ../Data-Dict/Authentications/type_AUTHENTICATIONS.action.type.yaml
             time_created:
               $ref: ../Data-Dict/Actions/time_created_ACTIONS.time_created.yaml
             result_code:
-              $ref: ../Data-Dict/Actions/result_code_ACTIONS.result_code.yaml
+              $ref: ../Data-Dict/Authentications/result_code_AUTHENTICATIONS.action.result_code.yaml
             app_id:
-              $ref: ../Data-Dict/Actions/app_id_ACTIONS.app_id.yaml
+              $ref: ../Data-Dict/Authentications/app_id_AUTHENTICATIONS.action.app_id.yaml
             app_name:
-              $ref: ../Data-Dict/Actions/app_name_ACTIONS.app_name.yaml
+              $ref: ../Data-Dict/Authentications/app_name_AUTHENTICATIONS.action.app_name.yaml
   securitySchemes:
     bearerAuth:
       type: http
