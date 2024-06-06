@@ -1,0 +1,8 @@
+title: return_fee_amount_FUNDS.return_fee_amount
+x-stoplight:
+  id: ezyh3tcplou9u
+type: string
+description: Indicates the fee charged to the merchant for the return.
+minLength: 1
+maxLength: 50
+example: '1000'

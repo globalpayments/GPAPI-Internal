@@ -1,0 +1,6 @@
+title: reason_description_FUNDS.reason_description
+x-stoplight:
+  id: 5rihgbb0h79mc
+example: R01 Insufficient Funds
+description: Reason for the bank transfer return.
+type: string

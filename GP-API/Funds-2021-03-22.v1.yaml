@@ -592,15 +592,11 @@ components:
           x-stoplight:
             id: p5mz3ujdr9fja
         return_fee_amount:
-          type: string
+          $ref: ../Data-Dict/Funds/return_fee_amount_FUNDS.return_fee_amount.yaml
           x-stoplight:
             id: t00dtabagoj7p
-        reason_code:
-          type: string
-          x-stoplight:
-            id: jmccnasleue6e
         reason_description:
-          type: string
+          $ref: ../Data-Dict/Funds/reason_description_FUNDS.reason_description.yaml
           x-stoplight:
             id: 6ew5qslouuhmi
         action_create_id:
@@ -617,9 +613,9 @@ components:
               x-stoplight:
                 id: 907j4rzodncx7
             type:
+              $ref: ../Data-Dict/Funds/type_FUNDS.action.type.yaml
               x-stoplight:
                 id: u4kcbwzqents0
-              type: string
             time_created:
               $ref: ../Data-Dict/Funds/time_created_FUNDS.time_created.yaml
               x-stoplight:
