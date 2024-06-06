@@ -127,7 +127,8 @@ paths:
         id: hemk3az4r059v
     get:
       summary: Get List of Authentications
-      tags: []
+      tags:
+        - Get List of Authentications
       responses:
         '200':
           description: OK
@@ -214,7 +215,7 @@ paths:
         - name: three_ds.message_version
           in: query
           schema:
-            $ref: ../Data-Dict/Authentications/message_version_AUTHENTICATIONS.three_ds.message_version.yaml    
+            $ref: ../Data-Dict/Authentications/message_version_AUTHENTICATIONS.three_ds.message_version.yaml
   '/authentications/{id}/initiate':
     post:
       operationId: initiate3DS
@@ -537,7 +538,8 @@ paths:
         required: true
     get:
       summary: Get Single Authentication
-      tags: []
+      tags:
+        - Get Single Authentication
       responses:
         '200':
           description: OK
@@ -751,8 +753,6 @@ components:
               $ref: ../Data-Dict/Authentications/source_AUTHENTICATIONS.three_ds.source.yaml
             preference:
               $ref: ../Data-Dict/Authentications/preference_AUTHENTICATIONS.three_ds.preference.yaml
-              x-stoplight:
-                id: 1jb3gu5zldrc1
         merchant_contact_url:
           $ref: ../Data-Dict/Authentications/merchant_contact_url_AUTHENTICATIONS.merchant_contact_url.yaml
         payment_method:
@@ -827,6 +827,8 @@ components:
               $ref: ../Data-Dict/Authentications/preorder_availability_date_AUTHENTICATIONS.order.preorder_availability_date.yaml
             category:
               $ref: ../Data-Dict/Authentications/category_AUTHENTICATIONS.order.category.yaml
+            reorder_indicator:
+              $ref: ../Data-Dict/Authentications/reorder_indicator_AUTHENTICATIONS.order.reorder_indicator.yaml
         browser_data:
           type: object
           properties:
@@ -886,6 +888,8 @@ components:
               $ref: ../Data-Dict/Authentications/landline_phone_AUTHENTICATIONS.payer.landline_phone.yaml
             mobile_phone:
               $ref: ../Data-Dict/Authentications/mobile_phone_AUTHENTICATIONS.payer.mobile_phone.yaml
+            email:
+              $ref: ../Data-Dict/Authentications/email_AUTHENTICATIONS.payer.email.yaml
             billing_address:
               type: object
               x-stoplight:
