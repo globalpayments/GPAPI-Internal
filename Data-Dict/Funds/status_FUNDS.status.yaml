@@ -6,5 +6,6 @@ example: CAPTURED
 enum:
   - CAPTURED
   - DECLINE
+  - REJECTED
 minLength: 1
 maxLength: 50
