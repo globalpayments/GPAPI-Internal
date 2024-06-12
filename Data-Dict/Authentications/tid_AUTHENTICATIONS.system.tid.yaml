@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: z4jh2ngapfln0
+description: Merchant device or point of integration Identifier from the Global Payments system.
+minLength: 1
+maxLength: 50
