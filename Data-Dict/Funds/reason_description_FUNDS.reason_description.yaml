@@ -2,5 +2,32 @@ title: reason_description_FUNDS.reason_description
 x-stoplight:
   id: 5rihgbb0h79mc
 example: R01 Insufficient Funds
-description: Reason for the bank transfer return.
+description: |-
+  Reason for the bank transfer return. Possible responses include:
+  *R01 Insufficient Funds
+  *R02 Account Closed
+  *R03 No Account/Unable To Locate Account
+  *R04 Invalid Account Number
+  *R05 Unauthorized Debit to Consumer Account Using Corporate SEC Code
+  *R06 Returned per ODFIs Request
+  *R07 Authorization Revoked by Customer
+  *R08 Payment Stopped
+  *R09 Uncollected Funds
+  *R10 Customer Advises Not Authorized, Improper, or Ineligible
+  *R12 Account sold to another DFI
+  *R13 Invalid ACH Routing Number
+  *R14 Representment payee deceased or unable to continue in that capacity
+  *R15 Beneficiary of account holder deceased
+  *R16 Account Frozen
+  *R17 File Record Edit Criteria
+  *R20 Non-Transaction Account
+  *R23 Credit entry refused by receiver
+  *R24 Duplicate entry
+  *R25 Incorrect Individual Name/Receiving Company Name
+  *R27 Trace Number Error
+  *R29 Corporate customer advises not authorized
+  *R34 Limited participation DFI
+  *R45 Invalid Individual Name/Company Name
+  *R82 Invalid Foreign Receiving DFI Identification
+  *R83 Foreign Receiving DFI Unable to Settle
 type: string

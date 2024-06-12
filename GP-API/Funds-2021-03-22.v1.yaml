@@ -624,11 +624,11 @@ components:
               $ref: ../Data-Dict/Funds/result_code_FUNDS.action.result_code.yaml
               x-stoplight:
                 id: qnwbkc7ztxbk7
-        app_id:
-          $ref: ../Data-Dict/Funds/app_id_FUNDS.action.app_id.yaml
-          x-stoplight:
-            id: ahab85ecfoezm
-        app_name:
-          $ref: ../Data-Dict/Funds/app_name_FUNDS.action.app_name.yaml
-          x-stoplight:
-            id: prwpz2okbwp03
+            app_id:
+              $ref: ../Data-Dict/Funds/app_id_FUNDS.action.app_id.yaml
+              x-stoplight:
+                id: mxs0t1xo6rdq9
+            app_name:
+              $ref: ../Data-Dict/Funds/app_name_FUNDS.action.app_name.yaml
+              x-stoplight:
+                id: ot7tr8yqzql9n
