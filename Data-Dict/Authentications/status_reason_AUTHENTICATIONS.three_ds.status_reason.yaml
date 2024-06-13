@@ -1,8 +1,8 @@
 type: string
 x-stoplight:
   id: edt6xi0xtob0d
-description: |
-  Provides information on why the authentication status field has the specified value.
+description: >
+   Provides information on why the authentication status field has the specified value based on the response from the 3DS provider.
       * `CARD_AUTHENTICATION_FAILED`
       * `UNKNOWN_DEVICE`
       * `UNSUPPORTED_DEVICE`

@@ -1,11 +1,13 @@
 type: string
 x-stoplight:
   id: 9i2h7q78ds8j1
-description: |
-  Indicates if the merchant has achieved a liability shift. If YES then the merchant has a liability shift and it's recommended to proceed and execute a card authorization.        
+description: >
+    Indicates if the payment has been successfully completed authentication, either by the customer during 3DS or using 3RI in a merchant initiated transaction. If the value returned is YES, then it's recommended to proceed and execute a card authorization. In the event of a "fraudulent" chargeback from the customer, the liability for that dispute has shifted to the issuing bank and away from the merchant.
       * `YES`
       * `NO`
       * `UNSURE`
+
+
 enum:
   - 'YES'
   - 'NO'

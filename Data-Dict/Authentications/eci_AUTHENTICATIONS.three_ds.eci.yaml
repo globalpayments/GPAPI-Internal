@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
   id: dcrqv8fybqf1k
-description: An indication of the degree of the authentication and liability shift obtained for this transaction. It is determined during the 3D Secure process.
+description: An indication of the degree of the authentication and liability shift obtained for this transaction. It is returned after the 3D Secure process has completed.
 minLength: 1
 maxLength: 50
