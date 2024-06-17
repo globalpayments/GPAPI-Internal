@@ -1,0 +1,23 @@
+type: string
+x-stoplight:
+  id: 6qe4zsc4v5itl
+description: The Payment method brand used in the Transaction
+example: VISA
+enum:
+  - TESTPAY
+  - PAYPAL
+  - SOFORT
+  - IDEAL
+  - GIROPAY
+  - OPEN_BANKING
+  - WECHAT
+  - ALIPAY
+  - VISA
+  - MASTERCARD
+  - AMEX
+  - DINERS
+  - DISCOVER
+  - JCB
+  - CUP
+  - APPLE_PAY
+  - GOOGLE_PAY

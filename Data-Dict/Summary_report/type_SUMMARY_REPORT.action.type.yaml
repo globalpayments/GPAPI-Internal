@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: urzlctfuwno4a
+description: Indicates the specific action taken.
+example: REPORT_LIST
+enum:
+  - REPORT_LIST

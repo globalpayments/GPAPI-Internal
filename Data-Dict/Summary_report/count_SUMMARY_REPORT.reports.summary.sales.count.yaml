@@ -1,0 +1,5 @@
+type: number
+x-stoplight:
+  id: y6zajqi44oqhi
+description: The total number of items.
+example: 5

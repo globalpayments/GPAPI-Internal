@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: ra6rxhy4928n0
+description: The total amount of gratuity across one or more items.
+example: '100'

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: uow444nz3tiab
+description: Indicates the report type
+example: TRANSACTION_SUMMARY
+enum:
+  - TRANSACTION_SUMMARY
