@@ -3018,12 +3018,18 @@ components:
         id: ltidux0e9tfv8
     split_amount_request:
       type: object
+      x-stoplight:
+        id: pl7q2lcl2lxke
       properties:
         transfers:
           type: array
           items:
             type: object
             properties:
+              account_id:
+                $ref: ../Data-Dict/Transfers/account_id_TRANSFERS.account_id.yaml
+                x-stoplight:
+                  id: b3yi7ythm8wsw
               recipient_account_id:
                 $ref: ../Data-Dict/Transactions/recipient_account_id_TRANSACTIONS.transfers.recipient_account_id.yaml
               reference:
@@ -3032,8 +3038,6 @@ components:
                 $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.transfers.amount.yaml
               description:
                 $ref: ../Data-Dict/Transactions/description_TRANSACTIONS.transfers.description.yaml
-      x-stoplight:
-        id: pl7q2lcl2lxke
     split_amount_response:
       type: object
       properties:
