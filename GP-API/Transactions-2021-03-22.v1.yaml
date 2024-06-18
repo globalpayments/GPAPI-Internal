@@ -3240,13 +3240,16 @@ components:
       description: This method allows documents to be uploaded to challenge a disputed transaction.
       properties:
         documents:
-          type: array
-          items:
-            properties:
-              b64_content:
-                $ref: ../Data-Dict/Transactions/b64_content_TRANSACTIONS.documents.b64_content.yaml
-              file_format:
-                $ref: ../Data-Dict/Transactions/file_format_TRANSACTIONS.documents.file_format.yaml
+          type: object
+          properties:
+            b64_content:
+              $ref: ../Data-Dict/Transactions/b64_content_TRANSACTIONS.documents.b64_content.yaml
+              x-stoplight:
+                id: vynpomqb3o3sl
+            file_format:
+              $ref: ../Data-Dict/Transactions/file_format_TRANSACTIONS.documents.file_format.yaml
+              x-stoplight:
+                id: btoj1u55gpe0w
     challenge_dispute_response:
       type: object
       properties:
