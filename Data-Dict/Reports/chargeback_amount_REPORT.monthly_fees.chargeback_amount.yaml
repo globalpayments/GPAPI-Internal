@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: eqeadj57wi0nr
+description: The total fee amount for processing disputes for the report.
+example: '11099'

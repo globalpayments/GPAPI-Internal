@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: a018gr2t5yw99
+description: The total fee amount across all amounts for the report.
+example: '11099'

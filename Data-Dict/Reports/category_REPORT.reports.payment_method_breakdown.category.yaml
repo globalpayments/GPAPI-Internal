@@ -1,0 +1,11 @@
+type: string
+x-stoplight:
+  id: keakhtcr449br
+description: The payment method category used in the Transaction
+example: CARD
+enum:
+  - CARD
+  - APM
+  - DIGITAL_WALLETS
+  - BANK_TRANSFER
+  - UNKNOWN

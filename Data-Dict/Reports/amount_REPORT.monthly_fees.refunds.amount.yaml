@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 4ugsbsued077t
+description: The total amount across one or more items.
+example: '120'

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: klbwexkq34oc0
+description: The total of any other amounts not included in the above amount fields.
+example: '11099'

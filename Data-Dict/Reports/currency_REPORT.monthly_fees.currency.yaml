@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 008iybkc6316a
+description: The currency of the amount in ISO-4217(alpha-3)
+example: USD

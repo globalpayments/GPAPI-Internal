@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 8a40rxyd6u66b
+description: First line of the address.
+maxLength: 50

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 5dp2d5nutky6g
+description: The full name of the payer.
+example: James Mason

@@ -1,0 +1,3 @@
+type: string
+description: Second line of the address.
+maxLength: 50

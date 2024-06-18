@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: wm1v5m4zp9uj8
+description: The total fee amount for using devices for the report.
+example: '11099'

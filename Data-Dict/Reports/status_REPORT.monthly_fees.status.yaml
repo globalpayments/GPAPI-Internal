@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: qlikul4p7twws
+description: Indicated where the report is in its lifecycle.
+example: FINALIZED
+enum:
+  - FINALIZED
+  - ESTIMATED
+minLength: 1
+maxLength: 50

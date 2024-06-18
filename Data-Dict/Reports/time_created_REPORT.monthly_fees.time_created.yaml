@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 9wm2txctfc912
+description: The time the report was first created.

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 24a9jpt0yllkw
+description: Third line of the address.
+maxLength: 50

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: hoegf0m8qgjd6
+description: The total fee amount for processing authorizations for the report
+example: '11099'

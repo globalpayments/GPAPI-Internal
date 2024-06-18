@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 1tl13gfjp4yoa
+description: 'The total assessment amount fee for the report, set by the brands and paid to the brands.'
+example: '11099'

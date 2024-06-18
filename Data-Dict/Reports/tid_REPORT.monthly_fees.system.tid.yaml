@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: r20wmz57lvvea
+description: Terminal Identifier from Global Payments system for some features.
+minLength: 1
+maxLength: 50

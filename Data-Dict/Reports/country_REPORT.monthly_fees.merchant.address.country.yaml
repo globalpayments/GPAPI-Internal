@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: mraz70ms9mmsx
+description: The country of the address. Countries are represented by the ISO-3166-1(alpha-2 code).
+example: US
+maxLength: 2

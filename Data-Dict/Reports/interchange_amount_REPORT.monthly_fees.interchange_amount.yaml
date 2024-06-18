@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: zwx8wrninm9vk
+description: 'The total interchange amount fee for the report, set by the brands.'
+example: '11099'

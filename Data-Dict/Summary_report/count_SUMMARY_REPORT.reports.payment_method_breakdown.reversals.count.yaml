@@ -1,5 +1,0 @@
-type: number
-x-stoplight:
-  id: fvvxlib7oc44c
-description: The total number of items.
-example: 5
