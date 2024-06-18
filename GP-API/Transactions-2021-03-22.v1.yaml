@@ -3040,6 +3040,8 @@ components:
                 $ref: ../Data-Dict/Transactions/description_TRANSACTIONS.transfers.description.yaml
     split_amount_response:
       type: object
+      x-stoplight:
+        id: xz7s5gfplz3k4
       properties:
         id:
           $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
@@ -3080,16 +3082,63 @@ components:
             properties:
               id:
                 $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.transfers.id.yaml
-              status:
-                $ref: ../Data-Dict/Transactions/status_TRANSACTIONS.transfers.status.yaml
               time_created:
                 $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.time_created.yaml
+              status:
+                $ref: ../Data-Dict/Transactions/status_TRANSACTIONS.transfers.status.yaml
               amount:
                 $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.transfers.amount.yaml
+              merchant_id:
+                $ref: ../Data-Dict/Transfers/merchant_id_TRANSFERS.merchant_id.yaml
+                x-stoplight:
+                  id: i4srtwx54976z
+              merchant_name:
+                $ref: ../Data-Dict/Transfers/merchant_name_TRANSFERS.merchant_name.yaml
+                x-stoplight:
+                  id: fq7d8nq1p5qyu
+              account_id:
+                $ref: ../Data-Dict/Transfers/account_id_TRANSFERS.account_id.yaml
+                x-stoplight:
+                  id: f79olqpbu3rdp
+              account_name:
+                $ref: ../Data-Dict/Transfers/account_name_TRANSFERS.account_name.yaml
+                x-stoplight:
+                  id: ieogok5oqn7mh
+              recipient_merchant_id:
+                $ref: ../Data-Dict/Transfers/recipient_merchant_id_TRANSFERS.recipient_merchant_id.yaml
+                x-stoplight:
+                  id: 0iyny3ipsvghf
+              recipient_merchant_name:
+                $ref: ../Data-Dict/Transfers/recipient_merchant_name_TRANSFERS.recipient_merchant_name.yaml
+                x-stoplight:
+                  id: s0jttksyz6s2w
+              recipient_account_name:
+                $ref: ../Data-Dict/Transfers/recipient_account_name_TRANSFERS.recipient_account_name.yaml
+                x-stoplight:
+                  id: 7ge8aj80i4c6r
+              recipient_account_id:
+                $ref: ../Data-Dict/Transfers/recipient_account_id_TRANSFERS.recipient_account_id.yaml
+                x-stoplight:
+                  id: int3iblw542ls
               reference:
-                $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.transfers.reference.yaml
+                $ref: ../Data-Dict/Transfers/reference_TRANSFERS.reference.yaml
+                x-stoplight:
+                  id: h3s5lcfq90i13
               description:
                 $ref: ../Data-Dict/Transactions/description_TRANSACTIONS.transfers.description.yaml
+              provider:
+                type: object
+                x-stoplight:
+                  id: norvdvzh8i4qd
+                properties:
+                  result:
+                    $ref: ../Data-Dict/Transfers/result_TRANSFERS.provider.result.yaml
+                    x-stoplight:
+                      id: 4lfzpfqui3as9
+                  message:
+                    $ref: ../Data-Dict/Transfers/message_TRANSFERS.provider.message.yaml
+                    x-stoplight:
+                      id: amyk5c20jyr3f
         action:
           type: object
           properties:
@@ -3105,8 +3154,6 @@ components:
               $ref: ../Data-Dict/Transactions/app_id_TRANSACTIONS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Transactions/app_name_TRANSACTIONS.action.app_name.yaml
-      x-stoplight:
-        id: xz7s5gfplz3k4
     device_sync_request:
       type: object
       properties:
