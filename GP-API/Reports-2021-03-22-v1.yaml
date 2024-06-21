@@ -87,11 +87,48 @@ paths:
   /reports:
     get:
       summary: Transaction Summary Report
-      tags: []
-      responses: {}
+      tags:
+        - Get a Transaction Summary Report
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/summary_report'
       operationId: get-reports
       x-stoplight:
         id: bqurohvkos60h
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - name: payment_method.category
+          in: query
+          schema:
+            $ref: ../Data-Dict/Reports/category_REPORT.reports.payment_method_breakdown.category.yaml
+        - name: type
+          in: query
+          required: true
+          schema:
+            $ref: ../Data-Dict/Reports/type_REPORT.reports.type.yaml
+        - name: payment_method.brand
+          in: query
+          schema:
+            $ref: ../Data-Dict/Reports/brand_REPORT.reports.payment_method_breakdown.brand.yaml
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
+        - schema:
+            type: string
+          in: query
+      description: 'Get an aggregated view of all Transactions across all Payment Methods '
+    parameters: []
 components:
   schemas:
     monthly_fee_reports_list:
@@ -277,6 +314,190 @@ components:
               $ref: ../Data-Dict/Reports/dba_REPORT.monthly_fees.system.dba.yaml
               x-stoplight:
                 id: l7nt977ssy9z7
+    summary_report:
+      title: summary_report
+      x-stoplight:
+        id: btx2vawnbgv4r
+      type: object
+      properties:
+        current_page_size:
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
+          x-stoplight:
+            id: bg4jfsjac8899
+        merchant_id:
+          $ref: ../Data-Dict/Reports/merchant_id_REPORT.merchant_id.yaml
+          x-stoplight:
+            id: xc0splkr9t5s5
+        merchant_name:
+          $ref: ../Data-Dict/Reports/merchant_name_REPORT.merchant_name.yaml
+          x-stoplight:
+            id: 6f88g6fcdyjrk
+        acount_id:
+          $ref: ../Data-Dict/Reports/account_id_REPORT.account_id.yaml
+          x-stoplight:
+            id: ru9gae1zzsjgh
+        account_name:
+          $ref: ../Data-Dict/Reports/account_name_REPORT.account_name.yaml
+          x-stoplight:
+            id: nslgtv9bnm9y2
+        filter:
+          type: object
+          x-stoplight:
+            id: xkox1lnfrwejw
+          properties:
+            from_time_created:
+              $ref: ../Data-Dict/Shared/from_time_created.yaml
+              x-stoplight:
+                id: s13605ek11rc6
+            to_time_created:
+              $ref: ../Data-Dict/Shared/to_time_created.yaml
+              x-stoplight:
+                id: uytc63gcba8ji
+        paging:
+          $ref: ../Data-Dict/Shared/Paging.yaml
+          x-stoplight:
+            id: owcyqjww7eydy
+        reports:
+          type: array
+          x-stoplight:
+            id: 25tn4cnja7e8d
+          items:
+            x-stoplight:
+              id: krhz6zihfdgzq
+            type: object
+            properties:
+              type:
+                $ref: ../Data-Dict/Reports/type_REPORT.reports.type.yaml
+                x-stoplight:
+                  id: su9o22a06op4x
+              summary:
+                type: object
+                x-stoplight:
+                  id: 58ej3wkl6am14
+                properties:
+                  sales:
+                    type: object
+                    x-stoplight:
+                      id: 6slwoco7t46n7
+                    properties:
+                      count:
+                        $ref: ../Data-Dict/Reports/count_REPORT.reports.summary.sales.count.yaml
+                        x-stoplight:
+                          id: atilkc5xv5r9j
+                      amount:
+                        $ref: ../Data-Dict/Reports/amount_REPORT.reports.summary.sales.amount.yaml
+                        x-stoplight:
+                          id: bfl11xltme3fm
+                  refunds:
+                    type: object
+                    x-stoplight:
+                      id: 12xok153jhupa
+                    properties:
+                      count:
+                        $ref: ../Data-Dict/Reports/count_REPORT.reports.summary.refunds.count.yaml
+                        x-stoplight:
+                          id: vdodelivgl9cv
+                      amount:
+                        $ref: ../Data-Dict/Reports/amount_REPORT.reports.summary.refunds.amount.yaml
+                        x-stoplight:
+                          id: mul53mekvejni
+              payment_method_breakdown:
+                type: array
+                x-stoplight:
+                  id: mhywm6jgpgics
+                items:
+                  x-stoplight:
+                    id: xxauybn0cxkro
+                  type: object
+                  properties:
+                    category:
+                      $ref: ../Data-Dict/Reports/category_REPORT.reports.payment_method_breakdown.category.yaml
+                      x-stoplight:
+                        id: lrltvtw6r2ouh
+                    brand:
+                      $ref: ../Data-Dict/Reports/brand_REPORT.reports.payment_method_breakdown.brand.yaml
+                      x-stoplight:
+                        id: 0w5bzz866ia9k
+                    count:
+                      $ref: ../Data-Dict/Reports/count_REPORT.reports.payment_method_breakdown.count.yaml
+                      x-stoplight:
+                        id: 4dvjnylhnn7au
+                    amount:
+                      $ref: ../Data-Dict/Reports/amount_REPORT.reports.payment_method_breakdown.amount.yaml
+                      x-stoplight:
+                        id: 5t6bwmwjuctmg
+                    gratuity_amount:
+                      $ref: ../Data-Dict/Reports/gratuity_amount_REPORT.reports.payment_method_breakdown.gratuity_amount.yaml
+                      x-stoplight:
+                        id: t37acyumcrngn
+                    sales:
+                      type: object
+                      x-stoplight:
+                        id: ytza8jr4t6yip
+                      properties:
+                        count:
+                          $ref: ../Data-Dict/Reports/count_REPORT.reports.payment_method_breakdown.sales.count.yaml
+                          x-stoplight:
+                            id: ogp84b318xti7
+                        amount:
+                          $ref: ../Data-Dict/Reports/amount_REPORT.reports.payment_method_breakdown.sales.amount.yaml
+                          x-stoplight:
+                            id: aqsdqo9k2qsqq
+                    refunds:
+                      type: object
+                      x-stoplight:
+                        id: msd2yc401k3xd
+                      properties:
+                        count:
+                          $ref: ../Data-Dict/Reports/count_REPORT.reports.payment_method_breakdown.refunds.count.yaml
+                          x-stoplight:
+                            id: zeep29bvfimca
+                        amount:
+                          $ref: ../Data-Dict/Reports/amount_REPORT.reports.payment_method_breakdown.refunds.amount.yaml
+                          x-stoplight:
+                            id: 6v3hdeyq6brpc
+                    reversals:
+                      type: object
+                      x-stoplight:
+                        id: yjey7dmai9svi
+                      properties:
+                        count:
+                          $ref: ../Data-Dict/Reports/count_REPORT.reports.payment_method_breakdown.reversals.count.yaml
+                          x-stoplight:
+                            id: bst9k63f0fyr3
+                        amount:
+                          $ref: ../Data-Dict/Reports/amount_REPORT.reports.payment_method_breakdown.reversals.amount.yaml
+                          x-stoplight:
+                            id: gwiyj1xbvbu6t
+        action:
+          type: object
+          x-stoplight:
+            id: oh94ta5g192c7
+          properties:
+            id:
+              $ref: ../Data-Dict/Reports/id_REPORT.action.id.yaml
+              x-stoplight:
+                id: 90tfz0nu38zan
+            type:
+              $ref: ../Data-Dict/Reports/type_REPORT.action.type.yaml
+              x-stoplight:
+                id: ll96xa742e5e4
+            time_created:
+              $ref: ../Data-Dict/Reports/time_created_REPORT.action.time_created.yaml
+              x-stoplight:
+                id: wpn22kz7c6kwx
+            result_code:
+              $ref: ../Data-Dict/Reports/result_code_REPORT.action.result_code.yaml
+              x-stoplight:
+                id: 2y333jc5frkkr
+            app_id:
+              $ref: ../Data-Dict/Reports/app_id_REPORT.action.app_id.yaml
+              x-stoplight:
+                id: 7x5k33j5lzlah
+            app_name:
+              $ref: ../Data-Dict/Reports/app_name_REPORT.action.app_name.yaml
+              x-stoplight:
+                id: fmktnn14u6j54
   securitySchemes:
     bearerAuth:
       type: http
