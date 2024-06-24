@@ -214,6 +214,10 @@ components:
           $ref: ../Data-Dict/Reports/authorization_amount_REPORT.monthly_fees.authorization_amount.yaml
         chargeback_amount:
           $ref: ../Data-Dict/Reports/chargeback_amount_REPORT.monthly_fees.chargeback_amount.yaml
+        supplies_amount:
+          $ref: ../Data-Dict/Reports/supplies_amount_REPORT.monthly_fees.supplies_amount.yaml
+          x-stoplight:
+            id: 8yz0qqfuepxmd
         device_amount:
           $ref: ../Data-Dict/Reports/device_amount_REPORT.monthly_fees.device_amount.yaml
         discount_amount:

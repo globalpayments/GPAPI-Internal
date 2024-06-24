@@ -5,3 +5,4 @@ description: Indicates the specific action taken.
 example: REPORT_LIST
 enum:
   - REPORT_LIST
+  - MONTHLY_FEES_LIST

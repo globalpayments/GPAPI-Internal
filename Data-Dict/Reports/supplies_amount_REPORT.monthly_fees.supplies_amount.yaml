@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 6k1is8wzkdqs0
+description: The total fee amount for paper supplies supplied by the principal or vendor
+example: '11099'
