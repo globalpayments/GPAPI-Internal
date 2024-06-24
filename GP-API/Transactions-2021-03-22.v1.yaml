@@ -3027,7 +3027,7 @@ components:
             type: object
             properties:
               account_id:
-                $ref: ../Data-Dict/Transfers/account_id_TRANSFERS.account_id.yaml
+                $ref: ../Data-Dict/Transactions/account_id_TRANSACTIONS.account_id.yaml
                 x-stoplight:
                   id: b3yi7ythm8wsw
               recipient_account_id:
@@ -3083,45 +3083,45 @@ components:
               id:
                 $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.transfers.id.yaml
               time_created:
-                $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.time_created.yaml
+                $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.transfers.time_created.yaml
               status:
                 $ref: ../Data-Dict/Transactions/status_TRANSACTIONS.transfers.status.yaml
               amount:
                 $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.transfers.amount.yaml
               merchant_id:
-                $ref: ../Data-Dict/Transfers/merchant_id_TRANSFERS.merchant_id.yaml
+                $ref: ../Data-Dict/Transactions/merchant_id_TRANSACTIONS.transfers.merchant_id.yaml
                 x-stoplight:
                   id: i4srtwx54976z
               merchant_name:
-                $ref: ../Data-Dict/Transfers/merchant_name_TRANSFERS.merchant_name.yaml
+                $ref: ../Data-Dict/Transactions/merchant_name_TRANSACTIONS.transfers.merchant_name.yaml
                 x-stoplight:
                   id: fq7d8nq1p5qyu
               account_id:
-                $ref: ../Data-Dict/Transfers/account_id_TRANSFERS.account_id.yaml
+                $ref: ../Data-Dict/Transactions/account_id_TRANSACTIONS.transfers.account_id.yaml
                 x-stoplight:
                   id: f79olqpbu3rdp
               account_name:
-                $ref: ../Data-Dict/Transfers/account_name_TRANSFERS.account_name.yaml
+                $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.transfers.account_name.yaml
                 x-stoplight:
                   id: ieogok5oqn7mh
               recipient_merchant_id:
-                $ref: ../Data-Dict/Transfers/recipient_merchant_id_TRANSFERS.recipient_merchant_id.yaml
+                $ref: ../Data-Dict/Transactions/recipient_merchant_id_TRANSACTIONS.transfers.recipient_merchant_id.yaml
                 x-stoplight:
                   id: 0iyny3ipsvghf
               recipient_merchant_name:
-                $ref: ../Data-Dict/Transfers/recipient_merchant_name_TRANSFERS.recipient_merchant_name.yaml
+                $ref: ../Data-Dict/Transactions/recipient_merchant_name_TRANSACTIONS.transfers.recipient_merchant_name.yaml
                 x-stoplight:
                   id: s0jttksyz6s2w
               recipient_account_name:
-                $ref: ../Data-Dict/Transfers/recipient_account_name_TRANSFERS.recipient_account_name.yaml
+                $ref: ../Data-Dict/Transactions/recipient_account_name_TRANSACTIONS.transfers.recipient_account_name.yaml
                 x-stoplight:
                   id: 7ge8aj80i4c6r
               recipient_account_id:
-                $ref: ../Data-Dict/Transfers/recipient_account_id_TRANSFERS.recipient_account_id.yaml
+                $ref: ../Data-Dict/Transactions/recipient_account_id_TRANSACTIONS.transfers.recipient_account_id.yaml
                 x-stoplight:
                   id: int3iblw542ls
               reference:
-                $ref: ../Data-Dict/Transfers/reference_TRANSFERS.reference.yaml
+                $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.transfers.reference.yaml
                 x-stoplight:
                   id: h3s5lcfq90i13
               description:
@@ -3132,11 +3132,11 @@ components:
                   id: norvdvzh8i4qd
                 properties:
                   result:
-                    $ref: ../Data-Dict/Transfers/result_TRANSFERS.provider.result.yaml
+                    $ref: ../Data-Dict/Transactions/result_TRANSACTIONS.transfers.provider.result.yaml
                     x-stoplight:
                       id: 4lfzpfqui3as9
                   message:
-                    $ref: ../Data-Dict/Transfers/message_TRANSFERS.provider.message.yaml
+                    $ref: ../Data-Dict/Transactions/message_TRANSACTIONS.transfers.provider.message.yaml
                     x-stoplight:
                       id: amyk5c20jyr3f
         action:
