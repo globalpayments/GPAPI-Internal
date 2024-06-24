@@ -124,9 +124,6 @@ paths:
           in: query
           schema:
             $ref: ../Data-Dict/Shared/to_time_created.yaml
-        - schema:
-            type: string
-          in: query
       description: 'Get an aggregated view of all Transactions across all Payment Methods '
     parameters: []
 components:
