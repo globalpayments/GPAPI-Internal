@@ -1549,8 +1549,8 @@ paths:
               Challenge A Disputed Transaction:
                 value:
                   documents:
-                    - b64_content: SGV5LCBIb3cgYXJlIHlvdT8=
-                      file_format: TIF
+                    b64_content: SGV5LCBIb3cgYXJlIHlvdT8=
+                    file_format: TIF
       responses:
         '200':
           description: OK
@@ -3018,12 +3018,18 @@ components:
         id: ltidux0e9tfv8
     split_amount_request:
       type: object
+      x-stoplight:
+        id: pl7q2lcl2lxke
       properties:
         transfers:
           type: array
           items:
             type: object
             properties:
+              account_id:
+                $ref: ../Data-Dict/Transactions/account_id_TRANSACTIONS.account_id.yaml
+                x-stoplight:
+                  id: b3yi7ythm8wsw
               recipient_account_id:
                 $ref: ../Data-Dict/Transactions/recipient_account_id_TRANSACTIONS.transfers.recipient_account_id.yaml
               reference:
@@ -3032,10 +3038,10 @@ components:
                 $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.transfers.amount.yaml
               description:
                 $ref: ../Data-Dict/Transactions/description_TRANSACTIONS.transfers.description.yaml
-      x-stoplight:
-        id: pl7q2lcl2lxke
     split_amount_response:
       type: object
+      x-stoplight:
+        id: xz7s5gfplz3k4
       properties:
         id:
           $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
@@ -3076,16 +3082,63 @@ components:
             properties:
               id:
                 $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.transfers.id.yaml
+              time_created:
+                $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.transfers.time_created.yaml
               status:
                 $ref: ../Data-Dict/Transactions/status_TRANSACTIONS.transfers.status.yaml
-              time_created:
-                $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.time_created.yaml
               amount:
                 $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.transfers.amount.yaml
+              merchant_id:
+                $ref: ../Data-Dict/Transactions/merchant_id_TRANSACTIONS.transfers.merchant_id.yaml
+                x-stoplight:
+                  id: i4srtwx54976z
+              merchant_name:
+                $ref: ../Data-Dict/Transactions/merchant_name_TRANSACTIONS.transfers.merchant_name.yaml
+                x-stoplight:
+                  id: fq7d8nq1p5qyu
+              account_id:
+                $ref: ../Data-Dict/Transactions/account_id_TRANSACTIONS.transfers.account_id.yaml
+                x-stoplight:
+                  id: f79olqpbu3rdp
+              account_name:
+                $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.transfers.account_name.yaml
+                x-stoplight:
+                  id: ieogok5oqn7mh
+              recipient_merchant_id:
+                $ref: ../Data-Dict/Transactions/recipient_merchant_id_TRANSACTIONS.transfers.recipient_merchant_id.yaml
+                x-stoplight:
+                  id: 0iyny3ipsvghf
+              recipient_merchant_name:
+                $ref: ../Data-Dict/Transactions/recipient_merchant_name_TRANSACTIONS.transfers.recipient_merchant_name.yaml
+                x-stoplight:
+                  id: s0jttksyz6s2w
+              recipient_account_name:
+                $ref: ../Data-Dict/Transactions/recipient_account_name_TRANSACTIONS.transfers.recipient_account_name.yaml
+                x-stoplight:
+                  id: 7ge8aj80i4c6r
+              recipient_account_id:
+                $ref: ../Data-Dict/Transactions/recipient_account_id_TRANSACTIONS.transfers.recipient_account_id.yaml
+                x-stoplight:
+                  id: int3iblw542ls
               reference:
                 $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.transfers.reference.yaml
+                x-stoplight:
+                  id: h3s5lcfq90i13
               description:
                 $ref: ../Data-Dict/Transactions/description_TRANSACTIONS.transfers.description.yaml
+              provider:
+                type: object
+                x-stoplight:
+                  id: norvdvzh8i4qd
+                properties:
+                  result:
+                    $ref: ../Data-Dict/Transactions/result_TRANSACTIONS.transfers.provider.result.yaml
+                    x-stoplight:
+                      id: 4lfzpfqui3as9
+                  message:
+                    $ref: ../Data-Dict/Transactions/message_TRANSACTIONS.transfers.provider.message.yaml
+                    x-stoplight:
+                      id: amyk5c20jyr3f
         action:
           type: object
           properties:
@@ -3101,8 +3154,6 @@ components:
               $ref: ../Data-Dict/Transactions/app_id_TRANSACTIONS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Transactions/app_name_TRANSACTIONS.action.app_name.yaml
-      x-stoplight:
-        id: xz7s5gfplz3k4
     device_sync_request:
       type: object
       properties:
@@ -3189,39 +3240,37 @@ components:
       description: This method allows documents to be uploaded to challenge a disputed transaction.
       properties:
         documents:
-          type: array
-          items:
-            properties:
-              b64_content:
-                $ref: ../Data-Dict/Transactions/b64_content_TRANSACTIONS.documents.b64_content.yaml
-              file_format:
-                $ref: ../Data-Dict/Transactions/file_format_TRANSACTIONS.documents.file_format.yaml
+          type: object
+          properties:
+            b64_content:
+              $ref: ../Data-Dict/Transactions/b64_content_TRANSACTIONS.documents.b64_content.yaml
+              x-stoplight:
+                id: vynpomqb3o3sl
+            file_format:
+              $ref: ../Data-Dict/Transactions/file_format_TRANSACTIONS.documents.file_format.yaml
+              x-stoplight:
+                id: btoj1u55gpe0w
     challenge_dispute_response:
       type: object
-      properties:
-        id:
-          type: string
-          example: DOC_34uTXDOO6KXgFO7I2ojADxH4KfrCz5
-          minLength: 1
-          maxLength: 50
-          description: A unique identifier for the object. The first 3 characters identifies the resource an id relates to.
-        status:
-          type: string
-          x-stoplight:
-            id: 9ai1nzryhg9wf
-          description: Indicates where the document is in its lifecycle.
-          enum:
-            - UPLOADED
-        name:
-          type: string
-          x-stoplight:
-            id: 556cmxk2nq9df
-          description: A meaningful label for the document.
-          example: UNDERWRITING_718564831_8vOut0YO32
-        action:
-          $ref: '#/components/schemas/action'
       x-stoplight:
         id: 7h7qp0hnwt06b
+      properties:
+        id:
+          $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
+        dispute_status:
+          $ref: ../Data-Dict/Disputes/status_DISPUTES.status.yaml
+          x-stoplight:
+            id: 9ai1nzryhg9wf
+        status:
+          $ref: ../Data-Dict/Documents/status_DOCUMENTS.status.yaml
+          x-stoplight:
+            id: 556cmxk2nq9df
+        document_name:
+          $ref: ../Data-Dict/Documents/name_DOCUMENTS.name.yaml
+          x-stoplight:
+            id: i2dpkbdrskg5q
+        action:
+          $ref: '#/components/schemas/action'
     action:
       type: object
       description: Information about the Action executed.
