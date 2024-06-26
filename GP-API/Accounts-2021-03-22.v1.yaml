@@ -32,12 +32,12 @@ paths:
       summary: Get information about the merchant's accounts.
       description: Get information about the merchant's accounts.
       parameters:
-        - $ref: ./models/parameters.v1.yaml#/components/parameters/header_Authorization
-        - $ref: ./models/parameters.v1.yaml#/components/parameters/header_X-GP-Version
-        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_page
-        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_page_size
-        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_order
-        - $ref: ./models/parameters.v1.yaml#/components/parameters/query_pagination_order_by
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/header_Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/header_X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/query_pagination_page
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/query_pagination_page_size
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/query_pagination_order
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/query_pagination_order_by
         - name: status
           in: query
           schema:
