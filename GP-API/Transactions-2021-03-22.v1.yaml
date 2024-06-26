@@ -1549,8 +1549,8 @@ paths:
               Challenge A Disputed Transaction:
                 value:
                   documents:
-                    - b64_content: SGV5LCBIb3cgYXJlIHlvdT8=
-                      file_format: TIF
+                    b64_content: SGV5LCBIb3cgYXJlIHlvdT8=
+                    file_format: TIF
       responses:
         '200':
           description: OK
@@ -3252,30 +3252,25 @@ components:
                 id: btoj1u55gpe0w
     challenge_dispute_response:
       type: object
-      properties:
-        id:
-          type: string
-          example: DOC_34uTXDOO6KXgFO7I2ojADxH4KfrCz5
-          minLength: 1
-          maxLength: 50
-          description: A unique identifier for the object. The first 3 characters identifies the resource an id relates to.
-        status:
-          type: string
-          x-stoplight:
-            id: 9ai1nzryhg9wf
-          description: Indicates where the document is in its lifecycle.
-          enum:
-            - UPLOADED
-        name:
-          type: string
-          x-stoplight:
-            id: 556cmxk2nq9df
-          description: A meaningful label for the document.
-          example: UNDERWRITING_718564831_8vOut0YO32
-        action:
-          $ref: '#/components/schemas/action'
       x-stoplight:
         id: 7h7qp0hnwt06b
+      properties:
+        id:
+          $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
+        dispute_status:
+          $ref: ../Data-Dict/Disputes/status_DISPUTES.status.yaml
+          x-stoplight:
+            id: 9ai1nzryhg9wf
+        status:
+          $ref: ../Data-Dict/Documents/status_DOCUMENTS.status.yaml
+          x-stoplight:
+            id: 556cmxk2nq9df
+        document_name:
+          $ref: ../Data-Dict/Documents/name_DOCUMENTS.name.yaml
+          x-stoplight:
+            id: i2dpkbdrskg5q
+        action:
+          $ref: '#/components/schemas/action'
     action:
       type: object
       description: Information about the Action executed.
