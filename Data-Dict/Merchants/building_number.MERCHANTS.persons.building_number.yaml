@@ -1,0 +1,5 @@
+title: building_number.MERCHANTS.persons.building_number
+x-stoplight:
+  id: ez8408iqey5h3
+type: string
+description: '*UK only. The number given to the home/building of the applicant.'
