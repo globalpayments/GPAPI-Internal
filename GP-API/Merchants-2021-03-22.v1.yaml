@@ -1211,6 +1211,10 @@ components:
             properties:
               functions:
                 $ref: ../Data-Dict/Merchants/functions_MERCHANTS.addresses.functions.yaml
+              building_name:
+                type: string
+                x-stoplight:
+                  id: fp7wnpl1bu4a4
               line_1:
                 $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.addresses.line_1.yaml
               line_2:
@@ -1221,6 +1225,10 @@ components:
                 $ref: ../Data-Dict/Merchants/months_at_address_MERCHANTS.persons.addresses.months_at_address.yaml
               city:
                 $ref: ../Data-Dict/Merchants/city_MERCHANTS.addresses.city.yaml
+              post_town:
+                type: string
+                x-stoplight:
+                  id: r24yf01wazkvy
               state:
                 $ref: ../Data-Dict/Merchants/state_MERCHANTS.addresses.state.yaml
               postal_code:
@@ -1373,6 +1381,14 @@ components:
                 x-stoplight:
                   id: j1621cjvea0dh
                 properties:
+                  building_number:
+                    type: string
+                    x-stoplight:
+                      id: w2w9y74s48ucf
+                  building_name:
+                    type: string
+                    x-stoplight:
+                      id: wmsyi3ekxy1jt
                   line_1:
                     $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.persons.addresses.line_1.yaml
                   line_2:
@@ -1383,6 +1399,10 @@ components:
                     $ref: ../Data-Dict/Merchants/months_at_address_MERCHANTS.persons.addresses.months_at_address.yaml
                   city:
                     $ref: ../Data-Dict/Merchants/city_MERCHANTS.persons.addresses.city.yaml
+                  post_town:
+                    type: string
+                    x-stoplight:
+                      id: kz1cbwnrdbz4r
                   state:
                     $ref: ../Data-Dict/Merchants/state_MERCHANTS.persons.addresses.state.yaml
                   postal_code:
