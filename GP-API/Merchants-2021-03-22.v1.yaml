@@ -1088,7 +1088,7 @@ paths:
         id: lc8z75eugmedh
   /addresses:
     get:
-      summary: Your GET endpoint
+      summary: Address Lookup
       tags:
         - Address Lookup
       responses:
@@ -1130,15 +1130,15 @@ paths:
         - name: postal_code
           in: query
           required: true
-          description: The postal code related to the home/building.
+          description: The postal code of the address.
           schema: {}
         - name: building_number
           in: query
-          description: The number related to the home/building.
+          description: The number associated with the address home/building.
           schema: {}
         - name: building_name
           in: query
-          description: The name given to the home/building
+          description: The name associated with the address home/building.
           schema: {}
       x-stoplight:
         id: wh6ve9erm4oa3
