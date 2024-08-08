@@ -1,0 +1,7 @@
+title: post_town.Merchants.addresses.post_town
+x-stoplight:
+  id: hcnxelqb8f236
+type: string
+example: London
+maxLength: 100
+description: '*UK only. The post town associated with the address. '

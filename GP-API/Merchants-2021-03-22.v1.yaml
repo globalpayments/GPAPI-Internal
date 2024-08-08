@@ -1226,7 +1226,7 @@ components:
               city:
                 $ref: ../Data-Dict/Merchants/city_MERCHANTS.addresses.city.yaml
               post_town:
-                type: string
+                $ref: ../Data-Dict/Merchants/post_town.Merchants.addresses.post_town.yaml
                 x-stoplight:
                   id: r24yf01wazkvy
               state:
@@ -1400,7 +1400,7 @@ components:
                   city:
                     $ref: ../Data-Dict/Merchants/city_MERCHANTS.persons.addresses.city.yaml
                   post_town:
-                    type: string
+                    $ref: ../Data-Dict/Merchants/post_town_MERCHANTS.persons.addresses.post_town.yaml
                     x-stoplight:
                       id: kz1cbwnrdbz4r
                   state:
