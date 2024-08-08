@@ -1212,7 +1212,7 @@ components:
               functions:
                 $ref: ../Data-Dict/Merchants/functions_MERCHANTS.addresses.functions.yaml
               building_name:
-                type: string
+                $ref: ../Data-Dict/Merchants/building_name_MERCHANTS.addresses.building_name.yaml
                 x-stoplight:
                   id: fp7wnpl1bu4a4
               line_1:
@@ -1382,11 +1382,11 @@ components:
                   id: j1621cjvea0dh
                 properties:
                   building_number:
-                    type: string
+                    $ref: ../Data-Dict/Merchants/building_number_MERCHANTS.persons.addresses.building_number.yaml
                     x-stoplight:
                       id: w2w9y74s48ucf
                   building_name:
-                    type: string
+                    $ref: ../Data-Dict/Merchants/building_name_MERCHANTS.addresses.building_name.yaml
                     x-stoplight:
                       id: wmsyi3ekxy1jt
                   line_1:
@@ -2119,46 +2119,46 @@ components:
             type: object
             properties:
               reference:
-                $ref: ../Data-Dict/Merchants/reference_MERCHANTS.persons.addresses.reference.yaml
+                $ref: ../Data-Dict/Addresses/reference_ADDRESSES.addresses.reference.yaml
               building_name:
-                $ref: ../Data-Dict/Merchants/building_name.MERCHANTS.persons.building_name.yaml
+                $ref: ../Data-Dict/Addresses/building_name_ADDRESSES.addresses.building_name.yaml
                 x-stoplight:
                   id: udn5r9j1quovb
               building_number:
-                $ref: ../Data-Dict/Merchants/building_number.MERCHANTS.persons.building_number.yaml
+                $ref: ../Data-Dict/Addresses/building_number_ADDRESSES.addresses.building_number.yaml
                 x-stoplight:
                   id: xtzsr0dalqz1e
               line_1:
-                $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.persons.addresses.line_1.yaml
+                $ref: ../Data-Dict/Addresses/line_1_ADDRESSES.addresses.line_1.yaml
               line_2:
-                $ref: ../Data-Dict/Merchants/line_2_MERCHANTS.persons.addresses.line_2.yaml
+                $ref: ../Data-Dict/Addresses/line_2_ADDRESSES.addresses.line_2.yaml
               line_3:
-                $ref: ../Data-Dict/Merchants/line_3_MERCHANTS.persons.addresses.line_3.yaml
+                $ref: ../Data-Dict/Addresses/line_3_ADDRESSES.addresses.line_3.yaml
               city:
-                $ref: ../Data-Dict/Merchants/city_MERCHANTS.persons.addresses.city.yaml
+                $ref: ../Data-Dict/Addresses/city_ADDRESSES.addresses.city.yaml
               state:
-                $ref: ../Data-Dict/Merchants/state_MERCHANTS.persons.addresses.state.yaml
+                $ref: ../Data-Dict/Addresses/state_ADDRESSES.addresses.state.yaml
               country:
-                $ref: ../Data-Dict/Merchants/country_MERCHANTS.persons.addresses.country.yaml
+                $ref: ../Data-Dict/Addresses/country_ADDRESSES.addresses.country.yaml
               postal_code:
-                $ref: ../Data-Dict/Merchants/postal_code_MERCHANTS.persons.addresses.postal_code.yaml
+                $ref: ../Data-Dict/Addresses/postal_code_ADDRESSES.addresses.postal_code.yaml
         action:
           type: object
           x-stoplight:
             id: 8r6ag040mxg4q
           properties:
             id:
-              $ref: ../Data-Dict/Merchants/id_MERCHANTS.action.id.yaml
+              $ref: ../Data-Dict/Addresses/app_id_ADDRESSES.action.app_id.yaml
             time_created:
-              $ref: ../Data-Dict/Merchants/time_created_MERCHANTS.action.time_created.yaml
+              $ref: ../Data-Dict/Addresses/time_created_ADDRESSES.action.time_created.yaml
             type:
-              $ref: ../Data-Dict/Merchants/type_MERCHANTS.action.type.yaml
+              $ref: ../Data-Dict/Addresses/type_ADDRESSES.action.type.yaml
             result_code:
-              $ref: ../Data-Dict/Merchants/result_code_MERCHANTS.action.result_code.yaml
+              $ref: ../Data-Dict/Addresses/result_code_ADDRESSES.action.result_code.yaml
             app_id:
-              $ref: ../Data-Dict/Merchants/app_id_MERCHANTS.action.app_id.yaml
+              $ref: ../Data-Dict/Addresses/app_id_ADDRESSES.action.app_id.yaml
             app_name:
-              $ref: ../Data-Dict/Merchants/app_name_MERCHANTS.action.app_name.yaml
+              $ref: ../Data-Dict/Addresses/app_name_ADDRESSES.action.app_name.yaml
     Merchant_create_notification:
       title: Merchant_create_notification
       x-stoplight:
