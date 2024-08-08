@@ -1,6 +1,6 @@
 openapi: 3.1.0
 x-stoplight:
-  id: ofwhzm7xrwcyv
+  id: vhupfzpvzj4rv
 info:
   title: Accounts
   description: Accounts represent the payment processing capability a merchant is set up for on the Global Payments API.
@@ -28,7 +28,7 @@ paths:
     get:
       operationId: getMerchantAccounts
       x-stoplight:
-        id: 1aeyu7tthvh1t
+        id: 4zk8rgbtv24p0
       tags:
         - Get Merchant's Account info
       summary: Get information about the merchant's accounts.
@@ -107,7 +107,7 @@ paths:
     patch:
       operationId: editAccountSingle
       x-stoplight:
-        id: 4blcjqe994syb
+        id: 12xboskrykpor
       tags:
         - Edit a Merchant's Account info
       summary: Edit merchant's account configuration.
@@ -246,7 +246,7 @@ paths:
     get:
       operationId: getAccountSingle
       x-stoplight:
-        id: 1xc9aqwl6hsd3
+        id: is46336bxvcmh
       tags:
         - Get info about a Single Account
       summary: Get the details of a single Account using its unique id.
@@ -303,7 +303,7 @@ paths:
     get:
       summary: Get FMA Account Details
       x-stoplight:
-        id: h0ua9w3chlw5n
+        id: 7shwitqdmag65
       tags:
         - Get FMA Account Details
       responses:
@@ -357,7 +357,7 @@ components:
     merchants_single:
       type: object
       x-stoplight:
-        id: entuccnsg659f
+        id: yce8h0dkgjoxg
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_id
@@ -390,7 +390,7 @@ components:
     accounts_list:
       type: object
       x-stoplight:
-        id: 9dmwziomjzs5f
+        id: im7ktfrvd6tm8
       properties:
         total_record_count:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/pagination.total_record_count
@@ -418,7 +418,7 @@ components:
     accounts_single_transaction_processing:
       type: object
       x-stoplight:
-        id: 29h38zpblt4fk
+        id: t48uufleb6xtw
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
@@ -448,7 +448,7 @@ components:
     accounts_transaction_processing_list:
       type: object
       x-stoplight:
-        id: wc2x2j0dvj3zg
+        id: lmg1f7xvd1ga5
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
@@ -471,7 +471,7 @@ components:
     accounts_single_backoffice:
       type: object
       x-stoplight:
-        id: ryar3li9705s2
+        id: 6fc3h56w778g0
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
@@ -490,7 +490,7 @@ components:
     accounts_single_backoffice_list:
       type: object
       x-stoplight:
-        id: 20lql4w656jl7
+        id: padtvzwfbugaa
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
@@ -505,7 +505,7 @@ components:
     accounts_single_tokenization:
       type: object
       x-stoplight:
-        id: bs1q95h4l11pk
+        id: xuihfrr0r99a1
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
@@ -520,7 +520,7 @@ components:
     accounts_single_fundmanagement_request:
       type: object
       x-stoplight:
-        id: 9j8buwvk0xon4
+        id: 1iarxeje6e53r
       x-examples: {}
       properties:
         payer:
@@ -558,7 +558,7 @@ components:
     accounts_single_fundmanagement_response:
       type: object
       x-stoplight:
-        id: cw5t0epikxjh1
+        id: advozuq8rmfn8
       x-examples: {}
       properties:
         id:
@@ -590,7 +590,7 @@ components:
     accounts_single_fundmanagement:
       type: object
       x-stoplight:
-        id: gkqcb1sfaa9oj
+        id: xyma5c4erffhu
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
@@ -607,7 +607,7 @@ components:
     accounts_single_update_capabilities:
       title: accounts_single_update_capabilities
       x-stoplight:
-        id: curd0vjukjz3u
+        id: j0t83lz1kpqin
       type: object
       x-examples:
         Example 1:
@@ -653,7 +653,7 @@ components:
     accounts_single_allowed_negative:
       type: object
       x-stoplight:
-        id: x4jxy64al7zcu
+        id: ns1r6d6f8iqvn
       properties:
         processing_limits:
           type: object
@@ -674,7 +674,7 @@ components:
     accounts_GET_FMA:
       title: accounts_GET_FMA
       x-stoplight:
-        id: i1de6nsbnga7f
+        id: bklzas6o2kxmj
       type: object
       properties:
         id:
@@ -742,7 +742,7 @@ components:
     edit_account_notification:
       title: edit_account_notification
       x-stoplight:
-        id: 8j1l9n6uu78t6
+        id: w0wl64qnd5iwz
       type: object
       properties:
         id:
