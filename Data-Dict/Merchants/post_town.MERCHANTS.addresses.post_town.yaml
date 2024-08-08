@@ -2,6 +2,6 @@ title: post_town.MERCHANTS.addresses.post_town
 x-stoplight:
   id: hcnxelqb8f236
 type: string
+description: 'UK only. The post town associated with the address. '
 example: London
 maxLength: 100
-description: '*UK only. The post town associated with the address. '

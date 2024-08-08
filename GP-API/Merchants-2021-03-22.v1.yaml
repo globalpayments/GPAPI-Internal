@@ -1219,9 +1219,7 @@ components:
               city:
                 $ref: ../Data-Dict/Merchants/city_MERCHANTS.addresses.city.yaml
               post_town:
-                $ref: ../Data-Dict/Merchants/post_town.Merchants.addresses.post_town.yaml
-                x-stoplight:
-                  id: r24yf01wazkvy
+                $ref: ../Data-Dict/Merchants/post_town.MERCHANTS.addresses.post_town.yaml
               state:
                 $ref: ../Data-Dict/Merchants/state_MERCHANTS.addresses.state.yaml
               postal_code:
