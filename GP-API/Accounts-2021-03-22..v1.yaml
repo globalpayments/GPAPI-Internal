@@ -1,6 +1,6 @@
 openapi: 3.1.0
 x-stoplight:
-  id: f4til8cxqcd0b
+  id: vhupfzpvzj4rv
 info:
   title: Accounts
   description: Accounts represent the payment processing capability a merchant is set up for on the Global Payments API.
@@ -27,6 +27,8 @@ paths:
   /accounts:
     get:
       operationId: getMerchantAccounts
+      x-stoplight:
+        id: 4zk8rgbtv24p0
       tags:
         - Get Merchant's Account info
       summary: Get information about the merchant's accounts.
@@ -101,11 +103,11 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
-      x-stoplight:
-        id: o3kp0rxs93pey
   '/accounts/{id}':
     patch:
       operationId: editAccountSingle
+      x-stoplight:
+        id: 12xboskrykpor
       tags:
         - Edit a Merchant's Account info
       summary: Edit merchant's account configuration.
@@ -241,10 +243,10 @@ paths:
                   notifications:
                     status_url: 'https://www.webhooknotificationurl.com/'
         description: ''
-      x-stoplight:
-        id: sp7u8xym83pdx
     get:
       operationId: getAccountSingle
+      x-stoplight:
+        id: is46336bxvcmh
       tags:
         - Get info about a Single Account
       summary: Get the details of a single Account using its unique id.
@@ -297,11 +299,11 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
-      x-stoplight:
-        id: 04jsy09w39bs4
   '/merchants/{MER_id}/accounts/{FMA_id}':
     get:
       summary: Get FMA Account Details
+      x-stoplight:
+        id: 7shwitqdmag65
       tags:
         - Get FMA Account Details
       responses:
@@ -336,8 +338,6 @@ paths:
             X-GP-Version:
               schema: {}
       operationId: get-accounts-FMA_id
-      x-stoplight:
-        id: wz9qk4ylzm76y
       description: Get the details of a Funds Management Account using its unique id.
       parameters:
         - $ref: ./models/parameters.v1.yaml#/components/parameters/header_Authorization
@@ -356,6 +356,8 @@ components:
   schemas:
     merchants_single:
       type: object
+      x-stoplight:
+        id: yce8h0dkgjoxg
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/merchant_id
@@ -385,10 +387,10 @@ components:
             $ref: ./models/schema_objects.v1.yaml#/components/schemas/links
         action:
           $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
-      x-stoplight:
-        id: di2to58xglmki
     accounts_list:
       type: object
+      x-stoplight:
+        id: im7ktfrvd6tm8
       properties:
         total_record_count:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/pagination.total_record_count
@@ -413,10 +415,10 @@ components:
         action:
           $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
       x-examples: {}
-      x-stoplight:
-        id: 0v19y053wjczw
     accounts_single_transaction_processing:
       type: object
+      x-stoplight:
+        id: t48uufleb6xtw
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
@@ -443,10 +445,10 @@ components:
             $ref: ./models/schema_objects.v1.yaml#/components/schemas/transaction_processing_configuration
         action:
           $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
-      x-stoplight:
-        id: w5i6y3z1wxi8j
     accounts_transaction_processing_list:
       type: object
+      x-stoplight:
+        id: lmg1f7xvd1ga5
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
@@ -466,10 +468,10 @@ components:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account.currencies
         payment_methods:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account.payment_methods
-      x-stoplight:
-        id: lj9c1h0kv9zxv
     accounts_single_backoffice:
       type: object
+      x-stoplight:
+        id: 6fc3h56w778g0
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
@@ -485,10 +487,10 @@ components:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account.permissions
         action:
           $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
-      x-stoplight:
-        id: tk9po201l4tf0
     accounts_single_backoffice_list:
       type: object
+      x-stoplight:
+        id: padtvzwfbugaa
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
@@ -500,10 +502,10 @@ components:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/entity.status
         permissions:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account.permissions
-      x-stoplight:
-        id: 712l2alne8hh3
     accounts_single_tokenization:
       type: object
+      x-stoplight:
+        id: xuihfrr0r99a1
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
@@ -515,13 +517,11 @@ components:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/entity.status
         permissions:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account.permissions
-      x-stoplight:
-        id: jveuwrb4uxo3u
     accounts_single_fundmanagement_request:
       type: object
-      x-examples: {}
       x-stoplight:
-        id: o61wglb8hceel
+        id: 1iarxeje6e53r
+      x-examples: {}
       properties:
         payer:
           type: object
@@ -557,9 +557,9 @@ components:
               $ref: ../Data-Dictionary/notifications.status_url.yaml
     accounts_single_fundmanagement_response:
       type: object
-      x-examples: {}
       x-stoplight:
-        id: rwzjp52wqyjwx
+        id: advozuq8rmfn8
+      x-examples: {}
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
@@ -589,6 +589,8 @@ components:
           $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
     accounts_single_fundmanagement:
       type: object
+      x-stoplight:
+        id: xyma5c4erffhu
       properties:
         id:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/id
@@ -602,12 +604,10 @@ components:
           $ref: ./models/data_dictionary.v1.yaml#/components/schemas/account.permissions
         action:
           $ref: ./models/schema_objects.v1.yaml#/components/schemas/action
-      x-stoplight:
-        id: 5cm1e2zgoe4rp
     accounts_single_update_capabilities:
       title: accounts_single_update_capabilities
       x-stoplight:
-        id: m16ilvx1zr239
+        id: j0t83lz1kpqin
       type: object
       x-examples:
         Example 1:
@@ -652,6 +652,8 @@ components:
               $ref: ./models/data_dictionary.v1.yaml#/components/schemas/notifications.status_url
     accounts_single_allowed_negative:
       type: object
+      x-stoplight:
+        id: ns1r6d6f8iqvn
       properties:
         processing_limits:
           type: object
@@ -669,12 +671,10 @@ components:
             allowed_negative_balance: '10000'
           notifications:
             status_url: 'https://envf9cub7b5qrsj.m.pipedream.net/'
-      x-stoplight:
-        id: zhs4hi0sm7j4w
     accounts_GET_FMA:
       title: accounts_GET_FMA
       x-stoplight:
-        id: qqnneyuzgm4f5
+        id: bklzas6o2kxmj
       type: object
       properties:
         id:
@@ -742,7 +742,7 @@ components:
     edit_account_notification:
       title: edit_account_notification
       x-stoplight:
-        id: x153nmjo5j1tf
+        id: w0wl64qnd5iwz
       type: object
       properties:
         id:
