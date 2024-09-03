@@ -182,6 +182,41 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+  /ucp/payers:
+    get:
+      summary: Get Payers List
+      tags:
+        - Get Payers List
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                type: string
+            Content-Encoding:
+              schema:
+                type: string
+            X-GP-Version:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateResponse'
+              examples: {}
+        '400':
+          description: Bad Request
+        '404':
+          description: Resource Not Found
+      operationId: get-ucp-payers
+      x-stoplight:
+        id: ij8xj2d59qugc
+      description: Get a list of Payers using criteria passed in the query string. Page through the result set to access all records.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
 components:
   schemas:
     CreateResponse:
