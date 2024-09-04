@@ -1,0 +1,10 @@
+title: type_GET_TRANSFERS.type
+x-stoplight:
+  id: 8o7fux5sj7fvq
+enum:
+  - DEBIT
+  - CREDIT
+description: |-
+  Indicates the specific action taken.
+    * `DEBIT` - indicates the action perfomred was a transfer to another merchant. 
+    * `CREDIT` - indicates the action perfomred was a transfer to this merchant. 

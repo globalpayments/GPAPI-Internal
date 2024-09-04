@@ -344,6 +344,14 @@ components:
               $ref: ../Data-Dict/Funds/result_FUNDS.provider.result.yaml
             message:
               $ref: ../Data-Dict/Funds/message_FUNDS.provider.message.yaml
+        action_create_id:
+          $ref: ../Data-Dict/Funds/action_create_id_FUNDS.action_create_id.yaml
+          x-stoplight:
+            id: hmkyngnizrki6
+        parent_resource_id:
+          $ref: ../Data-Dict/Funds/parent_resource_id_FUNDS.parent_resource_id.yaml
+          x-stoplight:
+            id: t4oarsd1tgzvs
         action:
           type: object
           x-stoplight:
@@ -488,6 +496,10 @@ components:
           $ref: ../Data-Dict/Funds/status_FUNDS.status.yaml
           x-stoplight:
             id: 0ulkfu9309jcx
+        initiation_mode:
+          $ref: ../Data-Dict/Funds/initiation_mode_FUNDS.initiation_mode.yaml
+          x-stoplight:
+            id: ama179uorukch
         amount:
           $ref: ../Data-Dict/Funds/amount_FUNDS.amount.yaml
           x-stoplight:

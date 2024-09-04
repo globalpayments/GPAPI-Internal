@@ -1,0 +1,5 @@
+title: industry_MERCHANTS.industry
+x-stoplight:
+  id: w1ma79sortpbd
+type: string
+description: The industry the merchant is in.

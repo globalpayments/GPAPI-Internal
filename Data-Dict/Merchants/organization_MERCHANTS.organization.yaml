@@ -1,0 +1,5 @@
+title: organization_MERCHANTS.organization
+x-stoplight:
+  id: cz6u7usm5us4e
+type: string
+description: The organization this merchant is part of.

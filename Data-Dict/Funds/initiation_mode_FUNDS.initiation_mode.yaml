@@ -1,0 +1,11 @@
+title: initiation_mode_FUNDS.initiation_mode
+x-stoplight:
+  id: 5oxyyqscru8gv
+description: |-
+  Indicates how the funds movement was initiated.
+   
+       * `AUTO` - Funds were automatically transferred by Global Payments
+       * `MANUAL` - Funds were transferred via a request to Global Payments"
+enum:
+  - AUTO
+  - MANUAL

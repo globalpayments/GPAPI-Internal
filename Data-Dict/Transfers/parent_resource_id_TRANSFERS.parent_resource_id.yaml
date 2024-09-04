@@ -1,0 +1,6 @@
+title: parent_resource_id_TRANSFERS.parent_resource_id
+x-stoplight:
+  id: 2cb1cpm89twpo
+type: string
+description: 'The resource identifier of the parent resource. '
+example: TRN_nG0HCR8sMTDnZCcbemvdqdnKnrhODk

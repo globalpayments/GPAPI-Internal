@@ -1,9 +1,10 @@
 type: string
 x-stoplight:
   id: hzcixmk83iid7
-description: |
-  Indicates the specific action taken.
-    * `TRANSFER` - indicates the action perfomred was a transfer. 
-example: TRANSFER
+description: Indicates the specific action taken.
+example: TRANSFER_SINGLE
 enum:
   - TRANSFER
+  - REVERSE
+  - TRANSFER_SINGLE
+  - TRANSFER_LIST
