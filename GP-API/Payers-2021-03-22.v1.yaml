@@ -217,6 +217,22 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
+        - name: id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Payers/id_PAYERS.id.yaml
+        - name: reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
 components:
   schemas:
     CreateResponse:
