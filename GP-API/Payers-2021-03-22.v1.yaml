@@ -1,4 +1,4 @@
-openapi: 3.0.3
+openapi: 3.1.0
 x-stoplight:
   id: zi794k5mexh52
 info:
@@ -61,7 +61,7 @@ paths:
         description: ''
       description: 'Create a Payer on the Global Payments system that can be used when creating a sale. '
       parameters:
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization_brand_new
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -101,7 +101,7 @@ paths:
         id: ij8xj2d59qugc
       description: Get a list of Payers using criteria passed in the query string. Page through the result set to access all records.
       parameters:
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization_brand_new
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - name: from_time_created
