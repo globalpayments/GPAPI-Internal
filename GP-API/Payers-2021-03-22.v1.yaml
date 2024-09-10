@@ -1,4 +1,4 @@
-openapi: 3.1.0
+openapi: 3.0.3
 x-stoplight:
   id: zi794k5mexh52
 info:
@@ -70,6 +70,56 @@ paths:
       tags:
         - Create a Payer
     parameters: []
+    get:
+      summary: Get Payers List
+      tags:
+        - Get Payers List
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                type: string
+            Content-Encoding:
+              schema:
+                type: string
+            X-GP-Version:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListResponse'
+              examples: {}
+        '400':
+          description: Bad Request
+        '404':
+          description: Resource Not Found
+      operationId: get-ucp-payers
+      x-stoplight:
+        id: ij8xj2d59qugc
+      description: Get a list of Payers using criteria passed in the query string. Page through the result set to access all records.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
+        - name: id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Payers/id_PAYERS.id.yaml
+        - name: reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
   '/payers/{id}':
     patch:
       summary: Edit a Payer
@@ -182,57 +232,6 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
-  /ucp/payers:
-    get:
-      summary: Get Payers List
-      tags:
-        - Get Payers List
-      responses:
-        '200':
-          description: OK
-          headers:
-            Content-Type:
-              schema:
-                type: string
-            Content-Encoding:
-              schema:
-                type: string
-            X-GP-Version:
-              schema:
-                type: string
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ListResponse'
-              examples: {}
-        '400':
-          description: Bad Request
-        '404':
-          description: Resource Not Found
-      operationId: get-ucp-payers
-      x-stoplight:
-        id: ij8xj2d59qugc
-      description: Get a list of Payers using criteria passed in the query string. Page through the result set to access all records.
-      parameters:
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-        - name: from_time_created
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/from_time_created.yaml
-        - name: to_time_created
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/to_time_created.yaml
-        - name: id
-          in: query
-          schema:
-            $ref: ../Data-Dict/Payers/id_PAYERS.id.yaml
-        - name: reference
-          in: query
-          schema:
-            $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
 components:
   schemas:
     CreateResponse:
@@ -607,17 +606,15 @@ components:
         current_page_size:
           $ref: ../Data-Dict/Shared/current_page_size.yaml
         merchant_id:
-          $ref: ../Data-Dict/Payment_Methods/merchant_id_PAYMENT_METHODS.merchant_id.yaml
+          $ref: ../Data-Dict/Payers/merchant_id_PAYERS.merchant_id.yaml
         merchant_name:
-          $ref: ../Data-Dict/Payment_Methods/merchant_name_PAYMENT_METHODS.merchant_name.yaml
+          $ref: ../Data-Dict/Payers/merchant_name_PAYERS.merchant_name.yaml
         account_id:
-          $ref: ../Data-Dict/Payment_Methods/account_id_PAYMENT_METHODS.account_id.yaml
+          $ref: ../Data-Dict/Payers/account_id_PAYERS.account_id.yaml
         account_name:
-          $ref: ../Data-Dict/Payment_Methods/account_name_PAYMENT_METHODS.account_name.yaml
+          $ref: ../Data-Dict/Payers/account_name_PAYERS.account_name.yaml
         filter:
           type: object
-          x-stoplight:
-            id: s4h2md8z3ex4c
           properties:
             from_time_created:
               $ref: ../Data-Dict/Shared/from_time_created.yaml
@@ -636,20 +633,12 @@ components:
             properties:
               id:
                 $ref: ../Data-Dict/Payers/id_PAYERS.id.yaml
-                x-stoplight:
-                  id: r8um6fuu3zdsx
               first_name:
                 $ref: ../Data-Dict/Payers/first_name_PAYERS.first_name.yaml
-                x-stoplight:
-                  id: no2fqwbduu3wi
               last_name:
                 $ref: ../Data-Dict/Payers/last_name_PAYERS.last_name.yaml
-                x-stoplight:
-                  id: 431rhan27d27p
               reference:
                 $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
-                x-stoplight:
-                  id: m1xicyk3f95qj
               payment_methods:
                 type: object
                 x-stoplight:
@@ -657,12 +646,8 @@ components:
                 properties:
                   id:
                     $ref: ../Data-Dict/Payers/id_PAYERS.payment_methods.id.yaml
-                    x-stoplight:
-                      id: m3tzrh5g4g486
                   default:
                     $ref: ../Data-Dict/Payers/default_PAYERS.payment_methods.default.yaml
-                    x-stoplight:
-                      id: qlkykpyfuc8ow
         action:
           type: object
           x-stoplight:
@@ -670,28 +655,16 @@ components:
           properties:
             id:
               $ref: ../Data-Dict/Payers/id_PAYERS.action.id.yaml
-              x-stoplight:
-                id: u8q1m1us9t8qu
             type:
               $ref: ../Data-Dict/Payers/type_PAYERS.action.type.yaml
-              x-stoplight:
-                id: pqv5jw0nyabvv
             time_created:
               $ref: ../Data-Dict/Payers/time_created_PAYERS.action.time_created.yaml
-              x-stoplight:
-                id: 8genco1fbff3s
             result_code:
               $ref: ../Data-Dict/Payers/result_code_PAYERS.action.result_code.yaml
-              x-stoplight:
-                id: aly23lybxchwv
             app_id:
               $ref: ../Data-Dict/Payers/app_id_PAYERS.action.app_id.yaml
-              x-stoplight:
-                id: 55xbg0q02k3sb
             app_name:
               $ref: ../Data-Dict/Payers/app_name_PAYERS.action.app_name.yaml
-              x-stoplight:
-                id: jq79qklh37ym5
   securitySchemes:
     bearerAuth:
       type: http
