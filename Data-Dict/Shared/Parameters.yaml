@@ -36,6 +36,15 @@ components:
         default: Bearer G3FA4TuYGCBiCWs4YpzrALGCYXZJ
       description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
       required: true
+    Authorization_brand_new:
+      name: Authorization
+      in: header
+      schema:
+        type: string
+        example: Bearer S2jhu3b5gej04UlawD23CdYxhzXD
+        default: Bearer S2jhu3b5gej04UlawD23CdYxhzXD
+      description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+      required: true
     Content-type:
       name: Content-type
       in: header

@@ -1366,7 +1366,7 @@ paths:
         - List Settled Transactions
       summary: |
         Get a list of funded transactions using filter criteria passed in the query string. Page through the result set to access all records.
-      description: G Get a list of funded transactions using criteria passed in the query string. Page through the result set to access all records.
+      description: Get a list of funded transactions using criteria passed in the query string. Page through the result set to access all records.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version

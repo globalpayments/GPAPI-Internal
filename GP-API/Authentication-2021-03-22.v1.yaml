@@ -3,7 +3,7 @@ x-stoplight:
   id: 26wk6gkvm3us1
 info:
   title: Authentications
-  description: Authentications represent the attempt to validate the payer to reduce the risk of fraud when transaction processing.
+  description: Authentications represent the attempt to validate the payer and reduce the risk of fraud when transaction is in processing.
   contact:
     name: API Integrations
     url: 'https://developer.globalpay.com/?gp-api=true'
