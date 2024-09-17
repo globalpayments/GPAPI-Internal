@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 2b9b5x2bpbfah
+description: First line of the address.
+example: Merchant Street
+minLength: 1
+maxLength: 255

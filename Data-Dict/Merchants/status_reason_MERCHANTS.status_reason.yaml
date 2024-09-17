@@ -3,4 +3,4 @@ x-stoplight:
   id: 9gxc038ykv7ve
 description: A meaningful description for the status or status change.
 enum:
-  - CLOSED_BY_MERCHANT_
+  - CLOSED_BY_MERCHANT

@@ -291,45 +291,57 @@ paths:
                   reference: '{{$randomFirstName}}'
                   language: en
                   attestations:
-                    - name: propay_sub_merchant_terms_and_conditions
+                    - name: propay_sub_merchant_terms_and_conditions_uk
                       ip_address: 165.225.11.46
                       time_of_attestation: '2021-05-03T21:23:39.718Z'
                   addresses:
                     - functions:
                         - BUSINESS
-                      line_1: 301 Business_line_1
-                      line_2: Business_line_2
-                      line_3: Business_line_3
-                      months_at_address: '2'
-                      city: Birmingham
-                      postal_code: B23 7SJ
+                      building_name: Rose Cottage
+                      line_1: 1140 Baker St.
+                      line_2: suite 20
+                      line_3: Harrow
+                      months_at_address: '22'
+                      city: Ely
+                      state: Cambs
+                      post_town: Ely
+                      postal_code: CB6 1AS
                       country: GB
                       phone:
                         country_code: '44'
                         subscriber_number: '777777777'
                     - functions:
                         - PREVIOUS_BUSINESS
-                      line_1: 301 Previous_Business_line_1
-                      line_2: Previous_Business_line_2
-                      line_3: Previous_Business_line_3
-                      city: London
-                      postal_code: B23 7SJ
+                      building_name: Rose Cottage
+                      line_1: 4754 Baker St.
+                      line_2: suite 20
+                      line_3: Harrow
+                      city: Ely
+                      state: Cambs
+                      post_town: Ely
+                      postal_code: CB6 1AS
                       country: GB
                     - functions:
                         - SHIPPING
-                      line_1: 301 Shipping_line_1
-                      line_2: Shipping_line_2
-                      line_3: Shipping_line_3
-                      city: Birmingham
-                      postal_code: B23 7SJ
+                      building_name: Rose Cottage
+                      line_1: 6654 Baker St.
+                      line_2: suite 20
+                      line_3: Harrow
+                      city: Ely
+                      state: Cambs
+                      post_town: Ely
+                      postal_code: CB6 1AS
                       country: GB
                     - functions:
                         - LEGAL
-                      line_1: 301 Legal_line_1
-                      line_2: Legal_line_2
-                      line_3: Legal_line_3
-                      city: Birmingham
-                      postal_code: B23 7SJ
+                      building_name: Rose Cottage
+                      line_1: 1651 Baker St.
+                      line_2: suite 20
+                      line_3: Harrow
+                      city: Ely
+                      state: Cambs
+                      post_town: Ely
+                      postal_code: CB6 1AS
                       country: GB
                   payment_processing_statistics:
                     total_monthly_sales_amount: '10000'
@@ -357,6 +369,7 @@ paths:
                   persons:
                     - functions:
                         - APPLICANT
+                        - BENEFICIAL_OWNER
                       first_name: QA_TestUK_MER24042301
                       middle_name: M
                       last_name: ApplicantLast_Name
@@ -369,13 +382,17 @@ paths:
                       addresses:
                         - functions:
                             - PERSONAL
-                          line_1: 501a Halfway Street personnel_line_1
-                          line_2: personnel_line_2
-                          line_3: personnel_line_3
-                          reference: '123456'
-                          months_at_address: '10'
-                          city: Birmingham
-                          postal_code: B23 7SJ
+                          building_name: Rose Cottage
+                          building_number: '123'
+                          line_1: Baker St.
+                          line_2: suite 20
+                          line_3: Harrow
+                          reference: '28030106476'
+                          months_at_address: '22'
+                          city: Ely
+                          state: CAMBS
+                          post_town: Ely
+                          postal_code: CB6 1AS
                           country: GB
                           contact_phone:
                             country_code: '44'
@@ -385,11 +402,16 @@ paths:
                             subscriber_number: '9090909091'
                         - functions:
                             - PREVIOUS_PERSONAL
-                          line_1: 501a Halfway Street previous_personnel_line_1
-                          line_2: previous_personnel_line_2
-                          line_3: previous_personnel_line_3
-                          city: London
-                          postal_code: B23 7SJ
+                          building_name: Rose Cottage
+                          building_number: '1231814'
+                          line_1: Baker St.
+                          line_2: suite 20
+                          line_3: Harrow
+                          reference: '12354651'
+                          city: Ely
+                          state: Cambs
+                          post_town: Ely
+                          postal_code: CB6 1AS
                           country: GB
                     - functions:
                         - BENEFICIAL_OWNER
@@ -404,13 +426,17 @@ paths:
                       addresses:
                         - functions:
                             - PERSONAL
-                          line_1: 501a Halfway Street personnel_line_1
-                          line_2: personnel_line_2
-                          line_3: personnel_line_3
+                          building_name: Rose Cottage
+                          building_number: '123634'
+                          line_1: 1142 Baker St.
+                          line_2: suite 20
+                          line_3: Harrow
                           reference: '123456'
                           months_at_address: '1'
-                          city: Birmingham
-                          postal_code: B23 7SJ
+                          city: Ely
+                          state: Cambs
+                          post_town: Ely
+                          postal_code: CB6 1AS
                           country: GB
                           contact_phone:
                             country_code: '44'
@@ -420,54 +446,21 @@ paths:
                             subscriber_number: '9090909091'
                         - functions:
                             - PREVIOUS_PERSONAL
-                          line_1: 501a Halfway Street previous_personnel_line_1
-                          line_2: previous_personnel_line_2
-                          line_3: previous_personnel_line_3
-                          city: London
-                          postal_code: B23 7SJ
-                          country: GB
-                    - functions:
-                        - BENEFICIAL_OWNER
-                      first_name: QA_TestUK_MER24042301
-                      middle_name: M
-                      last_name: ApplicantLast_Name
-                      email: '{{$randomEmail}}'
-                      date_of_birth: '1996-05-09'
-                      birth_country: GB
-                      job_title: Doctor
-                      equity_percentage: '12'
-                      addresses:
-                        - functions:
-                            - PERSONAL
-                          line_1: 501a Halfway Street personnel_line_1
-                          line_2: personnel_line_2
-                          line_3: personnel_line_3
-                          reference: '123456'
-                          months_at_address: '1'
-                          city: Birmingham
-                          postal_code: B23 7SJ
-                          country: GB
-                          contact_phone:
-                            country_code: '44'
-                            subscriber_number: '8880909091'
-                          work_phone:
-                            country_code: '44'
-                            subscriber_number: '9090909091'
-                        - functions:
-                            - PREVIOUS_PERSONAL
-                          line_1: 501a Halfway Street previous_personnel_line_1
-                          line_2: previous_personnel_line_2
-                          line_3: previous_personnel_line_3
-                          city: London
-                          postal_code: B23 7SJ
+                          building_name: Rose Cottage
+                          building_number: '123445'
+                          line_1: 135 Baker St.
+                          line_2: suite 20
+                          line_3: Harrow
+                          reference: '654321'
+                          city: Ely
+                          state: Cambs
+                          post_town: Ely
+                          postal_code: CB6 1AS
                           country: GB
                   products:
+                    - id: PRO_TRA_CNP_PPP
                     - id: PRO_FMA_PUSH-FUNDS_PP
-                    - id: PRO_TRA_CP_PPP
-                      device:
-                        quantity: '1'
-                        manufacturer_model: MiuraM020
-                        account_name_format: SERIAL_NUMBER
+                    - id: PRO_d02541e6-84e4-48e7-86a3-dddb68f51310
                   notifications:
                     status_url: 'https://www.example.com/notifications/status'
               Merchant Boarding - Simulate KYC Failure:
@@ -1088,7 +1081,7 @@ paths:
         id: lc8z75eugmedh
   /addresses:
     get:
-      summary: Your GET endpoint
+      summary: Address Lookup
       tags:
         - Address Lookup
       responses:
@@ -1123,23 +1116,23 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       operationId: AddressLookup
-      description: This method will return addresses within a postal code region with the designated house number
+      description: 'To ensure the appropriate formatting of an address is included as part of a UK merchant boarding application, you can use Address Lookup to perform a search on all addresses with a certain house number or house name within a postal code.'
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - name: postal_code
           in: query
           required: true
-          description: The postal code related to the home/building of the applicant.
-          schema: {}
-        - name: line_1
+          schema:
+            $ref: ../Data-Dict/Addresses/postal_code_ADDRESSES.addresses.postal_code.yaml
+        - name: building_number
           in: query
-          description: The number related to the home/building of the applicant.
-          schema: {}
-        - name: line_2
+          schema:
+            $ref: ../Data-Dict/Addresses/building_number_ADDRESSES.addresses.building_number.yaml
+        - name: building_name
           in: query
-          description: The name given to the home/building of the applicant.
-          schema: {}
+          schema:
+            $ref: ../Data-Dict/Addresses/building_number_ADDRESSES.addresses.building_number.yaml
       x-stoplight:
         id: wh6ve9erm4oa3
 components:
@@ -1211,6 +1204,10 @@ components:
             properties:
               functions:
                 $ref: ../Data-Dict/Merchants/functions_MERCHANTS.addresses.functions.yaml
+              building_name:
+                $ref: ../Data-Dict/Merchants/building_name_MERCHANTS.addresses.building_name.yaml
+                x-stoplight:
+                  id: fp7wnpl1bu4a4
               line_1:
                 $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.addresses.line_1.yaml
               line_2:
@@ -1221,6 +1218,8 @@ components:
                 $ref: ../Data-Dict/Merchants/months_at_address_MERCHANTS.persons.addresses.months_at_address.yaml
               city:
                 $ref: ../Data-Dict/Merchants/city_MERCHANTS.addresses.city.yaml
+              post_town:
+                $ref: ../Data-Dict/Merchants/post_town.MERCHANTS.addresses.post_town.yaml
               state:
                 $ref: ../Data-Dict/Merchants/state_MERCHANTS.addresses.state.yaml
               postal_code:
@@ -1373,6 +1372,14 @@ components:
                 x-stoplight:
                   id: j1621cjvea0dh
                 properties:
+                  building_number:
+                    $ref: ../Data-Dict/Merchants/building_number_MERCHANTS.persons.addresses.building_number.yaml
+                    x-stoplight:
+                      id: w2w9y74s48ucf
+                  building_name:
+                    $ref: ../Data-Dict/Merchants/building_name_MERCHANTS.addresses.building_name.yaml
+                    x-stoplight:
+                      id: wmsyi3ekxy1jt
                   line_1:
                     $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.persons.addresses.line_1.yaml
                   line_2:
@@ -1383,6 +1390,10 @@ components:
                     $ref: ../Data-Dict/Merchants/months_at_address_MERCHANTS.persons.addresses.months_at_address.yaml
                   city:
                     $ref: ../Data-Dict/Merchants/city_MERCHANTS.persons.addresses.city.yaml
+                  post_town:
+                    $ref: ../Data-Dict/Merchants/post_town_MERCHANTS.persons.addresses.post_town.yaml
+                    x-stoplight:
+                      id: kz1cbwnrdbz4r
                   state:
                     $ref: ../Data-Dict/Merchants/state_MERCHANTS.persons.addresses.state.yaml
                   postal_code:
@@ -1418,17 +1429,6 @@ components:
                 $ref: ../Data-Dict/Merchants/quantity_MERCHANTS.products.quantity.yaml
               id:
                 $ref: ../Data-Dict/Merchants/id_MERCHANTS.products.id.yaml
-              device:
-                type: object
-                x-stoplight:
-                  id: v1wzgw970h8wo
-                properties:
-                  quantity:
-                    $ref: ../Data-Dict/Merchants/quantity_MERCHANTS.products.device.quantity.yaml
-                  manufacturer_model:
-                    $ref: ../Data-Dict/Merchants/manufacturer_model_MERCHANTS.products.device.manufacturer_model.yaml
-                  account_name_format:
-                    $ref: ../Data-Dict/Merchants/account_name_format_MERCHANTS.products.device.account_name_format.yaml
         notifications:
           type: object
           properties:
@@ -2099,38 +2099,46 @@ components:
             type: object
             properties:
               reference:
-                $ref: ../Data-Dict/Merchants/reference_MERCHANTS.persons.addresses.reference.yaml
+                $ref: ../Data-Dict/Addresses/reference_ADDRESSES.addresses.reference.yaml
+              building_name:
+                $ref: ../Data-Dict/Addresses/building_name_ADDRESSES.addresses.building_name.yaml
+                x-stoplight:
+                  id: udn5r9j1quovb
+              building_number:
+                $ref: ../Data-Dict/Addresses/building_number_ADDRESSES.addresses.building_number.yaml
+                x-stoplight:
+                  id: xtzsr0dalqz1e
               line_1:
-                $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.persons.addresses.line_1.yaml
+                $ref: ../Data-Dict/Addresses/line_1_ADDRESSES.addresses.line_1.yaml
               line_2:
-                $ref: ../Data-Dict/Merchants/line_2_MERCHANTS.persons.addresses.line_2.yaml
+                $ref: ../Data-Dict/Addresses/line_2_ADDRESSES.addresses.line_2.yaml
               line_3:
-                $ref: ../Data-Dict/Merchants/line_3_MERCHANTS.persons.addresses.line_3.yaml
+                $ref: ../Data-Dict/Addresses/line_3_ADDRESSES.addresses.line_3.yaml
               city:
-                $ref: ../Data-Dict/Merchants/city_MERCHANTS.persons.addresses.city.yaml
+                $ref: ../Data-Dict/Addresses/city_ADDRESSES.addresses.city.yaml
               state:
-                $ref: ../Data-Dict/Merchants/state_MERCHANTS.persons.addresses.state.yaml
+                $ref: ../Data-Dict/Addresses/state_ADDRESSES.addresses.state.yaml
               country:
-                $ref: ../Data-Dict/Merchants/country_MERCHANTS.persons.addresses.country.yaml
+                $ref: ../Data-Dict/Addresses/country_ADDRESSES.addresses.country.yaml
               postal_code:
-                $ref: ../Data-Dict/Merchants/postal_code_MERCHANTS.persons.addresses.postal_code.yaml
+                $ref: ../Data-Dict/Addresses/postal_code_ADDRESSES.addresses.postal_code.yaml
         action:
           type: object
           x-stoplight:
             id: 8r6ag040mxg4q
           properties:
             id:
-              $ref: ../Data-Dict/Merchants/id_MERCHANTS.action.id.yaml
-            type:
-              $ref: ../Data-Dict/Merchants/type_MERCHANTS.action.type.yaml
+              $ref: ../Data-Dict/Addresses/app_id_ADDRESSES.action.app_id.yaml
             time_created:
-              $ref: ../Data-Dict/Merchants/time_created_MERCHANTS.action.time_created.yaml
+              $ref: ../Data-Dict/Addresses/time_created_ADDRESSES.action.time_created.yaml
+            type:
+              $ref: ../Data-Dict/Addresses/type_ADDRESSES.action.type.yaml
             result_code:
-              $ref: ../Data-Dict/Merchants/result_code_MERCHANTS.action.result_code.yaml
+              $ref: ../Data-Dict/Addresses/result_code_ADDRESSES.action.result_code.yaml
             app_id:
-              $ref: ../Data-Dict/Merchants/app_id_MERCHANTS.action.app_id.yaml
+              $ref: ../Data-Dict/Addresses/app_id_ADDRESSES.action.app_id.yaml
             app_name:
-              $ref: ../Data-Dict/Merchants/app_name_MERCHANTS.action.app_name.yaml
+              $ref: ../Data-Dict/Addresses/app_name_ADDRESSES.action.app_name.yaml
     Merchant_create_notification:
       title: Merchant_create_notification
       x-stoplight:

@@ -1,0 +1,5 @@
+title: building_name.MERCHANTS.persons.building_name
+x-stoplight:
+  id: ybm47d4dxjv1f
+type: string
+description: '*UK only. The name given to the home/building of the applicant.'

@@ -1,0 +1,6 @@
+type: string
+description: UK only. The number associated with the address home/building.
+example: '1001'
+minLength: 1
+maxLength: 50
+title: ''

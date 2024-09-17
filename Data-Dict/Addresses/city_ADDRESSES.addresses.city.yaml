@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 2yxnh4oj7c8jg
+description: The city associated with the address.
+example: Ely
+minLength: 1
+maxLength: 255
