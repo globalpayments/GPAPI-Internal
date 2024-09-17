@@ -1123,16 +1123,16 @@ paths:
         - name: postal_code
           in: query
           required: true
-          description: The postal code of the address.
-          schema: {}
+          schema:
+            $ref: ../Data-Dict/Addresses/postal_code_ADDRESSES.addresses.postal_code.yaml
         - name: building_number
           in: query
-          description: The number associated with the address home/building.
-          schema: {}
+          schema:
+            $ref: ../Data-Dict/Addresses/building_number_ADDRESSES.addresses.building_number.yaml
         - name: building_name
           in: query
-          description: The name associated with the address home/building.
-          schema: {}
+          schema:
+            $ref: ../Data-Dict/Addresses/building_number_ADDRESSES.addresses.building_number.yaml
       x-stoplight:
         id: wh6ve9erm4oa3
 components:
