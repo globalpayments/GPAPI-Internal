@@ -1429,17 +1429,6 @@ components:
                 $ref: ../Data-Dict/Merchants/quantity_MERCHANTS.products.quantity.yaml
               id:
                 $ref: ../Data-Dict/Merchants/id_MERCHANTS.products.id.yaml
-              device:
-                type: object
-                x-stoplight:
-                  id: v1wzgw970h8wo
-                properties:
-                  quantity:
-                    $ref: ../Data-Dict/Merchants/quantity_MERCHANTS.products.device.quantity.yaml
-                  manufacturer_model:
-                    $ref: ../Data-Dict/Merchants/manufacturer_model_MERCHANTS.products.device.manufacturer_model.yaml
-                  account_name_format:
-                    $ref: ../Data-Dict/Merchants/account_name_format_MERCHANTS.products.device.account_name_format.yaml
         notifications:
           type: object
           properties:
