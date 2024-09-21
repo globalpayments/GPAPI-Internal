@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: gvk0s0aja1khy
+description: The label of the issuing bank or financial institution of the bin.
+example: '2021-05-03T21:23:39.718Z'

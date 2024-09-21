@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: e5ifkznapi007
+description: Indicates the card brand that issued the card.
+example: VISA
+minLength: 1
+maxLength: 50
