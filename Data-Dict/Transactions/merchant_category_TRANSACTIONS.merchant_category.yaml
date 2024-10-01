@@ -9,6 +9,10 @@ enum:
   - TOP_UP
   - PLAYER
   - CD_KEY
+  - DEBT_REPAYMENT
+  - HEALTHCARE
+  - ACCOUNT_FUNDING_TRANSACTIONS
+  - BILL_PAY
   - OTHER
 minLength: 1
 maxLength: 50
