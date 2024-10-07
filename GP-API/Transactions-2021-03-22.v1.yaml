@@ -1819,6 +1819,10 @@ components:
           $ref: ../Data-Dict/Transactions/user_reference_TRANSACTIONS.user_reference.yaml
         payer_reference:
           $ref: ../Data-Dict/Transactions/payer_reference_TRANSACTIONS.payer_reference.yaml
+        merchant_category:
+          $ref: ../Data-Dict/Transactions/merchant_category_TRANSACTIONS.merchant_category.yaml
+          x-stoplight:
+            id: 3e3wd3xskkqgq
         merchant_category_code:
           $ref: ../Data-Dict/Transactions/merchant_category_code_TRANSACTIONS.merchant_category_code.yaml
         order:
