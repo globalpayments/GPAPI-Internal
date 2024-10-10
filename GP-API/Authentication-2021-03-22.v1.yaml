@@ -700,8 +700,8 @@ components:
               $ref: ../Data-Dict/Authentications/challenge_value_AUTHENTICATIONS.three_ds.challenge_value.yaml
             redirect_url:
               $ref: ../Data-Dict/Authentications/redirect_url_AUTHENTICATIONS.three_ds.redirect_url.yaml
-            acs_challenge_redirect_url:
-              $ref: ../Data-Dict/Authentications/acs_challenge_redirect_url_AUTHENTICATIONS.three_ds.acs_challenge_redirect_url.yaml
+            acs_challenge_request_url:
+              $ref: ../Data-Dict/Authentications/acs_challenge_request_url_AUTHENTICATIONS.three_ds.acs_challenge_request_url.yaml
             method_url:
               $ref: ../Data-Dict/Authentications/method_url_AUTHENTICATIONS.three_ds.method_url.yaml
             method_data:
@@ -1024,8 +1024,8 @@ components:
               $ref: ../Data-Dict/Authentications/message_category_AUTHENTICATIONS.three_ds.message_category.yaml
             redirect_url:
               $ref: ../Data-Dict/Authentications/redirect_url_AUTHENTICATIONS.three_ds.redirect_url.yaml
-            acs_challenge_redirect_url:
-              $ref: ../Data-Dict/Authentications/acs_challenge_redirect_url_AUTHENTICATIONS.three_ds.acs_challenge_redirect_url.yaml
+           acs_challenge_request_url:
+              $ref: ../Data-Dict/Authentications/acs_challenge_request_url_AUTHENTICATIONS.three_ds.acs_challenge_request_url.yaml
             challenge_status:
               $ref: ../Data-Dict/Authentications/challenge_status_AUTHENTICATIONS.three_ds.challenge_status.yaml
             challenge_model:
@@ -1112,8 +1112,8 @@ components:
               $ref: ../Data-Dict/Authentications/status_reason_AUTHENTICATIONS.three_ds.status_reason.yaml
             redirect_url:
               $ref: ../Data-Dict/Authentications/redirect_url_AUTHENTICATIONS.three_ds.redirect_url.yaml
-            acs_challenge_redirect_url:
-              $ref: ../Data-Dict/Authentications/acs_challenge_redirect_url_AUTHENTICATIONS.three_ds.acs_challenge_redirect_url.yaml
+            acs_challenge_request_url:
+              $ref: ../Data-Dict/Authentications/acs_challenge_request_url_AUTHENTICATIONS.three_ds.acs_challenge_request_url.yaml
             authentication_request_type:
               $ref: ../Data-Dict/Authentications/authentication_request_type_AUTHENTICATIONS.three_ds.authentication_request_type.yaml
             acs_decoupled_response_indicator:

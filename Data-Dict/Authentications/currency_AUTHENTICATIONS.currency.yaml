@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
   id: wydeyyhiodpw0
-description: The currency of the amount in ISO-4217(alpha-3).
+description: The currency of the amount in ISO-4217(alpha-3). Please click on 'Currency Codes' link to access the full list of currencies <a href="https://developer.globalpay.com/resources/codes/currency-codes" target="_blank">Currency Codes</a>
 example: USD
 enum:
   - USD
