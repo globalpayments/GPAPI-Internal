@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 482cwb51nt77b
+description: The city associated with the address
+example: Chicago
+minLength: 1
+maxLength: 50

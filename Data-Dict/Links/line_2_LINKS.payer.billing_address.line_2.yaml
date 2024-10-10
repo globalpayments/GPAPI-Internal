@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: k8xh0kdun2lpi
+description: Second line of the billing address.
+example: Suite 2
+minLength: 1
+maxLength: 50

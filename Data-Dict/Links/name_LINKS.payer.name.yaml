@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: t9e07iyvt58xq
+description: Name of the payer
+minLength: 1
+maxLength: 50

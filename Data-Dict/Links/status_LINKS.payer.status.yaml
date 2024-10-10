@@ -1,0 +1,10 @@
+type: string
+description: Indicates whether the payer is new or existing (active).
+  `NEW ` - Payer is newly created. Customer can store the card on the HPP, which is associated with the Payer ID.
+  `ACTIVE `- Payer was created previously. Any payment methods stored with this payer are displayed on the HPP.
+example: ACTIVE
+enum:
+ - NEW
+ - ACTIVE
+minLength: 1
+maxLength: 50

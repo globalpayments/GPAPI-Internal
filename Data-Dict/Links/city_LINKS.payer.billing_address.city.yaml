@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: jirwb6s3fq2mv
+description: City associated with the billing address.
+example: Beverly Hills
+minLength: 1
+maxLength: 50

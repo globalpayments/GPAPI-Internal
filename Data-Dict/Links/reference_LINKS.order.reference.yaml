@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: aa6357nyw1n9a
+description: Merchant defined field to reference the order
+example: becf9f3e-4d33-459c-8ed2-0c4affc95
+minLength: 1
+maxLength: 50

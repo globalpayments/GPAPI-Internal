@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 51t10atdvmzu5
+description: Third line of the billing address.
+example: Foyer
+minLength: 1
+maxLength: 50

@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: 50apxttyah0a5
+description: This field determines whether DCC is activated or not
+example: 'YES'
+enum:
+  - 'YES'
+  - 'NO'
+minLength: 1
+maxLength: 50

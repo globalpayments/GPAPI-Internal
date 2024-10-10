@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: cyzw76jhas6dp
+description: The email of the payer
+minLength: 1
+maxLength: 50

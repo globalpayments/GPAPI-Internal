@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: geyg8c71cueuk
+description: Third line of the address
+example: Btower
+minLength: 1
+maxLength: 50

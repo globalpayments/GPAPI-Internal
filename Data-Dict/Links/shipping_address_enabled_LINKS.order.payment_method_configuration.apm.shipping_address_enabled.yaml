@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: 737gbgkwf60m8
+description: This field determines whether the passing of PayPal shipping address details will be activated or not
+example: 'NO'
+enum:
+  - 'YES'
+  - 'NO'
+minLength: 1
+maxLength: 50

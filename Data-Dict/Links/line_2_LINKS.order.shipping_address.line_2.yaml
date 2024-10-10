@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 7l9m97h8chgw7
+description: Second line of the address
+example: House 456
+minLength: 1
+maxLength: 50

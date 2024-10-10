@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 2l3levn3ae0u7
+description: First line of the address
+example: Flat 123
+minLength: 1
+maxLength: 50

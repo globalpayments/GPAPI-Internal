@@ -1,0 +1,10 @@
+type: string
+description: Indicates whether to store the card as part of a transaction. 
+  `ALWAYS` -  The card information is always stored irrespective of whether the payment method authorization was successful or not
+  `ON_SUCCESS` - The card information is only stored if the payment method authorization was successful
+  `PROMPT` - Prompt the payer to store their card
+example: PROMPT
+enum:
+ - ALWAYS
+ - ON_SUCCESS
+ - PROMPT
