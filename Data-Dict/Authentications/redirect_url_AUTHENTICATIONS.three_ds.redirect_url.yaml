@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
   id: yfjtszmuf84xa
-description: acs_challenge_redirect_url should be used instead of the redirect_url -URL to redirect the payer from the merchant's system to the payment method system. This is used to determine or execute a challenge to the payer.
+description: acs_challenge_request_url should be used instead of the redirect_url -URL to redirect the payer from the merchant's system to the payment method system. This is used to determine or execute a challenge to the payer.
 minLength: 1
 maxLength: 50
