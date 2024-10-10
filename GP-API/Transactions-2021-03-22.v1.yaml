@@ -1819,6 +1819,10 @@ components:
           $ref: ../Data-Dict/Transactions/user_reference_TRANSACTIONS.user_reference.yaml
         payer_reference:
           $ref: ../Data-Dict/Transactions/payer_reference_TRANSACTIONS.payer_reference.yaml
+        merchant_category:
+          $ref: ../Data-Dict/Transactions/merchant_category_TRANSACTIONS.merchant_category.yaml
+          x-stoplight:
+            id: 3e3wd3xskkqgq
         merchant_category_code:
           $ref: ../Data-Dict/Transactions/merchant_category_code_TRANSACTIONS.merchant_category_code.yaml
         order:
@@ -2284,6 +2288,8 @@ components:
         id: ktj0pt3a5gvrd
     digital_wallet_request:
       type: object
+      x-stoplight:
+        id: bbs9k60c364n8
       properties:
         token:
           $ref: ../Data-Dict/Transactions/token_TRANSACTIONS.payment_method.digital_wallet.token.yaml
@@ -2307,10 +2313,10 @@ components:
           $ref: ../Data-Dict/Transactions/avs_address_TRANSACTIONS.payment_method.digital_wallet.avs_address.yaml
         avs_postal_code:
           $ref: ../Data-Dict/Transactions/avs_postal_code_TRANSACTIONS.payment_method.digital_wallet.avs_postal_code.yaml
-      x-stoplight:
-        id: bbs9k60c364n8
     digital_wallet:
       type: object
+      x-stoplight:
+        id: eu4sd1pyneqwt
       properties:
         token:
           $ref: ../Data-Dict/Transactions/token_TRANSACTIONS.payment_method.digital_wallet.token.yaml
@@ -2320,6 +2326,14 @@ components:
           $ref: ../Data-Dict/Transactions/cryptogram_TRANSACTIONS.payment_method.digital_wallet.cryptogram.yaml
         provider:
           $ref: ../Data-Dict/Transactions/provider_TRANSACTIONS.payment_method.digital_wallet.provider.yaml
+        masked_number_last4:
+          $ref: ../Data-Dict/Transactions/masked_number_last4_TRANSACTIONS.payment_method.digital_wallet.masked_number_last4.yaml
+          x-stoplight:
+            id: qtokj2ugbj1wd
+        masked_number_first6last4:
+          $ref: ../Data-Dict/Transactions/masked_number_first6last4_TRANSACTIONS.payment_method.digital_wallet.masked_number_first6last4.yaml
+          x-stoplight:
+            id: enfun48stm5px
         expiry_month:
           $ref: ../Data-Dict/Transactions/expiry_month_TRANSACTIONS.payment_method.card.expiry_month.yaml
         expiry_year:
@@ -2334,8 +2348,6 @@ components:
           $ref: ../Data-Dict/Transactions/avs_address_TRANSACTIONS.payment_method.card.avs_address.yaml
         avs_postal_code:
           $ref: ../Data-Dict/Transactions/avs_postal_code_TRANSACTIONS.payment_method.card.avs_postal_code.yaml
-      x-stoplight:
-        id: eu4sd1pyneqwt
     bank_transfer_request:
       type: object
       properties:
