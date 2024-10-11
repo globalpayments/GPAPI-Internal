@@ -618,7 +618,7 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
-         - name: page
+        - name: page
           in: query
           schema:
             $ref: ../Data-Dict/Shared/page.paging.page.yaml
