@@ -50,7 +50,7 @@ paths:
                   grant_type: client_credentials
                   seconds_to_expire: 6400
                   permissions:
-                    - TRN_POST_AUTHORIZE
+                    - TRN_POST_Authorize
         required: true
       responses:
         '200':
@@ -150,4 +150,3 @@ components:
         email:
           $ref: ../Data-Dict/Access_token/email_ACCESS_TOKENS.email.yaml
   parameters: {}
-
