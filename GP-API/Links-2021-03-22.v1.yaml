@@ -589,6 +589,127 @@ paths:
                   properties:
                     b64_content:
                       $ref: ../Data-Dict/Links/b64_content_LINKS.images.b64_content.yaml
+                payer:
+                  type: object
+                  x-stoplight:
+                    id: 6j9oiw2iwyl2h
+                  properties:
+                    status:
+                      $ref: ../Data-Dict/Links/status_LINKS.payer.status.yaml
+                      x-stoplight:
+                        id: a5vpbfpfn3wjo
+                    id:
+                      $ref: ../Data-Dict/Links/id_LINKS.payer.id.yaml
+                      x-stoplight:
+                        id: gca342nkkqia2
+                    name:
+                      $ref: ../Data-Dict/Links/name_LINKS.payer.name.yaml
+                      x-stoplight:
+                        id: rexx4fib2o2jn
+                    first_name:
+                      type: string
+                      x-stoplight:
+                        id: uprslsldo1h95
+                    last_name:
+                      type: string
+                      x-stoplight:
+                        id: 1mvlzhwe7t4hh
+                    language:
+                      $ref: ../Data-Dict/Links/language_LINKS.payer.language.yaml
+                      x-stoplight:
+                        id: f7y1h6vdlugvb
+                    email:
+                      $ref: ../Data-Dict/Links/email_LINKS.payer.email.yaml
+                      x-stoplight:
+                        id: j5hfzvjx6t7di
+                    mobile_phone:
+                      type: object
+                      x-stoplight:
+                        id: 4n4b67w3yqdpj
+                      properties:
+                        country_code:
+                          $ref: ../Data-Dict/Links/country_code_LINKS.payer.mobile_phone.country_code.yaml
+                          x-stoplight:
+                            id: 3k6f5hj3y74wk
+                        subscriber_number:
+                          $ref: ../Data-Dict/Links/subscriber_number_LINKS.payer.mobile_phone.subscriber_number.yaml
+                          x-stoplight:
+                            id: xu26959zraxl8
+                    billing_address:
+                      type: object
+                      x-stoplight:
+                        id: iqx9bykhuggg3
+                      properties:
+                        line_1:
+                          $ref: ../Data-Dict/Links/line_1_LINKS.payer.billing_address.line_1.yaml
+                          x-stoplight:
+                            id: mrij051j5r55f
+                        line_2:
+                          $ref: ../Data-Dict/Links/line_2_LINKS.payer.billing_address.line_2.yaml
+                          x-stoplight:
+                            id: ubgrh7qvqedso
+                        line_3:
+                          $ref: ../Data-Dict/Links/line_3_LINKS.payer.billing_address.line_3.yaml
+                          x-stoplight:
+                            id: uyvwydy6a8aen
+                        city:
+                          $ref: ../Data-Dict/Links/city_LINKS.payer.billing_address.city.yaml
+                          x-stoplight:
+                            id: k94oytaj5hlr4
+                        postal_code:
+                          $ref: ../Data-Dict/Links/postal_code_LINKS.payer.billing_address.postal_code.yaml
+                          x-stoplight:
+                            id: 4smm9q89zqrss
+                        country:
+                          $ref: ../Data-Dict/Links/country_LINKS.payer.billing_address.country.yaml
+                          x-stoplight:
+                            id: 99naliqec3tkz
+                    address_match_indicator:
+                      $ref: ../Data-Dict/Links/address_match_indicator_LINKS.payer.address_match_indicator.yaml
+                      x-stoplight:
+                        id: nvwxjmxdb47il
+                order:
+                  type: object
+                  x-stoplight:
+                    id: os6qbe8xxcu82
+                  properties:
+                    amount:
+                      $ref: ../Data-Dict/Links/amount_LINKS.order.amount.yaml
+                      x-stoplight:
+                        id: qox1rijzslujc
+                    currency:
+                      $ref: ../Data-Dict/Links/currency_LINKS.order.currency.yaml
+                      x-stoplight:
+                        id: hmajjg1amma7s
+                    reference:
+                      $ref: ../Data-Dict/Links/reference_LINKS.order.reference.yaml
+                      x-stoplight:
+                        id: krofa8tdgocdw
+                    transaction_configuration:
+                      type: object
+                      x-stoplight:
+                        id: 43aats75w4x30
+                      properties:
+                        channel:
+                          type: string
+                          x-stoplight:
+                            id: 7w76h7rsdc05i
+                        country:
+                          type: string
+                          x-stoplight:
+                            id: ps1ohakg0m2qz
+                        capture_mode:
+                          type: string
+                          x-stoplight:
+                            id: fxnyaiqky2n3v
+                        currency_conversion_mode:
+                          type: string
+                          x-stoplight:
+                            id: ll6nurdps4g28
+                        allowed_payment_methods:
+                          type: string
+                          x-stoplight:
+                            id: 7ywu0d4slgcmp
                 notifications:
                   type: object
                   properties:
