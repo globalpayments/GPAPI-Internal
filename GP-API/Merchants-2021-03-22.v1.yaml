@@ -618,6 +618,14 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - name: page
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/page.paging.page.yaml
+        - name: page_size
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
         - name: id
           in: query
           schema:

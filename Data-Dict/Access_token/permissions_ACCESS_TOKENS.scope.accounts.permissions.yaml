@@ -5,6 +5,17 @@ description: All of the permissions or activites that may be performed by the ac
 example:
   - TRN_POST_Authorize
 items:
-  type: string
   x-stoplight:
     id: i0qald3jgwept
+  enum:
+    - TRN_POST_Authorize
+    - TRN_POST_Refund
+    - TRN_POST_Capture
+    - TRN_POST_Reverse
+    - VER_POST_Verify
+    - TRN_GET_Single
+    - TRN_GET_List
+    - AUT_POST_Initiate
+    - AUT_POST_Results
+    - AUT_POST_Check_Availability
+    
