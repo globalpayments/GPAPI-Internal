@@ -1,4 +1,6 @@
 type: string
-description: An indication of the degree of the authentication process and importantly the liability shift away from the merchant obtained for this transaction. It is determined during the 3D Secure process.
+description: >
+  An indication of the degree of the authentication and liability shift obtained for this transaction. It is returned after the 3D Secure process has completed.
+  Note - Mandatory if using 3DS and <a href="https://developer.globalpay.com/api/transactions#/transactions_post_request_authentication_id" target="_blank">payment_method.authentication.id</a> is not passed.
 minLength: 1
 maxLength: 50
