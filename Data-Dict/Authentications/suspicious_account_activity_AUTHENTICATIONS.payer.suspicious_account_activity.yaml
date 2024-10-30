@@ -5,6 +5,7 @@ description: |
   Indicates whether there has been suspicious activity on this customer's account, including fraudulent activity.        
       * `SUSPICIOUS_ACTIVITY`
       * `NO_SUSPICIOUS_ACTIVITY`
+    Note for European merchants - This field is recommended for SCA.
 example: SUSPICIOUS_ACTIVITY
 enum:
   - SUSPICIOUS_ACTIVITY

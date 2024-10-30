@@ -6,5 +6,6 @@ description: >
   for USA or Canada  it would be +1
   for England it would be +44
   for Germany it would be +49
+  Note for European merchants: This field is mandatory for SCA unless customer Email is being sent by the Merchant. 
 minLength: 1
 maxLength: 50

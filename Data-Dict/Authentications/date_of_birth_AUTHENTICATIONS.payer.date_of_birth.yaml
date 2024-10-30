@@ -1,4 +1,7 @@
 type: string
 x-stoplight:
   id: wxxu5oh4wuy9b
-description: The date of birth of the payer
+description: >
+  The date of birth of the payer
+
+  Note for European merchants: This field is recommended for SCA.

@@ -3,6 +3,7 @@ description: >
    Indicates whether the shipping address matches the billing address.
     * `YES`
     * `NO`
+    Note for European merchants- This field is recommended for SCA.
 example: YES
 enum:
  - YES

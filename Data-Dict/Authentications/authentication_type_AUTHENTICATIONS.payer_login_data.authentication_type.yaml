@@ -9,6 +9,7 @@ description: |
       * `ISSUER_CREDENTIAL_AUTHENTICATION`
       * `THIRD_PARTY_AUTHENTICATION`
        * `FIDO_AUTHENTICATION`
+       Note for European merchants: This field is recommended for SCA.
 example: NOT_AUTHENTICATED
 enum:
   - NOT_AUTHENTICATED

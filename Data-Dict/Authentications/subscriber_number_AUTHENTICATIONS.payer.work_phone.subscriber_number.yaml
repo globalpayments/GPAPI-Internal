@@ -1,6 +1,9 @@
 type: string
 x-stoplight:
   id: ougrzvs93joxx
-description: The phone number.
+description: >
+  The phone number. 
+
+  Note for European merchants: This field is mandatory for SCA unless customer Email is being sent by the Merchant. Global Payments recommend you to send at least one phone number (Mobile, Home or Work). 
 minLength: 1
 maxLength: 50

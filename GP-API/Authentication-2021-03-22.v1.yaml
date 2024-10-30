@@ -894,6 +894,7 @@ components:
               type: object
               x-stoplight:
                 id: ya9vbb6by3cq1
+              description: "The billing address of the payer.\r\nNote for European merchants- All billing fields are recommended for SCA."
               properties:
                 line_1:
                   $ref: ../Data-Dict/Authentications/line_1_AUTHENTICATIONS.payer.billing_address.line_1.yaml

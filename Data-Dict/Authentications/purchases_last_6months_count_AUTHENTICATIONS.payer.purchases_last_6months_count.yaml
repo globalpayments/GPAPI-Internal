@@ -1,4 +1,4 @@
 type: number
 x-stoplight:
   id: hnzz9pmpow08m
-description: Number of purchases with this customer's account during the previous six months.
+description: Number of purchases with this customer's account during the previous six months. Note for European merchants - This field is recommended for SCA.

@@ -1,4 +1,7 @@
 type: string
 x-stoplight:
   id: pezfmegpqffxz
-description: The mobile phone number.
+description: >
+  The mobile phone number.
+
+  Note for European merchants: This field is mandatory for SCA.
