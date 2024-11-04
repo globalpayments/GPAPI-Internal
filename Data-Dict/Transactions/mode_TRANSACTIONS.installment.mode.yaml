@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: sc36b5x273z4l
+description: null
+example: NO_INTEREST
+enum:
+  - NO_PROMOTION
+  - NO_INTEREST
+  - INTEREST
+  - BNPL

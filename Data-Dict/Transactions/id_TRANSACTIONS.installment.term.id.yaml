@@ -1,0 +1,8 @@
+type: string
+description: > 
+  This is the id of the SIP program being offered.
+  This field is available to Asia Pacific merchants only.
+  01 - SIPZERO
+  02 - SIPREGULAR
+  03 - SIPMADNESS
+example: "03"

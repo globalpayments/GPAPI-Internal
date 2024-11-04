@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: ekfh9jye9eytr
+description: The installment payment plan program.
+example: mIPP
+enum:
+  - mIPP
+  - SIP

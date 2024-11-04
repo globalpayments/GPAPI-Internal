@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 2f6t39n2m59zh
+description: 'Indicates if installment term is in days, months or years'
+example: MONTH

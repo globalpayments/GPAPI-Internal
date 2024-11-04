@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: dhf6uqky6kj36
+description: Indicates the total number of payments to be made over the course of the installment payment plan.
+example: '99'

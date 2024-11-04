@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: rm3fviga4374b
+description: The number of months the cardholder will be billed.
+example: '72'
