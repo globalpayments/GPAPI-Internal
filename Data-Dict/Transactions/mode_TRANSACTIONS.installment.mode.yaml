@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
   id: sc36b5x273z4l
-description: null
+description: The mode of the Installment plan choosen
 example: NO_INTEREST
 enum:
   - NO_PROMOTION

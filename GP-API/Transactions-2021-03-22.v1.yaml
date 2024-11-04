@@ -1978,6 +1978,27 @@ components:
                     $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.lodging.charge_items.amount.yaml
                   payment_method_program_codes:
                     $ref: ../Data-Dict/Transactions/payment_method_program_codes_TRANSACTIONS.lodging.charge_items.payment_method_program_codes.yaml
+        installment:
+          type: object
+          x-stoplight:
+            id: 721ldprogekjo
+          properties:
+            program:
+              $ref: ../Data-Dict/Transactions/program_TRANSACTIONS.installment.program.yaml
+              x-stoplight:
+                id: ctla1acq3v2mi
+            mode:
+              $ref: ../Data-Dict/Transactions/mode_TRANSACTIONS.installment.mode.yaml
+              x-stoplight:
+                id: blzjuk2cnfva5
+            count:
+              $ref: ../Data-Dict/Transactions/count_TRANSACTIONS.installment.count.yaml
+              x-stoplight:
+                id: na131lq035ag1
+            grace_period_count:
+              $ref: ../Data-Dict/Transactions/grace_period_count_TRANSACTIONS.installment.grace_period_count.yaml
+              x-stoplight:
+                id: sjjw7xwc4qs2r
         risk_assessment:
           type: array
           x-stoplight:
@@ -2004,6 +2025,8 @@ components:
                       $ref: ../Data-Dict/Transactions/mode_TRANSACTIONS.risk_assessment.rules.mode.yaml
     create_response:
       type: object
+      x-stoplight:
+        id: 87wtal7ugvdcf
       properties:
         id:
           $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
@@ -2072,6 +2095,27 @@ components:
           properties:
             reference:
               $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.order.reference.yaml
+        installment:
+          type: object
+          x-stoplight:
+            id: z2mmschcpg10u
+          properties:
+            program:
+              $ref: ../Data-Dict/Transactions/program_TRANSACTIONS.installment.program.yaml
+              x-stoplight:
+                id: y4x4oeheagr2u
+            mode:
+              $ref: ../Data-Dict/Transactions/mode_TRANSACTIONS.installment.mode.yaml
+              x-stoplight:
+                id: x7rprp5zphjcy
+            count:
+              $ref: ../Data-Dict/Transactions/count_TRANSACTIONS.installment.count.yaml
+              x-stoplight:
+                id: yldlsmcfx9g55
+            grace_period_count:
+              $ref: ../Data-Dict/Transactions/grace_period_count_TRANSACTIONS.installment.grace_period_count.yaml
+              x-stoplight:
+                id: ibnpczty4dvs0
         risk_assessment:
           type: array
           x-stoplight:
@@ -2117,8 +2161,6 @@ components:
               $ref: ../Data-Dict/Transactions/app_id_TRANSACTIONS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Transactions/app_name_TRANSACTIONS.action.app_name.yaml
-      x-stoplight:
-        id: 87wtal7ugvdcf
     payment_method_request:
       type: object
       properties:
@@ -2832,6 +2874,8 @@ components:
         id: v0qt5glzi7d5r
     transactions_list_real_time_item:
       type: object
+      x-stoplight:
+        id: 5p5pbg38aoxxs
       properties:
         id:
           $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
@@ -2861,8 +2905,27 @@ components:
           $ref: ../Data-Dict/Transactions/create_action_id_TRANSACTIONS.create_action_id.yaml
         payment_method:
           $ref: '#/components/schemas/payment_method_list_real_time_response'
-      x-stoplight:
-        id: 5p5pbg38aoxxs
+        installment:
+          type: object
+          x-stoplight:
+            id: fomi54183igkf
+          properties:
+            program:
+              $ref: ../Data-Dict/Transactions/program_TRANSACTIONS.installment.program.yaml
+              x-stoplight:
+                id: a0fyjmoh4jaiy
+            mode:
+              $ref: ../Data-Dict/Transactions/mode_TRANSACTIONS.installment.mode.yaml
+              x-stoplight:
+                id: xv2uvesjt9xd8
+            count:
+              $ref: ../Data-Dict/Transactions/count_TRANSACTIONS.installment.count.yaml
+              x-stoplight:
+                id: g85ianety22ry
+            grace_period_count:
+              $ref: ../Data-Dict/Transactions/grace_period_count_TRANSACTIONS.installment.grace_period_count.yaml
+              x-stoplight:
+                id: birksufdn11rr
     payment_method_list_real_time_response:
       type: object
       properties:
@@ -2964,6 +3027,27 @@ components:
               $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payer.id.yaml
         payment_method:
           $ref: '#/components/schemas/payment_method_single_real_time_response'
+        installment:
+          type: object
+          x-stoplight:
+            id: yqiyuan7uerll
+          properties:
+            program:
+              $ref: ../Data-Dict/Transactions/program_TRANSACTIONS.installment.program.yaml
+              x-stoplight:
+                id: vpua07v8usncl
+            mode:
+              $ref: ../Data-Dict/Transactions/mode_TRANSACTIONS.installment.mode.yaml
+              x-stoplight:
+                id: 0f3uykhijtu8w
+            count:
+              $ref: ../Data-Dict/Transactions/count_TRANSACTIONS.installment.count.yaml
+              x-stoplight:
+                id: iegiat6boxmvy
+            grace_period_count:
+              $ref: ../Data-Dict/Transactions/grace_period_count_TRANSACTIONS.installment.grace_period_count.yaml
+              x-stoplight:
+                id: tttu7xzhoi7vs
         system:
           $ref: '#/components/schemas/system'
         action:
