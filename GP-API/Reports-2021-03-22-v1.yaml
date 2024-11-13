@@ -41,11 +41,11 @@ paths:
         - name: from_time_created
           in: query
           schema:
-            $ref: ../Data-Dict/Shared/from_time_created.yaml
+            $ref: ../Data-Dict/Shared/from_time_created_settlement_reporting.yaml
         - name: to_time_created
           in: query
           schema:
-            $ref: ../Data-Dict/Shared/to_time_created.yaml
+            $ref: ../Data-Dict/Shared/to_time_created_settlement_reporting.yaml
         - name: system.mid
           in: query
           schema:
