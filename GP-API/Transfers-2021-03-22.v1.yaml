@@ -9,6 +9,7 @@ info:
     url: 'https://developer.globalpay.com/?gp-api=true'
     email: api.integrations@globalpay.com
   version: 2021 03 22
+  summary: ''
 servers:
   - url: 'https://apis.sandbox.globalpay.com/ucp'
     description: Sandbox Environment
@@ -147,6 +148,109 @@ paths:
         id: f6db3atcvmpui
       tags:
         - Reverse A Transfer
+  '/transfers/{id}':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Get a Transfer
+      tags:
+        - Get a Transfer
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/transfers_response'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      operationId: getTransfer
+      x-stoplight:
+        id: dv2qathyywaja
+      description: Get info about a Transfer event on the Global Payments system using the unique id created by Global Payments for that Transfer.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+  /transfers:
+    get:
+      summary: List Transfers
+      tags:
+        - List Transfers
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/list_transfers_response'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      operationId: listTransfers
+      x-stoplight:
+        id: eza1907zf65e6
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
 components:
   schemas:
     split_amount_request:
@@ -181,10 +285,6 @@ components:
           $ref: ../Data-Dict/Transfers/usable_balance_mode_TRANSFERS.usable_balance_mode.yaml
           x-stoplight:
             id: qga3nd0plez4q
-        country:
-          $ref: ../Data-Dict/Transfers/country_TRANSFERS.country.yaml
-        currency:
-          $ref: ../Data-Dict/Transfers/currency_TRANSFERS.currency.yaml
         merchant_id:
           $ref: ../Data-Dict/Transfers/merchant_id_TRANSFERS.merchant_id.yaml
         merchant_name:
@@ -329,3 +429,326 @@ components:
               $ref: ../Data-Dict/Transfers/app_id_TRANSFERS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Transfers/app_name_TRANSFERS.action.app_name.yaml
+    transfers_response:
+      title: transfers_response
+      x-stoplight:
+        id: gylhghmr6hyw6
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Transfers/id_TRANSFERS.id.yaml
+          x-stoplight:
+            id: dz46q043s9ka3
+        time_created:
+          $ref: ../Data-Dict/Transfers/time_created_TRANSFERS.time_created.yaml
+          x-stoplight:
+            id: dnm6gutxobd92
+        time_last_updated:
+          $ref: ../Data-Dict/Transfers/time_last_updated_TRANSFERS.time_last_updated.yaml
+          x-stoplight:
+            id: akzm8z2l5icux
+        type:
+          $ref: ../Data-Dict/Transfers/type_GET_TRANSFERS.type.yaml
+          x-stoplight:
+            id: e5ehxkdec8slb
+        status:
+          $ref: ../Data-Dict/Transfers/status_TRANSFERS.status.yaml
+          x-stoplight:
+            id: af9xosyg7cuyq
+        amount:
+          $ref: ../Data-Dict/Transfers/amount_TRANSFERS.amount.yaml
+          x-stoplight:
+            id: 55akrx6w2bvtk
+        usable_balance_mode:
+          $ref: ../Data-Dict/Transfers/usable_balance_mode_TRANSFERS.usable_balance_mode.yaml
+          x-stoplight:
+            id: efpdn0cczrwnj
+        merchant_id:
+          $ref: ../Data-Dict/Transfers/merchant_id_TRANSFERS.merchant_id.yaml
+          x-stoplight:
+            id: j3ahrgav5pzbz
+        merchant_name:
+          $ref: ../Data-Dict/Transfers/merchant_name_TRANSFERS.merchant_name.yaml
+          x-stoplight:
+            id: s7smz0l8j6gnd
+        account_id:
+          $ref: ../Data-Dict/Transfers/account_id_TRANSFERS.account_id.yaml
+          x-stoplight:
+            id: feldm09cf0f45
+        account_name:
+          $ref: ../Data-Dict/Transfers/account_name_TRANSFERS.account_name.yaml
+          x-stoplight:
+            id: s9xzl8nr7v3y0
+        recipient_merchant_id:
+          $ref: ../Data-Dict/Transfers/recipient_merchant_id_TRANSFERS.recipient_merchant_id.yaml
+          x-stoplight:
+            id: w26hsox22efl2
+        recipient_merchant_name:
+          $ref: ../Data-Dict/Transfers/recipient_merchant_name_TRANSFERS.recipient_merchant_name.yaml
+          x-stoplight:
+            id: k289y3a71exoy
+        recipient_account_name:
+          $ref: ../Data-Dict/Transfers/recipient_account_name_TRANSFERS.recipient_account_name.yaml
+          x-stoplight:
+            id: tgl5jjtfofu99
+        recipient_account_id:
+          $ref: ../Data-Dict/Transfers/recipient_account_id_TRANSFERS.recipient_account_id.yaml
+          x-stoplight:
+            id: g28ezexhqrq6e
+        reference:
+          $ref: ../Data-Dict/Transfers/reference_TRANSFERS.reference.yaml
+          x-stoplight:
+            id: 04oqzo1qumrxf
+        description:
+          $ref: ../Data-Dict/Transfers/description_TRANSFERS.description.yaml
+          x-stoplight:
+            id: 8rnsz8j4qnrhp
+        provider:
+          type: object
+          x-stoplight:
+            id: cbt87l9oy8r3k
+          properties:
+            result:
+              $ref: ../Data-Dict/Transfers/result_TRANSFERS.provider.result.yaml
+              x-stoplight:
+                id: 9v1eemrx5rki2
+            message:
+              $ref: ../Data-Dict/Transfers/message_TRANSFERS.provider.message.yaml
+              x-stoplight:
+                id: y7kfvutkr3i4y
+        action_create_id:
+          $ref: ../Data-Dict/Transfers/action_create_id_TRANSFERS.action_create_id.yaml
+          x-stoplight:
+            id: mv72r0hgv79ze
+        parent_resource:
+          $ref: ../Data-Dict/Transfers/parent_resource.TRANSFERS.parent_resource.yaml
+          x-stoplight:
+            id: s8ktvfh9ncw1l
+        parent_resource_id:
+          $ref: ../Data-Dict/Transfers/parent_resource_id_TRANSFERS.parent_resource_id.yaml
+          x-stoplight:
+            id: df0g0wtamk4om
+        action:
+          type: object
+          x-stoplight:
+            id: p1ovh04rdgge9
+          properties:
+            id:
+              $ref: ../Data-Dict/Transfers/id_TRANSFERS.action.id.yaml
+              x-stoplight:
+                id: ob153z1g3rq8o
+            type:
+              $ref: ../Data-Dict/Transfers/type_TRANSFERS.action.type.yaml
+              x-stoplight:
+                id: vuv4z2dmv27m3
+            time_created:
+              $ref: ../Data-Dict/Transfers/time_created_TRANSFERS.action.time_created.yaml
+              x-stoplight:
+                id: asxtpq5n8lpwq
+            result_code:
+              $ref: ../Data-Dict/Transfers/result_code_TRANSFERS.action.result_code.yaml
+              x-stoplight:
+                id: 11qoz1z5yeqak
+            app_id:
+              $ref: ../Data-Dict/Transfers/app_id_TRANSFERS.action.app_id.yaml
+              x-stoplight:
+                id: qvupf4d3a52a5
+            app_name:
+              $ref: ../Data-Dict/Transfers/app_name_TRANSFERS.action.app_name.yaml
+              x-stoplight:
+                id: uizgqlnqoaf60
+    list_transfers_response:
+      title: list_transfers_response
+      x-stoplight:
+        id: 0rq9myv6cravl
+      type: object
+      properties:
+        total_record_count:
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
+          x-stoplight:
+            id: xxhovtxytxsff
+        current_page_size:
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
+          x-stoplight:
+            id: aajxo58i8kd91
+        merchant_id:
+          $ref: ../Data-Dict/Transfers/merchant_id_TRANSFERS.merchant_id.yaml
+          x-stoplight:
+            id: 7h0qv0bf5xs9u
+        merchant_name:
+          $ref: ../Data-Dict/Transfers/merchant_name_TRANSFERS.merchant_name.yaml
+          x-stoplight:
+            id: ro7lexl61g4d8
+        account_id:
+          $ref: ../Data-Dict/Transfers/account_id_TRANSFERS.account_id.yaml
+          x-stoplight:
+            id: my5e0zwrda7bt
+        account_name:
+          $ref: ../Data-Dict/Transfers/account_name_TRANSFERS.account_name.yaml
+          x-stoplight:
+            id: hm081ubo12n7t
+        filter:
+          type: object
+          x-stoplight:
+            id: 1g8kadc0mskzd
+          properties:
+            from_time_created:
+              $ref: ../Data-Dict/Shared/from_time_created.yaml
+              x-stoplight:
+                id: iqvw78sgg93dq
+            to_time_created:
+              $ref: ../Data-Dict/Shared/to_time_created.yaml
+              x-stoplight:
+                id: lhn35jc85j9i0
+        paging:
+          type: object
+          x-stoplight:
+            id: vkffgk8bon7bk
+          properties:
+            page_size:
+              $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
+              x-stoplight:
+                id: bamhg82vjnw5u
+            page:
+              $ref: ../Data-Dict/Shared/page.paging.page.yaml
+              x-stoplight:
+                id: 34ih454uyqoez
+            order:
+              $ref: ../Data-Dict/Shared/order.paging.order.yaml
+              x-stoplight:
+                id: 4l402vru0e0ym
+            order_by:
+              $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
+              x-stoplight:
+                id: nyjfp494n9a18
+        transfers:
+          type: array
+          x-stoplight:
+            id: wjnaz1wqw6h6a
+          items:
+            x-stoplight:
+              id: bd86k9a11dfaf
+            type: object
+            properties:
+              id:
+                $ref: ../Data-Dict/Transfers/id_TRANSFERS.id.yaml
+                x-stoplight:
+                  id: zhl5scx52be7v
+              time_created:
+                $ref: ../Data-Dict/Transfers/time_created_TRANSFERS.time_created.yaml
+                x-stoplight:
+                  id: 38ih2k3dx5xcg
+              time_last_updated:
+                $ref: ../Data-Dict/Transfers/time_last_updated_TRANSFERS.time_last_updated.yaml
+                x-stoplight:
+                  id: 22hgs1b0nlkdi
+              type:
+                $ref: ../Data-Dict/Transfers/type_GET_TRANSFERS.type.yaml
+                x-stoplight:
+                  id: iiokmd3ekr7hi
+              status:
+                $ref: ../Data-Dict/Transfers/status_TRANSFERS.status.yaml
+                x-stoplight:
+                  id: 4rzbs0pu0jc4c
+              amount:
+                $ref: ../Data-Dict/Transfers/amount_TRANSFERS.amount.yaml
+                x-stoplight:
+                  id: c8ho6w85o6382
+              usable_balance_mode:
+                $ref: ../Data-Dict/Transfers/usable_balance_mode_TRANSFERS.usable_balance_mode.yaml
+                x-stoplight:
+                  id: 2sw6isqys5dgi
+              merchant_id:
+                $ref: ../Data-Dict/Transfers/merchant_id_TRANSFERS.merchant_id.yaml
+                x-stoplight:
+                  id: b9o0tyrvb6e39
+              merchant_name:
+                $ref: ../Data-Dict/Transfers/merchant_name_TRANSFERS.merchant_name.yaml
+                x-stoplight:
+                  id: ijox2v3sh60ha
+              account-_id:
+                $ref: ../Data-Dict/Transfers/account_id_TRANSFERS.account_id.yaml
+                x-stoplight:
+                  id: vofh2303uk37h
+              account_name:
+                $ref: ../Data-Dict/Transfers/account_name_TRANSFERS.account_name.yaml
+                x-stoplight:
+                  id: l58ks1vzzjmfh
+              recipient_merchant_id:
+                $ref: ../Data-Dict/Transfers/recipient_merchant_id_TRANSFERS.recipient_merchant_id.yaml
+                x-stoplight:
+                  id: ppvpx7pt48o2l
+              recipient_merchant_name:
+                $ref: ../Data-Dict/Transfers/recipient_merchant_name_TRANSFERS.recipient_merchant_name.yaml
+                x-stoplight:
+                  id: befesgg778bw4
+              recipient_account_name:
+                $ref: ../Data-Dict/Transfers/recipient_account_name_TRANSFERS.recipient_account_name.yaml
+                x-stoplight:
+                  id: pkswtv56aru84
+              recipient_account_id:
+                $ref: ../Data-Dict/Transfers/recipient_account_id_TRANSFERS.recipient_account_id.yaml
+                x-stoplight:
+                  id: qm8cokjk91lqr
+              reference:
+                $ref: ../Data-Dict/Transfers/reference_TRANSFERS.reference.yaml
+                x-stoplight:
+                  id: r3nvhmt7ue0g4
+              description:
+                $ref: ../Data-Dict/Transfers/description_TRANSFERS.description.yaml
+                x-stoplight:
+                  id: gw5q5gfg0pbh0
+              provider:
+                type: object
+                x-stoplight:
+                  id: cabnomk9psvnr
+                properties:
+                  result:
+                    $ref: ../Data-Dict/Transfers/result_TRANSFERS.provider.result.yaml
+                    x-stoplight:
+                      id: n5p3e8g6prpuk
+                  message:
+                    $ref: ../Data-Dict/Transfers/message_TRANSFERS.provider.message.yaml
+                    x-stoplight:
+                      id: wcxflkvtc6ah0
+        action_create_id:
+          $ref: ../Data-Dict/Transfers/action_create_id_TRANSFERS.action_create_id.yaml
+          x-stoplight:
+            id: wu3psuyf30ari
+        parent_resource:
+          $ref: ../Data-Dict/Transfers/parent_resource.TRANSFERS.parent_resource.yaml
+          x-stoplight:
+            id: o8u28im55z03u
+        parent_resource_id:
+          $ref: ../Data-Dict/Transfers/parent_resource_id_TRANSFERS.parent_resource_id.yaml
+          x-stoplight:
+            id: 632avypvq2jqr
+        action:
+          type: object
+          x-stoplight:
+            id: u3t9wxctxk3yu
+          properties:
+            id:
+              $ref: ../Data-Dict/Transfers/id_TRANSFERS.action.id.yaml
+              x-stoplight:
+                id: jmfimxwtmc6d8
+            type:
+              $ref: ../Data-Dict/Transfers/type_TRANSFERS.action.type.yaml
+              x-stoplight:
+                id: uvgqu7yauc0dv
+            time_created:
+              $ref: ../Data-Dict/Transfers/time_created_TRANSFERS.action.time_created.yaml
+              x-stoplight:
+                id: i8plxhclrjypn
+            result_code:
+              $ref: ../Data-Dict/Transfers/result_code_TRANSFERS.action.result_code.yaml
+              x-stoplight:
+                id: kdleqzj8c3598
+            app_id:
+              $ref: ../Data-Dict/Transfers/app_id_TRANSFERS.action.app_id.yaml
+              x-stoplight:
+                id: ft5vz18a48l1s
+            app_name:
+              $ref: ../Data-Dict/Transfers/app_name_TRANSFERS.action.app_name.yaml
+              x-stoplight:
+                id: 08paxw9jbzpnf

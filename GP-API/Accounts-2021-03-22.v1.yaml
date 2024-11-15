@@ -667,6 +667,10 @@ components:
           $ref: ../Data-Dict/Accounts/name_ACCOUNTS.name.yaml
         status:
           $ref: ../Data-Dict/Accounts/status_ACCOUNTS.status.yaml
+        time_created:
+          $ref: ../Data-Dict/Accounts/time_created_ACCOUNTS.time_created.yaml
+        time_last_updated:
+          $ref: ../Data-Dict/Accounts/time_last_updated_ACCOUNTS.time_last_updated.yaml
         permissions:
           $ref: ../Data-Dict/Accounts/permissions_ACCOUNTS.permissions.yaml
         capabilities:

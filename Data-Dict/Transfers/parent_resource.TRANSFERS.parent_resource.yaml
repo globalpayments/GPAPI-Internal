@@ -1,0 +1,10 @@
+title: parent_resource.TRANSFERS.parent_resource
+x-stoplight:
+  id: bba5aplswu6d7
+description: |-
+  If the transfer is the result of a split, then the parent resource should be TRANSACTION and a TRN will be provided in the parent_resource_id. If the transfer is a standalone transfer then we will provide TRANSFER in the parent_resource and a TRF will be provide in the parent_resource_id. 
+                          * `TRANSACTION` - indicates the transfer was a split action performed on a transaction. 
+                          * `TRANSFER` - indicates that the parent resource was a standalone transfer.
+enum:
+  - TRANSACTION
+  - TRANSFER

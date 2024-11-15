@@ -1,0 +1,5 @@
+title: primary_mid.MERCHANTS.primary_mid
+x-stoplight:
+  id: 6x6edypkp5q90
+type: string
+description: The primary_mid of the merchant.
