@@ -3,4 +3,11 @@ description: Describes the types of charges associated with a transaction.
 example:
   - RESTAURANT
 items:
-  type: string
+  enum:
+    - RESTAURANT
+    - GIFT_SHOP
+    - MINI_BAR
+    - PHONE
+    - LAUNDRY
+    - NO_SHOW
+    - OTHER
