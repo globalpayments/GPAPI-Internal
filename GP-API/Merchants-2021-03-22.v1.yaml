@@ -1490,8 +1490,6 @@ components:
         persons:
           type: array
           items:
-            x-stoplight:
-              id: zl9na8nthpc2m
             type: object
             properties:
               functions:
@@ -1567,8 +1565,6 @@ components:
         payment_methods:
           type: array
           items:
-            x-stoplight:
-              id: r5n2pmdga1uc6
             type: object
             properties:
               functions:
@@ -1577,8 +1573,6 @@ components:
                 $ref: ../Data-Dict/Merchants/name_MERCHANTS.payment_methods.name.yaml
               bank_transfer:
                 type: object
-                x-stoplight:
-                  id: uhzsaxdwc5c5p
                 properties:
                   account_holder_type:
                     $ref: ../Data-Dict/Merchants/account_holder_type_MERCHANTS.payment_methods.bank_transfer.account_holder_type.yaml
