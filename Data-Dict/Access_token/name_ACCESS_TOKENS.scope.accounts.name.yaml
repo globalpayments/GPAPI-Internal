@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
   id: ajrjowtksptyt
-description: A understandable name associated with an account.
+description: A meaningful label that better identifies the account.
 example: North American Website
 minLength: 1
 maxLength: 50
