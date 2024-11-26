@@ -29,7 +29,6 @@ paths:
       description: Get a list of Monthly Fee Reports from Global Payments. Page through the result set to access all records.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - name: account_name
