@@ -29,7 +29,6 @@ paths:
       description: Get a list of Monthly Fee Reports from Global Payments. Page through the result set to access all records.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - name: account_name
@@ -41,11 +40,11 @@ paths:
         - name: from_time_created
           in: query
           schema:
-            $ref: ../Data-Dict/Shared/from_time_created.yaml
+            $ref: ../Data-Dict/Shared/from_time_created_settlement_reporting.yaml
         - name: to_time_created
           in: query
           schema:
-            $ref: ../Data-Dict/Shared/to_time_created.yaml
+            $ref: ../Data-Dict/Shared/to_time_created_settlement_reporting.yaml
         - name: system.mid
           in: query
           schema:
