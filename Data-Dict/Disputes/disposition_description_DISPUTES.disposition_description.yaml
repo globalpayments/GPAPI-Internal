@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: sgb9yec5x5lyv
+description: Contains the current disposition or last action of the dispute.
+example: Response sent to Issuer

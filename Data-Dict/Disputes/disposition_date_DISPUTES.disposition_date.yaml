@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: zdqcbceq88ys5
+description: Contains the date when the disposition was last updated.
+example: '2021-02-22T10:24:43.761Z'
+format: date-time

@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: hl4eyd7cbwn2e
+description: AVS result code from the card provider (issuer) .
+example: 'Y'
+enum:
+  - 'Y'
+  - 'N'
+  - Z
+  - A

@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: iei98vyvkg6r0
+description: Contains the date when the dispute was initiated with the card brand.
+example: '2021-02-22T10:24:43.761Z'
+format: date-time
