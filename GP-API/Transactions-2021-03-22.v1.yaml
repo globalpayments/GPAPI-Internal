@@ -2303,6 +2303,8 @@ components:
         id: h0hka87t43k5w
     card_response:
       type: object
+      x-stoplight:
+        id: ktj0pt3a5gvrd
       properties:
         masked_number_last4:
           $ref: ../Data-Dict/Transactions/masked_number_last4_TRANSACTIONS.payment_method.card.masked_number_last4.yaml
@@ -2318,6 +2320,22 @@ components:
           $ref: ../Data-Dict/Transactions/brand_time_reference_TRANSACTIONS.payment_method.card.brand_time_reference.yaml
         cvv_result:
           $ref: ../Data-Dict/Transactions/cvv_result_TRANSACTIONS.payment_method.card.cvv_result.yaml
+        issuer:
+          $ref: ../Data-Dict/Transactions/issuer__TRANSACTIONS.payment_method.card.issuer.yaml
+          x-stoplight:
+            id: b18pp428br4fe
+        country:
+          $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.payment_method.card.country.yaml
+          x-stoplight:
+            id: 5ttwy9r5hbo6k
+        currency:
+          $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.payment_method.card.currency.yaml
+          x-stoplight:
+            id: x9w2ou7n32o5e
+        funding:
+          $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.payment_method.card.funding.yaml
+          x-stoplight:
+            id: xnelroq3uxqln
         avs_address_result:
           $ref: ../Data-Dict/Transactions/avs_address_result_TRANSACTIONS.payment_method.card.avs_address_result.yaml
         avs_postal_code_result:
@@ -2326,8 +2344,6 @@ components:
           $ref: ../Data-Dict/Transactions/avs_action_TRANSACTIONS.payment_method.card.avs_action.yaml
         provider:
           $ref: '#/components/schemas/card.provider'
-      x-stoplight:
-        id: ktj0pt3a5gvrd
     digital_wallet_request:
       type: object
       x-stoplight:
@@ -2928,6 +2944,8 @@ components:
                 id: birksufdn11rr
     payment_method_list_real_time_response:
       type: object
+      x-stoplight:
+        id: hj1ywk966h7yi
       properties:
         name:
           $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.payment_method.name.yaml
@@ -2939,10 +2957,15 @@ components:
           $ref: ../Data-Dict/Transactions/entry_mode_TRANSACTIONS.payment_method.entry_mode.yaml
         card:
           $ref: '#/components/schemas/card_list_real_time_response'
-      x-stoplight:
-        id: hj1ywk966h7yi
+        authentication:
+          $ref: '#/components/schemas/authentication'
+          x-stoplight:
+            id: v5juk8dl7vs5f
     card_list_real_time_response:
       type: object
+      description: Data relating to the card payment method returned in a list response.
+      x-stoplight:
+        id: t3q5o1rbwbmmt
       properties:
         brand:
           $ref: ../Data-Dict/Transactions/brand_TRANSACTIONS.payment_method.card.brand.yaml
@@ -2956,6 +2979,18 @@ components:
           $ref: ../Data-Dict/Transactions/masked_number_last4_TRANSACTIONS.payment_method.card.masked_number_last4.yaml
         funding:
           $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.payment_method.card.funding.yaml
+        issuer:
+          $ref: ../Data-Dict/Transactions/issuer__TRANSACTIONS.payment_method.card.issuer.yaml
+          x-stoplight:
+            id: 7vl2o5kf26ag8
+        country:
+          $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.payment_method.card.country.yaml
+          x-stoplight:
+            id: enly0e8k4mt5w
+        currency:
+          $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.payment_method.card.currency.yaml
+          x-stoplight:
+            id: xwylmnkuskv5i
         cvv_indicator:
           $ref: ../Data-Dict/Transactions/cvv_indicator_TRANSACTIONS.payment_method.card.cvv_indicator.yaml
         cvv_result:
@@ -2964,9 +2999,6 @@ components:
           $ref: ../Data-Dict/Transactions/avs_address_result_TRANSACTIONS.payment_method.card.avs_address_result.yaml
         avs_postal_code_result:
           $ref: ../Data-Dict/Transactions/avs_postal_code_result_TRANSACTIONS.payment_method.card.avs_postal_code_result.yaml
-      description: Data relating to the card payment method returned in a list response.
-      x-stoplight:
-        id: t3q5o1rbwbmmt
     transactions_single_real_time:
       type: object
       x-stoplight:
@@ -3069,6 +3101,8 @@ components:
               $ref: ../Data-Dict/Transactions/app_name_TRANSACTIONS.action.app_name.yaml
     payment_method_single_real_time_response:
       type: object
+      x-stoplight:
+        id: kan62ijuhvcs2
       properties:
         name:
           $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.payment_method.name.yaml
@@ -3080,10 +3114,15 @@ components:
           $ref: ../Data-Dict/Transactions/entry_mode_TRANSACTIONS.payment_method.entry_mode.yaml
         card:
           $ref: '#/components/schemas/card_single_real_time_response'
-      x-stoplight:
-        id: kan62ijuhvcs2
+        authentication:
+          $ref: '#/components/schemas/authentication'
+          x-stoplight:
+            id: 1vypvlhzeln3h
     card_single_real_time_response:
       type: object
+      description: Data relating to the card payment method returned in a list response.
+      x-stoplight:
+        id: izqavy4r9hzbl
       properties:
         brand:
           $ref: ../Data-Dict/Transactions/brand_TRANSACTIONS.payment_method.card.brand.yaml
@@ -3097,6 +3136,18 @@ components:
           $ref: ../Data-Dict/Transactions/masked_number_last4_TRANSACTIONS.payment_method.card.masked_number_last4.yaml
         funding:
           $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.payment_method.card.funding.yaml
+        issuer:
+          $ref: ../Data-Dict/Transactions/issuer__TRANSACTIONS.payment_method.card.issuer.yaml
+          x-stoplight:
+            id: d0qc7dy17eaeh
+        country:
+          $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.payment_method.card.country.yaml
+          x-stoplight:
+            id: 3j524bs7fm0k1
+        currency:
+          $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.payment_method.card.currency.yaml
+          x-stoplight:
+            id: b1wbomwzx9xst
         cvv_indicator:
           $ref: ../Data-Dict/Transactions/cvv_indicator_TRANSACTIONS.payment_method.card.cvv_indicator.yaml
         cvv_result:
@@ -3105,9 +3156,6 @@ components:
           $ref: ../Data-Dict/Transactions/avs_address_result_TRANSACTIONS.payment_method.card.avs_address_result.yaml
         avs_postal_code_result:
           $ref: ../Data-Dict/Transactions/avs_postal_code_result_TRANSACTIONS.payment_method.card.avs_postal_code_result.yaml
-      description: Data relating to the card payment method returned in a list response.
-      x-stoplight:
-        id: izqavy4r9hzbl
     notifications:
       $ref: '#/components/schemas/notifications'
       x-stoplight:
@@ -3589,3 +3637,50 @@ components:
           $ref: ../Data-Dict/Transactions/cavv_result_TRANSACTIONS.payment_method.authentication.three_ds.cavv_result.yaml
       x-stoplight:
         id: fgofoe84noxj7
+    authentication:
+      title: authentication
+      x-stoplight:
+        id: p1sc3cezyc6ei
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payment_method.authentication.id.yaml
+          x-stoplight:
+            id: 5a1ex9ef5n4um
+        three_ds:
+          type: object
+          x-stoplight:
+            id: tvh3t3vdh94cq
+          properties:
+            status:
+              $ref: ../Data-Dict/Transactions/status_TRANSACTIONS.payment_method.authentication.three_ds.status.yaml
+              x-stoplight:
+                id: 9dyhzvt5bwu69
+            message_version:
+              $ref: ../Data-Dict/Transactions/message_version_TRANSACTIONS.payment_method.authentication.three_ds.message_version.yaml
+              x-stoplight:
+                id: esauk7oxy6y0d
+            eci:
+              $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.authentication.three_ds.eci.yaml
+              x-stoplight:
+                id: egyna210f3yuo
+            value:
+              $ref: ../Data-Dict/Transactions/value_TRANSACTIONS.payment_method.authentication.three_ds.value.yaml
+              x-stoplight:
+                id: 5moslopxclqy4
+            cavv_result:
+              $ref: ../Data-Dict/Transactions/cavv_result_TRANSACTIONS.payment_method.authentication.three_ds.cavv_result.yaml
+              x-stoplight:
+                id: 7mht7r9ze15a2
+            server_trans_ref:
+              $ref: ../Data-Dict/Transactions/server_trans_ref_TRANSACTIONS.payment_method.authentication.three_ds.server_trans_ref.yaml
+              x-stoplight:
+                id: d7blj9ivikmsc
+            ds_trans_ref:
+              $ref: ../Data-Dict/Transactions/ds_trans_ref_TRANSACTIONS.payment_method.authentication.three_ds.ds_trans_ref.yaml
+              x-stoplight:
+                id: z2iqfxrjkynzt
+            exempt_status:
+              $ref: ../Data-Dict/Transactions/exempt_status_TRANSACTIONS.payment_method.authentication.three_ds.exempt_status.yaml
+              x-stoplight:
+                id: gz6mvda6hk9r9
