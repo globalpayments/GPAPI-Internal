@@ -2,4 +2,4 @@ type: string
 x-stoplight:
   id: h6s039hjjjsh9
 description: Merchant defined field to reference a specifc store.
-example: 6
+example: "6"
