@@ -23,8 +23,8 @@ components:
       in: header
       schema:
         type: string
-        example: Bearer G3FA4TuYGCBiCWs4YpzrALGCYXZJ
-        default: Bearer G3FA4TuYGCBiCWs4YpzrALGCYXZJ
+        example: Bearer DCKbRy6gtN6gWJI2ja0B7e3POtbb
+        default: Bearer DCKbRy6gtN6gWJI2ja0B7e3POtbb
       description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
       required: true
     Authorization_Partner:
