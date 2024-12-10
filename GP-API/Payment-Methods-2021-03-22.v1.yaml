@@ -86,7 +86,7 @@ paths:
                   fingerprint_mode: ALWAYS
                   name: John's payment method
                   payer:
-                    id: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    id: PYR_84fd9c9c07c442339cee215d974819b5
                   card:
                     number: '4263970000005262'
                     expiry_month: '05'
