@@ -2351,6 +2351,8 @@ components:
         id: tzrxzx0ny7e7z
     payment_method_response:
       type: object
+      x-stoplight:
+        id: q0yd3khb2kv5b
       properties:
         id:
           $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payment_method.id.yaml
@@ -2364,6 +2366,10 @@ components:
           $ref: ../Data-Dict/Transactions/message_TRANSACTIONS.payment_method.message.yaml
         entry_mode:
           $ref: ../Data-Dict/Transactions/entry_mode_TRANSACTIONS.payment_method.entry_mode.yaml
+        qr_code:
+          $ref: ../Data-Dict/Transactions/qr_code_TRANSACTIONS.payment_method.qr_code.yaml
+          x-stoplight:
+            id: gbt8mmh3soptb
         authentication:
           $ref: '#/components/schemas/authentication_response'
         digital_wallet:
@@ -2374,8 +2380,6 @@ components:
           $ref: '#/components/schemas/card_response'
         bank_transfer:
           $ref: '#/components/schemas/bank_transfer_response'
-      x-stoplight:
-        id: q0yd3khb2kv5b
     card_request:
       type: object
       properties:
@@ -2819,6 +2823,8 @@ components:
     apm_response:
       type: object
       description: Data associated with the response of an APM transaction.
+      x-stoplight:
+        id: a9l1jcy12wsxf
       properties:
         provider:
           type: object
@@ -2855,6 +2861,10 @@ components:
               $ref: ../Data-Dict/Transactions/acquirer_reference_TRANSACTIONS.payment_method.apm.provider.acquirer_reference.yaml
             merchant_identifier:
               $ref: ../Data-Dict/Transactions/merchant_identifier_TRANSACTIONS.payment_method.apm.provider.merchant_identifier.yaml
+            brand:
+              $ref: ../Data-Dict/Transactions/brand_TRANSACTIONS.payment_method.apm.provider.brand.yaml
+              x-stoplight:
+                id: 98rv7antoly64
         redirect_url:
           $ref: ../Data-Dict/Transactions/redirect_url_TRANSACTIONS.payment_method.apm.redirect_url.yaml
         session_token:
@@ -2879,10 +2889,12 @@ components:
           $ref: ../Data-Dict/Transactions/next_action_TRANSACTIONS.payment_method.apm.next_action.yaml
         next_action_message:
           $ref: ../Data-Dict/Transactions/next_action_message_TRANSACTIONS.payment_method.apm.next_action_message.yaml
+        category:
+          $ref: ../Data-Dict/Transactions/category_TRANSACTIONS.payment_method.apm.category.yaml
+          x-stoplight:
+            id: eah4v2q998kcg
         seconds_to_expire:
           $ref: ../Data-Dict/Transactions/seconds_to_expire_TRANSACTIONS.payment_method.apm.seconds_to_expire.yaml
-      x-stoplight:
-        id: a9l1jcy12wsxf
     transactions_list:
       type: object
       properties:

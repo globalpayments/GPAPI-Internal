@@ -1,4 +1,4 @@
 type: string
-description: null
+description: This field indicates the payment method brand product name being used to execute this transaction
 minLength: 1
 maxLength: 50

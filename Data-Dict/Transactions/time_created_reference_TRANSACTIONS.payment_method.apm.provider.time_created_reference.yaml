@@ -1,4 +1,4 @@
 type: string
-description: null
+description: This field indicates the transaction time given by the apm provider
 minLength: 1
 maxLength: 50

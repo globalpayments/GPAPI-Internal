@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 7irspy38n5bwf
+description: 'The brand of the APM Provider'
+minLength: 1
+maxLength: 50
