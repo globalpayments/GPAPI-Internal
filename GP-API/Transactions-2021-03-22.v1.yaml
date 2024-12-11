@@ -436,7 +436,7 @@ paths:
                   currency: HKD
                   reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
                   country: HK
-                  merchant_category: HOTEL
+                  merchant_category: OTHER
                   payment_method:
                     name: James Mason
                     entry_mode: ECOM
@@ -464,6 +464,12 @@ paths:
                       provider: ALIPAY
                       payment_code_initiator: PAYER
                       payment_code: '280312168787331840'
+                  lodging:
+                    establishment_name: Pride
+                    date_checked_in: '2024-08-22'
+                    time_checked_in: '15:04:05+07:00'
+                    date_checked_out: '2024-08-23'
+                    time_checked_out: '15:04:05+07:00'
                   notifications:
                     return_url: 'https://www.example.com/return_url'
                     status_url: 'https://www.example.com/status_url'
@@ -476,7 +482,7 @@ paths:
                   currency: HKD
                   reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
                   country: HK
-                  merchant_category: HOTEL
+                  merchant_category: OTHER
                   payment_method:
                     name: James Mason
                     entry_mode: MANUAL
@@ -484,6 +490,12 @@ paths:
                       category: E_WALLET
                       provider: ALIPAY
                       payment_code_initiator: MERCHANT
+                  device:
+                    os: ANDROID
+                    application_version: '123'
+                    reference: android-13.1
+                    ip_address: 123.1.1.8000
+                    terminal_id: '16818700'
                   notifications:
                     return_url: 'https://www.example.com/return_url'
                     status_url: 'https://www.example.com/status_url'
