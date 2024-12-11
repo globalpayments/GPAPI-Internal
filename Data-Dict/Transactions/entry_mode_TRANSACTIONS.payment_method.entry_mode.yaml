@@ -27,5 +27,6 @@ enum:
   - CONTACTLESS_SWIPE
   - PRESENT
   - UNKNOWN
+  - IN_WALLET_WEB
 minLength: 1
 maxLength: 50

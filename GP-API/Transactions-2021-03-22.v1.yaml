@@ -1891,6 +1891,39 @@ components:
                     $ref: ../Data-Dict/Transactions/shipping_discount_TRANSACTIONS.order.items.shipping_discount.yaml
                   url:
                     $ref: ../Data-Dict/Transactions/url_TRANSACTIONS.order.items.url.yaml
+            shipping_address:
+              type: object
+              x-stoplight:
+                id: un25wluphpvfp
+              properties:
+                line_1:
+                  $ref: ../Data-Dict/Transactions/line_1_TRANSACTIONS.order.shipping_address.line_1.yaml
+                  x-stoplight:
+                    id: oawm7kt2shmlu
+                line_2:
+                  $ref: ../Data-Dict/Transactions/line_2_TRANSACTIONS.order.shipping_address.line_2.yaml
+                  x-stoplight:
+                    id: hoywgzhfgu6kr
+                line_3:
+                  $ref: ../Data-Dict/Transactions/line_3_TRANSACTIONS.order.shipping_address.line_3.yaml
+                  x-stoplight:
+                    id: zn11omc7vz1fq
+                city:
+                  $ref: ../Data-Dict/Transactions/city_TRANSACTIONS.order.shipping_address.city.yaml
+                  x-stoplight:
+                    id: or47r57lv8jyw
+                state:
+                  $ref: ../Data-Dict/Transactions/state_TRANSACTIONS.order.shipping_address.state.yaml
+                  x-stoplight:
+                    id: sznlci5jrqkji
+                postal_code:
+                  $ref: ../Data-Dict/Transactions/postal_code_TRANSACTIONS.order.shipping_address.postal_code.yaml
+                  x-stoplight:
+                    id: 1v5kh3d7kvvyq
+                country:
+                  $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.order.shipping_address.country.yaml
+                  x-stoplight:
+                    id: e3bvsa8iq3ruh
         currency_conversion:
           type: object
           properties:
@@ -1946,8 +1979,28 @@ components:
               $ref: ../Data-Dict/Transactions/print_receipt_mode_TRANSACTIONS.device.print_receipt_mode.yaml
             entry_modes:
               $ref: ../Data-Dict/Transactions/entry_modes_TRANSACTIONS.device.entry_modes.yaml
+            termianl_id:
+              $ref: ../Data-Dict/Transactions/terminal_id_TRANSACTIONS.device.terminal_id.yaml
+              x-stoplight:
+                id: u5er78q6f4f88
+            application_version:
+              $ref: ../Data-Dict/Transactions/application_version_TRANSACTIONS.device.application_version.yaml
+              x-stoplight:
+                id: z2j8vetg5r1qv
+            os:
+              $ref: ../Data-Dict/Transactions/os_TRANSACTIONS.device.os.yaml
+              x-stoplight:
+                id: ox0gaz4dtou18
+            reference:
+              $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.device.reference.yaml
+              x-stoplight:
+                id: 5r5msl5xlr9g5
             capabilities:
               $ref: '#/components/schemas/device.capabilities'
+            ip_address:
+              $ref: ../Data-Dict/Transactions/ip_address_TRANSACTIONS.device.ip_address.yaml
+              x-stoplight:
+                id: 7onulhhoudben
         lodging:
           type: object
           properties:
@@ -1963,6 +2016,18 @@ components:
               $ref: ../Data-Dict/Transactions/date_checked_out_TRANSACTIONS.lodging.date_checked_out.yaml
             daily_rate_amount:
               $ref: ../Data-Dict/Transactions/daily_rate_amount_TRANSACTIONS.lodging.daily_rate_amount.yaml
+            establishment_name:
+              $ref: ../Data-Dict/Transactions/establishment_name_TRANSACTIONS.lodging.establishment_name.yaml
+              x-stoplight:
+                id: 7jrr0byec9b5h
+            time_checked_in:
+              $ref: ../Data-Dict/Transactions/time_checked_in_TRANSACTIONS.lodging.time_checked_in.yaml
+              x-stoplight:
+                id: uob0h86uyq6rc
+            time_checked_out:
+              $ref: ../Data-Dict/Transactions/time_checked_out_TRANSACTIONS.lodging.time_checked_out.yaml
+              x-stoplight:
+                id: v85gz4afdy0ol
             charge_items:
               type: array
               x-stoplight:
@@ -2023,6 +2088,41 @@ components:
                       $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.risk_assessment.rules.reference.yaml
                     mode:
                       $ref: ../Data-Dict/Transactions/mode_TRANSACTIONS.risk_assessment.rules.mode.yaml
+        airline:
+          type: object
+          x-stoplight:
+            id: hu0gbvbaes14c
+          properties:
+            booking_reference:
+              $ref: ../Data-Dict/Transactions/booking_reference_TRANSACTIONS.airline.booking_reference.yaml
+              x-stoplight:
+                id: 15fww9bwxjpvf
+            legs:
+              type: array
+              x-stoplight:
+                id: zwrjn7kweyyfh
+              items:
+                x-stoplight:
+                  id: blhvlfa516nxl
+                type: object
+                properties:
+                  flight_number:
+                    $ref: ../Data-Dict/Transactions/flight_number_TRANSACTIONS.airline.legs.flight_number.yaml
+                    x-stoplight:
+                      id: bj7qizpec7im3
+                  number:
+                    $ref: ../Data-Dict/Transactions/number_TRANSACTIONS.airline.legs.number.yaml
+                    x-stoplight:
+                      id: bfhyfzmvkwchb
+                  time_of_depature:
+                    $ref: ../Data-Dict/Transactions/time_of_departure_TRANSACTIONS.airline.legs.time_of_departure.yaml
+                    x-stoplight:
+                      id: i3lqtkcc3hbbj
+                  time_of_arrival:
+                    $ref: ../Data-Dict/Transactions/time_of_arrival_TRANSACTIONS.airline.legs.time_of_arrival.yaml
+                    x-stoplight:
+                      id: 5g3iolpido0a6
+      title: ''
     create_response:
       type: object
       x-stoplight:
@@ -2685,6 +2785,8 @@ components:
         id: o3v5u0zkwhh61
     apm_request:
       type: object
+      x-stoplight:
+        id: 2y0z1414exnyy
       properties:
         provider:
           $ref: ../Data-Dict/Transactions/provider_TRANSACTIONS.payment_method.apm.provider.yaml
@@ -2698,8 +2800,10 @@ components:
           $ref: ../Data-Dict/Transactions/payment_code_initiator_TRANSACTIONS.payment_method.apm.payment_code_initiator.yaml
         payment_code:
           $ref: ../Data-Dict/Transactions/payment_code_TRANSACTIONS.payment_method.apm.payment_code.yaml
-      x-stoplight:
-        id: 2y0z1414exnyy
+        seconds_to_expire:
+          $ref: ../Data-Dict/Transactions/seconds_to_expire_TRANSACTIONS.payment_method.apm.seconds_to_expire.yaml
+          x-stoplight:
+            id: djjpyur8fco9w
     apm_response:
       type: object
       description: Data associated with the response of an APM transaction.

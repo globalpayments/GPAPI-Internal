@@ -16,5 +16,6 @@ enum:
   - ACCOUNT_FUNDING_TRANSACTIONS
   - BILL_PAY
   - OTHER
+  - GAMING
 minLength: 1
 maxLength: 50
