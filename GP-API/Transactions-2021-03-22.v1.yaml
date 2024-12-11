@@ -499,6 +499,25 @@ paths:
                   notifications:
                     return_url: 'https://www.example.com/return_url'
                     status_url: 'https://www.example.com/status_url'
+              Wechat Pay sale - ECOM:
+                value:
+                  value:
+                    account_name: Transaction_Processing
+                    channel: CNP
+                    amount: '3999'
+                    currency: HKD
+                    reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
+                    country: HK
+                    merchant_category: OTHER
+                    payment_method:
+                      name: James Mason
+                      entry_mode: ECOM
+                      apm:
+                        category: E_WALLET
+                        provider: WECHAT
+                    notifications:
+                      return_url: 'https://www.example.com/return_url'
+                      status_url: 'https://www.example.com/status_url'
         required: true
         description: ''
       responses:
