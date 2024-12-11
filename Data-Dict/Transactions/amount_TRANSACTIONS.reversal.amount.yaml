@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: zat4g3gix0cus
+description: An optional field that can be sent to indicate the amount to be reversed if you are setup for partial reversals. If no amount is provided, the entire transaction will be reversed.
+example: '11099'
+minLength: 1
+maxLength: 50
