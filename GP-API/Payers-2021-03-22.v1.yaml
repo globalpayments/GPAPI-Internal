@@ -189,7 +189,7 @@ paths:
     parameters:
       - schema:
           type: string
-          example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+          example: PYR_e1f1a86a10944ae9abea5b091450b692
           maxLength: 50
         name: id
         in: path
