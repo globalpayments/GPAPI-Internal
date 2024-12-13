@@ -1,4 +1,4 @@
 type: string
-description: null
+description: The result given by the APM Provider
 minLength: 1
 maxLength: 50

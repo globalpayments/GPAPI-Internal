@@ -1,4 +1,4 @@
 type: string
-description: null
+description: Merchant Number returned by the apm provider for this transaction
 minLength: 1
 maxLength: 50
