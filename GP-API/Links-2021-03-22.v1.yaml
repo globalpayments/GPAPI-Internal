@@ -74,10 +74,6 @@ paths:
           in: query
           schema:
             $ref: ../Data-Dict/Links/shippable_LINKS.shippable.yaml
-        - name: expiration_date
-          in: query
-          schema:
-            $ref: ../Data-Dict/Links/expriation_date_LINKS.expriation_date.yaml
       responses:
         '200':
           description: OK
