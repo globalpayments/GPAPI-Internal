@@ -34,7 +34,7 @@ paths:
         - name: account_name
           in: query
           required: true
-          example: Settlement Reporting
+          example: Settlement_Reporting
           schema:
             $ref: ../Data-Dict/Reports/account_name_REPORT.account_name.yaml
         - name: from_time_created
@@ -99,7 +99,7 @@ paths:
       x-stoplight:
         id: bqurohvkos60h
       parameters:
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization_2
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
         - name: payment_method.category

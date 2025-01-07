@@ -129,3 +129,12 @@ components:
         example: TIME_CREATED
         default: TIME_CREATED
       description: 'The field to order the list by.                '
+    Authorization_2:
+      name: Authorization
+      in: header
+      required: true
+      schema:
+        type: string
+        example: Bearer RmmxIXoHZ07dKth2MI49xj6ADioS
+        default: Bearer RmmxIXoHZ07dKth2MI49xj6ADioS
+      description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
