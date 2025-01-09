@@ -1,5 +1,5 @@
 type: string
-description: >
+description: |
   Describes the function the link created can have:
     * `DEPOSIT_REPORT`- is a merchant report that will display all transactions in a Global Payments automated sweep.  
     * `UPDATE_PRIMARY_ACCOUNT` is a page that allows a merchant to update the primary payout bank information on an account. 
@@ -28,33 +28,34 @@ description: >
     * `CONSOLIDATED_FEES` is a page that will show the consolidated fees for a merchant within ane stablished timeframe. 
     * `LIMITS_RATES_FEES` is a page that displays the processing limits and processing fees on a merchant account. 
     * `TRANSACTION_REPORT` is a page that allows a user to view all transactions within an established timeframe. 
+    * `GB_FEES_REPORT` is a page that allows a merchant to review fees they will be charged, as is required by PSR (Payment Systems Regulator).
 example: REQUEST_PREPAID_CARD
 enum:
- - DEPOSIT_REPORT
- - UPDATE_PRIMARY_ACCOUNT
- - CONFIRM_VALIDATION_DEPOSITS
- - SEND_VALIDATION_DEPOSITS
- - UPDATE_PAYOUT_CARD
- - FUND_PAYOUT_CARD
- - FUND_PRIMARY_PAYOUT
- - FMA_TRANSFER
- - CREDIT_FMA
- - SCHEDULED_FUND
- - UPDATE_BUSINESS_INFORMATION
- - UPDATE_ADDRESS_PHONE
- - UPDATE_PIN
- - UPDATE_EMAIL
- - PREPAID_CARD_INDEX
- - REQUEST_PREPAID_CARD
- - ACTIVATE_PREPAID_CARD
- - LOST_PREPAID_CARD
- - UPDATE_PREPAID_CARD_PIN
- - REISSUE_PREPAID_CARD
- - UPDATE_PAYMENT_METHOD
- - DOCUMENT_UPLOAD
- - CHARGEBACK_REPORT
- - ADVANCED_TRANSACTION_SEARCH
- - CONSOLIDATED_FEES
- - LIMITS_RATES_FEES
- - TRANSACTION_REPORT
-
+  - DEPOSIT_REPORT
+  - UPDATE_PRIMARY_ACCOUNT
+  - CONFIRM_VALIDATION_DEPOSITS
+  - SEND_VALIDATION_DEPOSITS
+  - UPDATE_PAYOUT_CARD
+  - FUND_PAYOUT_CARD
+  - FUND_PRIMARY_PAYOUT
+  - FMA_TRANSFER
+  - CREDIT_FMA
+  - SCHEDULED_FUND
+  - UPDATE_BUSINESS_INFORMATION
+  - UPDATE_ADDRESS_PHONE
+  - UPDATE_PIN
+  - UPDATE_EMAIL
+  - PREPAID_CARD_INDEX
+  - REQUEST_PREPAID_CARD
+  - ACTIVATE_PREPAID_CARD
+  - LOST_PREPAID_CARD
+  - UPDATE_PREPAID_CARD_PIN
+  - REISSUE_PREPAID_CARD
+  - UPDATE_PAYMENT_METHOD
+  - DOCUMENT_UPLOAD
+  - CHARGEBACK_REPORT
+  - ADVANCED_TRANSACTION_SEARCH
+  - CONSOLIDATED_FEES
+  - LIMITS_RATES_FEES
+  - TRANSACTION_REPORT
+  - GB_FEES_REPORT
