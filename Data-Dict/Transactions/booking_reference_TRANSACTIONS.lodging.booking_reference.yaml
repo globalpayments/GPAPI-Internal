@@ -2,4 +2,4 @@ type: string
 description: An alphanumeric reference to identify the booking for a lodging stay. Please note that special characters are not allowed.
 example: nxqHwJxr724gKgcuiyxv
 minLength: 1
-maxLength: 23
+maxLength: 25
