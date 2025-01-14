@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: yu6avp0s55u2s
+description: A meaningful label that better identifies the account.
+example: Settlement_Reporting
+minLength: 1
+maxLength: 50

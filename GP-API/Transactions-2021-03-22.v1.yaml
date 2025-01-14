@@ -1424,7 +1424,7 @@ paths:
         - name: account_name
           in: query
           schema:
-            $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.account_name.yaml
+            $ref: ../Data-Dict/Transactions/settlement_reporting_account_name_TRANSACTIONS.account_name.yaml
         - name: brand
           in: query
           schema:
