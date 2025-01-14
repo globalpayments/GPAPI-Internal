@@ -1821,6 +1821,8 @@ components:
           $ref: ../Data-Dict/Transactions/total_capture_count_TRANSACTIONS.total_capture_count.yaml
         authorization_mode:
           $ref: ../Data-Dict/Transactions/authorization_mode_TRANSACTIONS.authorization_mode.yaml
+        deferred_time_created:
+          $ref: ../Data-Dict/Transactions/deferred_time_created_TRANSACTIONS.deferred_time_created.yaml
         amount:
           $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.amount.yaml
         currency:
