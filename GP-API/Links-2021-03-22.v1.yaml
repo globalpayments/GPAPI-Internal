@@ -425,6 +425,36 @@ paths:
                         $ref: ../Data-Dict/Links/country_LINKS.transactions.country.yaml
                       allowed_payment_methods:
                         $ref: ../Data-Dict/Links/allowed_payment_methods_LINKS.transactions.allowed_payment_methods.yaml
+                  order:
+                    type: object
+                    x-stoplight:
+                      id: 2ojqyjz1fmvlg
+                    properties:
+                      amount:
+                        $ref: ../Data-Dict/Links/amount_LINKS.order.amount.yaml
+                        x-stoplight:
+                          id: 5bdyeqc0u9948
+                      currency:
+                        $ref: ../Data-Dict/Links/currency_LINKS.order.currency.yaml
+                        x-stoplight:
+                          id: jecg56uww0wu6
+                      reference:
+                        $ref: ../Data-Dict/Links/reference_LINKS.order.reference.yaml
+                        x-stoplight:
+                          id: q3q4wdy14qa9n
+                      transaction_configuration:
+                        type: object
+                        x-stoplight:
+                          id: oeajjrrejzmb1
+                        properties:
+                          country:
+                            $ref: ../Data-Dict/Links/country_LINKS.order.transaction_configuration.country.yaml
+                            x-stoplight:
+                              id: mb5ch53mquc6v
+                          channel:
+                            $ref: ../Data-Dict/Links/channel_LINKS.order.transaction_configuration.channel.yaml
+                            x-stoplight:
+                              id: e00rutr12c0hw
                   images:
                     $ref: ../Data-Dict/Links/images_LINKS.images.yaml
                   action:
@@ -589,6 +619,204 @@ paths:
                   properties:
                     b64_content:
                       $ref: ../Data-Dict/Links/b64_content_LINKS.images.b64_content.yaml
+                payer:
+                  type: object
+                  x-stoplight:
+                    id: 6j9oiw2iwyl2h
+                  properties:
+                    status:
+                      $ref: ../Data-Dict/Links/status_LINKS.payer.status.yaml
+                      x-stoplight:
+                        id: a5vpbfpfn3wjo
+                    id:
+                      $ref: ../Data-Dict/Links/id_LINKS.payer.id.yaml
+                      x-stoplight:
+                        id: gca342nkkqia2
+                    name:
+                      $ref: ../Data-Dict/Links/name_LINKS.payer.name.yaml
+                      x-stoplight:
+                        id: rexx4fib2o2jn
+                    first_name:
+                      $ref: ../Data-Dict/Links/first_name_LINKS.payer.first_name.yaml
+                      x-stoplight:
+                        id: uprslsldo1h95
+                    last_name:
+                      $ref: ../Data-Dict/Links/last_name_LINKS.payer.last_name.yaml
+                      x-stoplight:
+                        id: 1mvlzhwe7t4hh
+                    language:
+                      $ref: ../Data-Dict/Links/language_LINKS.payer.language.yaml
+                      x-stoplight:
+                        id: f7y1h6vdlugvb
+                    email:
+                      $ref: ../Data-Dict/Links/email_LINKS.payer.email.yaml
+                      x-stoplight:
+                        id: j5hfzvjx6t7di
+                    mobile_phone:
+                      type: object
+                      x-stoplight:
+                        id: 4n4b67w3yqdpj
+                      properties:
+                        country_code:
+                          $ref: ../Data-Dict/Links/country_code_LINKS.payer.mobile_phone.country_code.yaml
+                          x-stoplight:
+                            id: 3k6f5hj3y74wk
+                        subscriber_number:
+                          $ref: ../Data-Dict/Links/subscriber_number_LINKS.payer.mobile_phone.subscriber_number.yaml
+                          x-stoplight:
+                            id: xu26959zraxl8
+                    billing_address:
+                      type: object
+                      x-stoplight:
+                        id: iqx9bykhuggg3
+                      properties:
+                        line_1:
+                          $ref: ../Data-Dict/Links/line_1_LINKS.payer.billing_address.line_1.yaml
+                          x-stoplight:
+                            id: mrij051j5r55f
+                        line_2:
+                          $ref: ../Data-Dict/Links/line_2_LINKS.payer.billing_address.line_2.yaml
+                          x-stoplight:
+                            id: ubgrh7qvqedso
+                        line_3:
+                          $ref: ../Data-Dict/Links/line_3_LINKS.payer.billing_address.line_3.yaml
+                          x-stoplight:
+                            id: uyvwydy6a8aen
+                        city:
+                          $ref: ../Data-Dict/Links/city_LINKS.payer.billing_address.city.yaml
+                          x-stoplight:
+                            id: k94oytaj5hlr4
+                        postal_code:
+                          $ref: ../Data-Dict/Links/postal_code_LINKS.payer.billing_address.postal_code.yaml
+                          x-stoplight:
+                            id: 4smm9q89zqrss
+                        country:
+                          $ref: ../Data-Dict/Links/country_LINKS.payer.billing_address.country.yaml
+                          x-stoplight:
+                            id: 99naliqec3tkz
+                    address_match_indicator:
+                      $ref: ../Data-Dict/Links/address_match_indicator_LINKS.payer.address_match_indicator.yaml
+                      x-stoplight:
+                        id: nvwxjmxdb47il
+                order:
+                  type: object
+                  x-stoplight:
+                    id: os6qbe8xxcu82
+                  properties:
+                    amount:
+                      $ref: ../Data-Dict/Links/amount_LINKS.order.amount.yaml
+                      x-stoplight:
+                        id: qox1rijzslujc
+                    currency:
+                      $ref: ../Data-Dict/Links/currency_LINKS.order.currency.yaml
+                      x-stoplight:
+                        id: hmajjg1amma7s
+                    reference:
+                      $ref: ../Data-Dict/Links/reference_LINKS.order.reference.yaml
+                      x-stoplight:
+                        id: krofa8tdgocdw
+                    transaction_configuration:
+                      type: object
+                      x-stoplight:
+                        id: 43aats75w4x30
+                      properties:
+                        channel:
+                          $ref: ../Data-Dict/Links/channel_LINKS.order.transaction_configuration.channel.yaml
+                          x-stoplight:
+                            id: 7w76h7rsdc05i
+                        country:
+                          $ref: ../Data-Dict/Links/country_LINKS.order.transaction_configuration.country.yaml
+                          x-stoplight:
+                            id: ps1ohakg0m2qz
+                        capture_mode:
+                          $ref: ../Data-Dict/Links/capture_mode_LINKS.order.transaction_configuration.capture_mode.yaml
+                          x-stoplight:
+                            id: fxnyaiqky2n3v
+                        currency_conversion_mode:
+                          $ref: ../Data-Dict/Links/currency_conversion_mode_LINKS.order.transaction_configuration.currency_conversion_mode.yaml
+                          x-stoplight:
+                            id: ll6nurdps4g28
+                        allowed_payment_methods:
+                          $ref: ../Data-Dict/Links/allowed_payment_methods_LINKS.order.transaction_configuration.allowed_payment_methods.yaml
+                          x-stoplight:
+                            id: 7ywu0d4slgcmp
+                    payment_method_configuration:
+                      type: object
+                      x-stoplight:
+                        id: a3pehrz9g5o3i
+                      properties:
+                        authentications:
+                          type: object
+                          x-stoplight:
+                            id: lj12q05rb5wig
+                          properties:
+                            preference:
+                              $ref: ../Data-Dict/Links/preference_LINKS.order.payment_method_configuration.authentication.preference.yaml
+                              x-stoplight:
+                                id: 5bztpvsgsak3g
+                        apm:
+                          type: object
+                          x-stoplight:
+                            id: wvo2pf586xrkx
+                          properties:
+                            shipping_address_enabled:
+                              $ref: ../Data-Dict/Links/shipping_address_enabled_LINKS.order.payment_method_configuration.apm.shipping_address_enabled.yaml
+                              x-stoplight:
+                                id: gv7wz1ylwwds4
+                            address_override:
+                              $ref: ../Data-Dict/Links/address_override_LINKS.order.payment_method_configuration.apm.address_override.yaml
+                              x-stoplight:
+                                id: l2voks8nm9ahu
+                        storage_mode:
+                          $ref: ../Data-Dict/Links/storage_mode_LINKS.order.payment_method_configuration.storage_mode.yaml
+                          x-stoplight:
+                            id: vbs9k8fiywtrc
+                    shipping_address:
+                      type: object
+                      x-stoplight:
+                        id: cqf0woazxgshp
+                      properties:
+                        line_1:
+                          $ref: ../Data-Dict/Links/line_1_LINKS.order.shipping_address.line_1.yaml
+                          x-stoplight:
+                            id: fw6hepgf4echu
+                        line_2:
+                          $ref: ../Data-Dict/Links/line_2_LINKS.order.shipping_address.line_2.yaml
+                          x-stoplight:
+                            id: p7bc95gglechg
+                        line_3:
+                          $ref: ../Data-Dict/Links/line_3_LINKS.order.shipping_address.line_3.yaml
+                          x-stoplight:
+                            id: mzhuns8smldz3
+                        city:
+                          $ref: ../Data-Dict/Links/city_LINKS.order.shipping_address.city.yaml
+                          x-stoplight:
+                            id: lbn1m7t1pr9e9
+                        postal_code:
+                          $ref: ../Data-Dict/Links/postal_code_LINKS.order.shipping_address.postal_code.yaml
+                          x-stoplight:
+                            id: 00wmc5ee669tl
+                        state:
+                          $ref: ../Data-Dict/Links/state_LINKS.order.shipping_address.state.yaml
+                          x-stoplight:
+                            id: ilod9k41eu7co
+                        country:
+                          $ref: ../Data-Dict/Links/country_LINKS.order.shipping_address.country.yaml
+                          x-stoplight:
+                            id: gt1jhcjtrijnj
+                    shipping_phone:
+                      type: object
+                      x-stoplight:
+                        id: ixhag2qhmds26
+                      properties:
+                        country_code:
+                          $ref: ../Data-Dict/Links/country_code_LINKS.order.shipping_phone.country_code.yaml
+                          x-stoplight:
+                            id: tvmadkl9q84mi
+                        subscriber_number:
+                          $ref: ../Data-Dict/Links/subscriber_number_LINKS.order.shipping_phone.subscriber_number.yaml
+                          x-stoplight:
+                            id: amtr038ho2wx8
                 notifications:
                   type: object
                   properties:
@@ -632,6 +860,66 @@ paths:
                   referrer_url: 'http://www.myurl.com'
                   ip_address: 206.192.156.0
                   ip_subnet_mask: 255.255.255.0
+              Create a HPP Link:
+                value:
+                  account_name: transaction_processing_3
+                  type: HOSTED_PAYMENT_PAGE
+                  name: Mobile Bill Payment
+                  description: map_COMMENT1
+                  reference: 18500-638568128282978049
+                  expiration_date: '2026-12-20T00: 35: 28Z'
+                  payer:
+                    status: ACTIVE
+                    id: PYR_a488356f29ac4e4c9a89977652a3215e
+                    name: James Mason
+                    first_name: James
+                    last_name: Mason
+                    language: en
+                    email: jamesmason@example.com
+                    mobile_phone:
+                      country_code: '44'
+                      subsriber_number: '1801555888'
+                    billing_address:
+                      line_1: bill_street1
+                      line_2: bill_street2
+                      line_3: bill_street3
+                      city: Bill_city
+                      postal_code: '44'
+                      country: IE
+                    address_match_indicator: 'YES'
+                  order:
+                    amount: '1000'
+                    currency: EUR
+                    reference: '123456789'
+                    transaction_configuration:
+                      channel: CNP
+                      country: GB
+                      capture_mode: AUTO
+                      curreny_conversion_mode: 'ON'
+                      allowed_payment_methods:
+                        - CARD
+                        - testpay
+                    payment_method_configuration:
+                      authentications:
+                        preference: CHALLENGE_PREFERRED
+                      apm:
+                        shipping_address_enabled: 'YES'
+                        address_override: 'YES'
+                      storage_mode: PROMPT
+                    shipping_address:
+                      line_1: Flat 123
+                      line_2: House 456
+                      line_3: Btower
+                      city: Chicago
+                      postal_code: '50001'
+                      state: IL
+                      country: US
+                    shipping_phone:
+                      country_code: '99'
+                      subscriber_number: '1801555999'
+                  notifications:
+                    return_url: 'https://envntz1qa15bi.x.pipedream.net/'
+                    status_url: 'https://envntz1qa15bi.x.pipedream.net/'
       tags:
         - Create a link
       parameters:

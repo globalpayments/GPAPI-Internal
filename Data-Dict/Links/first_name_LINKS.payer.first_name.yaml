@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: tga76iuz84t9l
+description: The first name of the Payer
+example: John
+minLength: 1
+maxLength: 50
