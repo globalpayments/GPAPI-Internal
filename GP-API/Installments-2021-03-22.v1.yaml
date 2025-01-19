@@ -203,7 +203,7 @@ paths:
         id: 2pbqjcuwxcie3
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization_installment
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
       requestBody:
         content:
@@ -268,33 +268,37 @@ paths:
             examples:
               SIP Example:
                 value:
-                  account_name: Transaction_Processing
+                  merchant_id: MER_296e3eef9a65478190177f1e9de2e70a
+                  account_id: TRA_ba6413db6d6b484482b1906f8ecab400
                   channel: CP
-                  amount: '11099'
-                  currency: USD
-                  country: US
-                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  amount: '16310'
+                  currency: SGD
+                  country: SG
+                  reference: TRANS-202302271030111001
                   program: SIP
                   payment_method:
-                    entry_mode: ECOM
+                    entry_mode: MANUAL
                     card:
-                      number: '4263970000005262'
+                      number: '5488091111111117'
                       expiry_month: '12'
-                      expiry_year: '29'
+                      expiry_year: '30'
               MIPP Example:
                 value:
-                  account_name: Transaction_Processing
+                  merchant_id: MER_296e3eef9a65478190177f1e9de2e70a
+                  account_id: TRA_37b072da4e5e436293dce254e95f69ee
                   channel: CP
-                  amount: '11099'
-                  currency: USD
-                  country: US
-                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
-                  program: MIPP
+                  amount: '26101'
+                  currency: SGD
+                  country: SG
+                  reference: TRANS-202302271030111001
+                  program: mIPP
                   payment_method:
-                    entry_mode: ECOM
+                    first_name: Jane
+                    last_name: Doe
+                    entry_mode: MANUAL
                     card:
-                      number: '4263970000005262'
+                      number: '4512971111111113'
                       expiry_month: '12'
-                      expiry_year: '29'
+                      expiry_year: '30'
 components:
   schemas: {}

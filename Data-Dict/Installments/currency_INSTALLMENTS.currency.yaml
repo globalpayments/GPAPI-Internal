@@ -9,6 +9,7 @@ enum:
   - GBP
   - CAD
   - CHF
+  - SGD
   - etc.
 minLength: 3
 maxLength: 3
