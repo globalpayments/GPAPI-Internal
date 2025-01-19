@@ -25,7 +25,7 @@ paths:
       tags:
         - Get a Batch
       summary: Get a single view of a Batch using the Global Payments Batch id.
-      description: Get a single view of a Batch using the Global Payments Batch id.
+      description: "Get a single view of a Batch using the Global Payments Batch id.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -75,7 +75,7 @@ paths:
       tags:
         - Close a Batch
       summary: Close a Batch using the Global Payments Batch id.
-      description: Closing a batch results in commencement of funding to the merchant all the transactions in that batch.
+      description: "Closing a batch results in commencement of funding to the merchant all the transactions in that batch.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version

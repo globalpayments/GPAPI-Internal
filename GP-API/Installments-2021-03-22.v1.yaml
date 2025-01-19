@@ -198,7 +198,7 @@ paths:
         '404':
           description: User Not Found
       operationId: create-installment
-      description: Confirm which installments plans are available to the cardholder for a specific transaction.
+      description: "Confirm which installments plans are available to the cardholder for a specific transaction.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       x-stoplight:
         id: 2pbqjcuwxcie3
       parameters:

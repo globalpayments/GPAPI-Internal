@@ -17,7 +17,7 @@ paths:
       tags:
         - Get a list of Links
       operationId: get-links
-      description: 'Get a list of links recently processed, using criteria passedin the query string. Page through the result set to access all records.'
+      description: "Get a list of links recently processed, using criteria passedin the query string. Page through the result set to access all records.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -549,7 +549,7 @@ paths:
             application/json:
               schema:
                 $ref: ./models/errors.yaml#/components/schemas/UnknownServerError_501
-      description: 'The PayLink API allows you to generate single or multi-use unique payment links. These links can be sent to consumers. You can send these links to your customers via any channel, for example, email, SMS etc. When the customer clicks on the link they will be redirected to a page where they can make a payment.'
+      description: "The PayLink API allows you to generate single or multi-use unique payment links. These links can be sent to consumers. You can send these links to your customers via any channel, for example, email, SMS etc. When the customer clicks on the link they will be redirected to a page where they can make a payment.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       requestBody:
         content:
           application/json:
@@ -940,7 +940,7 @@ paths:
       tags:
         - Get a link
       operationId: get-links-id
-      description: Get a single view of a link using the Global Payments ID.
+      description: "Get a single view of a link using the Global Payments ID.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       responses:
         '200':
           description: OK

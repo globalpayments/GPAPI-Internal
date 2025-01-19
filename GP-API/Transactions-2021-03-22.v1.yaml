@@ -567,6 +567,8 @@ paths:
         Get a list of transactions recently processed, using criteria passed in the query string. Page through the result set to access all records.
       description: |
         Get a list of transactions recently processed, using criteria passed in the query string. Page through the result set to access all records.
+        Availability of this feature in production depends on your allowed live configuration. 
+        Please contact Global Payments before coding this feature to confirm it will be available to you when you go live.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -733,8 +735,10 @@ paths:
         - Get a Transaction
       summary: |
         Get a single view of a transaction using the transaction id.
-      description: |
+      description: |-
         Get a single view of a transaction using the transaction id.
+        Availability of this feature in production depends on your allowed live configuration. 
+        Please contact Global Payments before coding this feature to confirm it will be available to you when you go live.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -787,8 +791,10 @@ paths:
         - Refund a Sale
       summary: |
         Create a Refund transaction from a previous Sale.
-      description: |
+      description: |-
         Create a Refund transaction from a previous Sale. The payment method associated with the original Sale is used to refund the Payer. If the amount is not specified in the refund request, the full amount of the Sale will be refunded.
+        Availability of this feature in production depends on your allowed live configuration. 
+        Please contact Global Payments before coding this feature to confirm it will be available to you when you go live.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -1067,6 +1073,8 @@ paths:
         Adjust an existing Customer Present (CP) transaction. 
       description: |
         Adjusts an existing Customer Present (CP) transaction with new information. This action does not change the status of a transaction, only the data it contains. A common example is to add a gratuity amount to the transaction before the transaction is batched.
+        Availability of this feature in production depends on your allowed live configuration. 
+        Please contact Global Payments before coding this feature to confirm it will be available to you when you go live.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -1198,6 +1206,8 @@ paths:
         For certain transactions created using non-card based payment methods (for example, PayPal), merchants are required to confirm that the transaction has completed in order for funds to be transferred.
       description: |
         For certain transactions created using non-card based payment methods (for example, PayPal), merchants are required to confirm that the transaction has completed in order for funds to be transferred.
+        Availability of this feature in production depends on your allowed live configuration. 
+        Please contact Global Payments before coding this feature to confirm it will be available to you when you go live.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -1263,6 +1273,8 @@ paths:
         Transfer part of a transaction amount, executed by a merchant, to the partner account.
       description: |
         Transfer part of a transaction amount, executed by a merchant, to the partner account.
+        Availability of this feature in production depends on your allowed live configuration. 
+        Please contact Global Payments before coding this feature to confirm it will be available to you when you go live.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -1396,7 +1408,7 @@ paths:
         - List Settled Transactions
       summary: |
         Get a list of funded transactions using filter criteria passed in the query string. Page through the result set to access all records.
-      description: Get a list of funded transactions using criteria passed in the query string. Page through the result set to access all records.
+      description: "Get a list of funded transactions using criteria passed in the query string. Page through the result set to access all records.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version

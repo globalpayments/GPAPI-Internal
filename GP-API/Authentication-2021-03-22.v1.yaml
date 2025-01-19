@@ -28,7 +28,7 @@ paths:
       tags:
         - Check Availability
       summary: Start the authentication process by confirming the available mechanisms to authenticate the payer based on a payment method.
-      description: Start the authentication process by confirming the available mechanisms to authenticate the payer based on a payment method.
+      description: "Start the authentication process by confirming the available mechanisms to authenticate the payer based on a payment method.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -155,7 +155,7 @@ paths:
       operationId: get-authentications
       x-stoplight:
         id: aa5if3loes4lx
-      description: Return a list of Authentication Responses.
+      description: "Return a list of Authentication Responses.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
@@ -222,7 +222,7 @@ paths:
       tags:
         - Initiate
       summary: 'For 3DS 2, submit data including the billing and shipping details of the payer, at least one phone number, the device data, transaction details, outcome from the ACS Method URL if it took place and a link to the merchant''s About or Contact page.'
-      description: 'For 3DS 2, submit data including the billing and shipping details of the payer, at least one phone number, the device data, transaction details, outcome from the ACS Method URL if it took place and a link to the merchant''s About or Contact page.'
+      description: "For 3DS 2, submit data including the billing and shipping details of the payer, at least one phone number, the device data, transaction details, outcome from the ACS Method URL if it took place and a link to the merchant's About or Contact page.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -468,7 +468,7 @@ paths:
       tags:
         - Obtain Result
       summary: Obtain the authentication information that must be submitted when creating a transaction to achieve the fraud liability shift from the merchant.
-      description: Obtain the authentication information that must be submitted when creating a transaction to achieve the fraud liability shift from the merchant.
+      description: "Obtain the authentication information that must be submitted when creating a transaction to achieve the fraud liability shift from the merchant.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -566,7 +566,7 @@ paths:
       operationId: get-authentications-id
       x-stoplight:
         id: hs3wu3vp12z6j
-      description: Return a single Authentication Response.
+      description: "Return a single Authentication Response.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type

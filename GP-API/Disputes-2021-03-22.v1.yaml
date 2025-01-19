@@ -34,7 +34,7 @@ paths:
       tags:
         - List Disputes
       summary: 'Get a list of disputes recently processed, using criteria passed in the query string. Page through the result set to access all records.'
-      description: 'Get a list of disputes recently processed, using criteria passed in the query string. Page through the result set to access all records.'
+      description: "Get a list of disputes recently processed, using criteria passed in the query string. Page through the result set to access all records.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -143,7 +143,7 @@ paths:
       tags:
         - Get a Dispute
       summary: Get info about a Dispute on the Global Payments system using the unique id created by Global Payments for that Dispute.
-      description: Get info about a Dispute on the Global Payments system using the unique id created by Global Payments for that Dispute.
+      description: "Get info about a Dispute on the Global Payments system using the unique id created by Global Payments for that Dispute.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -196,7 +196,7 @@ paths:
       tags:
         - Accept
       summary: Accept liability for a Dispute that will likely result in financial impact to the Merchant.
-      description: Accept liability for a Dispute that will likely result in financial impact to the Merchant.
+      description: "Accept liability for a Dispute that will likely result in financial impact to the Merchant.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -252,7 +252,7 @@ paths:
       operationId: challengeDispute
       tags:
         - Challenge
-      description: Challenge a Dispute by providing evidence indicating Merchant does not have liability for a particular Dispute.
+      description: "Challenge a Dispute by providing evidence indicating Merchant does not have liability for a particular Dispute.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       summary: Challenge a Dispute by providing evidence indicating Merchant does not have liability for a particular Dispute.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
@@ -321,7 +321,7 @@ paths:
       tags:
         - Download Document
       summary: Get a Document associated with a Dispute.
-      description: Get a Document associated with a Dispute.
+      description: "Get a Document associated with a Dispute.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
@@ -388,7 +388,7 @@ paths:
       tags:
         - List Settled Disputes
       summary: Get a list of disputes that affected a merchant's bank account using criteria passed in the query string. Page through the result set to access all records.
-      description: Get a list of disputes that affected a merchant's bank account using criteria passed in the query string. Page through the result set to access all records.
+      description: "Get a list of disputes that affected a merchant's bank account using criteria passed in the query string. Page through the result set to access all records.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version

@@ -26,7 +26,7 @@ paths:
       tags:
         - Get a list of Monthly Fee Reports
       summary: Get a list of Monthly Fee Reports from Global Payments. Page through the result set to access all records.
-      description: Get a list of Monthly Fee Reports from Global Payments. Page through the result set to access all records.
+      description: "Get a list of Monthly Fee Reports from Global Payments. Page through the result set to access all records.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -123,7 +123,7 @@ paths:
           in: query
           schema:
             $ref: ../Data-Dict/Shared/to_time_created.yaml
-      description: 'Get an aggregated view of all Transactions across all Payment Methods '
+      description: "Get an aggregated view of all Transactions across all Payment Methods.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live. "
     parameters: []
 components:
   schemas:

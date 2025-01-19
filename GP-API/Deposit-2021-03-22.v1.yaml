@@ -30,7 +30,7 @@ paths:
       tags:
         - Get a list of Deposit information
       summary: Get a list of Deposits using criteria passed in the query string. Page through the result set to access all records.
-      description: Get a list of Deposits using criteria passed in the query string. Page through the result set to access all records.
+      description: "Get a list of Deposits using criteria passed in the query string. Page through the result set to access all records.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -133,7 +133,7 @@ paths:
       tags:
         - Get a Single Deposit
       summary: Get the details of a single Deposit using its unique id.
-      description: Get the details of a single Deposit using its unique id.
+      description: "Get the details of a single Deposit using its unique id.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
