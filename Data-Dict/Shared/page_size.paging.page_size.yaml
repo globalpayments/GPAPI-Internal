@@ -1,7 +1,7 @@
 type: number
 x-stoplight:
   id: c4xjzukdboxq1
-description: The total number of records to return in a single page for a list.
+description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
 example: 5
 minLength: 1
 maxLength: 1000
