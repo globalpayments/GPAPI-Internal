@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: 1in2exjhv4b60
+description: Indicates whether to store the payer as part of a transaction.
+example: ON_SUCCESS
+enum:
+  - ON_SUCCESS
+  - ALWAYS

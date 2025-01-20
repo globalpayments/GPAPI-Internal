@@ -2006,6 +2006,22 @@ components:
           properties:
             id:
               $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payer.id.yaml
+            first_name:
+              $ref: ../Data-Dict/Transactions/first_name_TRANSACTIONS.payer.first_name.yaml
+              x-stoplight:
+                id: regewpik2mxp9
+            last_name:
+              $ref: ../Data-Dict/Transactions/last_name_TRANSACTIONS.payer.last_name.yaml
+              x-stoplight:
+                id: 5aoq7zgyljvzu
+            reference:
+              $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.payer.reference.yaml
+              x-stoplight:
+                id: 5qplgni9e5yd8
+            storage_mode:
+              $ref: ../Data-Dict/Transactions/storage_mode_TRANSACTIONS.payer.storage_mode.yaml
+              x-stoplight:
+                id: sxheu51p3mxe6
         payment_method:
           $ref: '#/components/schemas/payment_method_request'
         device:
@@ -2166,7 +2182,6 @@ components:
                     $ref: ../Data-Dict/Transactions/time_of_arrival_TRANSACTIONS.airline.legs.time_of_arrival.yaml
                     x-stoplight:
                       id: 5g3iolpido0a6
-      title: ''
     create_response:
       type: object
       x-stoplight:
@@ -2211,6 +2226,18 @@ components:
           properties:
             id:
               $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payer.id.yaml
+            first_name:
+              $ref: ../Data-Dict/Transactions/first_name_TRANSACTIONS.payer.first_name.yaml
+              x-stoplight:
+                id: z3ps9pzsqz9ru
+            last_name:
+              $ref: ../Data-Dict/Transactions/last_name_TRANSACTIONS.payer.last_name.yaml
+              x-stoplight:
+                id: jtvkbo8ak5hcb
+            reference:
+              $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.payer.reference.yaml
+              x-stoplight:
+                id: tdr487h7moaed
         payment_method:
           $ref: '#/components/schemas/payment_method_response'
         user_reference:
@@ -2307,6 +2334,8 @@ components:
               $ref: ../Data-Dict/Transactions/app_name_TRANSACTIONS.action.app_name.yaml
     payment_method_request:
       type: object
+      x-stoplight:
+        id: tzrxzx0ny7e7z
       properties:
         id:
           $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payment_method.id.yaml
@@ -2324,6 +2353,10 @@ components:
           $ref: ../Data-Dict/Transactions/storage_mode_TRANSACTIONS.payment_method.storage_mode.yaml
         fingerprint_mode:
           $ref: ../Data-Dict/Transactions/fingerprint_mode_TRANSACTIONS.payment_method.fingerprint_mode.yaml
+        payer_relationship_mode:
+          $ref: ../Data-Dict/Transactions/payer_relationship_mode_TRANSACTIONS.payment_method.payer_relationship_mode.yaml
+          x-stoplight:
+            id: qmbbj1g3jgyxm
         encryption:
           type: object
           properties:
@@ -2379,8 +2412,6 @@ components:
           $ref: ../Data-Dict/Transactions/qr_code_time_expired_at_TRANSACTIONS.payment_method.qr_code_time_expired_at.yaml
         redirect_url:
           $ref: ../Data-Dict/Transactions/redirect_url_TRANSACTIONS.payment_method.redirect_url.yaml
-      x-stoplight:
-        id: tzrxzx0ny7e7z
     payment_method_response:
       type: object
       x-stoplight:
