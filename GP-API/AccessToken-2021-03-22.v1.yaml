@@ -83,6 +83,12 @@ components:
       type: object
       x-stoplight:
         id: 5igkw0gaxy3pk
+      x-examples: {}
+      required:
+        - app_id
+        - nonce
+        - secret
+        - grant_type
       properties:
         app_id:
           $ref: ../Data-Dict/Access_token/app_id_ACCESS_TOKENS.app_id.yaml
@@ -94,16 +100,14 @@ components:
           $ref: ../Data-Dict/Access_token/grant_type_ACCESS_TOKENS.grant_type.yaml
         seconds_to_expire:
           $ref: ../Data-Dict/Access_token/seconds_to_expire_ACCESS_TOKENS.seconds_to_expire.yaml
+        restricted_token:
+          $ref: ../Data-Dict/Access_token/restricted_token_ACCESS_TOKEN.restricted_token.yaml
+          x-stoplight:
+            id: n7m258oxpvkml
         interval_to_expire:
           $ref: ../Data-Dict/Access_token/interval_to_expire_ACCESS_TOKENS.interval_to_expire.yaml
         permissions:
           $ref: ../Data-Dict/Access_token/permissions_ACCESS_TOKENS.scope.accounts.permissions.yaml
-      required:
-        - app_id
-        - nonce
-        - secret
-        - grant_type
-      x-examples: {}
     response:
       type: object
       x-stoplight:
