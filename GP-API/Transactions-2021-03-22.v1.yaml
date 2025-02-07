@@ -3576,6 +3576,10 @@ components:
           $ref: ../Data-Dict/Transactions/enabled_response_TRANSACTIONS.device.capabilities.enabled_response.yaml
         authorization_modes:
           $ref: ../Data-Dict/Transactions/authorization_modes_TRANSACTIONS.device.capabilities.authorization_modes.yaml
+        attendance_modes:
+          $ref: ../Data-Dict/Transactions/attendance_modes_TRANSACTIONS.device.capabilities.attendance_modes.yaml
+          x-stoplight:
+            id: 2myu5l62hu4jy
         fraud:
           $ref: ../Data-Dict/Transactions/fraud_TRANSACTIONS.device.capabilities.fraud.yaml
         display_line_count:
