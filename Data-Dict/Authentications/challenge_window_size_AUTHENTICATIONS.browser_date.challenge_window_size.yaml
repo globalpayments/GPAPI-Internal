@@ -1,4 +1,3 @@
-type: string
 x-stoplight:
   id: 3nyg20yaof03d
 description: |
@@ -9,5 +8,9 @@ description: |
      * `WINDOWED_600X400`
      * `FULL_SCREEN`
 example: WINDOWED_250X400
-minLength: 1
-maxLength: 50
+enum:
+  - WINDOWED_250X400
+  - WINDOWED_390X400
+  - WINDOWED_500X600
+  - WINDOWED_600X400
+  - FULL_SCREEN
