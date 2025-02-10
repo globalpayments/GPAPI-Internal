@@ -104,7 +104,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/GetResponse'
+                $ref: '#/components/schemas/CloseResponse'
               examples: {}
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
@@ -159,6 +159,8 @@ components:
           $ref: ../Data-Dict/Batches/device_reference_BATCHES.device_reference.yaml
         batch_transaction_count:
           $ref: ../Data-Dict/Batches/batch_transaction_count_BATCHES.batch_transaction_count.yaml
+          x-stoplight:
+            id: 5zrf2ajpg99kd
         amount:
           $ref: ../Data-Dict/Batches/amount_BATCHES.amount.yaml
         currency:
@@ -246,8 +248,10 @@ components:
           $ref: ../Data-Dict/Batches/site_reference_BATCHES.site_reference.yaml
         device_reference:
           $ref: ../Data-Dict/Batches/device_reference_BATCHES.device_reference.yaml
-        batch_transaction_count:
-          $ref: ../Data-Dict/Batches/batch_transaction_count_BATCHES.batch_transaction_count.yaml
+        transaction_count:
+          $ref: ../Data-Dict/Batches/transaction_count_BATCHES.transaction_count.yaml
+          x-stoplight:
+            id: h9mqi27p0dqxb
         amount:
           $ref: ../Data-Dict/Batches/amount_BATCHES.amount.yaml
         currency:

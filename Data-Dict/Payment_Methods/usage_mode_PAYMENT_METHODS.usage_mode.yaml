@@ -8,6 +8,7 @@ description: |
   * `USE_CARD_NUMBER` - When using the payment method token to transaction process, this indicates to use the card number also known as the PAN or FPAN when bothe the card number and the network token are available.
   * `USE_NETWORK_TOKEN` - When using the payment method token to transaction process, this indicates to use the network token instead of the card number if both are available.
 example: SINGLE
+default: MULTIPLE
 enum:
   - SINGLE
   - MULTIPLE
