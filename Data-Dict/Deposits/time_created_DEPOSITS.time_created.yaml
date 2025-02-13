@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
   id: feat107usp2v9
-description: Global Payments time indicating when the object was created in ISO-8601 format..
+description: The settlement system date that the deposit was initiated in ISO-8601 format
 example: '2021-05-03'
