@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: ap54qfviij1fu
+description: 'The alternate merchant name or doing business as name, that exists on the platform.'
+minLength: 1
+maxLength: 50

@@ -1,0 +1,16 @@
+type: string
+x-stoplight:
+  id: mv48xqang1iby
+description: The currency of the discount_amount in ISO-4217(alpha-3)
+example: USD
+enum:
+  - USD
+  - EUR
+  - GBP
+  - CAD
+  - CHF
+  - HKD
+  - SGD
+  - MOP etc.
+minLength: 3
+maxLength: 3

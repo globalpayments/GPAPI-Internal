@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 4bizmmu35rqze
+description: 'The markup percentage charged for DCC, Dynamic Currency Conversion.'
+minLength: 1
+maxLength: 50

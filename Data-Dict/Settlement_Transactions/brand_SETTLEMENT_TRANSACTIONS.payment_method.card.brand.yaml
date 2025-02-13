@@ -1,0 +1,15 @@
+type: string
+x-stoplight:
+  id: sjevtnggatox0
+description: Indicates the card brand that issued the card.
+example: VISA
+enum:
+  - VISA
+  - MASTERCARD
+  - AMEX
+  - DINERS
+  - DISCOVER
+  - JCB
+  - CUP
+minLength: 1
+maxLength: 50

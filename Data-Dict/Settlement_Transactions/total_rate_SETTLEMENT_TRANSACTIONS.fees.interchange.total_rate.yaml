@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: ez4mx3c53rzim
+description: This is the total rate applied for interchange fees for this type of transaction
+minLength: 1
+maxLength: 50

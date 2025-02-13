@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 3gzh0qqxrj92d
+description: This field should be sent on all Deferred Authorizations and reflect the time the transaction was created in the POS application.
+example: '2026-05-03T21:23:39.718Z'

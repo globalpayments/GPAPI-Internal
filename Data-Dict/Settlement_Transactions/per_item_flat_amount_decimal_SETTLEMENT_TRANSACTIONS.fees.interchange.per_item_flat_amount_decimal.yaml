@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: jex2vax7nbmgd
+description: The amount charged based on the number of items bought.
+minLength: 1
+maxLength: 50

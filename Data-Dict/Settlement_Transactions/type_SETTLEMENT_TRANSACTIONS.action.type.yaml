@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: 0f78cfkaurd5f
+description: Indicates the specific action taken.
+example: AUTHORIZE
+enum:
+  - TRANSACTION_LIST
+minLength: 1
+maxLength: 50

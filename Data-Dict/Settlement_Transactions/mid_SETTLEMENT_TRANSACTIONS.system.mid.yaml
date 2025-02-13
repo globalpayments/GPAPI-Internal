@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: lreuwml7kv6jl
+description: Merchant Identifier from the platform.
+minLength: 1
+maxLength: 50

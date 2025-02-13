@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: zrzyfezs7jlqj
+description: The amount of the transaction that relates to cashback.
+example: '11099'
+minLength: 1
+maxLength: 50
