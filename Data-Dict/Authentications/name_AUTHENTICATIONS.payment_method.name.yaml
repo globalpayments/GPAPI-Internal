@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
   id: 2xddcrhzwbdjp
-description: The name of the Payment Method
+description: The name of the Payment Method. Note for European merchants, This field is mandatory for SCA.
 example: John's payment Method
 minLength: 1
 maxLength: 100

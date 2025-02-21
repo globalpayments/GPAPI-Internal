@@ -452,8 +452,14 @@ paths:
           in: query
           schema:
             $ref: ../Data-Dict/Disputes/reference_DISPUTES.transaction.order.reference.yaml
-        - $ref: ../Data-Dict/Disputes/query_params/from_deposit_time_created_DISPUTES.query_params.from_deposit_time_created.yaml
-        - $ref: ../Data-Dict/Disputes/query_params/to_deposit_time_created_DISPUTES.query_params.to_deposit_time_created.yaml
+        - in: query
+          name: from_deposit_time_created
+          schema:
+              $ref: ../Data-Dict/Shared/from_deposit_time_created.yaml
+        - in: query
+          name: to_deposit_time_created
+          schema:
+              $ref: ../Data-Dict/Shared/to_deposit_time_created.yaml
       responses:
         '200':
           description: OK

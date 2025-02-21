@@ -1,0 +1,6 @@
+title: to_deposit_time_created
+x-stoplight:
+  id: 2s7xk9vtg07zh
+type: string
+description: The end time to search for in a range,  using the deposit time value.
+format: date
