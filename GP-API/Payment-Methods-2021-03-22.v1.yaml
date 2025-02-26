@@ -75,9 +75,10 @@ paths:
                   last_name: Doe
                   usage_mode: USE_NETWORK_TOKEN
                   card:
-                    number: '5186151950000055'
+                    number: '4622943123052988'
                     expiry_month: '12'
                     expiry_year: '25'
+                    cvv: '291'
               Create a Token Associated With a Payer:
                 value:
                   account_name: Tokenization
