@@ -16,6 +16,7 @@ enum:
   - REDIRECT_FROM
   - REDIRECT_TO
   - REFUND
+  - HOLD
   - RELEASE
   - REVERSE
   - SPLIT
