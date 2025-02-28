@@ -1,0 +1,2336 @@
+openapi: 3.1.0
+x-stoplight:
+  id: 0ld5x4psh64y0
+info:
+  title: Settlement Reporting
+  description: 'Settlement Reports provide data from our settlement systems that helps merchants access reports on funds transferred to and from their bank account. This includes Transactions, Disputes, Deposits and Fees'
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+  summary: ''
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Create a Sale or Refund
+    description: |
+      Create a Sale or Refund transaction that attempts to transfer funds between the Payer and the Merchant using a specific Payment Method.  The Sale transaction can be flagged for automatic capture or flagged as requiring a separate capture action later.   (Availability of standalone refunds, where there is not a link directly to a previous Sale transaction, depends on your live configuration.)
+  - name: List Transactions
+    description: |
+      Get a list of transactions recently processed, using criteria passed in the query string. Page through the result set to access all records.
+  - name: Get a Transaction
+    description: |
+      Get a single view of a transaction using the transaction id.
+  - name: Refund a Sale
+    description: |
+      Create a Refund transaction from a previous Sale. The payment method associated with the original Sale is used to refund the Payer. If the amount is not specified in the refund request, the full amount of the Sale will be refunded.
+  - name: Reverse a Sale or Refund
+    description: |
+      Cancel a transaction before it has been sent for funding. Transactions can be reversed in full or partially reversed.  An attempt to restore Payer's spending limit is always made.  If no amount is included in the request body, the full value of the transaction will be reversed.  
+      In timeout scenarios, the reference field can be used in place of the id in the URL to execute a reversal also. (Availability of partial reversals depends on your live configuration.)
+  - name: Capture a Sale
+    description: |
+      Capture a Sale transaction that has a status of PREAUTHORIZED to receive funds for that transaction.  If the amount is not specified in the capture request, the full amount of the Sale at that timw will be captured.  Also it can be captured in multiple segments to facilitate split shipment. (Availability of multiple captures in production depends on your live configuration.)
+  - name: Increment an Auth
+    description: |
+      Increment the amount for an existing transaction. Use this action to add a charge to an existing transaction before it is batched.  This action does not change the status of a transaction, if successful it increases the amount of the existing transaction.  (Availability in production depends on your live configuration.)'
+  - name: Adjust a CP Sale
+    description: |
+      Adjusts an existing Customer Present (CP) transaction with new information. This action does not change the status of a transaction, only the data it contains. A common example is to add add a gratuity amount to the transaction before the transaction is batched.
+  - name: ReAuth a Reversed Sale
+    description: |
+      This action be to used to refresh the authorization associated with a transaction to get a more recent authcode or reauthorize a transaction reversed in error. (Availability in production depends on your live configuration.)
+  - name: Confirm a Transaction
+    description: |
+      For certain transactions created using non-card based payment methods (for example, PayPal), merchants are required to confirm that the transaction has completed  in order for funds to be transferred.
+  - name: Split a Transaction Amount
+    description: |
+      Transfer part of a transaction amount, executed by a merchant, to the partner account
+  - name: List Settled Transactions
+    description: |
+      Get a list of settled or funded transactions  Page through the result set to access all records.
+  - name: Synchronize a Device
+    description: |
+      Synchronize a physical device to successfully transaction process.
+  - name: Challenge a Disputed Transaction
+    description: |
+      Upload a document to support a transaction. This may used to respond to a chargeback or retrieval request.
+  - name: Hold a Transaction
+    description: |
+      This request will change the transaction status to PENDING_REVIEW (HELD). 
+  - name: Release a Transaction
+    description: |
+      This request will change the transaction status to PENDING_REVIEW (HELD). 
+paths:
+  /settlement/transactions:
+    get:
+      operationId: getSettledTransactions
+      tags:
+        - List Settled Transactions
+      summary: |
+        Get a list of funded transactions using filter criteria passed in the query string. Page through the result set to access all records.
+      description: "Get a list of funded transactions using criteria passed in the query string. Page through the result set to access all records.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page_size
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order_by
+        - name: type
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.type.yaml
+        - name: amount
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.amount.yaml
+        - name: number_first6
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/number_first6_SETTLEMENT_TRANSACTIONS.payment_method.card.number_first6.yaml
+        - name: number_last4
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/number_last4_SETTLEMENT_TRANSACTIONS.payment_method.card.number_last4.yaml
+        - name: account_name
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/settlement_reporting_account_name_SETTLEMENT_TRANSACTIONS.account_name.yaml
+        - name: brand
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/brand_SETTLEMENT_TRANSACTIONS.payment_method.card.brand.yaml
+        - name: brand_reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/brand_reference_SETTLEMENT_TRANSACTIONS.payment_method.card.brand_reference.yaml
+        - name: authcode
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/authcode_SETTLEMENT_TRANSACTIONS.payment_method.card.authcode.yaml
+        - name: reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.reference.yaml
+        - name: status
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/status_SETTLEMENT_TRANSACTIONS.status.yaml
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
+        - name: order.reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.order.reference.yaml
+        - name: account_id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/account_id_SETTLEMENT_TRANSACTIONS.account_id.yaml
+        - name: deposit_status
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/deposit_status_SETTLEMENT_TRANSACTIONS.deposit_status.yaml
+        - name: arn
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/arn_SETTLEMENT_TRANSACTIONS.payment_method.card.arn.yaml
+        - name: deposit_id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/deposit_id_SETTLEMENT_TRANSACTIONS.deposit_id.yaml
+        - name: from_deposit_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
+        - name: to_deposit_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
+        - name: from_batch_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
+        - name: to_batch_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
+        - name: system.mid
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/mid_SETTLEMENT_TRANSACTIONS.system.mid.yaml
+        - name: system.hierarchy
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/hierarchy_SETTLEMENT_TRANSACTIONS.system.hierarchy.yaml
+        - name: dba
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/dba_SETTLEMENT_TRANSACTIONS.system.dba.yaml
+        - name: fees.charge_type
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/charge_type_SETTLEMENT_TRANSACTIONS.fees.charge_type.yaml
+        - name: settlement_code
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/settlement_code_SETTLEMENT_TRANSACTIONS.payment_method.card.settlement_code.yaml
+        - name: settlement_transaction_reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/settlement_transaction_reference_SETTLEMENT_TRANSACTIONS.settlement_transaction_reference.yaml
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/transactions_list'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      x-stoplight:
+        id: 7uo2v44wahhsu
+components:
+  schemas:
+    create_request:
+      type: object
+      x-stoplight:
+        id: zceleu5h017mz
+      required:
+        - account_name
+        - channel
+        - country
+        - amount
+        - currency
+        - reference
+        - payment_method
+      properties:
+        account_name:
+          $ref: ../Data-Dict/Settlement_Transactions/account_name_SETTLEMENT_TRANSACTIONS.account_name.yaml
+        type:
+          $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.type.yaml
+        channel:
+          $ref: ../Data-Dict/Settlement_Transactions/channel_SETTLEMENT_TRANSACTIONS.channel.yaml
+        country:
+          $ref: ../Data-Dict/Settlement_Transactions/country_SETTLEMENT_TRANSACTIONS.country.yaml
+        capture_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/capture_mode_SETTLEMENT_TRANSACTIONS.capture_mode.yaml
+        total_capture_count:
+          $ref: ../Data-Dict/Settlement_Transactions/total_capture_count_SETTLEMENT_TRANSACTIONS.total_capture_count.yaml
+        authorization_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/authorization_mode_SETTLEMENT_TRANSACTIONS.authorization_mode.yaml
+        deferred_time_created:
+          $ref: ../Data-Dict/Settlement_Transactions/deferred_time_created_SETTLEMENT_TRANSACTIONS.deferred_time_created.yaml
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Settlement_Transactions/currency_SETTLEMENT_TRANSACTIONS.currency.yaml
+        gratuity_amount:
+          $ref: ../Data-Dict/Settlement_Transactions/gratuity_amount_SETTLEMENT_TRANSACTIONS.gratuity_amount.yaml
+        cashback_amount:
+          $ref: ../Data-Dict/Settlement_Transactions/cashback_amount_SETTLEMENT_TRANSACTIONS.cashback_amount.yaml
+        surcharge_amount:
+          $ref: ../Data-Dict/Settlement_Transactions/surcharge_amount_SETTLEMENT_TRANSACTIONS.surcharge_amount.yaml
+        surcharge_type:
+          $ref: ../Data-Dict/Settlement_Transactions/surcharge_type_SETTLEMENT_TRANSACTIONS.surcharge_type.yaml
+        convenience_amount:
+          $ref: ../Data-Dict/Settlement_Transactions/convenience_amount_SETTLEMENT_TRANSACTIONS.convenience_amount.yaml
+        reference:
+          $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.reference.yaml
+        description:
+          $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.description.yaml
+        language:
+          $ref: ../Data-Dict/Settlement_Transactions/language_SETTLEMENT_TRANSACTIONS.language.yaml
+        ip_address:
+          $ref: ../Data-Dict/Settlement_Transactions/ip_address_SETTLEMENT_TRANSACTIONS.ip_address.yaml
+        site_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/site_reference_SETTLEMENT_TRANSACTIONS.site_reference.yaml
+        user_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/user_reference_SETTLEMENT_TRANSACTIONS.user_reference.yaml
+        payer_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/payer_reference_SETTLEMENT_TRANSACTIONS.payer_reference.yaml
+        merchant_category:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_category_SETTLEMENT_TRANSACTIONS.merchant_category.yaml
+          x-stoplight:
+            id: 3e3wd3xskkqgq
+        merchant_category_code:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_category_code_SETTLEMENT_TRANSACTIONS.merchant_category_code.yaml
+        order:
+          type: object
+          properties:
+            reference:
+              $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.order.reference.yaml
+            description:
+              $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.order.description.yaml
+            amount:
+              $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.order.amount.yaml
+            amount_label:
+              $ref: ../Data-Dict/Settlement_Transactions/amount_label_SETTLEMENT_TRANSACTIONS.order.amount_label.yaml
+            currency:
+              $ref: ../Data-Dict/Settlement_Transactions/currency_SETTLEMENT_TRANSACTIONS.order.currency.yaml
+            item_amount:
+              $ref: ../Data-Dict/Settlement_Transactions/item_amount_SETTLEMENT_TRANSACTIONS.order.item_amount.yaml
+            item_quantity:
+              $ref: ../Data-Dict/Settlement_Transactions/item_quantity_SETTLEMENT_TRANSACTIONS.order.item_quantity.yaml
+            insurance_offered:
+              $ref: ../Data-Dict/Settlement_Transactions/insurance_offered_SETTLEMENT_TRANSACTIONS.order.insurance_offered.yaml
+            insurance_amount:
+              $ref: ../Data-Dict/Settlement_Transactions/insurance_amount_SETTLEMENT_TRANSACTIONS.order.insurance_amount.yaml
+            handling_amount:
+              $ref: ../Data-Dict/Settlement_Transactions/handling_amount_SETTLEMENT_TRANSACTIONS.order.handling_amount.yaml
+            tax_amount:
+              $ref: ../Data-Dict/Settlement_Transactions/tax_amount_SETTLEMENT_TRANSACTIONS.order.tax_amount.yaml
+            tax_amount_label:
+              $ref: ../Data-Dict/Settlement_Transactions/tax_amount_label_SETTLEMENT_TRANSACTIONS.order.tax_amount_label.yaml
+            shipping_amount:
+              $ref: ../Data-Dict/Settlement_Transactions/shipping_amount_SETTLEMENT_TRANSACTIONS.order.shipping_amount.yaml
+            shipping_discount:
+              $ref: ../Data-Dict/Settlement_Transactions/shipping_discount_SETTLEMENT_TRANSACTIONS.order.shipping_discount.yaml
+            items:
+              type: array
+              x-stoplight:
+                id: 09sfnlgtducst
+              items:
+                x-stoplight:
+                  id: iq12o7yfj0b5n
+                type: object
+                properties:
+                  total_amount:
+                    $ref: ../Data-Dict/Settlement_Transactions/total_amount_SETTLEMENT_TRANSACTIONS.order.items.total_amount.yaml
+                  reference:
+                    $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.order.items.reference.yaml
+                  label:
+                    $ref: ../Data-Dict/Settlement_Transactions/label_SETTLEMENT_TRANSACTIONS.order.items.label.yaml
+                  category:
+                    $ref: ../Data-Dict/Settlement_Transactions/category_SETTLEMENT_TRANSACTIONS.order.items.category.yaml
+                  amount:
+                    $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.order.items.amount.yaml
+                  description:
+                    $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.order.items.description.yaml
+                  quantity:
+                    $ref: ../Data-Dict/Settlement_Transactions/quantity_SETTLEMENT_TRANSACTIONS.order.items.quantity.yaml
+                  unit_amount:
+                    $ref: ../Data-Dict/Settlement_Transactions/unit_amount_SETTLEMENT_TRANSACTIONS.order.items.unit_amount.yaml
+                  unit_currency:
+                    $ref: ../Data-Dict/Settlement_Transactions/unit_currency_SETTLEMENT_TRANSACTIONS.order.items.unit_currency.yaml
+                  tax_amount:
+                    $ref: ../Data-Dict/Settlement_Transactions/tax_amount_SETTLEMENT_TRANSACTIONS.order.items.tax_amount.yaml
+                  shipping_amount:
+                    $ref: ../Data-Dict/Settlement_Transactions/shipping_amount_SETTLEMENT_TRANSACTIONS.order.items.shipping_amount.yaml
+                  shipping_discount:
+                    $ref: ../Data-Dict/Settlement_Transactions/shipping_discount_SETTLEMENT_TRANSACTIONS.order.items.shipping_discount.yaml
+                  url:
+                    $ref: ../Data-Dict/Settlement_Transactions/url_SETTLEMENT_TRANSACTIONS.order.items.url.yaml
+            shipping_address:
+              type: object
+              x-stoplight:
+                id: un25wluphpvfp
+              properties:
+                line_1:
+                  $ref: ../Data-Dict/Settlement_Transactions/line_1_SETTLEMENT_TRANSACTIONS.order.shipping_address.line_1.yaml
+                  x-stoplight:
+                    id: oawm7kt2shmlu
+                line_2:
+                  $ref: ../Data-Dict/Settlement_Transactions/line_2_SETTLEMENT_TRANSACTIONS.order.shipping_address.line_2.yaml
+                  x-stoplight:
+                    id: hoywgzhfgu6kr
+                line_3:
+                  $ref: ../Data-Dict/Settlement_Transactions/line_3_SETTLEMENT_TRANSACTIONS.order.shipping_address.line_3.yaml
+                  x-stoplight:
+                    id: zn11omc7vz1fq
+                city:
+                  $ref: ../Data-Dict/Settlement_Transactions/city_SETTLEMENT_TRANSACTIONS.order.shipping_address.city.yaml
+                  x-stoplight:
+                    id: or47r57lv8jyw
+                state:
+                  $ref: ../Data-Dict/Settlement_Transactions/state_SETTLEMENT_TRANSACTIONS.order.shipping_address.state.yaml
+                  x-stoplight:
+                    id: sznlci5jrqkji
+                postal_code:
+                  $ref: ../Data-Dict/Settlement_Transactions/postal_code_SETTLEMENT_TRANSACTIONS.order.shipping_address.postal_code.yaml
+                  x-stoplight:
+                    id: 1v5kh3d7kvvyq
+                country:
+                  $ref: ../Data-Dict/Settlement_Transactions/country_SETTLEMENT_TRANSACTIONS.order.shipping_address.country.yaml
+                  x-stoplight:
+                    id: e3bvsa8iq3ruh
+        currency_conversion:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.currency_conversion.id.yaml
+        initiator:
+          $ref: ../Data-Dict/Settlement_Transactions/initiator_SETTLEMENT_TRANSACTIONS.initiator.yaml
+        stored_credential:
+          type: object
+          properties:
+            model:
+              $ref: ../Data-Dict/Settlement_Transactions/model_SETTLEMENT_TRANSACTIONS.stored_credential.model.yaml
+            reason:
+              $ref: ../Data-Dict/Settlement_Transactions/reason_SETTLEMENT_TRANSACTIONS.stored_credential.reason.yaml
+            sequence:
+              $ref: ../Data-Dict/Settlement_Transactions/sequence_SETTLEMENT_TRANSACTIONS.stored_credential.sequence.yaml
+        notifications:
+          type: object
+          x-stoplight:
+            id: wwe0y78zmg2gz
+          properties:
+            return_url:
+              $ref: ../Data-Dict/Settlement_Transactions/return_url_SETTLEMENT_TRANSACTIONS.notifications.return_url.yaml
+            status_url:
+              $ref: ../Data-Dict/Settlement_Transactions/status_url_SETTLEMENT_TRANSACTIONS.notifications.status_url.yaml
+            challenge_return_url:
+              $ref: ../Data-Dict/Settlement_Transactions/challenge_return_url_SETTLEMENT_TRANSACTIONS.notifications.challenge_return_url.yaml
+            three_ds_method_return_url:
+              $ref: ../Data-Dict/Settlement_Transactions/three_ds_method_return_url_SETTLEMENT_TRANSACTIONS.notifications.three_ds_method_return_url.yaml
+            decoupled_challenge_return_url:
+              $ref: ../Data-Dict/Settlement_Transactions/decoupled_challenge_return_url_SETTLEMENT_TRANSACTIONS.notifications.decoupled_challenge_return_url.yaml
+        payer:
+          type: object
+          x-stoplight:
+            id: mzv0tqdmjx2sk
+          properties:
+            id:
+              $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.payer.id.yaml
+            first_name:
+              $ref: ../Data-Dict/Settlement_Transactions/first_name_SETTLEMENT_TRANSACTIONS.payer.first_name.yaml
+              x-stoplight:
+                id: regewpik2mxp9
+            last_name:
+              $ref: ../Data-Dict/Settlement_Transactions/last_name_SETTLEMENT_TRANSACTIONS.payer.last_name.yaml
+              x-stoplight:
+                id: 5aoq7zgyljvzu
+            reference:
+              $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.payer.reference.yaml
+              x-stoplight:
+                id: 5qplgni9e5yd8
+            storage_mode:
+              $ref: ../Data-Dict/Settlement_Transactions/storage_mode_SETTLEMENT_TRANSACTIONS.payer.storage_mode.yaml
+              x-stoplight:
+                id: sxheu51p3mxe6
+        payment_method:
+          $ref: '#/components/schemas/payment_method_request'
+        device:
+          type: object
+          properties:
+            time:
+              $ref: ../Data-Dict/Settlement_Transactions/time_SETTLEMENT_TRANSACTIONS.device.time.yaml
+            sequence_number:
+              $ref: ../Data-Dict/Settlement_Transactions/sequence_number_SETTLEMENT_TRANSACTIONS.device.sequence_number.yaml
+            serial_number:
+              $ref: ../Data-Dict/Settlement_Transactions/serial_number_SETTLEMENT_TRANSACTIONS.device.serial_number.yaml
+            gratuity_prompt_mode:
+              $ref: ../Data-Dict/Settlement_Transactions/gratuity_prompt_mode_SETTLEMENT_TRANSACTIONS.device.gratuity_prompt_mode.yaml
+            print_receipt_mode:
+              $ref: ../Data-Dict/Settlement_Transactions/print_receipt_mode_SETTLEMENT_TRANSACTIONS.device.print_receipt_mode.yaml
+            entry_modes:
+              $ref: ../Data-Dict/Settlement_Transactions/entry_modes_SETTLEMENT_TRANSACTIONS.device.entry_modes.yaml
+            termianl_id:
+              $ref: ../Data-Dict/Settlement_Transactions/terminal_id_SETTLEMENT_TRANSACTIONS.device.terminal_id.yaml
+              x-stoplight:
+                id: u5er78q6f4f88
+            application_version:
+              $ref: ../Data-Dict/Settlement_Transactions/application_version_SETTLEMENT_TRANSACTIONS.device.application_version.yaml
+              x-stoplight:
+                id: z2j8vetg5r1qv
+            os:
+              $ref: ../Data-Dict/Settlement_Transactions/os_SETTLEMENT_TRANSACTIONS.device.os.yaml
+              x-stoplight:
+                id: ox0gaz4dtou18
+            reference:
+              $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.device.reference.yaml
+              x-stoplight:
+                id: 5r5msl5xlr9g5
+            capabilities:
+              $ref: '#/components/schemas/device.capabilities'
+            ip_address:
+              $ref: ../Data-Dict/Settlement_Transactions/ip_address_SETTLEMENT_TRANSACTIONS.device.ip_address.yaml
+              x-stoplight:
+                id: 7onulhhoudben
+        lodging:
+          type: object
+          properties:
+            booking_reference:
+              $ref: ../Data-Dict/Settlement_Transactions/booking_reference_SETTLEMENT_TRANSACTIONS.lodging.booking_reference.yaml
+            duration_days:
+              $ref: ../Data-Dict/Settlement_Transactions/duration_days_SETTLEMENT_TRANSACTIONS.lodging.duration_days.yaml
+            room_tax_amount:
+              $ref: ../Data-Dict/Settlement_Transactions/room_tax_amount_SETTLEMENT_TRANSACTIONS.lodging.room_tax_amount.yaml
+            date_checked_in:
+              $ref: ../Data-Dict/Settlement_Transactions/date_checked_in_SETTLEMENT_TRANSACTIONS.lodging.date_checked_in.yaml
+            date_checked_out:
+              $ref: ../Data-Dict/Settlement_Transactions/date_checked_out_SETTLEMENT_TRANSACTIONS.lodging.date_checked_out.yaml
+            daily_rate_amount:
+              $ref: ../Data-Dict/Settlement_Transactions/daily_rate_amount_SETTLEMENT_TRANSACTIONS.lodging.daily_rate_amount.yaml
+            establishment_name:
+              $ref: ../Data-Dict/Settlement_Transactions/establishment_name_SETTLEMENT_TRANSACTIONS.lodging.establishment_name.yaml
+              x-stoplight:
+                id: 7jrr0byec9b5h
+            time_checked_in:
+              $ref: ../Data-Dict/Settlement_Transactions/time_checked_in_SETTLEMENT_TRANSACTIONS.lodging.time_checked_in.yaml
+              x-stoplight:
+                id: uob0h86uyq6rc
+            time_checked_out:
+              $ref: ../Data-Dict/Settlement_Transactions/time_checked_out_SETTLEMENT_TRANSACTIONS.lodging.time_checked_out.yaml
+              x-stoplight:
+                id: v85gz4afdy0ol
+            charge_items:
+              type: array
+              x-stoplight:
+                id: 42e3xnss30qvf
+              items:
+                x-stoplight:
+                  id: cr3bwk80lvcmf
+                type: object
+                properties:
+                  types:
+                    $ref: ../Data-Dict/Settlement_Transactions/types_SETTLEMENT_TRANSACTIONS.lodging.charge_items.types.yaml
+                  amount:
+                    $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.lodging.charge_items.amount.yaml
+                  payment_method_program_codes:
+                    $ref: ../Data-Dict/Settlement_Transactions/payment_method_program_codes_SETTLEMENT_TRANSACTIONS.lodging.charge_items.payment_method_program_codes.yaml
+        installment:
+          type: object
+          x-stoplight:
+            id: 721ldprogekjo
+          properties:
+            program:
+              $ref: ../Data-Dict/Settlement_Transactions/program_SETTLEMENT_TRANSACTIONS.installment.program.yaml
+              x-stoplight:
+                id: ctla1acq3v2mi
+            mode:
+              $ref: ../Data-Dict/Settlement_Transactions/mode_SETTLEMENT_TRANSACTIONS.installment.mode.yaml
+              x-stoplight:
+                id: blzjuk2cnfva5
+            count:
+              $ref: ../Data-Dict/Settlement_Transactions/count_SETTLEMENT_TRANSACTIONS.installment.count.yaml
+              x-stoplight:
+                id: na131lq035ag1
+            grace_period_count:
+              $ref: ../Data-Dict/Settlement_Transactions/grace_period_count_SETTLEMENT_TRANSACTIONS.installment.grace_period_count.yaml
+              x-stoplight:
+                id: sjjw7xwc4qs2r
+        risk_assessment:
+          type: array
+          x-stoplight:
+            id: 39jqcncclbyku
+          items:
+            x-stoplight:
+              id: r5kq7xrowiz71
+            type: object
+            properties:
+              mode:
+                $ref: ../Data-Dict/Settlement_Transactions/mode_SETTLEMENT_TRANSACTIONS.risk_assessment.rules.mode.yaml
+              rules:
+                type: array
+                x-stoplight:
+                  id: oyzp3klw63isp
+                items:
+                  x-stoplight:
+                    id: c9km0jh4uycn2
+                  type: object
+                  properties:
+                    reference:
+                      $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.risk_assessment.rules.reference.yaml
+                    mode:
+                      $ref: ../Data-Dict/Settlement_Transactions/mode_SETTLEMENT_TRANSACTIONS.risk_assessment.rules.mode.yaml
+        airline:
+          type: object
+          x-stoplight:
+            id: hu0gbvbaes14c
+          properties:
+            booking_reference:
+              $ref: ../Data-Dict/Settlement_Transactions/booking_reference_SETTLEMENT_TRANSACTIONS.airline.booking_reference.yaml
+              x-stoplight:
+                id: 15fww9bwxjpvf
+            legs:
+              type: array
+              x-stoplight:
+                id: zwrjn7kweyyfh
+              items:
+                x-stoplight:
+                  id: blhvlfa516nxl
+                type: object
+                properties:
+                  flight_number:
+                    $ref: ../Data-Dict/Settlement_Transactions/flight_number_SETTLEMENT_TRANSACTIONS.airline.legs.flight_number.yaml
+                    x-stoplight:
+                      id: bj7qizpec7im3
+                  number:
+                    $ref: ../Data-Dict/Settlement_Transactions/number_SETTLEMENT_TRANSACTIONS.airline.legs.number.yaml
+                    x-stoplight:
+                      id: bfhyfzmvkwchb
+                  time_of_depature:
+                    $ref: ../Data-Dict/Settlement_Transactions/time_of_departure_SETTLEMENT_TRANSACTIONS.airline.legs.time_of_departure.yaml
+                    x-stoplight:
+                      id: i3lqtkcc3hbbj
+                  time_of_arrival:
+                    $ref: ../Data-Dict/Settlement_Transactions/time_of_arrival_SETTLEMENT_TRANSACTIONS.airline.legs.time_of_arrival.yaml
+                    x-stoplight:
+                      id: 5g3iolpido0a6
+    create_response:
+      type: object
+      x-stoplight:
+        id: 542vgcjymdthm
+      properties:
+        id:
+          $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.time_created.yaml
+        type:
+          $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.type.yaml
+        status:
+          $ref: ../Data-Dict/Settlement_Transactions/status_SETTLEMENT_TRANSACTIONS.status.yaml
+        channel:
+          $ref: ../Data-Dict/Settlement_Transactions/channel_SETTLEMENT_TRANSACTIONS.channel.yaml
+        capture_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/capture_mode_SETTLEMENT_TRANSACTIONS.capture_mode.yaml
+        authorization_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/authorization_mode_SETTLEMENT_TRANSACTIONS.authorization_mode.yaml
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Settlement_Transactions/currency_SETTLEMENT_TRANSACTIONS.currency.yaml
+        country:
+          $ref: ../Data-Dict/Settlement_Transactions/country_SETTLEMENT_TRANSACTIONS.country.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_id_SETTLEMENT_TRANSACTIONS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_name_SETTLEMENT_TRANSACTIONS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Settlement_Transactions/account_id_SETTLEMENT_TRANSACTIONS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Settlement_Transactions/account_name_SETTLEMENT_TRANSACTIONS.account_name.yaml
+        reference:
+          $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.reference.yaml
+        batch_id:
+          $ref: ../Data-Dict/Settlement_Transactions/batch_id_SETTLEMENT_TRANSACTIONS.batch_id.yaml
+        payer:
+          type: object
+          x-stoplight:
+            id: vo2n1kus3128h
+          properties:
+            id:
+              $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.payer.id.yaml
+            first_name:
+              $ref: ../Data-Dict/Settlement_Transactions/first_name_SETTLEMENT_TRANSACTIONS.payer.first_name.yaml
+              x-stoplight:
+                id: z3ps9pzsqz9ru
+            last_name:
+              $ref: ../Data-Dict/Settlement_Transactions/last_name_SETTLEMENT_TRANSACTIONS.payer.last_name.yaml
+              x-stoplight:
+                id: jtvkbo8ak5hcb
+            reference:
+              $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.payer.reference.yaml
+              x-stoplight:
+                id: tdr487h7moaed
+        payment_method:
+          $ref: '#/components/schemas/payment_method_response'
+        user_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/user_reference_SETTLEMENT_TRANSACTIONS.user_reference.yaml
+        currency_conversion:
+          type: object
+          properties:
+            payer_amount:
+              $ref: ../Data-Dict/Settlement_Transactions/payer_amount_SETTLEMENT_TRANSACTIONS.currency_conversion.payer_amount.yaml
+            payer_currency:
+              $ref: ../Data-Dict/Settlement_Transactions/payer_currency_SETTLEMENT_TRANSACTIONS.currency_conversion.payer_currency.yaml
+            conversion_rate:
+              $ref: ../Data-Dict/Settlement_Transactions/conversion_rate_SETTLEMENT_TRANSACTIONS.currency_conversion.conversion_rate.yaml
+            margin_rate_percentage:
+              $ref: ../Data-Dict/Settlement_Transactions/margin_rate_percentage_SETTLEMENT_TRANSACTIONS.currency_conversion.margin_rate_percentage.yaml
+            commission_percentage:
+              $ref: ../Data-Dict/Settlement_Transactions/commission_percentage_SETTLEMENT_TRANSACTIONS.currency_conversion.commission_percentage.yaml
+            exchange_rate_source:
+              $ref: ../Data-Dict/Settlement_Transactions/exchange_rate_source_SETTLEMENT_TRANSACTIONS.currency_conversion.exchange_rate_source.yaml
+            exchange_source_time:
+              $ref: ../Data-Dict/Settlement_Transactions/exchange_source_time_SETTLEMENT_TRANSACTIONS.currency_conversion.exchange_source_time.yaml
+        order:
+          type: object
+          x-stoplight:
+            id: y1fr9fsc0cers
+          properties:
+            reference:
+              $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.order.reference.yaml
+        installment:
+          type: object
+          x-stoplight:
+            id: z2mmschcpg10u
+          properties:
+            program:
+              $ref: ../Data-Dict/Settlement_Transactions/program_SETTLEMENT_TRANSACTIONS.installment.program.yaml
+              x-stoplight:
+                id: y4x4oeheagr2u
+            mode:
+              $ref: ../Data-Dict/Settlement_Transactions/mode_SETTLEMENT_TRANSACTIONS.installment.mode.yaml
+              x-stoplight:
+                id: x7rprp5zphjcy
+            count:
+              $ref: ../Data-Dict/Settlement_Transactions/count_SETTLEMENT_TRANSACTIONS.installment.count.yaml
+              x-stoplight:
+                id: yldlsmcfx9g55
+            grace_period_count:
+              $ref: ../Data-Dict/Settlement_Transactions/grace_period_count_SETTLEMENT_TRANSACTIONS.installment.grace_period_count.yaml
+              x-stoplight:
+                id: ibnpczty4dvs0
+        risk_assessment:
+          type: array
+          x-stoplight:
+            id: ktljtzfdmca79
+          items:
+            x-stoplight:
+              id: h7fo3qudm8iql
+            type: object
+            properties:
+              mode:
+                $ref: ../Data-Dict/Settlement_Transactions/mode_SETTLEMENT_TRANSACTIONS.risk_assessment.mode.yaml
+              result:
+                $ref: ../Data-Dict/Settlement_Transactions/result_SETTLEMENT_TRANSACTIONS.risk_assessment.result.yaml
+              rules:
+                type: array
+                x-stoplight:
+                  id: wy5j2pnryq7f5
+                items:
+                  x-stoplight:
+                    id: tard06ij7grd4
+                  type: object
+                  properties:
+                    reference:
+                      $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.risk_assessment.rules.reference.yaml
+                    description:
+                      $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.risk_assessment.rules.description.yaml
+                    mode:
+                      $ref: ../Data-Dict/Settlement_Transactions/mode_SETTLEMENT_TRANSACTIONS.risk_assessment.rules.mode.yaml
+                    result:
+                      $ref: ../Data-Dict/Settlement_Transactions/result_SETTLEMENT_TRANSACTIONS.risk_assessment.rules.result.yaml
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Settlement_Transactions/result_code_SETTLEMENT_TRANSACTIONS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Settlement_Transactions/app_id_SETTLEMENT_TRANSACTIONS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Settlement_Transactions/app_name_SETTLEMENT_TRANSACTIONS.action.app_name.yaml
+    payment_method_request:
+      type: object
+      x-stoplight:
+        id: zzn6hoodf5vkj
+      properties:
+        id:
+          $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.payment_method.id.yaml
+        first_name:
+          $ref: ../Data-Dict/Settlement_Transactions/first_name_SETTLEMENT_TRANSACTIONS.payment_method.first_name.yaml
+        last_name:
+          $ref: ../Data-Dict/Settlement_Transactions/last_name_SETTLEMENT_TRANSACTIONS.payment_method.last_name.yaml
+        name:
+          $ref: ../Data-Dict/Settlement_Transactions/name_SETTLEMENT_TRANSACTIONS.payment_method.name.yaml
+        entry_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/entry_mode_SETTLEMENT_TRANSACTIONS.payment_method.entry_mode.yaml
+        narrative:
+          $ref: ../Data-Dict/Settlement_Transactions/narrative_SETTLEMENT_TRANSACTIONS.payment_method.narrative.yaml
+        storage_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/storage_mode_SETTLEMENT_TRANSACTIONS.payment_method.storage_mode.yaml
+        fingerprint_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/fingerprint_mode_SETTLEMENT_TRANSACTIONS.payment_method.fingerprint_mode.yaml
+        payer_relationship_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/payer_relationship_mode_SETTLEMENT_TRANSACTIONS.payment_method.payer_relationship_mode.yaml
+          x-stoplight:
+            id: qmbbj1g3jgyxm
+        encryption:
+          type: object
+          properties:
+            method:
+              $ref: ../Data-Dict/Settlement_Transactions/method_SETTLEMENT_TRANSACTIONS.payment_method.encryption.method.yaml
+            version:
+              $ref: ../Data-Dict/Settlement_Transactions/version_SETTLEMENT_TRANSACTIONS.payment_method.encryption.version.yaml
+            info:
+              $ref: ../Data-Dict/Settlement_Transactions/info_SETTLEMENT_TRANSACTIONS.payment_method.encryption.info.yaml
+            type:
+              $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.payment_method.encryption.type.yaml
+        authentication:
+          type: object
+          x-stoplight:
+            id: lgpl7i3zcmwre
+          properties:
+            id:
+              $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.payment_method.authentication.id.yaml
+            three_ds:
+              type: object
+              x-stoplight:
+                id: 9pa5qlrpwvbgv
+              properties:
+                message_version:
+                  $ref: ../Data-Dict/Settlement_Transactions/message_version_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.message_version.yaml
+                eci:
+                  $ref: ../Data-Dict/Settlement_Transactions/eci_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.eci.yaml
+                value:
+                  $ref: ../Data-Dict/Settlement_Transactions/value_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.value.yaml
+                server_trans_ref:
+                  $ref: ../Data-Dict/Settlement_Transactions/server_trans_ref_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.server_trans_ref.yaml
+                ds_trans_ref:
+                  $ref: ../Data-Dict/Settlement_Transactions/ds_trans_ref_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.ds_trans_ref.yaml
+                exempt_status:
+                  $ref: ../Data-Dict/Settlement_Transactions/exempt_status_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.exempt_status.yaml
+        card:
+          $ref: '#/components/schemas/card_request'
+        digital_wallet:
+          $ref: '#/components/schemas/digital_wallet_request'
+        apm:
+          $ref: '#/components/schemas/apm_request'
+        bank_transfer:
+          $ref: '#/components/schemas/bank_transfer_request'
+        redirect_http_method:
+          $ref: ../Data-Dict/Settlement_Transactions/redirect_http_method_SETTLEMENT_TRANSACTIONS.payment_method.redirect_http_method.yaml
+        redirect_data:
+          $ref: ../Data-Dict/Settlement_Transactions/redirect_data_SETTLEMENT_TRANSACTIONS.payment_method.redirect_data.yaml
+        qr_code:
+          $ref: ../Data-Dict/Settlement_Transactions/qr_code_SETTLEMENT_TRANSACTIONS.payment_method.qr_code.yaml
+        qr_code_image_url:
+          $ref: ../Data-Dict/Settlement_Transactions/qr_code_image_url_SETTLEMENT_TRANSACTIONS.payment_method.qr_code_image_url.yaml
+        qr_code_time_expired_at:
+          $ref: ../Data-Dict/Settlement_Transactions/qr_code_time_expired_at_SETTLEMENT_TRANSACTIONS.payment_method.qr_code_time_expired_at.yaml
+        redirect_url:
+          $ref: ../Data-Dict/Settlement_Transactions/redirect_url_SETTLEMENT_TRANSACTIONS.payment_method.redirect_url.yaml
+    payment_method_response:
+      type: object
+      x-stoplight:
+        id: p7hquh96kkqlb
+      properties:
+        id:
+          $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.payment_method.id.yaml
+        fingerprint_presence_indicator:
+          $ref: ../Data-Dict/Settlement_Transactions/fingerprint_presence_indicator_SETTLEMENT_TRANSACTIONS.payment_method.fingerprint_presence_indicator.yaml
+        fingerprint:
+          $ref: ../Data-Dict/Settlement_Transactions/fingerprint_SETTLEMENT_TRANSACTIONS.payment_method.fingerprint.yaml
+        result:
+          $ref: ../Data-Dict/Settlement_Transactions/result_SETTLEMENT_TRANSACTIONS.payment_method.result.yaml
+        message:
+          $ref: ../Data-Dict/Settlement_Transactions/message_SETTLEMENT_TRANSACTIONS.payment_method.message.yaml
+        entry_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/entry_mode_SETTLEMENT_TRANSACTIONS.payment_method.entry_mode.yaml
+        qr_code:
+          $ref: ../Data-Dict/Settlement_Transactions/qr_code_SETTLEMENT_TRANSACTIONS.payment_method.qr_code.yaml
+          x-stoplight:
+            id: gbt8mmh3soptb
+        authentication:
+          $ref: '#/components/schemas/authentication_response'
+        digital_wallet:
+          $ref: '#/components/schemas/digital_wallet'
+        apm:
+          $ref: '#/components/schemas/apm_response'
+        card:
+          $ref: '#/components/schemas/card_response'
+        bank_transfer:
+          $ref: '#/components/schemas/bank_transfer_response'
+    card_request:
+      type: object
+      properties:
+        number:
+          $ref: ../Data-Dict/Settlement_Transactions/number_SETTLEMENT_TRANSACTIONS.payment_method.card.number.yaml
+        expiry_month:
+          $ref: ../Data-Dict/Settlement_Transactions/expiry_month_SETTLEMENT_TRANSACTIONS.payment_method.card.expiry_month.yaml
+        expiry_year:
+          $ref: ../Data-Dict/Settlement_Transactions/expiry_year_SETTLEMENT_TRANSACTIONS.payment_method.card.expiry_year.yaml
+        track:
+          $ref: ../Data-Dict/Settlement_Transactions/track_SETTLEMENT_TRANSACTIONS.payment_method.card.track.yaml
+        track_number:
+          $ref: ../Data-Dict/Settlement_Transactions/track_number_SETTLEMENT_TRANSACTIONS.payment_method.card.track_number.yaml
+        tag:
+          $ref: ../Data-Dict/Settlement_Transactions/tag_SETTLEMENT_TRANSACTIONS.payment_method.card.tag.yaml
+        chip_condition:
+          $ref: ../Data-Dict/Settlement_Transactions/chip_condition_SETTLEMENT_TRANSACTIONS.payment_method.card.chip_condition.yaml
+        pin_block:
+          $ref: ../Data-Dict/Settlement_Transactions/pin_block_SETTLEMENT_TRANSACTIONS.payment_method.card.pin_block.yaml
+        account_type:
+          $ref: ../Data-Dict/Settlement_Transactions/account_type_SETTLEMENT_TRANSACTIONS.payment_method.card.account_type.yaml
+        cvv:
+          $ref: ../Data-Dict/Settlement_Transactions/cvv_SETTLEMENT_TRANSACTIONS.payment_method.card.cvv.yaml
+        cvv_indicator:
+          $ref: ../Data-Dict/Settlement_Transactions/cvv_indicator_SETTLEMENT_TRANSACTIONS.payment_method.card.cvv_indicator.yaml
+        avs_address:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_address_SETTLEMENT_TRANSACTIONS.payment_method.card.avs_address.yaml
+        avs_postal_code:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_postal_code_SETTLEMENT_TRANSACTIONS.payment_method.card.avs_postal_code.yaml
+        funding:
+          $ref: ../Data-Dict/Settlement_Transactions/funding_SETTLEMENT_TRANSACTIONS.payment_method.card.funding.yaml
+        authcode:
+          $ref: ../Data-Dict/Settlement_Transactions/authcode_SETTLEMENT_TRANSACTIONS.payment_method.card.authcode.yaml
+        brand_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/brand_reference_SETTLEMENT_TRANSACTIONS.payment_method.card.brand_reference.yaml
+      x-stoplight:
+        id: ld04oebydyxh5
+    card_response:
+      type: object
+      x-stoplight:
+        id: 5bwpod2i6khy0
+      properties:
+        masked_number_last4:
+          $ref: ../Data-Dict/Settlement_Transactions/masked_number_last4_SETTLEMENT_TRANSACTIONS.payment_method.card.masked_number_last4.yaml
+        tag_response:
+          $ref: ../Data-Dict/Settlement_Transactions/tag_response_SETTLEMENT_TRANSACTIONS.payment_method.card.tag_response.yaml
+        authcode:
+          $ref: ../Data-Dict/Settlement_Transactions/authcode_SETTLEMENT_TRANSACTIONS.payment_method.card.authcode.yaml
+        brand:
+          $ref: ../Data-Dict/Settlement_Transactions/brand_SETTLEMENT_TRANSACTIONS.payment_method.card.brand.yaml
+        brand_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/brand_reference_SETTLEMENT_TRANSACTIONS.payment_method.card.brand_reference.yaml
+        brand_time_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/brand_time_reference_SETTLEMENT_TRANSACTIONS.payment_method.card.brand_time_reference.yaml
+        cvv_result:
+          $ref: ../Data-Dict/Settlement_Transactions/cvv_result_SETTLEMENT_TRANSACTIONS.payment_method.card.cvv_result.yaml
+        issuer:
+          $ref: ../Data-Dict/Settlement_Transactions/issuer__SETTLEMENT_TRANSACTIONS.payment_method.card.issuer.yaml
+          x-stoplight:
+            id: b18pp428br4fe
+        country:
+          $ref: ../Data-Dict/Settlement_Transactions/country_SETTLEMENT_TRANSACTIONS.payment_method.card.country.yaml
+          x-stoplight:
+            id: 5ttwy9r5hbo6k
+        currency:
+          $ref: ../Data-Dict/Settlement_Transactions/currency_SETTLEMENT_TRANSACTIONS.payment_method.card.currency.yaml
+          x-stoplight:
+            id: x9w2ou7n32o5e
+        funding:
+          $ref: ../Data-Dict/Settlement_Transactions/funding_SETTLEMENT_TRANSACTIONS.payment_method.card.funding.yaml
+          x-stoplight:
+            id: xnelroq3uxqln
+        avs_address_result:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_address_result_SETTLEMENT_TRANSACTIONS.payment_method.card.avs_address_result.yaml
+        avs_postal_code_result:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_postal_code_result_SETTLEMENT_TRANSACTIONS.payment_method.card.avs_postal_code_result.yaml
+        avs_action:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_action_SETTLEMENT_TRANSACTIONS.payment_method.card.avs_action.yaml
+        provider:
+          $ref: '#/components/schemas/card.provider'
+    digital_wallet_request:
+      type: object
+      x-stoplight:
+        id: spa01dewhctz2
+      properties:
+        token:
+          $ref: ../Data-Dict/Settlement_Transactions/token_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.token.yaml
+        token_format:
+          $ref: ../Data-Dict/Settlement_Transactions/token_format_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.token_format.yaml
+        cryptogram:
+          $ref: ../Data-Dict/Settlement_Transactions/cryptogram_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.cryptogram.yaml
+        provider:
+          $ref: ../Data-Dict/Settlement_Transactions/provider_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.provider.yaml
+        expiry_month:
+          $ref: ../Data-Dict/Settlement_Transactions/expiry_month_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.expiry_month.yaml
+        expiry_year:
+          $ref: ../Data-Dict/Settlement_Transactions/expiry_year_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.expiry_year.yaml
+        eci:
+          $ref: ../Data-Dict/Settlement_Transactions/eci_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.eci.yaml
+        cvv:
+          $ref: ../Data-Dict/Settlement_Transactions/cvv_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.cvv.yaml
+        cvv_indicator:
+          $ref: ../Data-Dict/Settlement_Transactions/cvv_indicator_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.cvv_indicator.yaml
+        avs_address:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_address_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.avs_address.yaml
+        avs_postal_code:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_postal_code_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.avs_postal_code.yaml
+    digital_wallet:
+      type: object
+      x-stoplight:
+        id: a20q7a56f5sut
+      properties:
+        token:
+          $ref: ../Data-Dict/Settlement_Transactions/token_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.token.yaml
+        token_format:
+          $ref: ../Data-Dict/Settlement_Transactions/token_format_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.token_format.yaml
+        cryptogram:
+          $ref: ../Data-Dict/Settlement_Transactions/cryptogram_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.cryptogram.yaml
+        provider:
+          $ref: ../Data-Dict/Settlement_Transactions/provider_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.provider.yaml
+        masked_number_last4:
+          $ref: ../Data-Dict/Settlement_Transactions/masked_number_last4_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.masked_number_last4.yaml
+          x-stoplight:
+            id: qtokj2ugbj1wd
+        masked_number_first6last4:
+          $ref: ../Data-Dict/Settlement_Transactions/masked_number_first6last4_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.masked_number_first6last4.yaml
+          x-stoplight:
+            id: enfun48stm5px
+        masked_token_first6last4:
+          $ref: ../Data-Dict/Settlement_Transactions/masked_token_first6last4_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.masked_token_first6last4.yaml
+          x-stoplight:
+            id: 94wosnstbw1ur
+        expiry_month:
+          $ref: ../Data-Dict/Settlement_Transactions/expiry_month_SETTLEMENT_TRANSACTIONS.payment_method.card.expiry_month.yaml
+        expiry_year:
+          $ref: ../Data-Dict/Settlement_Transactions/expiry_year_SETTLEMENT_TRANSACTIONS.payment_method.card.expiry_year.yaml
+        eci:
+          $ref: ../Data-Dict/Settlement_Transactions/eci_SETTLEMENT_TRANSACTIONS.payment_method.digital_wallet.eci.yaml
+        cvv:
+          $ref: ../Data-Dict/Settlement_Transactions/cvv_SETTLEMENT_TRANSACTIONS.payment_method.card.cvv.yaml
+        cvv_indicator:
+          $ref: ../Data-Dict/Settlement_Transactions/cvv_indicator_SETTLEMENT_TRANSACTIONS.payment_method.card.cvv_indicator.yaml
+        avs_address:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_address_SETTLEMENT_TRANSACTIONS.payment_method.card.avs_address.yaml
+        avs_postal_code:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_postal_code_SETTLEMENT_TRANSACTIONS.payment_method.card.avs_postal_code.yaml
+    bank_transfer_request:
+      type: object
+      properties:
+        account_number:
+          $ref: ../Data-Dict/Settlement_Transactions/account_number_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.account_number.yaml
+        number_type:
+          $ref: ../Data-Dict/Settlement_Transactions/number_type_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.number_type.yaml
+        check_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/check_reference_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.check_reference.yaml
+        sec_code:
+          $ref: ../Data-Dict/Settlement_Transactions/sec_code_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.sec_code.yaml
+        bank:
+          type: object
+          x-stoplight:
+            id: ra3pcri69c45l
+          properties:
+            code:
+              $ref: ../Data-Dict/Settlement_Transactions/code_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.bank.code.yaml
+            name:
+              $ref: ../Data-Dict/Settlement_Transactions/name_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.bank.name.yaml
+            address:
+              type: object
+              x-stoplight:
+                id: oyvagn74o7tdt
+              properties:
+                line_1:
+                  $ref: ../Data-Dict/Settlement_Transactions/line_1_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.bank.address.line_1.yaml
+                line_2:
+                  $ref: ../Data-Dict/Settlement_Transactions/line_2_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.bank.address.line_2.yaml
+                line_3:
+                  $ref: ../Data-Dict/Settlement_Transactions/line_3_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.bank.address.line_3.yaml
+                city:
+                  $ref: ../Data-Dict/Settlement_Transactions/city_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.bank.address.city.yaml
+                state:
+                  $ref: ../Data-Dict/Settlement_Transactions/state_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.bank.address.state.yaml
+                postal_code:
+                  $ref: ../Data-Dict/Settlement_Transactions/postal_code_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.bank.address.postal_code.yaml
+                country:
+                  $ref: ../Data-Dict/Settlement_Transactions/country_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.bank.address.country.yaml
+      x-stoplight:
+        id: p9xep4chv9ei7
+    bank_transfer_response:
+      type: object
+      properties:
+        name:
+          $ref: ../Data-Dict/Settlement_Transactions/name_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.bank.name.yaml
+        masked_number_last4:
+          $ref: ../Data-Dict/Settlement_Transactions/masked_number_last4_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.masked_number_last4.yaml
+        number_type:
+          $ref: ../Data-Dict/Settlement_Transactions/number_type_SETTLEMENT_TRANSACTIONS.payment_method.bank_transfer.number_type.yaml
+      x-stoplight:
+        id: wgkbh8eoy84yz
+    change_amount_request:
+      type: object
+      properties:
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.amount.yaml
+        currency_conversion:
+          type: object
+          x-stoplight:
+            id: 3226tn27p16i3
+          properties:
+            id:
+              $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.currency_conversion.id.yaml
+      x-stoplight:
+        id: ot2sdub0wsgdo
+    change_amount_request_reversal:
+      type: object
+      x-stoplight:
+        id: yiztcrjpzkwp6
+      properties:
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.reversal.amount.yaml
+        currency_conversion:
+          type: object
+          x-stoplight:
+            id: 3226tn27p16i3
+          properties:
+            id:
+              $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.currency_conversion.id.yaml
+    change_amount_and_lodging_request:
+      type: object
+      properties:
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.amount.yaml
+        lodging:
+          $ref: '#/components/schemas/lodging'
+      x-stoplight:
+        id: l6z4g4qu248y6
+    adjust_amt_tag_request:
+      type: object
+      properties:
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.amount.yaml
+        gratuity_amount:
+          $ref: ../Data-Dict/Settlement_Transactions/gratuity_amount_SETTLEMENT_TRANSACTIONS.gratuity_amount.yaml
+        payment_method:
+          type: object
+          properties:
+            card:
+              type: object
+              properties:
+                tag:
+                  $ref: ../Data-Dict/Settlement_Transactions/tag_SETTLEMENT_TRANSACTIONS.payment_method.card.tag.yaml
+      x-stoplight:
+        id: s75zmnh84alk0
+    change_amt_tag_request:
+      type: object
+      properties:
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.amount.yaml
+        gratuity_amount:
+          $ref: ../Data-Dict/Settlement_Transactions/gratuity_amount_SETTLEMENT_TRANSACTIONS.gratuity_amount.yaml
+        capture_sequence:
+          $ref: ../Data-Dict/Settlement_Transactions/capture_sequence_SETTLEMENT_TRANSACTIONS.capture_sequence.yaml
+        total_capture_count:
+          $ref: ../Data-Dict/Settlement_Transactions/total_capture_count_SETTLEMENT_TRANSACTIONS.total_capture_count.yaml
+        payment_method:
+          type: object
+          properties:
+            card:
+              type: object
+              properties:
+                tag:
+                  $ref: ../Data-Dict/Settlement_Transactions/tag_SETTLEMENT_TRANSACTIONS.payment_method.card.tag.yaml
+      x-stoplight:
+        id: eequwsbfv09tr
+    change_amt_tag_lodging_request:
+      type: object
+      properties:
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.amount.yaml
+        gratuity_amount:
+          $ref: ../Data-Dict/Settlement_Transactions/gratuity_amount_SETTLEMENT_TRANSACTIONS.gratuity_amount.yaml
+        capture_sequence:
+          $ref: ../Data-Dict/Settlement_Transactions/capture_sequence_SETTLEMENT_TRANSACTIONS.capture_sequence.yaml
+        total_capture_count:
+          $ref: ../Data-Dict/Settlement_Transactions/total_capture_count_SETTLEMENT_TRANSACTIONS.total_capture_count.yaml
+        lodging:
+          $ref: '#/components/schemas/lodging'
+        payment_method:
+          type: object
+          properties:
+            card:
+              type: object
+              properties:
+                tag:
+                  $ref: ../Data-Dict/Settlement_Transactions/tag_SETTLEMENT_TRANSACTIONS.payment_method.card.tag.yaml
+      x-stoplight:
+        id: z4mctmhfi1tlt
+    existing_transaction_response:
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.time_created.yaml
+        type:
+          $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.type.yaml
+        status:
+          $ref: ../Data-Dict/Settlement_Transactions/status_SETTLEMENT_TRANSACTIONS.status.yaml
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Settlement_Transactions/currency_SETTLEMENT_TRANSACTIONS.currency.yaml
+        country:
+          $ref: ../Data-Dict/Settlement_Transactions/country_SETTLEMENT_TRANSACTIONS.country.yaml
+        reference:
+          $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.reference.yaml
+        batch_id:
+          $ref: ../Data-Dict/Settlement_Transactions/batch_id_SETTLEMENT_TRANSACTIONS.batch_id.yaml
+        payment_method:
+          $ref: '#/components/schemas/existing_transaction_payment_method_response'
+        action:
+          $ref: '#/components/schemas/action'
+      x-stoplight:
+        id: kx8njxaeraeth
+    existing_transaction_payment_method_response:
+      type: object
+      properties:
+        result:
+          $ref: ../Data-Dict/Settlement_Transactions/result_SETTLEMENT_TRANSACTIONS.payment_method.result.yaml
+        message:
+          $ref: ../Data-Dict/Settlement_Transactions/message_SETTLEMENT_TRANSACTIONS.payment_method.message.yaml
+        card:
+          $ref: '#/components/schemas/existing_transaction_card_response'
+      x-stoplight:
+        id: gfrlyackq418p
+    existing_transaction_card_response:
+      type: object
+      properties:
+        authcode:
+          $ref: ../Data-Dict/Settlement_Transactions/authcode_SETTLEMENT_TRANSACTIONS.payment_method.card.authcode.yaml
+        brand_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/brand_reference_SETTLEMENT_TRANSACTIONS.payment_method.card.brand_reference.yaml
+      x-stoplight:
+        id: oa6o3pnta8f9j
+    confirm_request:
+      type: object
+      properties:
+        payment_method:
+          $ref: '#/components/schemas/payment_method_secondary_apm'
+      x-stoplight:
+        id: nz6a6oycxz6k3
+    payment_method_secondary_apm:
+      type: object
+      properties:
+        apm:
+          $ref: '#/components/schemas/payment_method_secondary_apm_fields'
+      x-stoplight:
+        id: 1uxpl8rgwoz61
+    payment_method_secondary_apm_fields:
+      type: object
+      properties:
+        provider:
+          $ref: ../Data-Dict/Settlement_Transactions/provider_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.yaml
+        provider_payer_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/provider_payer_reference_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider_payer_reference.yaml
+      description: Data associated with an APM.
+      x-stoplight:
+        id: awqlgl17hymcb
+    confirm_response:
+      type: object
+      properties:
+        payment_method:
+          $ref: '#/components/schemas/apm_response_secondary'
+      x-stoplight:
+        id: poa01aypn3jh7
+    apm_response_secondary:
+      type: object
+      properties:
+        apm:
+          $ref: '#/components/schemas/apm_response_secondary_fields'
+      x-stoplight:
+        id: zfps6nkje5xcv
+    apm_response_secondary_fields:
+      type: object
+      properties:
+        provider:
+          $ref: ../Data-Dict/Settlement_Transactions/provider_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.yaml
+        provider_payer_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/provider_payer_reference_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider_payer_reference.yaml
+        provider_transaction_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/provider_transaction_reference_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider_transaction_reference.yaml
+        provider_time_created:
+          $ref: ../Data-Dict/Settlement_Transactions/provider_transaction_reference_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider_transaction_reference.yaml
+        provider_payer_name:
+          $ref: ../Data-Dict/Settlement_Transactions/provider_payer_name_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider_payer_name.yaml
+      description: Data associated with the response of an APM transaction.
+      x-stoplight:
+        id: covybn6kd0lbb
+    device:
+      type: object
+      properties:
+        time:
+          type: string
+          description: The time from the device in ISO8601 format
+        sequence_number:
+          $ref: ../Data-Dict/Settlement_Transactions/sequence_number_SETTLEMENT_TRANSACTIONS.device.sequence_number.yaml
+        serial_number:
+          $ref: ../Data-Dict/Settlement_Transactions/serial_number_SETTLEMENT_TRANSACTIONS.device.serial_number.yaml
+        gratuity_prompt_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/gratuity_prompt_mode_SETTLEMENT_TRANSACTIONS.device.gratuity_prompt_mode.yaml
+        print_receipt_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/print_receipt_mode_SETTLEMENT_TRANSACTIONS.device.print_receipt_mode.yaml
+        entry_modes:
+          $ref: ../Data-Dict/Settlement_Transactions/entry_modes_SETTLEMENT_TRANSACTIONS.device.entry_modes.yaml
+        capabilities:
+          $ref: '#/components/schemas/device.capabilities'
+      x-stoplight:
+        id: s91rh4e8s1w8u
+    device_capabilities:
+      type: object
+      properties:
+        capabilities:
+          $ref: '#/components/schemas/device.capabilities'
+      description: Data relating to a device used to facilitate the transaction.
+      x-stoplight:
+        id: m81ku9027hc0y
+    apm_request:
+      type: object
+      x-stoplight:
+        id: 58w6n5m5io26r
+      properties:
+        provider:
+          $ref: ../Data-Dict/Settlement_Transactions/provider_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.yaml
+        category:
+          $ref: ../Data-Dict/Settlement_Transactions/category_SETTLEMENT_TRANSACTIONS.payment_method.apm.category.yaml
+        countries:
+          $ref: ../Data-Dict/Settlement_Transactions/countries_SETTLEMENT_TRANSACTIONS.payment_method.apm.countries.yaml
+        brand:
+          $ref: ../Data-Dict/Settlement_Transactions/brand_SETTLEMENT_TRANSACTIONS.payment_method.apm.brand.yaml
+        payment_code_initiator:
+          $ref: ../Data-Dict/Settlement_Transactions/payment_code_initiator_SETTLEMENT_TRANSACTIONS.payment_method.apm.payment_code_initiator.yaml
+        payment_code:
+          $ref: ../Data-Dict/Settlement_Transactions/payment_code_SETTLEMENT_TRANSACTIONS.payment_method.apm.payment_code.yaml
+        seconds_to_expire:
+          $ref: ../Data-Dict/Settlement_Transactions/seconds_to_expire_SETTLEMENT_TRANSACTIONS.payment_method.apm.seconds_to_expire.yaml
+          x-stoplight:
+            id: djjpyur8fco9w
+    apm_response:
+      type: object
+      description: Data associated with the response of an APM transaction.
+      x-stoplight:
+        id: ats68kbjqiyvn
+      properties:
+        provider:
+          type: object
+          x-stoplight:
+            id: v1fju7286ez8q
+          properties:
+            name:
+              $ref: ../Data-Dict/Settlement_Transactions/name_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.name.yaml
+            brand_product_name:
+              $ref: ../Data-Dict/Settlement_Transactions/brand_product_name_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.brand_product_name.yaml
+            result:
+              $ref: ../Data-Dict/Settlement_Transactions/result_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.result.yaml
+            messsage:
+              $ref: ../Data-Dict/Settlement_Transactions/message_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.message.yaml
+            status:
+              $ref: ../Data-Dict/Settlement_Transactions/status_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.status.yaml
+            action:
+              $ref: ../Data-Dict/Settlement_Transactions/action_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.action.yaml
+            action_reference:
+              $ref: ../Data-Dict/Settlement_Transactions/action_reference_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.action_reference.yaml
+            time_created_reference:
+              $ref: ../Data-Dict/Settlement_Transactions/time_created_reference_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.time_created_reference.yaml
+            redirect_url:
+              $ref: ../Data-Dict/Settlement_Transactions/redirect_url_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.redirect_url.yaml
+            payer_reference:
+              $ref: ../Data-Dict/Settlement_Transactions/payer_reference_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.payer_reference.yaml
+            payer_name:
+              $ref: ../Data-Dict/Settlement_Transactions/payer_name_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.payer_name.yaml
+            payer_account_reference:
+              $ref: ../Data-Dict/Settlement_Transactions/payer_account_reference_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.payer_account_reference.yaml
+            sponsor_reference:
+              $ref: ../Data-Dict/Settlement_Transactions/sponsor_reference_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.sponsor_reference.yaml
+            acquirer_reference:
+              $ref: ../Data-Dict/Settlement_Transactions/acquirer_reference_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.acquirer_reference.yaml
+            merchant_identifier:
+              $ref: ../Data-Dict/Settlement_Transactions/merchant_identifier_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.merchant_identifier.yaml
+            brand:
+              $ref: ../Data-Dict/Settlement_Transactions/brand_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider.brand.yaml
+              x-stoplight:
+                id: 98rv7antoly64
+        redirect_url:
+          $ref: ../Data-Dict/Settlement_Transactions/redirect_url_SETTLEMENT_TRANSACTIONS.payment_method.apm.redirect_url.yaml
+        session_token:
+          $ref: ../Data-Dict/Settlement_Transactions/session_token_SETTLEMENT_TRANSACTIONS.payment_method.apm.session_token.yaml
+        fund_status:
+          $ref: ../Data-Dict/Settlement_Transactions/fund_status_SETTLEMENT_TRANSACTIONS.payment_method.apm.fund_status.yaml
+        wait_notification:
+          $ref: ../Data-Dict/Settlement_Transactions/wait_notification_SETTLEMENT_TRANSACTIONS.payment_method.apm.wait_notification.yaml
+        optional_redirect:
+          $ref: ../Data-Dict/Settlement_Transactions/optional_redirect_SETTLEMENT_TRANSACTIONS.payment_method.apm.optional_redirect.yaml
+        provider_transaction_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/provider_transaction_reference_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider_transaction_reference.yaml
+        provider_time_created:
+          $ref: ../Data-Dict/Settlement_Transactions/provider_time_created_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider_time_created.yaml
+        provider_payer_name:
+          $ref: ../Data-Dict/Settlement_Transactions/provider_payer_name_SETTLEMENT_TRANSACTIONS.payment_method.apm.provider_payer_name.yaml
+        bank:
+          $ref: '#/components/schemas/bank_account'
+        mandate:
+          $ref: '#/components/schemas/mandate'
+        next_action:
+          $ref: ../Data-Dict/Settlement_Transactions/next_action_SETTLEMENT_TRANSACTIONS.payment_method.apm.next_action.yaml
+        next_action_message:
+          $ref: ../Data-Dict/Settlement_Transactions/next_action_message_SETTLEMENT_TRANSACTIONS.payment_method.apm.next_action_message.yaml
+        category:
+          $ref: ../Data-Dict/Settlement_Transactions/category_SETTLEMENT_TRANSACTIONS.payment_method.apm.category.yaml
+          x-stoplight:
+            id: eah4v2q998kcg
+        seconds_to_expire:
+          $ref: ../Data-Dict/Settlement_Transactions/seconds_to_expire_SETTLEMENT_TRANSACTIONS.payment_method.apm.seconds_to_expire.yaml
+    transactions_list:
+      type: object
+      properties:
+        total_record_count:
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
+        current_page_size:
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_id_SETTLEMENT_TRANSACTIONS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_name_SETTLEMENT_TRANSACTIONS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Settlement_Transactions/account_id_SETTLEMENT_TRANSACTIONS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Settlement_Transactions/account_name_SETTLEMENT_TRANSACTIONS.account_name.yaml
+        filter:
+          $ref: '#/components/schemas/filter'
+        paging:
+          $ref: '#/components/schemas/paging'
+        transactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/transactions_list_item'
+        action:
+          $ref: '#/components/schemas/action'
+      x-stoplight:
+        id: lof84lorqk0qx
+    transactions_list_item:
+      type: object
+      properties:
+        settlement_transaction_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/settlement_transaction_reference_SETTLEMENT_TRANSACTIONS.settlement_transaction_reference.yaml
+        time_created:
+          $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.time_created.yaml
+        status:
+          $ref: ../Data-Dict/Settlement_Transactions/status_SETTLEMENT_TRANSACTIONS.status.yaml
+        type:
+          $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.type.yaml
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Settlement_Transactions/currency_SETTLEMENT_TRANSACTIONS.currency.yaml
+        merchant_amount:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_amount_SETTLEMENT_TRANSACTIONS.merchant_amount.yaml
+        merchant_currency:
+          $ref: ../Data-Dict/Settlement_Transactions/currency_SETTLEMENT_TRANSACTIONS.currency.yaml
+        discount_amount:
+          $ref: ../Data-Dict/Settlement_Transactions/discount_amount_SETTLEMENT_TRANSACTIONS.discount_amount.yaml
+        merchant_discount_amount:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_discount_amount_SETTLEMENT_TRANSACTIONS.merchant_discount_amount.yaml
+        reference:
+          $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.reference.yaml
+        time_created_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/time_created_reference_SETTLEMENT_TRANSACTIONS.time_created_reference.yaml
+        deposit_id:
+          $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.id.yaml
+        deposit_time_created:
+          $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.time_created.yaml
+        deposit_status:
+          $ref: ../Data-Dict/Settlement_Transactions/status_SETTLEMENT_TRANSACTIONS.status.yaml
+        batch_id:
+          $ref: ../Data-Dict/Settlement_Transactions/batch_id_SETTLEMENT_TRANSACTIONS.batch_id.yaml
+        batch_time_created:
+          $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.time_created.yaml
+        order:
+          type: object
+          x-stoplight:
+            id: lfl3kkhoq6bby
+          properties:
+            reference:
+              $ref: ../Data-Dict/Settlement_Transactions/order_reference_SETTLEMENT_TRANSACTIONS.order_reference.yaml
+        payment_method:
+          $ref: '#/components/schemas/payment_method_list_response'
+        fees:
+          $ref: '#/components/schemas/transaction.fees'
+        system:
+          $ref: '#/components/schemas/system'
+      x-stoplight:
+        id: sz5drv0qsdc4f
+    payment_method_list_response:
+      type: object
+      properties:
+        entry_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/entry_mode_SETTLEMENT_TRANSACTIONS.payment_method.entry_mode.yaml
+        card:
+          $ref: '#/components/schemas/card_list_response'
+      x-stoplight:
+        id: 2aj7r4qqhsuin
+    card_list_response:
+      type: object
+      properties:
+        brand:
+          $ref: ../Data-Dict/Settlement_Transactions/brand_SETTLEMENT_TRANSACTIONS.payment_method.card.brand.yaml
+        authcode:
+          $ref: ../Data-Dict/Settlement_Transactions/authcode_SETTLEMENT_TRANSACTIONS.payment_method.card.authcode.yaml
+        arn:
+          $ref: ../Data-Dict/Settlement_Transactions/arn_SETTLEMENT_TRANSACTIONS.payment_method.card.arn.yaml
+        brand_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/brand_reference_SETTLEMENT_TRANSACTIONS.payment_method.card.brand_reference.yaml
+        masked_number_first6last4:
+          $ref: ../Data-Dict/Settlement_Transactions/masked_number_first6last4_SETTLEMENT_TRANSACTIONS.payment_method.card.masked_number_first6last4.yaml
+        settlement_code:
+          $ref: ../Data-Dict/Settlement_Transactions/settlement_code_SETTLEMENT_TRANSACTIONS.payment_method.card.settlement_code.yaml
+      description: Data relating to the card payment method returned in a list response.
+      x-stoplight:
+        id: aqcaroppwwkee
+    transactions_list_real_time:
+      type: object
+      properties:
+        total_record_count:
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
+        current_page_size:
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_id_SETTLEMENT_TRANSACTIONS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_name_SETTLEMENT_TRANSACTIONS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Settlement_Transactions/account_id_SETTLEMENT_TRANSACTIONS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Settlement_Transactions/account_name_SETTLEMENT_TRANSACTIONS.account_name.yaml
+        filter:
+          $ref: '#/components/schemas/filter'
+        paging:
+          $ref: '#/components/schemas/paging'
+        transactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/transactions_list_real_time_item'
+        action:
+          $ref: '#/components/schemas/action'
+      x-stoplight:
+        id: y719bc5m7w30b
+    transactions_list_real_time_item:
+      type: object
+      x-stoplight:
+        id: sxzfa55ao2v87
+      properties:
+        id:
+          $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.time_created.yaml
+        status:
+          $ref: ../Data-Dict/Settlement_Transactions/status_SETTLEMENT_TRANSACTIONS.status.yaml
+        type:
+          $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.type.yaml
+        channel:
+          $ref: ../Data-Dict/Settlement_Transactions/channel_SETTLEMENT_TRANSACTIONS.channel.yaml
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Settlement_Transactions/currency_SETTLEMENT_TRANSACTIONS.currency.yaml
+        user_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/user_reference_SETTLEMENT_TRANSACTIONS.user_reference.yaml
+        reference:
+          $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.reference.yaml
+        batch_id:
+          $ref: ../Data-Dict/Settlement_Transactions/batch_id_SETTLEMENT_TRANSACTIONS.batch_id.yaml
+        country:
+          $ref: ../Data-Dict/Settlement_Transactions/country_SETTLEMENT_TRANSACTIONS.country.yaml
+        parent_resource_id:
+          $ref: ../Data-Dict/Settlement_Transactions/parent_resource_id_SETTLEMENT_TRANSACTIONS.parent_resource_id.yaml
+        create_action_id:
+          $ref: ../Data-Dict/Settlement_Transactions/create_action_id_SETTLEMENT_TRANSACTIONS.create_action_id.yaml
+        payment_method:
+          $ref: '#/components/schemas/payment_method_list_real_time_response'
+        installment:
+          type: object
+          x-stoplight:
+            id: fomi54183igkf
+          properties:
+            program:
+              $ref: ../Data-Dict/Settlement_Transactions/program_SETTLEMENT_TRANSACTIONS.installment.program.yaml
+              x-stoplight:
+                id: a0fyjmoh4jaiy
+            mode:
+              $ref: ../Data-Dict/Settlement_Transactions/mode_SETTLEMENT_TRANSACTIONS.installment.mode.yaml
+              x-stoplight:
+                id: xv2uvesjt9xd8
+            count:
+              $ref: ../Data-Dict/Settlement_Transactions/count_SETTLEMENT_TRANSACTIONS.installment.count.yaml
+              x-stoplight:
+                id: g85ianety22ry
+            grace_period_count:
+              $ref: ../Data-Dict/Settlement_Transactions/grace_period_count_SETTLEMENT_TRANSACTIONS.installment.grace_period_count.yaml
+              x-stoplight:
+                id: birksufdn11rr
+    payment_method_list_real_time_response:
+      type: object
+      x-stoplight:
+        id: hqvnlxsl7h3db
+      properties:
+        name:
+          $ref: ../Data-Dict/Settlement_Transactions/name_SETTLEMENT_TRANSACTIONS.payment_method.name.yaml
+        result:
+          $ref: ../Data-Dict/Settlement_Transactions/result_SETTLEMENT_TRANSACTIONS.payment_method.result.yaml
+        message:
+          $ref: ../Data-Dict/Settlement_Transactions/message_SETTLEMENT_TRANSACTIONS.payment_method.message.yaml
+        entry_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/entry_mode_SETTLEMENT_TRANSACTIONS.payment_method.entry_mode.yaml
+        card:
+          $ref: '#/components/schemas/card_list_real_time_response'
+        authentication:
+          $ref: '#/components/schemas/authentication'
+          x-stoplight:
+            id: v5juk8dl7vs5f
+    card_list_real_time_response:
+      type: object
+      description: Data relating to the card payment method returned in a list response.
+      x-stoplight:
+        id: 0y8k0757am35m
+      properties:
+        brand:
+          $ref: ../Data-Dict/Settlement_Transactions/brand_SETTLEMENT_TRANSACTIONS.payment_method.card.brand.yaml
+        authcode:
+          $ref: ../Data-Dict/Settlement_Transactions/authcode_SETTLEMENT_TRANSACTIONS.payment_method.card.authcode.yaml
+        brand_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/brand_reference_SETTLEMENT_TRANSACTIONS.payment_method.card.brand_reference.yaml
+        masked_number_first6last4:
+          $ref: ../Data-Dict/Settlement_Transactions/masked_number_first6last4_SETTLEMENT_TRANSACTIONS.payment_method.card.masked_number_first6last4.yaml
+        masked_number_last4:
+          $ref: ../Data-Dict/Settlement_Transactions/masked_number_last4_SETTLEMENT_TRANSACTIONS.payment_method.card.masked_number_last4.yaml
+        funding:
+          $ref: ../Data-Dict/Settlement_Transactions/funding_SETTLEMENT_TRANSACTIONS.payment_method.card.funding.yaml
+        issuer:
+          $ref: ../Data-Dict/Settlement_Transactions/issuer__SETTLEMENT_TRANSACTIONS.payment_method.card.issuer.yaml
+          x-stoplight:
+            id: 7vl2o5kf26ag8
+        country:
+          $ref: ../Data-Dict/Settlement_Transactions/country_SETTLEMENT_TRANSACTIONS.payment_method.card.country.yaml
+          x-stoplight:
+            id: enly0e8k4mt5w
+        currency:
+          $ref: ../Data-Dict/Settlement_Transactions/currency_SETTLEMENT_TRANSACTIONS.payment_method.card.currency.yaml
+          x-stoplight:
+            id: xwylmnkuskv5i
+        cvv_indicator:
+          $ref: ../Data-Dict/Settlement_Transactions/cvv_indicator_SETTLEMENT_TRANSACTIONS.payment_method.card.cvv_indicator.yaml
+        cvv_result:
+          $ref: ../Data-Dict/Settlement_Transactions/cvv_result_SETTLEMENT_TRANSACTIONS.payment_method.card.cvv_result.yaml
+        avs_address_result:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_address_result_SETTLEMENT_TRANSACTIONS.payment_method.card.avs_address_result.yaml
+        avs_postal_code_result:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_postal_code_result_SETTLEMENT_TRANSACTIONS.payment_method.card.avs_postal_code_result.yaml
+    transactions_single_real_time:
+      type: object
+      x-stoplight:
+        id: 0zqe0v067q3bf
+      properties:
+        id:
+          $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.time_created.yaml
+        time_last_updated:
+          $ref: ../Data-Dict/Settlement_Transactions/time_last_updated_SETTLEMENT_TRANSACTIONS.time_last_updated.yaml
+        status:
+          $ref: ../Data-Dict/Settlement_Transactions/status_SETTLEMENT_TRANSACTIONS.status.yaml
+        type:
+          $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.type.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_id_SETTLEMENT_TRANSACTIONS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_name_SETTLEMENT_TRANSACTIONS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Settlement_Transactions/account_id_SETTLEMENT_TRANSACTIONS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Settlement_Transactions/account_name_SETTLEMENT_TRANSACTIONS.account_name.yaml
+        channel:
+          $ref: ../Data-Dict/Settlement_Transactions/channel_SETTLEMENT_TRANSACTIONS.channel.yaml
+        reference:
+          $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.reference.yaml
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Settlement_Transactions/currency_SETTLEMENT_TRANSACTIONS.currency.yaml
+        description:
+          $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.description.yaml
+        order_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.order.reference.yaml
+        batch_id:
+          $ref: ../Data-Dict/Settlement_Transactions/batch_id_SETTLEMENT_TRANSACTIONS.batch_id.yaml
+        initiator:
+          $ref: ../Data-Dict/Settlement_Transactions/initiator_SETTLEMENT_TRANSACTIONS.initiator.yaml
+        country:
+          $ref: ../Data-Dict/Settlement_Transactions/country_SETTLEMENT_TRANSACTIONS.country.yaml
+        language:
+          $ref: ../Data-Dict/Settlement_Transactions/language_SETTLEMENT_TRANSACTIONS.language.yaml
+        ip_address:
+          $ref: ../Data-Dict/Settlement_Transactions/ip_address_SETTLEMENT_TRANSACTIONS.ip_address.yaml
+        site_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/site_reference_SETTLEMENT_TRANSACTIONS.site_reference.yaml
+        parent_resource_id:
+          $ref: ../Data-Dict/Settlement_Transactions/parent_resource_id_SETTLEMENT_TRANSACTIONS.parent_resource_id.yaml
+        create_action_id:
+          $ref: ../Data-Dict/Settlement_Transactions/create_action_id_SETTLEMENT_TRANSACTIONS.create_action_id.yaml
+        payer:
+          type: object
+          x-stoplight:
+            id: civvipzv46yg7
+          properties:
+            id:
+              $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.payer.id.yaml
+        payment_method:
+          $ref: '#/components/schemas/payment_method_single_real_time_response'
+        installment:
+          type: object
+          x-stoplight:
+            id: yqiyuan7uerll
+          properties:
+            program:
+              $ref: ../Data-Dict/Settlement_Transactions/program_SETTLEMENT_TRANSACTIONS.installment.program.yaml
+              x-stoplight:
+                id: vpua07v8usncl
+            mode:
+              $ref: ../Data-Dict/Settlement_Transactions/mode_SETTLEMENT_TRANSACTIONS.installment.mode.yaml
+              x-stoplight:
+                id: 0f3uykhijtu8w
+            count:
+              $ref: ../Data-Dict/Settlement_Transactions/count_SETTLEMENT_TRANSACTIONS.installment.count.yaml
+              x-stoplight:
+                id: iegiat6boxmvy
+            grace_period_count:
+              $ref: ../Data-Dict/Settlement_Transactions/grace_period_count_SETTLEMENT_TRANSACTIONS.installment.grace_period_count.yaml
+              x-stoplight:
+                id: tttu7xzhoi7vs
+        system:
+          $ref: '#/components/schemas/system'
+        action:
+          type: object
+          x-stoplight:
+            id: 11c4x1e4srmja
+          properties:
+            id:
+              $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Settlement_Transactions/result_code_SETTLEMENT_TRANSACTIONS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Settlement_Transactions/app_id_SETTLEMENT_TRANSACTIONS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Settlement_Transactions/app_name_SETTLEMENT_TRANSACTIONS.action.app_name.yaml
+    payment_method_single_real_time_response:
+      type: object
+      x-stoplight:
+        id: 0z8bcziby348v
+      properties:
+        name:
+          $ref: ../Data-Dict/Settlement_Transactions/name_SETTLEMENT_TRANSACTIONS.payment_method.name.yaml
+        result:
+          $ref: ../Data-Dict/Settlement_Transactions/result_SETTLEMENT_TRANSACTIONS.payment_method.result.yaml
+        message:
+          $ref: ../Data-Dict/Settlement_Transactions/message_SETTLEMENT_TRANSACTIONS.payment_method.message.yaml
+        entry_mode:
+          $ref: ../Data-Dict/Settlement_Transactions/entry_mode_SETTLEMENT_TRANSACTIONS.payment_method.entry_mode.yaml
+        card:
+          $ref: '#/components/schemas/card_single_real_time_response'
+        digital_wallet:
+          $ref: '#/components/schemas/digital_wallet'
+          x-stoplight:
+            id: eyw3pn8hv6h7e
+        authentication:
+          $ref: '#/components/schemas/authentication'
+          x-stoplight:
+            id: 1vypvlhzeln3h
+    card_single_real_time_response:
+      type: object
+      description: Data relating to the card payment method returned in a list response.
+      x-stoplight:
+        id: cu18j6bhu5j0z
+      properties:
+        brand:
+          $ref: ../Data-Dict/Settlement_Transactions/brand_SETTLEMENT_TRANSACTIONS.payment_method.card.brand.yaml
+        authcode:
+          $ref: ../Data-Dict/Settlement_Transactions/authcode_SETTLEMENT_TRANSACTIONS.payment_method.card.authcode.yaml
+        brand_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/brand_reference_SETTLEMENT_TRANSACTIONS.payment_method.card.brand_reference.yaml
+        masked_number_first6last4:
+          $ref: ../Data-Dict/Settlement_Transactions/masked_number_first6last4_SETTLEMENT_TRANSACTIONS.payment_method.card.masked_number_first6last4.yaml
+        masked_number_last4:
+          $ref: ../Data-Dict/Settlement_Transactions/masked_number_last4_SETTLEMENT_TRANSACTIONS.payment_method.card.masked_number_last4.yaml
+        funding:
+          $ref: ../Data-Dict/Settlement_Transactions/funding_SETTLEMENT_TRANSACTIONS.payment_method.card.funding.yaml
+        issuer:
+          $ref: ../Data-Dict/Settlement_Transactions/issuer__SETTLEMENT_TRANSACTIONS.payment_method.card.issuer.yaml
+          x-stoplight:
+            id: d0qc7dy17eaeh
+        country:
+          $ref: ../Data-Dict/Settlement_Transactions/country_SETTLEMENT_TRANSACTIONS.payment_method.card.country.yaml
+          x-stoplight:
+            id: 3j524bs7fm0k1
+        currency:
+          $ref: ../Data-Dict/Settlement_Transactions/currency_SETTLEMENT_TRANSACTIONS.payment_method.card.currency.yaml
+          x-stoplight:
+            id: b1wbomwzx9xst
+        cvv_indicator:
+          $ref: ../Data-Dict/Settlement_Transactions/cvv_indicator_SETTLEMENT_TRANSACTIONS.payment_method.card.cvv_indicator.yaml
+        cvv_result:
+          $ref: ../Data-Dict/Settlement_Transactions/cvv_result_SETTLEMENT_TRANSACTIONS.payment_method.card.cvv_result.yaml
+        avs_address_result:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_address_result_SETTLEMENT_TRANSACTIONS.payment_method.card.avs_address_result.yaml
+        avs_postal_code_result:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_postal_code_result_SETTLEMENT_TRANSACTIONS.payment_method.card.avs_postal_code_result.yaml
+    notifications:
+      $ref: '#/components/schemas/notifications'
+      x-stoplight:
+        id: kd115kj0vlj9c
+    split_amount_request:
+      type: object
+      x-stoplight:
+        id: 6d48jrzu1s0eo
+      properties:
+        transfers:
+          type: array
+          items:
+            type: object
+            properties:
+              account_id:
+                $ref: ../Data-Dict/Settlement_Transactions/account_id_SETTLEMENT_TRANSACTIONS.account_id.yaml
+                x-stoplight:
+                  id: b3yi7ythm8wsw
+              recipient_account_id:
+                $ref: ../Data-Dict/Settlement_Transactions/recipient_account_id_SETTLEMENT_TRANSACTIONS.transfers.recipient_account_id.yaml
+              reference:
+                $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.transfers.reference.yaml
+              amount:
+                $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.transfers.amount.yaml
+              description:
+                $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.transfers.description.yaml
+    split_amount_response:
+      type: object
+      x-stoplight:
+        id: 2ryp5li9421eb
+      properties:
+        id:
+          $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.time_created.yaml
+        status:
+          $ref: ../Data-Dict/Settlement_Transactions/status_SETTLEMENT_TRANSACTIONS.status.yaml
+        country:
+          $ref: ../Data-Dict/Settlement_Transactions/country_SETTLEMENT_TRANSACTIONS.country.yaml
+        currency:
+          $ref: ../Data-Dict/Settlement_Transactions/currency_SETTLEMENT_TRANSACTIONS.currency.yaml
+        type:
+          $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.type.yaml
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.amount.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_id_SETTLEMENT_TRANSACTIONS.merchant_id.yaml
+        account_id:
+          type: string
+          $ref: ../Data-Dict/Settlement_Transactions/account_id_SETTLEMENT_TRANSACTIONS.account_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_name_SETTLEMENT_TRANSACTIONS.merchant_name.yaml
+        account_name:
+          $ref: ../Data-Dict/Settlement_Transactions/account_name_SETTLEMENT_TRANSACTIONS.account_name.yaml
+        reference:
+          $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.reference.yaml
+        payment_method:
+          type: object
+          properties:
+            result:
+              $ref: ../Data-Dict/Settlement_Transactions/result_SETTLEMENT_TRANSACTIONS.payment_method.result.yaml
+            message:
+              $ref: ../Data-Dict/Settlement_Transactions/message_SETTLEMENT_TRANSACTIONS.payment_method.message.yaml
+        transfers:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.transfers.id.yaml
+              time_created:
+                $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.transfers.time_created.yaml
+              status:
+                $ref: ../Data-Dict/Settlement_Transactions/status_SETTLEMENT_TRANSACTIONS.transfers.status.yaml
+              amount:
+                $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.transfers.amount.yaml
+              merchant_id:
+                $ref: ../Data-Dict/Settlement_Transactions/merchant_id_SETTLEMENT_TRANSACTIONS.transfers.merchant_id.yaml
+                x-stoplight:
+                  id: i4srtwx54976z
+              merchant_name:
+                $ref: ../Data-Dict/Settlement_Transactions/merchant_name_SETTLEMENT_TRANSACTIONS.transfers.merchant_name.yaml
+                x-stoplight:
+                  id: fq7d8nq1p5qyu
+              account_id:
+                $ref: ../Data-Dict/Settlement_Transactions/account_id_SETTLEMENT_TRANSACTIONS.transfers.account_id.yaml
+                x-stoplight:
+                  id: f79olqpbu3rdp
+              account_name:
+                $ref: ../Data-Dict/Settlement_Transactions/account_name_SETTLEMENT_TRANSACTIONS.transfers.account_name.yaml
+                x-stoplight:
+                  id: ieogok5oqn7mh
+              recipient_merchant_id:
+                $ref: ../Data-Dict/Settlement_Transactions/recipient_merchant_id_SETTLEMENT_TRANSACTIONS.transfers.recipient_merchant_id.yaml
+                x-stoplight:
+                  id: 0iyny3ipsvghf
+              recipient_merchant_name:
+                $ref: ../Data-Dict/Settlement_Transactions/recipient_merchant_name_SETTLEMENT_TRANSACTIONS.transfers.recipient_merchant_name.yaml
+                x-stoplight:
+                  id: s0jttksyz6s2w
+              recipient_account_name:
+                $ref: ../Data-Dict/Settlement_Transactions/recipient_account_name_SETTLEMENT_TRANSACTIONS.transfers.recipient_account_name.yaml
+                x-stoplight:
+                  id: 7ge8aj80i4c6r
+              recipient_account_id:
+                $ref: ../Data-Dict/Settlement_Transactions/recipient_account_id_SETTLEMENT_TRANSACTIONS.transfers.recipient_account_id.yaml
+                x-stoplight:
+                  id: int3iblw542ls
+              reference:
+                $ref: ../Data-Dict/Settlement_Transactions/reference_SETTLEMENT_TRANSACTIONS.transfers.reference.yaml
+                x-stoplight:
+                  id: h3s5lcfq90i13
+              description:
+                $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.transfers.description.yaml
+              provider:
+                type: object
+                x-stoplight:
+                  id: norvdvzh8i4qd
+                properties:
+                  result:
+                    $ref: ../Data-Dict/Settlement_Transactions/result_SETTLEMENT_TRANSACTIONS.transfers.provider.result.yaml
+                    x-stoplight:
+                      id: 4lfzpfqui3as9
+                  message:
+                    $ref: ../Data-Dict/Settlement_Transactions/message_SETTLEMENT_TRANSACTIONS.transfers.provider.message.yaml
+                    x-stoplight:
+                      id: amyk5c20jyr3f
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Settlement_Transactions/result_code_SETTLEMENT_TRANSACTIONS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Settlement_Transactions/app_id_SETTLEMENT_TRANSACTIONS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Settlement_Transactions/app_name_SETTLEMENT_TRANSACTIONS.action.app_name.yaml
+    device_sync_request:
+      type: object
+      properties:
+        account_name:
+          $ref: ../Data-Dict/Settlement_Transactions/account_name_SETTLEMENT_TRANSACTIONS.account_name.yaml
+        channel:
+          $ref: ../Data-Dict/Settlement_Transactions/channel_SETTLEMENT_TRANSACTIONS.channel.yaml
+        country:
+          $ref: ../Data-Dict/Settlement_Transactions/country_SETTLEMENT_TRANSACTIONS.country.yaml
+        currency:
+          $ref: ../Data-Dict/Settlement_Transactions/currency_SETTLEMENT_TRANSACTIONS.currency.yaml
+        device:
+          type: object
+          properties:
+            time:
+              $ref: ../Data-Dict/Settlement_Transactions/time_SETTLEMENT_TRANSACTIONS.device.time.yaml
+            serial_number:
+              $ref: ../Data-Dict/Settlement_Transactions/serial_number_SETTLEMENT_TRANSACTIONS.device.serial_number.yaml
+      x-stoplight:
+        id: y8en34fxaukt0
+    device_sync_response:
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.device.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.time_created.yaml
+        type:
+          $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.device.type.yaml
+        status:
+          $ref: ../Data-Dict/Settlement_Transactions/status_SETTLEMENT_TRANSACTIONS.device.status.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_id_SETTLEMENT_TRANSACTIONS.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Settlement_Transactions/merchant_name_SETTLEMENT_TRANSACTIONS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Settlement_Transactions/account_id_SETTLEMENT_TRANSACTIONS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Settlement_Transactions/account_name_SETTLEMENT_TRANSACTIONS.account_name.yaml
+        channel:
+          $ref: ../Data-Dict/Settlement_Transactions/channel_SETTLEMENT_TRANSACTIONS.channel.yaml
+        country:
+          $ref: ../Data-Dict/Settlement_Transactions/country_SETTLEMENT_TRANSACTIONS.country.yaml
+        device:
+          type: object
+          properties:
+            result:
+              $ref: ../Data-Dict/Settlement_Transactions/result_SETTLEMENT_TRANSACTIONS.device.result.yaml
+            message:
+              $ref: ../Data-Dict/Settlement_Transactions/message_SETTLEMENT_TRANSACTIONS.device.message.yaml
+            balance_key:
+              $ref: ../Data-Dict/Settlement_Transactions/balance_key_SETTLEMENT_TRANSACTIONS.device.balance_key.yaml
+            mac_key:
+              $ref: ../Data-Dict/Settlement_Transactions/mac_key_SETTLEMENT_TRANSACTIONS.device.mac_key.yaml
+            mac:
+              $ref: ../Data-Dict/Settlement_Transactions/mac_SETTLEMENT_TRANSACTIONS.device.mac.yaml
+            pin_key:
+              $ref: ../Data-Dict/Settlement_Transactions/pin_key_SETTLEMENT_TRANSACTIONS.device.pin_key.yaml
+        action:
+          $ref: '#/components/schemas/action'
+      x-stoplight:
+        id: msisg9hkto1ja
+    device.capabilities:
+      type: object
+      properties:
+        entry_modes:
+          $ref: ../Data-Dict/Settlement_Transactions/entry_modes_SETTLEMENT_TRANSACTIONS.device.capabilities.entry_modes.yaml
+        payer_verifications:
+          $ref: ../Data-Dict/Settlement_Transactions/payer_verifications_SETTLEMENT_TRANSACTIONS.device.capabilities.payer_verifications.yaml
+        mobile:
+          $ref: ../Data-Dict/Settlement_Transactions/mobile_SETTLEMENT_TRANSACTIONS.device.capabilities.mobile.yaml
+        enabled_response:
+          $ref: ../Data-Dict/Settlement_Transactions/enabled_response_SETTLEMENT_TRANSACTIONS.device.capabilities.enabled_response.yaml
+        authorization_modes:
+          $ref: ../Data-Dict/Settlement_Transactions/authorization_modes_SETTLEMENT_TRANSACTIONS.device.capabilities.authorization_modes.yaml
+        attendance_modes:
+          $ref: ../Data-Dict/Settlement_Transactions/attendance_modes_SETTLEMENT_TRANSACTIONS.device.capabilities.attendance_modes.yaml
+          x-stoplight:
+            id: 2myu5l62hu4jy
+        fraud:
+          $ref: ../Data-Dict/Settlement_Transactions/fraud_SETTLEMENT_TRANSACTIONS.device.capabilities.fraud.yaml
+        display_line_count:
+          $ref: ../Data-Dict/Settlement_Transactions/display_line_count_SETTLEMENT_TRANSACTIONS.device.capabilities.display_line_count.yaml
+      x-stoplight:
+        id: oi1skg2g4w665
+    challenge_dispute:
+      type: object
+      x-stoplight:
+        id: sjx6ro984pisn
+      description: This method allows documents to be uploaded to challenge a disputed transaction.
+      properties:
+        documents:
+          type: object
+          properties:
+            b64_content:
+              $ref: ../Data-Dict/Settlement_Transactions/b64_content_SETTLEMENT_TRANSACTIONS.documents.b64_content.yaml
+              x-stoplight:
+                id: vynpomqb3o3sl
+            file_format:
+              $ref: ../Data-Dict/Settlement_Transactions/file_format_SETTLEMENT_TRANSACTIONS.documents.file_format.yaml
+              x-stoplight:
+                id: btoj1u55gpe0w
+    challenge_dispute_response:
+      type: object
+      x-stoplight:
+        id: y7zayac9ypakz
+      properties:
+        id:
+          $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.id.yaml
+        dispute_status:
+          $ref: ../Data-Dict/Disputes/status_DISPUTES.status.yaml
+          x-stoplight:
+            id: 9ai1nzryhg9wf
+        status:
+          $ref: ../Data-Dict/Documents/status_DOCUMENTS.status.yaml
+          x-stoplight:
+            id: 556cmxk2nq9df
+        document_name:
+          $ref: ../Data-Dict/Documents/name_DOCUMENTS.name.yaml
+          x-stoplight:
+            id: i2dpkbdrskg5q
+        action:
+          $ref: '#/components/schemas/action'
+    action:
+      type: object
+      description: Information about the Action executed.
+      x-examples: {}
+      properties:
+        id:
+          $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.action.id.yaml
+        type:
+          $ref: ../Data-Dict/Settlement_Transactions/type_SETTLEMENT_TRANSACTIONS.action.type.yaml
+        time_created:
+          $ref: ../Data-Dict/Settlement_Transactions/time_created_SETTLEMENT_TRANSACTIONS.action.time_created.yaml
+        result_code:
+          $ref: ../Data-Dict/Settlement_Transactions/result_code_SETTLEMENT_TRANSACTIONS.action.result_code.yaml
+        app_id:
+          $ref: ../Data-Dict/Settlement_Transactions/app_id_SETTLEMENT_TRANSACTIONS.action.app_id.yaml
+        app_name:
+          $ref: ../Data-Dict/Settlement_Transactions/app_name_SETTLEMENT_TRANSACTIONS.action.app_name.yaml
+      x-stoplight:
+        id: dl0npag7tudw0
+    system:
+      type: object
+      description: Acquiring data used to identify a merchant when other systems are used by the merchant to payment process.
+      properties:
+        mid:
+          $ref: ../Data-Dict/Settlement_Transactions/mid_SETTLEMENT_TRANSACTIONS.system.mid.yaml
+        tid:
+          $ref: ../Data-Dict/Settlement_Transactions/tid_SETTLEMENT_TRANSACTIONS.system.tid.yaml
+        hierarchy:
+          $ref: ../Data-Dict/Settlement_Transactions/hierarchy_SETTLEMENT_TRANSACTIONS.system.hierarchy.yaml
+        name:
+          $ref: ../Data-Dict/Settlement_Transactions/name_SETTLEMENT_TRANSACTIONS.system.name.yaml
+        dba:
+          $ref: ../Data-Dict/Settlement_Transactions/dba_SETTLEMENT_TRANSACTIONS.system.dba.yaml
+      x-stoplight:
+        id: 2132a7g3bwx0s
+    paging:
+      type: object
+      properties:
+        page_size:
+          $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
+        page:
+          $ref: ../Data-Dict/Shared/page.paging.page.yaml
+        order:
+          $ref: ../Data-Dict/Shared/order.paging.order.yaml
+        order_by:
+          $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
+      x-stoplight:
+        id: vzfb0naijzwy9
+    filter:
+      type: object
+      description: Indicates what fields and values used to filter the current list of resource objects in the current response.
+      properties:
+        from_time_created:
+          $ref: ../Data-Dict/Shared/from_time_created.yaml
+        to_time_created:
+          $ref: ../Data-Dict/Shared/to_time_created.yaml
+      x-stoplight:
+        id: aoa4s2jkbv662
+    transaction.fees:
+      type: object
+      description: A breakdown of the fees associated with the transaction.
+      properties:
+        total_amount_decimal:
+          $ref: ../Data-Dict/Settlement_Transactions/total_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.total_amount_decimal.yaml
+        other_fees_amount_decimal:
+          $ref: ../Data-Dict/Settlement_Transactions/other_fees_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.other_fees_amount_decimal.yaml
+        exchange_rate:
+          $ref: ../Data-Dict/Settlement_Transactions/exchange_rate_SETTLEMENT_TRANSACTIONS.fees.exchange_rate.yaml
+        assessment_total_amount_decimal:
+          $ref: ../Data-Dict/Settlement_Transactions/assessment_total_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.assessment_total_amount_decimal.yaml
+        charge_type:
+          $ref: ../Data-Dict/Settlement_Transactions/charge_type_SETTLEMENT_TRANSACTIONS.fees.charge_type.yaml
+        charge_type_description:
+          $ref: ../Data-Dict/Settlement_Transactions/charge_type_description_SETTLEMENT_TRANSACTIONS.fees.charge_type_description.yaml
+        interchange:
+          $ref: '#/components/schemas/transaction.fees.interchange'
+        discount:
+          $ref: '#/components/schemas/transaction.fees.discount'
+        assessment_1:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        assessment_2:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        assessment_3:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        assessment_4:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        assessment_5:
+          $ref: '#/components/schemas/transaction.fees.assessment_N'
+        mark_up:
+          $ref: '#/components/schemas/transaction.fees.mark_up'
+      x-stoplight:
+        id: zego66syhc1f0
+    transaction.fees.interchange:
+      type: object
+      description: a breakdown of the interchange fees associated with the transaction.
+      properties:
+        total_amount_decimal:
+          $ref: ../Data-Dict/Settlement_Transactions/total_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.interchange.total_amount_decimal.yaml
+        program:
+          $ref: ../Data-Dict/Settlement_Transactions/program_SETTLEMENT_TRANSACTIONS.fees.interchange.program.yaml
+        percentage:
+          $ref: ../Data-Dict/Settlement_Transactions/percentage_SETTLEMENT_TRANSACTIONS.fees.interchange.percentage.yaml
+        percentage_amount_decimal:
+          $ref: ../Data-Dict/Settlement_Transactions/percentage_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.interchange.percentage_amount_decimal.yaml
+        per_item_flat_amount_decimal:
+          $ref: ../Data-Dict/Settlement_Transactions/per_item_flat_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.interchange.per_item_flat_amount_decimal.yaml
+        per_item_calculated_amount_decimal:
+          $ref: ../Data-Dict/Settlement_Transactions/per_item_calculated_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.interchange.per_item_calculated_amount_decimal.yaml
+      x-stoplight:
+        id: i2icv9upla8cn
+    transaction.fees.discount:
+      type: object
+      description: a breakdown of the interchange fees associated with the transaction.
+      properties:
+        total_amount_decimal:
+          $ref: ../Data-Dict/Settlement_Transactions/total_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.interchange.total_amount_decimal.yaml
+        rate_1_percentage:
+          $ref: ../Data-Dict/Settlement_Transactions/rate_1_percentage_SETTLEMENT_TRANSACTIONS.fees.discount.rate_1_percentage.yaml
+        rate_2_percentage:
+          $ref: ../Data-Dict/Settlement_Transactions/rate_2_percentage_SETTLEMENT_TRANSACTIONS.fees.discount.rate_2_percentage.yaml
+      x-stoplight:
+        id: 7qj87svdd9r8l
+    transaction.fees.assessment_N:
+      type: object
+      description: a breakdown of a specific type of assessment charge for the transaction. There can be more than one assessment charge associated with a transaction.
+      properties:
+        description:
+          $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.fees.assessment_1.description.yaml
+        percentage:
+          $ref: ../Data-Dict/Settlement_Transactions/percentage_SETTLEMENT_TRANSACTIONS.fees.assessment_1.percentage.yaml
+        percentage_amount_decimal:
+          $ref: ../Data-Dict/Settlement_Transactions/percentage_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.assessment_1.percentage_amount_decimal.yaml
+      x-stoplight:
+        id: kvw6hs3xd7opf
+    transaction.fees.mark_up:
+      type: object
+      description: A list of percentage mark ups on any currency conversion services for this transaction.
+      properties:
+        dcc_percentage:
+          $ref: ../Data-Dict/Settlement_Transactions/dcc_percentage_SETTLEMENT_TRANSACTIONS.fees.markup.dcc_percentage.yaml
+        multicurrency_percentage:
+          $ref: ../Data-Dict/Settlement_Transactions/multicurrency_percentage_SETTLEMENT_TRANSACTIONS.fees.markup.multicurrency_percentage.yaml
+      x-stoplight:
+        id: xyarzk60j7yrl
+    mandate:
+      type: object
+      properties:
+        code:
+          $ref: ../Data-Dict/Settlement_Transactions/code_SETTLEMENT_TRANSACTIONS.payment_method.apm.mandate.code.yaml
+      x-stoplight:
+        id: k2bj15pt2mgo5
+    bank_account:
+      type: object
+      properties:
+        name:
+          $ref: ../Data-Dict/Settlement_Transactions/name_SETTLEMENT_TRANSACTIONS.payment_method.apm.bank.name.yaml
+        identifier_code:
+          $ref: ../Data-Dict/Settlement_Transactions/identifier_code_SETTLEMENT_TRANSACTIONS.payment_method.apm.bank.identifier_code.yaml
+        iban:
+          $ref: ../Data-Dict/Settlement_Transactions/iban_SETTLEMENT_TRANSACTIONS.payment_method.apm.bank.iban.yaml
+        code:
+          $ref: ../Data-Dict/Settlement_Transactions/code_SETTLEMENT_TRANSACTIONS.payment_method.apm.bank.code.yaml
+        account_number:
+          $ref: ../Data-Dict/Settlement_Transactions/account_number_SETTLEMENT_TRANSACTIONS.payment_method.apm.bank.account_number.yaml
+      x-stoplight:
+        id: vvhig2782oywh
+    lodging:
+      type: object
+      properties:
+        booking_reference:
+          $ref: ../Data-Dict/Settlement_Transactions/booking_reference_SETTLEMENT_TRANSACTIONS.lodging.booking_reference.yaml
+        duration_days:
+          $ref: ../Data-Dict/Settlement_Transactions/duration_days_SETTLEMENT_TRANSACTIONS.lodging.duration_days.yaml
+        room_tax_amount:
+          $ref: ../Data-Dict/Settlement_Transactions/room_tax_amount_SETTLEMENT_TRANSACTIONS.lodging.room_tax_amount.yaml
+        date_checked_in:
+          $ref: ../Data-Dict/Settlement_Transactions/date_checked_in_SETTLEMENT_TRANSACTIONS.lodging.date_checked_in.yaml
+        date_checked_out:
+          $ref: ../Data-Dict/Settlement_Transactions/date_checked_out_SETTLEMENT_TRANSACTIONS.lodging.date_checked_out.yaml
+        daily_rate_amount:
+          $ref: ../Data-Dict/Settlement_Transactions/daily_rate_amount_SETTLEMENT_TRANSACTIONS.lodging.daily_rate_amount.yaml
+        charge_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/lodging.charge_item'
+      x-stoplight:
+        id: if8dkfvfg9n9x
+    lodging.charge_item:
+      type: object
+      properties:
+        types:
+          $ref: ../Data-Dict/Settlement_Transactions/types_SETTLEMENT_TRANSACTIONS.lodging.charge_items.types.yaml
+        amount:
+          $ref: ../Data-Dict/Settlement_Transactions/amount_SETTLEMENT_TRANSACTIONS.lodging.charge_items.amount.yaml
+        payment_method_program_codes:
+          $ref: ../Data-Dict/Settlement_Transactions/payment_method_program_codes_SETTLEMENT_TRANSACTIONS.lodging.charge_items.payment_method_program_codes.yaml
+      x-stoplight:
+        id: 4l6vteldp6q3p
+    card.provider:
+      type: object
+      description: The result codes directly from the card issuer.
+      properties:
+        result:
+          $ref: ../Data-Dict/Settlement_Transactions/result_SETTLEMENT_TRANSACTIONS.payment_method.card.provider.result.yaml
+        cvv_result:
+          $ref: ../Data-Dict/Settlement_Transactions/cvv_result_SETTLEMENT_TRANSACTIONS.payment_method.card.provider.cvv_result.yaml
+        avs_result:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_result_SETTLEMENT_TRANSACTIONS.payment_method.card.provider.avs_result.yaml
+        avs_address_result:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_address_result_SETTLEMENT_TRANSACTIONS.payment_method.card.provider.avs_address_result.yaml
+        avs_postal_code_result:
+          $ref: ../Data-Dict/Settlement_Transactions/avs_postal_code_result_SETTLEMENT_TRANSACTIONS.payment_method.card.provider.avs_postal_code_result.yaml
+      x-stoplight:
+        id: qreci2tg2am7m
+    authentication_response:
+      type: object
+      description: Information outlining the degree of authentication executed as part of a transaction.
+      properties:
+        three_ds:
+          $ref: '#/components/schemas/three_ds_response'
+      x-stoplight:
+        id: dsxcl2wh7epw5
+    three_ds_response:
+      type: object
+      description: Information outlining the degree of 3D Secure authentication executed.
+      properties:
+        cavv_result:
+          $ref: ../Data-Dict/Settlement_Transactions/cavv_result_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.cavv_result.yaml
+      x-stoplight:
+        id: e35gs2q5dihzh
+    authentication:
+      title: authentication
+      x-stoplight:
+        id: r9q1kxm9dur6c
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.payment_method.authentication.id.yaml
+          x-stoplight:
+            id: 5a1ex9ef5n4um
+        three_ds:
+          type: object
+          x-stoplight:
+            id: tvh3t3vdh94cq
+          properties:
+            status:
+              $ref: ../Data-Dict/Settlement_Transactions/status_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.status.yaml
+              x-stoplight:
+                id: 9dyhzvt5bwu69
+            message_version:
+              $ref: ../Data-Dict/Settlement_Transactions/message_version_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.message_version.yaml
+              x-stoplight:
+                id: esauk7oxy6y0d
+            eci:
+              $ref: ../Data-Dict/Settlement_Transactions/eci_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.eci.yaml
+              x-stoplight:
+                id: egyna210f3yuo
+            value:
+              $ref: ../Data-Dict/Settlement_Transactions/value_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.value.yaml
+              x-stoplight:
+                id: 5moslopxclqy4
+            cavv_result:
+              $ref: ../Data-Dict/Settlement_Transactions/cavv_result_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.cavv_result.yaml
+              x-stoplight:
+                id: 7mht7r9ze15a2
+            server_trans_ref:
+              $ref: ../Data-Dict/Settlement_Transactions/server_trans_ref_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.server_trans_ref.yaml
+              x-stoplight:
+                id: d7blj9ivikmsc
+            ds_trans_ref:
+              $ref: ../Data-Dict/Settlement_Transactions/ds_trans_ref_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.ds_trans_ref.yaml
+              x-stoplight:
+                id: z2iqfxrjkynzt
+            exempt_status:
+              $ref: ../Data-Dict/Settlement_Transactions/exempt_status_SETTLEMENT_TRANSACTIONS.payment_method.authentication.three_ds.exempt_status.yaml
+              x-stoplight:
+                id: gz6mvda6hk9r9
