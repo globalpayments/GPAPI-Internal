@@ -691,7 +691,21 @@ paths:
             $ref: ../Data-Dict/Transactions/hierarchy_TRANSACTIONS.system.hierarchy.yaml
         - schema:
             type: string
+            enum:
+              - AUTHENTICATIONS
+              - BATCHES
+              - CURRENCY_CONVERSIONS
+              - DEVICES
+              - FUNDS
+              - INSTALLMENTS
+              - TRANSFERS
+              - TRANSACTIONS
+              - VERIFICATIONS
+            minLength: 1
+            maxLength: 50
           in: query
+          name: resource
+          description: The resource to filter the search list results by
       responses:
         '200':
           description: OK
