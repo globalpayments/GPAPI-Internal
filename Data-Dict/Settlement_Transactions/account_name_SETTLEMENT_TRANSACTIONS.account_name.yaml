@@ -2,6 +2,6 @@ type: string
 x-stoplight:
   id: ac1s24tedeaab
 description: A meaningful label that better identifies the account.
-example: transaction_processing
+example: settlement_reporting
 minLength: 1
 maxLength: 50

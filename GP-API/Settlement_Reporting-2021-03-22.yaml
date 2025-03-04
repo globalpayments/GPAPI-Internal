@@ -66,6 +66,123 @@ tags:
     description: |
       This request will change the transaction status to PENDING_REVIEW (HELD). 
 paths:
+  /settlement/disputes:
+    get:
+      operationId: getSettledDisputes
+      tags:
+        - List Settled Disputes
+      summary: Get a list of disputes that affected a merchant's bank account using criteria passed in the query string. Page through the result set to access all records.
+      description: "Get a list of disputes that affected a merchant's bank account using criteria passed in the query string. Page through the result set to access all records.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - name: page
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/page.paging.page.yaml
+        - name: page_size
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
+        - name: order
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/order.paging.order.yaml
+        - name: order_by
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
+        - name: arn
+          in: query
+          schema:
+            $ref: ../Data-Dict/Disputes/arn_DISPUTES.transaction.payment_method.card.arn.yaml
+        - name: brand
+          in: query
+          schema:
+            $ref: ../Data-Dict/Disputes/brand_DISPUTES.transaction.payment_method.card.brand.yaml
+        - name: status
+          in: query
+          schema:
+            $ref: ../Data-Dict/Disputes/status_DISPUTES.status.yaml
+        - name: stage
+          in: query
+          schema:
+            $ref: ../Data-Dict/Disputes/stage_DISPUTES.stage.yaml
+        - name: from_stage_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_stage_time_created.yaml
+        - name: to_stage_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_stage_time_created.yaml
+        - name: system.mid
+          in: query
+          description: The system merchant identifier.
+          schema:
+            $ref: ../Data-Dict/Disputes/mid_DISPUTES.system.mid.yaml
+        - name: system.hierarchy
+          in: query
+          description: The system merchant hierarchy
+          schema:
+            $ref: ../Data-Dict/Disputes/hierarchy_DISPUTES.system.hierarchy.yaml
+        - name: account_name
+          in: query
+          example: Settlement Reporting
+          schema:
+            $ref: ../Data-Dict/Disputes/account_name_DISPUTES.account_name.yaml
+        - name: order.reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Disputes/reference_DISPUTES.transaction.order.reference.yaml
+        - in: query
+          name: from_deposit_time_created
+          schema:
+            $ref: ../Data-Dict/Shared/from_deposit_time_created.yaml
+        - in: query
+          name: to_deposit_time_created
+          schema:
+            $ref: ../Data-Dict/Shared/to_deposit_time_created.yaml
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+            application/json:
+              schema:
+                $ref: '#/components/schemas/settled_disputes_list'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/settled_disputes_list'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      x-stoplight:
+        id: 2qbf1svdwyjpp
   /settlement/transactions:
     get:
       operationId: getSettledTransactions
@@ -227,8 +344,462 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
         id: 7uo2v44wahhsu
+  /settlement/deposits:
+    get:
+      operationId: getDepositList
+      tags:
+        - Get a list of Deposit information
+      summary: Get a list of Deposits using criteria passed in the query string. Page through the result set to access all records.
+      description: "Get a list of Deposits using criteria passed in the query string. Page through the result set to access all records.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - name: page
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/page.paging.page.yaml
+        - name: page_size
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
+        - name: order
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/order.paging.order.yaml
+        - name: order_by
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
+        - name: id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Deposits/id_DEPOSITS.id.yaml
+        - name: status
+          in: query
+          schema:
+            $ref: ../Data-Dict/Deposits/status_DEPOSITS.status.yaml
+        - name: amount
+          in: query
+          schema:
+            $ref: ../Data-Dict/Deposits/amount_DEPOSITS.amount.yaml
+        - name: masked_account_number_last4
+          in: query
+          schema:
+            $ref: ../Data-Dict/Deposits/masked_account_number_last4_DEPOSITS.bank_transfer.masked_account_number_last4.yaml
+        - name: system.mid
+          in: query
+          schema:
+            $ref: ../Data-Dict/Deposits/mid_DEPOSITS.system.mid.yaml
+        - name: system.hierarchy
+          in: query
+          schema:
+            $ref: ../Data-Dict/Deposits/hierarchy_DEPOSITS.system.hierarchy.yaml
+        - schema:
+            type: string
+            example: Settlement Reporting
+            minLength: 1
+            maxLength: 50
+          in: query
+          name: account_name
+          description: A meaningful label for the merchant account set by Global Payments.
+          required: true
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/deposits_list'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      x-stoplight:
+        id: egg8z3pn0jynh
+  '/settlement/deposits/{id}':
+    get:
+      operationId: getDepositSingle
+      tags:
+        - Get a Single Deposit
+      summary: Get the details of a single Deposit using its unique id.
+      description: "Get the details of a single Deposit using its unique id.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - name: id
+          in: path
+          description: This is the deposit id created to uniquely identify it in the Global Payments system.
+          required: true
+          schema:
+            $ref: ../Data-Dict/Deposits/id_DEPOSITS.id.yaml
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/deposits_single'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      x-stoplight:
+        id: lxswajda78ht2
 components:
   schemas:
+    settled_disputes_list:
+      type: object
+      x-stoplight:
+        id: 8x7v69xoxfnqf
+      properties:
+        total_record_count:
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
+        current_page_size:
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Disputes/merchant_id_DISPUTES.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Disputes/merchant_name_DISPUTES.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Disputes/account_id_DISPUTES.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Disputes/account_name_DISPUTES.account_name.yaml
+        filter:
+          $ref: '#/components/schemas/filter'
+        paging:
+          $ref: ../Data-Dict/Shared/Paging.yaml
+        disputes:
+          type: array
+          description: A list of disputes
+          items:
+            $ref: '#/components/schemas/settled_disputes_list_item'
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Disputes/id_DISPUTES.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Disputes/type_DISPUTES.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Disputes/time_created_DISPUTES.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Disputes/result_code_DISPUTES.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Disputes/app_id_DISPUTES.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Disputes/app_name_DISPUTES.action.app_name.yaml
+    deposits_list:
+      type: object
+      x-stoplight:
+        id: 94x5b3r8vmr0g
+      properties:
+        total_record_count:
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
+        current_page_size:
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Deposits/merchant_name_DEPOSITS.merchant_name.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Deposits/merchant_name_DEPOSITS.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Deposits/account_id_DEPOSITS.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Deposits/account_name_DEPOSITS.account_name.yaml
+        filter:
+          type: object
+          properties:
+            from_time_created:
+              $ref: ../Data-Dict/Shared/from_time_created.yaml
+            to_time_created:
+              $ref: ../Data-Dict/Shared/to_time_created.yaml
+        paging:
+          type: object
+          properties:
+            page:
+              $ref: ../Data-Dict/Shared/page.paging.page.yaml
+            page_size:
+              $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
+            order_by:
+              $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
+            order:
+              $ref: ../Data-Dict/Shared/order.paging.order.yaml
+        deposits:
+          type: array
+          description: A list of Deposit records.
+          items:
+            type: object
+            properties:
+              id:
+                $ref: ../Data-Dict/Deposits/id_DEPOSITS.id.yaml
+              time_created:
+                $ref: ../Data-Dict/Deposits/time_created_DEPOSITS.time_created.yaml
+              status:
+                $ref: ../Data-Dict/Deposits/status_DEPOSITS.status.yaml
+              funding_type:
+                $ref: ../Data-Dict/Deposits/funding_type_DEPOSITS.funding_type.yaml
+              amount:
+                $ref: ../Data-Dict/Deposits/amount_DEPOSITS.amount.yaml
+              currency:
+                $ref: ../Data-Dict/Deposits/currency_DEPOSITS.currency.yaml
+              aggregation_model:
+                $ref: ../Data-Dict/Deposits/aggregation_model_DEPOSITS.aggregation_model.yaml
+              bank_transfer:
+                type: object
+                x-stoplight:
+                  id: tn0w8bqiqkjuj
+                properties:
+                  masked_account_number_last4:
+                    $ref: ../Data-Dict/Deposits/masked_account_number_last4_DEPOSITS.bank_transfer.masked_account_number_last4.yaml
+                  bank:
+                    type: object
+                    x-stoplight:
+                      id: 8skzpysebmgiz
+                    properties:
+                      code:
+                        $ref: ../Data-Dict/Deposits/code_DEPOSITS.bank_transfer.bank.code.yaml
+              system:
+                type: object
+                x-stoplight:
+                  id: tdt30xpfms43e
+                properties:
+                  mid:
+                    $ref: ../Data-Dict/Deposits/mid_DEPOSITS.system.mid.yaml
+                  hierarchy:
+                    $ref: ../Data-Dict/Deposits/hierarchy_DEPOSITS.system.hierarchy.yaml
+                  name:
+                    $ref: ../Data-Dict/Deposits/name_DEPOSITS.system.name.yaml
+                  dba:
+                    $ref: ../Data-Dict/Deposits/dba_DEPOSITS.system.dba.yaml
+              sales:
+                type: object
+                x-stoplight:
+                  id: mc1f95ci98o1x
+                properties:
+                  count:
+                    $ref: ../Data-Dict/Deposits/count_DEPOSITS.sales.count.yaml
+                  amount:
+                    $ref: ../Data-Dict/Deposits/amount_DEPOSITS.sales.amount.yaml
+              refunds:
+                type: object
+                x-stoplight:
+                  id: x4ntbuphy7hzj
+                properties:
+                  count:
+                    $ref: ../Data-Dict/Deposits/count_DEPOSITS.refunds.count.yaml
+                  amount:
+                    $ref: ../Data-Dict/Deposits/amount_DEPOSITS.refunds.amount.yaml
+              disputes:
+                type: object
+                x-stoplight:
+                  id: 1jsz93vk0rsnf
+                properties:
+                  chargebacks:
+                    type: object
+                    x-stoplight:
+                      id: m2sk2vj2cpsfs
+                    properties:
+                      count:
+                        $ref: ../Data-Dict/Deposits/count_DEPOSITS.disputes.chargebacks.count.yaml
+                      amount:
+                        $ref: ../Data-Dict/Deposits/amount_DEPOSITS.disputes.chargebacks.amount.yaml
+                  reversals:
+                    type: object
+                    x-stoplight:
+                      id: rdvdiqqsmd3pf
+                    properties:
+                      count:
+                        $ref: ../Data-Dict/Deposits/count_DEPOSITS.disputes.reversals.count.yaml
+                      amount:
+                        $ref: ../Data-Dict/Deposits/amount_DEPOSITS.disputes.reversals.amount.yaml
+              discounts:
+                type: object
+                x-stoplight:
+                  id: zlxvaov21egm1
+                properties:
+                  count:
+                    $ref: ../Data-Dict/Deposits/count_DEPOSITS.discounts.count.yaml
+                  amount:
+                    $ref: ../Data-Dict/Deposits/amount_DEPOSITS.discounts.amount.yaml
+              fees:
+                type: object
+                x-stoplight:
+                  id: ku3gfg22k7zde
+                properties:
+                  amount:
+                    $ref: ../Data-Dict/Deposits/amount_DEPOSITS.fees.amount.yaml
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Deposits/id_DEPOSITS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Deposits/type_DEPOSITS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Deposits/time_created_DEPOSITS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Deposits/result_code_DEPOSITS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Deposits/app_id_DEPOSITS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Deposits/app_name_DEPOSITS.action.app_name.yaml
+    deposits_single:
+      type: object
+      x-stoplight:
+        id: rxkbtzis1l8pt
+      properties:
+        id:
+          $ref: ../Data-Dict/Deposits/id_DEPOSITS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Deposits/time_created_DEPOSITS.time_created.yaml
+        status:
+          $ref: ../Data-Dict/Deposits/status_DEPOSITS.status.yaml
+        funding_type:
+          $ref: ../Data-Dict/Deposits/funding_type_DEPOSITS.funding_type.yaml
+        amount:
+          $ref: ../Data-Dict/Deposits/amount_DEPOSITS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Deposits/currency_DEPOSITS.currency.yaml
+        aggregation_model:
+          $ref: ../Data-Dict/Deposits/aggregation_model_DEPOSITS.aggregation_model.yaml
+        bank_transfer:
+          type: object
+          properties:
+            masked_account_number_last4:
+              $ref: ../Data-Dict/Deposits/masked_account_number_last4_DEPOSITS.bank_transfer.masked_account_number_last4.yaml
+            bank:
+              type: object
+              x-stoplight:
+                id: o8tcveqh7zxw6
+              properties:
+                code:
+                  $ref: ../Data-Dict/Deposits/code_DEPOSITS.bank_transfer.bank.code.yaml
+        system:
+          type: object
+          properties:
+            mid:
+              $ref: ../Data-Dict/Deposits/mid_DEPOSITS.system.mid.yaml
+            hierarchy:
+              $ref: ../Data-Dict/Deposits/hierarchy_DEPOSITS.system.hierarchy.yaml
+            name:
+              $ref: ../Data-Dict/Deposits/name_DEPOSITS.system.name.yaml
+            dba:
+              $ref: ../Data-Dict/Deposits/dba_DEPOSITS.system.dba.yaml
+        sales:
+          type: object
+          properties:
+            count:
+              $ref: ../Data-Dict/Deposits/count_DEPOSITS.sales.count.yaml
+            amount:
+              $ref: ../Data-Dict/Deposits/amount_DEPOSITS.sales.amount.yaml
+        refunds:
+          type: object
+          properties:
+            count:
+              $ref: ../Data-Dict/Deposits/count_DEPOSITS.refunds.count.yaml
+            amount:
+              $ref: ../Data-Dict/Deposits/amount_DEPOSITS.refunds.amount.yaml
+        disputes:
+          type: object
+          description: Data relating to the dispute totals across chargebacks and chargeback reversals.
+          properties:
+            chargebacks:
+              type: object
+              properties:
+                count:
+                  $ref: ../Data-Dict/Deposits/count_DEPOSITS.disputes.chargebacks.count.yaml
+                amount:
+                  $ref: ../Data-Dict/Deposits/amount_DEPOSITS.disputes.chargebacks.amount.yaml
+            reversals:
+              type: object
+              properties:
+                count:
+                  $ref: ../Data-Dict/Deposits/count_DEPOSITS.disputes.reversals.count.yaml
+                amount:
+                  $ref: ../Data-Dict/Deposits/amount_DEPOSITS.disputes.reversals.amount.yaml
+        discounts:
+          type: object
+          properties:
+            count:
+              $ref: ../Data-Dict/Deposits/count_DEPOSITS.discounts.count.yaml
+            amount:
+              $ref: ../Data-Dict/Deposits/amount_DEPOSITS.discounts.amount.yaml
+        fees:
+          type: object
+          description: The total fees amount in the currency of the Deposit.
+          properties:
+            amount:
+              $ref: ../Data-Dict/Deposits/amount_DEPOSITS.fees.amount.yaml
+        action:
+          type: object
+          x-stoplight:
+            id: kcg41dwc4zbt9
+          properties:
+            id:
+              $ref: ../Data-Dict/Deposits/id_DEPOSITS.action.id.yaml
+            type:
+              $ref: ../Data-Dict/Deposits/type_DEPOSITS.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/Deposits/time_created_DEPOSITS.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/Deposits/result_code_DEPOSITS.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/Deposits/app_id_DEPOSITS.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/Deposits/app_name_DEPOSITS.action.app_name.yaml
     create_request:
       type: object
       x-stoplight:
@@ -1088,7 +1659,7 @@ components:
         currency_conversion:
           type: object
           x-stoplight:
-            id: 3226tn27p16i3
+            id: uqsia19c16nar
           properties:
             id:
               $ref: ../Data-Dict/Settlement_Transactions/id_SETTLEMENT_TRANSACTIONS.currency_conversion.id.yaml
