@@ -517,6 +517,77 @@ paths:
                   notifications:
                     return_url: 'https://www.example.com/return_url'
                     status_url: 'https://www.example.com/status_url'
+              'BNPL - Sale ':
+                value:
+                  account_id: Transaction_Processing
+                  channel: CNP
+                  type: SALE
+                  amount: '55000'
+                  capture_mode: LATER
+                  currency: USD
+                  reference: TRANS-123456789
+                  country: US
+                  payment_method:
+                    name: James Mason
+                    entry_mode: ECOM
+                    bnpl:
+                      provider: KLARNA
+                  order:
+                    time_created_reference: '2021-04-11T10:19:32.552327Z'
+                    reference: abcsd
+                    net_amount: '200'
+                    Currency: USD
+                    shipping_method: DELIVERY
+                    items:
+                      - reference: 92ebf294-f3ef-4aba-af30-6ebaf747de8f
+                        label: iPhone 13
+                        description: iPhone 13
+                        quantity: '1'
+                        unit_amount: '32500'
+                        tax_percentage: '0'
+                        tax_amount: '55000'
+                        total_amount: '55000'
+                        discount_amount: '0'
+                        net_unit_amount: '55000'
+                        gift_card_currency: USD
+                        type: daf
+                        url: 'https://www.example.com/iphone.html'
+                        image_url: 'https://www.example.com/iphone.png'
+                    shipping_address:
+                      first_name: James
+                      last_name: Mason
+                      line_1: 10 Glenlake Pkwy NE
+                      line_2: ''
+                      city: Atlanta
+                      postal_code: '30328'
+                      state: GA
+                      country: US
+                      address_type: HOME
+                    shipping_phone:
+                      country_code: '41'
+                      subscriber_number: '57774873'
+                  payer:
+                    reference: d78f06cf-7ad5-4a60-8507-ab8d5fc40787
+                    email: james.mason@example.com
+                    date_of_birth: '1993-08-24'
+                    billing_address:
+                      line_1: 10 Glenlake Pkwy NE
+                      line_2: ''
+                      city: Atlanta
+                      postal_code: '30328'
+                      state: GA
+                      country: US
+                    contact_phone:
+                      country_code: '1'
+                      subscriber_number: '123456789'
+                    documents:
+                      - type: PASSPORT
+                        reference: '123456789'
+                        issuer: US
+                  notifications:
+                    return_url: 'https://www.example.com/returnUrl'
+                    cancel_url: 'https://www.example.com/cancelUrl'
+                    status_url: 'https://www.example.com/statusUrl'
         required: true
         description: ''
       responses:
@@ -2414,6 +2485,15 @@ components:
           $ref: '#/components/schemas/apm_request'
         bank_transfer:
           $ref: '#/components/schemas/bank_transfer_request'
+        bnpl:
+          type: object
+          x-stoplight:
+            id: vaqgr0ngcnd7d
+          properties:
+            provider:
+              $ref: ../Data-Dict/Transactions/provider_TRANSACTIONS.payment_method.bnpl.provider.yaml
+              x-stoplight:
+                id: 0dg775du93vfk
         redirect_http_method:
           $ref: ../Data-Dict/Transactions/redirect_http_method_TRANSACTIONS.payment_method.redirect_http_method.yaml
         redirect_data:
@@ -2457,6 +2537,15 @@ components:
           $ref: '#/components/schemas/card_response'
         bank_transfer:
           $ref: '#/components/schemas/bank_transfer_response'
+        bnpl:
+          type: object
+          x-stoplight:
+            id: hkacbwzaqiby0
+          properties:
+            provider:
+              $ref: ../Data-Dict/Transactions/provider_TRANSACTIONS.payment_method.bnpl.provider.yaml
+              x-stoplight:
+                id: rxxis9h4xf9a3
     card_request:
       type: object
       properties:
@@ -2677,7 +2766,7 @@ components:
         currency_conversion:
           type: object
           x-stoplight:
-            id: 3226tn27p16i3
+            id: 488rp40qunmm4
           properties:
             id:
               $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.currency_conversion.id.yaml
@@ -2780,6 +2869,8 @@ components:
         id: gb9k1wbtcumar
     existing_transaction_payment_method_response:
       type: object
+      x-stoplight:
+        id: l4by9cdxn2nf0
       properties:
         result:
           $ref: ../Data-Dict/Transactions/result_TRANSACTIONS.payment_method.result.yaml
@@ -2787,8 +2878,19 @@ components:
           $ref: ../Data-Dict/Transactions/message_TRANSACTIONS.payment_method.message.yaml
         card:
           $ref: '#/components/schemas/existing_transaction_card_response'
-      x-stoplight:
-        id: l4by9cdxn2nf0
+        bnpl:
+          type: object
+          x-stoplight:
+            id: g0retdcv3zd6k
+          properties:
+            provider:
+              $ref: ../Data-Dict/Transactions/provider_TRANSACTIONS.payment_method.bnpl.provider.yaml
+              x-stoplight:
+                id: 57u57ri9ty9qs
+            result:
+              $ref: ../Data-Dict/Transactions/result_TRANSACTIONS.payment_method.bnpl.result.yaml
+              x-stoplight:
+                id: u1ev8hiw418ni
     existing_transaction_card_response:
       type: object
       properties:
@@ -3182,6 +3284,15 @@ components:
           $ref: '#/components/schemas/authentication'
           x-stoplight:
             id: v5juk8dl7vs5f
+        bnpl:
+          type: object
+          x-stoplight:
+            id: 0kz5930901io0
+          properties:
+            provider:
+              $ref: ../Data-Dict/Transactions/provider_TRANSACTIONS.payment_method.bnpl.provider.yaml
+              x-stoplight:
+                id: uqymee5icmjad
     card_list_real_time_response:
       type: object
       description: Data relating to the card payment method returned in a list response.
@@ -3343,6 +3454,15 @@ components:
           $ref: '#/components/schemas/authentication'
           x-stoplight:
             id: 1vypvlhzeln3h
+        bnpl:
+          type: object
+          x-stoplight:
+            id: 4yd84z7ri5zkt
+          properties:
+            provider:
+              $ref: ../Data-Dict/Transactions/provider_TRANSACTIONS.payment_method.bnpl.provider.yaml
+              x-stoplight:
+                id: schicqrknnap9
     card_single_real_time_response:
       type: object
       description: Data relating to the card payment method returned in a list response.

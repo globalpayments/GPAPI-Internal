@@ -362,7 +362,7 @@ components:
         card:
           type: object
           x-stoplight:
-            id: ascoth1t4x4ox
+            id: vj6827g800bwj
           properties:
             masked_number_last4:
               $ref: ../Data-Dict/Payment_Methods/masked_number_last4_PAYMENT_METHODS.card.masked_number_last4.yaml
@@ -418,7 +418,7 @@ components:
         card:
           type: object
           x-stoplight:
-            id: ascoth1t4x4ox
+            id: rto84xittjj5g
           properties:
             number_last4:
               $ref: ../Data-Dict/Payment_Methods/number_last4_PAYMENT_METHODS.card.number_last4.yaml
@@ -505,7 +505,7 @@ components:
         card:
           type: object
           x-stoplight:
-            id: ascoth1t4x4ox
+            id: lq1pw3oo1w6ki
           properties:
             number:
               $ref: ../Data-Dict/Payment_Methods/number_PAYMENT_METHODS.card.number.yaml

@@ -1513,7 +1513,7 @@ components:
               address:
                 type: object
                 x-stoplight:
-                  id: j1621cjvea0dh
+                  id: k0gnzrx15g14o
                 properties:
                   line_1:
                     $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.persons.addresses.line_1.yaml
@@ -1532,7 +1532,7 @@ components:
               contact_phone:
                 type: object
                 x-stoplight:
-                  id: z08ib94ptu59m
+                  id: fsyugu4m07fbo
                 properties:
                   country_code:
                     $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.persons.contact_phone.country_code.yaml
@@ -1541,7 +1541,7 @@ components:
               work_phone:
                 type: object
                 x-stoplight:
-                  id: pxde6fbsf93xy
+                  id: fsdsd95y6ogzn
                 properties:
                   country_code:
                     $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.persons.contact_phone.country_code.yaml
@@ -1551,7 +1551,7 @@ components:
           type: array
           items:
             x-stoplight:
-              id: zk8w3pr4pij12
+              id: wrk9lqi2oiozq
             type: object
             properties:
               functions:
@@ -1593,7 +1593,7 @@ components:
                   bank:
                     type: object
                     x-stoplight:
-                      id: 3a9vstffuw12d
+                      id: 2iyusjmkmr9cd
                     properties:
                       code:
                         $ref: ../Data-Dict/Merchants/code_MERCHANTS.payment_methods.bank_transfer.bank.code.yaml

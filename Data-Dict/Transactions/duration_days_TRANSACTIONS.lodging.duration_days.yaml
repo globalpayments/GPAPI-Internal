@@ -7,6 +7,6 @@ description: >
   * `This is optional for all US Visa CPS Hotel or Auto Rental incremental authorizations.`
   
   * `If checkin / checkout is the same day send value as 1`
-minimum: '01'
+minimum: 01
 maximum: 99
 example: 5

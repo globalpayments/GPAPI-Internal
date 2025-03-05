@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: kbd9ti8301n39
+description: A string used to identify the buy now pay later provider being used to execute this transaction.
+example: KLARNA
+enum:
+  - KLARNA
+  - AFFIRM
+minLength: 1
+maxLength: 50
