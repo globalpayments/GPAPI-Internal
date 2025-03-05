@@ -519,7 +519,7 @@ paths:
                     status_url: 'https://www.example.com/status_url'
               'BNPL - Sale ':
                 value:
-                  account_id: Transaction_Processing
+                  account_name: Transaction_Processing
                   channel: CNP
                   type: SALE
                   amount: '55000'
@@ -557,7 +557,7 @@ paths:
                       first_name: James
                       last_name: Mason
                       line_1: 10 Glenlake Pkwy NE
-                      line_2: ''
+                      line_2: 'apt 230'
                       city: Atlanta
                       postal_code: '30328'
                       state: GA
