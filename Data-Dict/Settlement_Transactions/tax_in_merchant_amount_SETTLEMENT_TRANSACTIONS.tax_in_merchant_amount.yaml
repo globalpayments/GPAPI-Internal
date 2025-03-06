@@ -1,4 +1,11 @@
 type: string
-x-stoplight:
-  id: 5bln3w1irbzu9
-description: null
+description: >
+  Indicates if a tax amount was included in the setttled merchant amount 
+      * `TRUE` - The tax amount was added to the settled merchant amount
+      * `FALSE` - The tax amount was not added to the settled merchant amount 
+example: TRUE
+enum:
+ - TRUE
+ - FALSE
+minLength: 1
+maxLength: 50

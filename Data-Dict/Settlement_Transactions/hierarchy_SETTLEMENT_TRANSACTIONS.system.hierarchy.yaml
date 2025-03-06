@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: tcf8h6bwsran5
+  id: hmdrj4vxz1bhb
 description: Identifies the location of a merchant  within the merchant's corporate structure on the platform.
 minLength: 1
 maxLength: 50

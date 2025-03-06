@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 4uj49mjni97p9
+example: '2022-05-01'
+format: date
+description: |
+  The start time to search for in a range, using the resource batch_time_created_reference value.
