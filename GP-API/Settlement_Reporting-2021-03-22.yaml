@@ -66,6 +66,69 @@ tags:
     description: |
       This request will change the transaction status to PENDING_REVIEW (HELD). 
 paths:
+  /settlement/reports/monthly-fees:
+    get:
+      operationId: getMonthlyFeeReportist
+      tags:
+        - Get a list of Monthly Fee Reports
+      summary: Get a list of Monthly Fee Reports from Global Payments. Page through the result set to access all records.
+      description: "Get a list of Monthly Fee Reports from Global Payments. Page through the result set to access all records.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - name: account_name
+          in: query
+          required: true
+          example: Settlement_Reporting
+          schema:
+            $ref: ../Data-Dict/Reports/account_name_REPORT.account_name.yaml
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created_settlement_reporting.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created_settlement_reporting.yaml
+        - name: system.mid
+          in: query
+          schema:
+            $ref: ../Data-Dict/Reports/mid_REPORT.monthly_fees.system.mid.yaml
+        - name: system.hierarchy
+          in: query
+          schema:
+            $ref: ../Data-Dict/Reports/hierarchy_REPORT.monthly_fees.system.hierarchy.yaml
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page_size
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order_by
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/monthly_fee_reports_list'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      x-stoplight:
+        id: 0kkmkg0s1plpm
   /settlement/disputes:
     get:
       operationId: getSettledDisputes
@@ -343,111 +406,102 @@ paths:
           in: query
           schema:
             $ref: ../Data-Dict/Settlement_Transactions/total_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.interchange.total_amount_decimal.yaml
-        - name:  fees.discount.rate_1_percentage
+        - name: fees.discount.rate_1_percentage
           in: query
           schema:
             $ref: ../Data-Dict/Settlement_Transactions/rate_1_percentage_SETTLEMENT_TRANSACTIONS.fees.discount.rate_1_percentage.yaml
-        - name:  fees.discount.rate_2_percentage
+        - name: fees.discount.rate_2_percentage
           in: query
           schema:
             $ref: ../Data-Dict/Settlement_Transactions/rate_2_percentage_SETTLEMENT_TRANSACTIONS.fees.discount.rate_2_percentage.yaml
-        - name:  fees.discount.total_amount_decimal
+        - name: fees.discount.total_amount_decimal
           in: query
           schema:
             $ref: ../Data-Dict/Settlement_Transactions/total_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.discount.total_amount_decimal.yaml
-        - name:  fees.exchange_rate
+        - name: fees.exchange_rate
           in: query
           schema:
             $ref: ../Data-Dict/Settlement_Transactions/exchange_rate_SETTLEMENT_TRANSACTIONS.fees.exchange_rate.yaml
-        - name:  fees.assessment_total_amount_decimal
+        - name: fees.assessment_total_amount_decimal
           in: query
           schema:
             $ref: ../Data-Dict/Settlement_Transactions/assessment_total_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.assessment_total_amount_decimal.yaml
-        - name:  fees.assessment_1.description
+        - name: fees.assessment_1.description
           in: query
           schema:
             $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.fees.assessment_1.description.yaml
-        - name:  fees.assessment_2.description
-          in: query
-          schema:
-            $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.fees.assessment_1.description.yaml    
-        - name:  fees.assessment_3.description
+        - name: fees.assessment_2.description
           in: query
           schema:
             $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.fees.assessment_1.description.yaml
-
-        - name:  fees.assessment_4.description
+        - name: fees.assessment_3.description
           in: query
           schema:
             $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.fees.assessment_1.description.yaml
-
-        - name:  fees.assessment_5.description
+        - name: fees.assessment_4.description
           in: query
           schema:
             $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.fees.assessment_1.description.yaml
-
-        - name:  fees.assessment_1.percentage
+        - name: fees.assessment_5.description
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/description_SETTLEMENT_TRANSACTIONS.fees.assessment_1.description.yaml
+        - name: fees.assessment_1.percentage
           in: query
           schema:
             $ref: ../Data-Dict/Settlement_Transactions/percentage_SETTLEMENT_TRANSACTIONS.fees.assessment_1.percentage.yaml
-        - name:  fees.assessment_2.percentage
+        - name: fees.assessment_2.percentage
           in: query
           schema:
-            $ref: ../Data-Dict/Settlement_Transactions/percentage_SETTLEMENT_TRANSACTIONS.fees.assessment_1.percentage.yaml  
-   
-        - name:  fees.assessment_3.percentage
+            $ref: ../Data-Dict/Settlement_Transactions/percentage_SETTLEMENT_TRANSACTIONS.fees.assessment_1.percentage.yaml
+        - name: fees.assessment_3.percentage
           in: query
           schema:
-            $ref: ../Data-Dict/Settlement_Transactions/percentage_SETTLEMENT_TRANSACTIONS.fees.assessment_1.percentage.yaml   
-   
-        - name:  fees.assessment_4.percentage
+            $ref: ../Data-Dict/Settlement_Transactions/percentage_SETTLEMENT_TRANSACTIONS.fees.assessment_1.percentage.yaml
+        - name: fees.assessment_4.percentage
           in: query
           schema:
-            $ref: ../Data-Dict/Settlement_Transactions/percentage_SETTLEMENT_TRANSACTIONS.fees.assessment_1.percentage.yaml  
-   
-        - name:  fees.assessment_5.percentage
+            $ref: ../Data-Dict/Settlement_Transactions/percentage_SETTLEMENT_TRANSACTIONS.fees.assessment_1.percentage.yaml
+        - name: fees.assessment_5.percentage
           in: query
           schema:
-            $ref: ../Data-Dict/Settlement_Transactions/percentage_SETTLEMENT_TRANSACTIONS.fees.assessment_1.percentage.yaml   
-        - name:  fees.assessment_1.amount_decimal
+            $ref: ../Data-Dict/Settlement_Transactions/percentage_SETTLEMENT_TRANSACTIONS.fees.assessment_1.percentage.yaml
+        - name: fees.assessment_1.amount_decimal
           in: query
           schema:
-            $ref: ../Data-Dict/Settlement_Transactions/amount_decimal_SETTLEMENT_TRANSACTIONS.fees.assessment_1.amount_decimal.yaml   
-        - name:  fees.assessment_2.amount_decimal
+            $ref: ../Data-Dict/Settlement_Transactions/amount_decimal_SETTLEMENT_TRANSACTIONS.fees.assessment_1.amount_decimal.yaml
+        - name: fees.assessment_2.amount_decimal
           in: query
           schema:
-            $ref: ../Data-Dict/Settlement_Transactions/amount_decimal_SETTLEMENT_TRANSACTIONS.fees.assessment_1.amount_decimal.yaml   
-
-        - name:  fees.assessment_3.amount_decimal
+            $ref: ../Data-Dict/Settlement_Transactions/amount_decimal_SETTLEMENT_TRANSACTIONS.fees.assessment_1.amount_decimal.yaml
+        - name: fees.assessment_3.amount_decimal
           in: query
           schema:
-            $ref: ../Data-Dict/Settlement_Transactions/amount_decimal_SETTLEMENT_TRANSACTIONS.fees.assessment_1.amount_decimal.yaml   
-        - name:  fees.assessment_4.amount_decimal
+            $ref: ../Data-Dict/Settlement_Transactions/amount_decimal_SETTLEMENT_TRANSACTIONS.fees.assessment_1.amount_decimal.yaml
+        - name: fees.assessment_4.amount_decimal
           in: query
           schema:
-            $ref: ../Data-Dict/Settlement_Transactions/amount_decimal_SETTLEMENT_TRANSACTIONS.fees.assessment_1.amount_decimal.yaml   
-        - name:  fees.assessment_5.amount_decimal
+            $ref: ../Data-Dict/Settlement_Transactions/amount_decimal_SETTLEMENT_TRANSACTIONS.fees.assessment_1.amount_decimal.yaml
+        - name: fees.assessment_5.amount_decimal
           in: query
           schema:
-            $ref: ../Data-Dict/Settlement_Transactions/amount_decimal_SETTLEMENT_TRANSACTIONS.fees.assessment_1.amount_decimal.yaml   
-        - name:  fees.mark_up.dcc_percentage
+            $ref: ../Data-Dict/Settlement_Transactions/amount_decimal_SETTLEMENT_TRANSACTIONS.fees.assessment_1.amount_decimal.yaml
+        - name: fees.mark_up.dcc_percentage
           in: query
           schema:
-            $ref: ../Data-Dict/Settlement_Transactions/dcc_percentage_SETTLEMENT_TRANSACTIONS.fees.markup.dcc_percentage.yaml  
-        - name:  fees.mark_up.multicurrency_percentage
+            $ref: ../Data-Dict/Settlement_Transactions/dcc_percentage_SETTLEMENT_TRANSACTIONS.fees.markup.dcc_percentage.yaml
+        - name: fees.mark_up.multicurrency_percentage
           in: query
           schema:
-            $ref: ../Data-Dict/Settlement_Transactions/multicurrency_percentage_SETTLEMENT_TRANSACTIONS.fees.markup.multicurrency_percentage.yaml                
-        - name:  fees.fixed_amount_decimal
+            $ref: ../Data-Dict/Settlement_Transactions/multicurrency_percentage_SETTLEMENT_TRANSACTIONS.fees.markup.multicurrency_percentage.yaml
+        - name: fees.fixed_amount_decimal
           in: query
           schema:
-            $ref: ../Data-Dict/Settlement_Transactions/fixed_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.fixed_amount_decimal.yaml 
-        - name:  fees.tax_amount_decimal
+            $ref: ../Data-Dict/Settlement_Transactions/fixed_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.fixed_amount_decimal.yaml
+        - name: fees.tax_amount_decimal
           in: query
           schema:
-            $ref: ../Data-Dict/Settlement_Transactions/tax_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.tax_amount_decimal.yaml 
-
-
+            $ref: ../Data-Dict/Settlement_Transactions/tax_amount_decimal_SETTLEMENT_TRANSACTIONS.fees.tax_amount_decimal.yaml
         - name: settlement_code
           in: query
           schema:
@@ -662,6 +716,193 @@ paths:
         id: 6narxagize6a9
 components:
   schemas:
+    monthly_fee_reports_list:
+      type: object
+      x-stoplight:
+        id: rd6x81fy66ya1
+      properties:
+        total_record_count:
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
+        current_page_size:
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
+        merchant_id:
+          $ref: ../Data-Dict/Reports/merchant_id_REPORT.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/Reports/merchant_name_REPORT.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Reports/account_id_REPORT.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/Reports/account_name_REPORT.account_name.yaml
+        filter:
+          type: object
+          properties:
+            from_time_created:
+              $ref: ../Data-Dict/Shared/from_time_created.yaml
+              x-stoplight:
+                id: 1rae5le44aeiy
+            to_time_created:
+              $ref: ../Data-Dict/Shared/to_time_created.yaml
+              x-stoplight:
+                id: zavot6wmfao4l
+        paging:
+          $ref: ../Data-Dict/Shared/Paging.yaml
+        monthly_fees:
+          type: array
+          description: A list of Monthly Fee Report records.
+          items:
+            $ref: '#/components/schemas/monthly_fee_report_single'
+        action:
+          type: object
+          properties:
+            id:
+              $ref: ../Data-Dict/Reports/id_REPORT.action.id.yaml
+              x-stoplight:
+                id: 0pk0nmih3sfxt
+            type:
+              $ref: ../Data-Dict/Reports/type_REPORT.action.type.yaml
+              x-stoplight:
+                id: elr21lgjc019h
+            time_created:
+              $ref: ../Data-Dict/Reports/time_created_REPORT.action.time_created.yaml
+              x-stoplight:
+                id: x0e12qgi2tf77
+            result_code:
+              $ref: ../Data-Dict/Reports/result_code_REPORT.action.result_code.yaml
+              x-stoplight:
+                id: a73f09nsxewa1
+            app_id:
+              $ref: ../Data-Dict/Reports/app_id_REPORT.action.app_id.yaml
+              x-stoplight:
+                id: kgwrko0vbt7tz
+            app_name:
+              $ref: ../Data-Dict/Reports/app_name_REPORT.action.app_name.yaml
+              x-stoplight:
+                id: 6ca1tutme8mcx
+    monthly_fee_report_single:
+      type: object
+      x-stoplight:
+        id: m9ugmqjyp7diw
+      properties:
+        time_created:
+          $ref: ../Data-Dict/Reports/time_created_REPORT.monthly_fees.time_created.yaml
+        status:
+          $ref: ../Data-Dict/Reports/status_REPORT.monthly_fees.status.yaml
+        amount:
+          $ref: ../Data-Dict/Reports/amount_REPORT.monthly_fees.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Reports/currency_REPORT.monthly_fees.currency.yaml
+        interchange_amount:
+          $ref: ../Data-Dict/Reports/interchange_amount_REPORT.monthly_fees.interchange_amount.yaml
+        assessment_amount:
+          $ref: ../Data-Dict/Reports/assessment_amount_REPORT.monthly_fees.assessment_amount.yaml
+        authorization_amount:
+          $ref: ../Data-Dict/Reports/authorization_amount_REPORT.monthly_fees.authorization_amount.yaml
+        chargeback_amount:
+          $ref: ../Data-Dict/Reports/chargeback_amount_REPORT.monthly_fees.chargeback_amount.yaml
+        supplies_amount:
+          $ref: ../Data-Dict/Reports/supplies_amount_REPORT.monthly_fees.supplies_amount.yaml
+          x-stoplight:
+            id: n5ruj0fym363i
+        device_amount:
+          $ref: ../Data-Dict/Reports/device_amount_REPORT.monthly_fees.device_amount.yaml
+        discount_amount:
+          $ref: ../Data-Dict/Reports/discount_amount_REPORT.monthly_fees.discount_amount.yaml
+        other_amount:
+          $ref: ../Data-Dict/Reports/other_amount_REPORT.monthly_fees.other_amount.yaml
+        transaction_count:
+          $ref: ../Data-Dict/Reports/transaction_count_REPORT.monthly_fees.transaction_count.yaml
+        sales:
+          type: object
+          properties:
+            count:
+              $ref: ../Data-Dict/Reports/count_REPORT.monthly_fees.sales.count.yaml
+              x-stoplight:
+                id: qd39ilybudl7f
+            amount:
+              $ref: ../Data-Dict/Reports/amount_REPORT.monthly_fees.sales.amount.yaml
+              x-stoplight:
+                id: tgt68rjndp3x7
+        refunds:
+          type: object
+          properties:
+            count:
+              $ref: ../Data-Dict/Reports/count_REPORT.monthly_fees.refunds.count.yaml
+              x-stoplight:
+                id: j3pdzubj3j5kw
+            amount:
+              $ref: ../Data-Dict/Reports/amount_REPORT.monthly_fees.refunds.amount.yaml
+              x-stoplight:
+                id: 1u2v60rqv41k4
+        passthrough:
+          type: object
+          properties:
+            amount:
+              $ref: ../Data-Dict/Reports/amount_REPORT.monthly_fees.passthrough.amount.yaml
+              x-stoplight:
+                id: rihxmgziepj5p
+        merchant:
+          type: object
+          properties:
+            name:
+              $ref: ../Data-Dict/Reports/name_REPORT.monthly_fees.merchant.name.yaml
+              x-stoplight:
+                id: gczje8ib7gnk3
+            address:
+              type: object
+              x-stoplight:
+                id: ejpphl0rx97b3
+              properties:
+                line_1:
+                  $ref: ../Data-Dict/Reports/line_1_REPORT.monthly_fees.merchant.address.line_1.yaml
+                  x-stoplight:
+                    id: 290qzqasxiuuy
+                line_2:
+                  $ref: ../Data-Dict/Reports/line_2_REPORT.monthly_fees.merchant.address.line_2.yaml
+                  x-stoplight:
+                    id: 4u6n9w054zwhz
+                line_3:
+                  $ref: ../Data-Dict/Reports/line_3_REPORT.monthly_fees.merchant.address.line_3.yaml
+                  x-stoplight:
+                    id: kckaq346vntmk
+                city:
+                  $ref: ../Data-Dict/Reports/city_REPORT.monthly_fees.merchant.address.city.yaml
+                  x-stoplight:
+                    id: e9hw6j5zsg1v1
+                state:
+                  $ref: ../Data-Dict/Reports/state_REPORT.monthly_fees.merchant.address.state.yaml
+                  x-stoplight:
+                    id: cyl3i3a0h5il3
+                postal_code:
+                  $ref: ../Data-Dict/Reports/postal_code_REPORT.monthly_fees.merchant.address.postal_code.yaml
+                  x-stoplight:
+                    id: eje7jin7dt77i
+                country:
+                  $ref: ../Data-Dict/Reports/country_REPORT.monthly_fees.merchant.address.country.yaml
+                  x-stoplight:
+                    id: ocbfmy7ze6msj
+        system:
+          type: object
+          properties:
+            mid:
+              $ref: ../Data-Dict/Reports/mid_REPORT.monthly_fees.system.mid.yaml
+              x-stoplight:
+                id: hd1dh7cglwevj
+            tid:
+              $ref: ../Data-Dict/Reports/tid_REPORT.monthly_fees.system.tid.yaml
+              x-stoplight:
+                id: c7dh9kvwrmxd8
+            hierarchy:
+              $ref: ../Data-Dict/Reports/hierarchy_REPORT.monthly_fees.system.hierarchy.yaml
+              x-stoplight:
+                id: fxyifvdzap633
+            name:
+              $ref: ../Data-Dict/Reports/name_REPORT.monthly_fees.system.name.yaml
+              x-stoplight:
+                id: ff54f129fkphg
+            dba:
+              $ref: ../Data-Dict/Reports/dba_REPORT.monthly_fees.system.dba.yaml
+              x-stoplight:
+                id: xzlcnrmp8a3u0
     settled_disputes_list:
       type: object
       x-stoplight:
