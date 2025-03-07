@@ -192,9 +192,10 @@ paths:
             $ref: ../Data-Dict/Settlement_Disputes/hierarchy_SETTLEMENT_DISPUTES.system.hierarchy.yaml
         - name: account_name
           in: query
-          example: Settlement Reporting
+          example: Settlement_Reporting
           schema:
             $ref: ../Data-Dict/Settlement_Disputes/account_name_SETTLEMENT_DISPUTES.account_name.yaml
+          required: true
         - name: order.reference
           in: query
           schema:
@@ -310,6 +311,7 @@ paths:
           in: query
           schema:
             $ref: ../Data-Dict/Settlement_Transactions/account_name_SETTLEMENT_TRANSACTIONS.account_name.yaml
+          required: true
         - name: brand
           in: query
           schema:
