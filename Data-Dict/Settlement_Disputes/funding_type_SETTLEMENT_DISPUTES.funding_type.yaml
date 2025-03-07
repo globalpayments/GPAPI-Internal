@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: k7ohzr15m8sbw
+description: Indicates if the amount relates to a Debit or Credit to the merchant's bank account.
+example: DEBIT

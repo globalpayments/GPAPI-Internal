@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 3e4ycfahhzb6e
+description: Merchant's time indicating when the transaction was first created. Value is in ISO-8601 format.
+example: '2021-05-03T21:23:39.718Z'
+format: date-time
