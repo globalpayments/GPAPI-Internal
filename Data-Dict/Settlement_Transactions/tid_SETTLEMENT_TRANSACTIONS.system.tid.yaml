@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: hukkyja5jv6ip
+  id: ka5gqku163kde
 description: Merchant device or point of integration Identifier from the platform.
 minLength: 1
 maxLength: 50

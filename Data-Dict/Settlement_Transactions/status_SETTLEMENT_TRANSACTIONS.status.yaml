@@ -1,9 +1,9 @@
 type: string
 x-stoplight:
-  id: 9o1kc4r3vj7b1
+  id: wweavugz4xzth
 description: |
   Indicates where a transaction is in its lifecycle. 
-                      * `FUNDED` - A Transaction where the funds have transferred between payer and merchant as expected. 
+     * `FUNDED` - A Transaction where the funds have transferred between payer and merchant as expected. 
 example: FUNDED
 enum:
   - FUNDED

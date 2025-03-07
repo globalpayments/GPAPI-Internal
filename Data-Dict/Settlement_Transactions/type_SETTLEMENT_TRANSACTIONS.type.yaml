@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ib96a5n2wg4hq
+  id: jvbeflwkgm2a2
 description: |
   Describes whether the transaction is a SALE, that moves funds from Payer to Merchant, or a REFUND where funds move from Merchant to Payer. 
                    * `SALE` - indicates the movement, or the attempt to move, funds from payer to a merchant. 

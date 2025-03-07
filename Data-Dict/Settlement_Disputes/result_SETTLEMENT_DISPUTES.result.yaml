@@ -1,0 +1,13 @@
+type: string
+x-stoplight:
+  id: 34fbyijb2slnt
+description: Indicates the result of the dispute
+example: PENDING
+enum:
+  - PENDING
+  - FULFILLED
+  - WON
+  - LOST
+  - ACCEPTED
+minLength: 1
+maxLength: 50

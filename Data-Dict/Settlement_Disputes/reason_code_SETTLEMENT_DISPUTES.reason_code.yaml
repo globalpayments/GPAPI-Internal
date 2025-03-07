@@ -1,0 +1,11 @@
+type: string
+x-stoplight:
+  id: k4smtcevrgdf0
+description: A code indicating the reason for the dispute.
+example: FRAUD
+enum:
+  - FRAUD
+  - NON_DELIVERY
+  - GOODS_BROKEN
+minLength: 1
+maxLength: 50

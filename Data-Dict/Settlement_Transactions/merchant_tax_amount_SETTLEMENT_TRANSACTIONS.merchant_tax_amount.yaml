@@ -1,4 +1,4 @@
 type: string
 x-stoplight:
-  id: 5ryhe96upq9fy
-description: null
+  id: ldg2yxen8cxke
+description: The total amount of tax charges associated with this transaction in the currency the Merchant gets taxed in

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: f07ygttnon263
+description: A meaningful label for the merchant set by Global Payments
+example: Sandbox_merchant_2
+minLength: 1
+maxLength: 50

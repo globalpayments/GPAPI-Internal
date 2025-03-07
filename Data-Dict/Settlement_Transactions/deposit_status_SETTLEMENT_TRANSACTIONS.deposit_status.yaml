@@ -1,13 +1,13 @@
 type: string
 x-stoplight:
-  id: 6nbgkuqa8puxy
+  id: 8wnumjlsk4pyg
 description: |
   Indicates where a deposit is in its lifecycle.
    * `FUNDED` - Deposit Funded to bank account
    * `IRREG` - Deposit not funded by Global Payments
    * `RESERVED` -  - Deposit on reserve.
    * `DELAYED` - Deposit delayed for funding.
-   *` RELEASED` - Deposit released by Global Payments from a status of DELAYED
+   * `RELEASED` - Deposit released by Global Payments from a status of DELAYED
 example: FUNDED
 enum:
   - FUNDED
