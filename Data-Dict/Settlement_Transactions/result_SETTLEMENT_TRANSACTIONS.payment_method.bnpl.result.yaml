@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: roca3qqegdwuh
+description: Result code from the buy now pay later provider
+minLength: 1
+maxLength: 50
+examples:
+  - 201 CREATED
