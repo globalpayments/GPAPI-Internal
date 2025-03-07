@@ -2,6 +2,6 @@ type: string
 x-stoplight:
   id: bb71ib04em55g
 description: Indicates the specific action taken.
-example: DISPUTE_SINGLE
+example: DISPUTE_LIST
 enum:
   - DISPUTE_LIST

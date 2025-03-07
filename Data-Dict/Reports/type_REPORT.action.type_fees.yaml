@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: fbkiivhwgmi1l
+description: Indicates the specific action taken.
+example: MONTHLY_FEES_LIST
+enum:
+  - MONTHLY_FEES_LIST
