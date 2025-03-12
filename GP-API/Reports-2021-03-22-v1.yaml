@@ -20,69 +20,6 @@ tags:
     externalDocs:
       url: 'https://developer.globalpay.com/settlement-reporting/step-by-step-guide'
 paths:
-  /settlement/reports/monthly-fees:
-    get:
-      operationId: getMonthlyFeeReportist
-      tags:
-        - Get a list of Monthly Fee Reports
-      summary: Get a list of Monthly Fee Reports from Global Payments. Page through the result set to access all records.
-      description: "Get a list of Monthly Fee Reports from Global Payments. Page through the result set to access all records.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
-      parameters:
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
-        - name: account_name
-          in: query
-          required: true
-          example: Settlement_Reporting
-          schema:
-            $ref: ../Data-Dict/Reports/account_name_REPORT.account_name.yaml
-        - name: from_time_created
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/from_time_created_settlement_reporting.yaml
-        - name: to_time_created
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/to_time_created_settlement_reporting.yaml
-        - name: system.mid
-          in: query
-          schema:
-            $ref: ../Data-Dict/Reports/mid_REPORT.monthly_fees.system.mid.yaml
-        - name: system.hierarchy
-          in: query
-          schema:
-            $ref: ../Data-Dict/Reports/hierarchy_REPORT.monthly_fees.system.hierarchy.yaml
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/page_size
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/order_by
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/monthly_fee_reports_list'
-        '400':
-          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
-        '401':
-          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
-        '403':
-          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
-        '404':
-          description: Resource Not Found
-          content: {}
-        '500':
-          $ref: ./models/errors.yaml#/components/responses/ServerError_500
-        '501':
-          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
-        '502':
-          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
-        '504':
-          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
-      x-stoplight:
-        id: 8wr7nt0msbnjm
   /reports:
     get:
       summary: Transaction Summary Report

@@ -382,123 +382,6 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
         id: 5bqjppsnrshqe
-  /settlement/disputes:
-    get:
-      operationId: getSettledDisputes
-      tags:
-        - List Settled Disputes
-      summary: Get a list of disputes that affected a merchant's bank account using criteria passed in the query string. Page through the result set to access all records.
-      description: "Get a list of disputes that affected a merchant's bank account using criteria passed in the query string. Page through the result set to access all records.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
-      parameters:
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
-        - name: page
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/page.paging.page.yaml
-        - name: page_size
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
-        - name: order
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/order.paging.order.yaml
-        - name: order_by
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
-        - name: arn
-          in: query
-          schema:
-            $ref: ../Data-Dict/Disputes/arn_DISPUTES.transaction.payment_method.card.arn.yaml
-        - name: brand
-          in: query
-          schema:
-            $ref: ../Data-Dict/Disputes/brand_DISPUTES.transaction.payment_method.card.brand.yaml
-        - name: status
-          in: query
-          schema:
-            $ref: ../Data-Dict/Disputes/status_DISPUTES.status.yaml
-        - name: stage
-          in: query
-          schema:
-            $ref: ../Data-Dict/Disputes/stage_DISPUTES.stage.yaml
-        - name: from_stage_time_created
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/from_stage_time_created.yaml
-        - name: to_stage_time_created
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/to_stage_time_created.yaml
-        - name: system.mid
-          in: query
-          description: The system merchant identifier.
-          schema:
-            $ref: ../Data-Dict/Disputes/mid_DISPUTES.system.mid.yaml
-        - name: system.hierarchy
-          in: query
-          description: The system merchant hierarchy
-          schema:
-            $ref: ../Data-Dict/Disputes/hierarchy_DISPUTES.system.hierarchy.yaml
-        - name: account_name
-          in: query
-          example: Settlement Reporting
-          schema:
-            $ref: ../Data-Dict/Disputes/account_name_DISPUTES.account_name.yaml
-        - name: order.reference
-          in: query
-          schema:
-            $ref: ../Data-Dict/Disputes/reference_DISPUTES.transaction.order.reference.yaml
-        - in: query
-          name: from_deposit_time_created
-          schema:
-              $ref: ../Data-Dict/Shared/from_deposit_time_created.yaml
-        - in: query
-          name: to_deposit_time_created
-          schema:
-              $ref: ../Data-Dict/Shared/to_deposit_time_created.yaml
-      responses:
-        '200':
-          description: OK
-          headers:
-            Content-Type:
-              schema:
-                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-            Content-Encoding:
-              schema:
-                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
-            X-GP-Version:
-              schema:
-                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-            application/json:
-              schema:
-                $ref: '#/components/schemas/settled_disputes_list'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/settled_disputes_list'
-        '400':
-          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
-        '401':
-          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
-        '403':
-          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
-        '404':
-          description: Resource Not Found
-          content: {}
-        '500':
-          $ref: ./models/errors.yaml#/components/responses/ServerError_500
-        '501':
-          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
-        '502':
-          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
-        '504':
-          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
-      x-stoplight:
-        id: gyb1ajbttqmh3
 components:
   schemas:
     accept_response:
@@ -674,21 +557,6 @@ components:
                   $ref: ../Data-Dict/Disputes/arn_DISPUTES.transaction.payment_method.card.arn.yaml
                 brand:
                   $ref: ../Data-Dict/Disputes/brand_DISPUTES.transaction.payment_method.card.brand.yaml
-        action:
-          type: object
-          properties:
-            id:
-              $ref: ../Data-Dict/Disputes/id_DISPUTES.action.id.yaml
-            type:
-              $ref: ../Data-Dict/Disputes/type_DISPUTES.action.type.yaml
-            time_created:
-              $ref: ../Data-Dict/Disputes/time_created_DISPUTES.action.time_created.yaml
-            result_code:
-              $ref: ../Data-Dict/Disputes/result_code_DISPUTES.action.result_code.yaml
-            app_id:
-              $ref: ../Data-Dict/Disputes/app_id_DISPUTES.action.app_id.yaml
-            app_name:
-              $ref: ../Data-Dict/Disputes/app_name_DISPUTES.action.app_name.yaml
     disputes_list:
       type: object
       properties:
@@ -777,6 +645,18 @@ components:
           $ref: ../Data-Dict/Disputes/result_DISPUTES.result.yaml
         investigator_comment:
           $ref: ../Data-Dict/Disputes/investigator_comment_DISPUTES.investigator_comment.yaml
+        funding_type:
+          $ref: ../Data-Dict/Disputes/funding_type_DISPUTES.funding_type.yaml
+          x-stoplight:
+            id: cxnu1q4xtrfiv
+        deposit_time_created:
+          $ref: ../Data-Dict/Disputes/deposit_time_created_DISPUTES.deposit_time_created.yaml
+          x-stoplight:
+            id: 94gkxasid3ge0
+        deposit_id:
+          $ref: ../Data-Dict/Disputes/deposit_id_DISPUTES.deposit_id.yaml
+          x-stoplight:
+            id: 28ftupphtnb71
         system:
           type: object
           properties:
@@ -924,7 +804,6 @@ components:
               $ref: ../Data-Dict/Disputes/app_id_DISPUTES.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Disputes/app_name_DISPUTES.action.app_name.yaml
-      description: ''
     settled_disputes_list:
       type: object
       properties:

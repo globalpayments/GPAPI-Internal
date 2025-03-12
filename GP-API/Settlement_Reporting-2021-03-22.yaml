@@ -1449,13 +1449,13 @@ components:
           $ref: '#/components/schemas/system'
     payment_method_list_response:
       type: object
+      x-stoplight:
+        id: 2aj7r4qqhsuin
       properties:
         entry_mode:
           $ref: ../Data-Dict/Settlement_Transactions/entry_mode_SETTLEMENT_TRANSACTIONS.payment_method.entry_mode.yaml
         card:
           $ref: '#/components/schemas/card_list_response'
-      x-stoplight:
-        id: 2aj7r4qqhsuin
     card_list_response:
       type: object
       description: Data relating to the card payment method returned in a list response.
