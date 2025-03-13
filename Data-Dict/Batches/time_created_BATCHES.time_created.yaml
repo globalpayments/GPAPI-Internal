@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: jp2pvwze5jx3t
-description: Global Payments time indicating when the batch was created in ISO-8601 format..
+  id: 7hxvfv5pcekzy
+description: Time indicating when the batch was created in ISO-8601 format..
 example: '2021-05-03T21:23:39.718Z'
 minLength: 1
 maxLength: 50

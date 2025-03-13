@@ -123,6 +123,55 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+  '/batches/{id}/transactions':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Get a List of Transactions Within a Batch
+      tags:
+        - Get Transactions Within a Batch
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/transaction_batch_response'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      operationId: get-batches-id-transactions
+      x-stoplight:
+        id: mmfk8suyy806r
+      description: Get the details of all transactions within a given Batch.  Availability of this feature in production depends on your allowed live configuration. Please contact Global Payments before coding this feature to confirm it will be available to you when you go live.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ../Data-Dict/Batches/id_BATCHES.id.yaml
+    servers: []
 components:
   schemas:
     GetResponse:
@@ -395,6 +444,181 @@ components:
                   $ref: ../Data-Dict/Batches/count_BATCHES.host_breakdown.funding_credit.refunds.count.yaml
                 amount:
                   $ref: ../Data-Dict/Batches/amount_BATCHES.host_breakdown.funding_credit.refunds.amount.yaml
+    transaction_batch_response:
+      title: transaction_batch_response
+      x-stoplight:
+        id: 3qb3e50rv7nui
+      type: object
+      properties:
+        total_record_count:
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
+          x-stoplight:
+            id: vgadui06yvz0x
+        batch_transaction_count:
+          $ref: ../Data-Dict/Batches/batch_transaction_count_BATCHES.batch_transaction_count.yaml
+          x-stoplight:
+            id: sdndw721mvmw1
+        merchant_id:
+          $ref: ../Data-Dict/Batches/merchant_id_BATCHES.merchant_id.yaml
+          x-stoplight:
+            id: 9x36czqyvvrzf
+        merchant_name:
+          $ref: ../Data-Dict/Batches/merchant_name_BATCHES.merchant_name.yaml
+          x-stoplight:
+            id: k1urfn98dqc5g
+        account_id:
+          $ref: ../Data-Dict/Batches/account_id_BATCHES.account_id.yaml
+          x-stoplight:
+            id: yl4tumop2makt
+        account_name:
+          $ref: ../Data-Dict/Batches/account_name_BATCHES.account_name.yaml
+          x-stoplight:
+            id: 13cey8if313mw
+        site_reference:
+          $ref: ../Data-Dict/Batches/site_reference_BATCHES.site_reference.yaml
+          x-stoplight:
+            id: bl6f2l8d964pf
+        device_reference:
+          $ref: ../Data-Dict/Batches/device_reference_BATCHES.device_reference.yaml
+          x-stoplight:
+            id: tg8gatmg4thw6
+        filter:
+          type: object
+          x-stoplight:
+            id: iqyheolaedxg0
+          properties:
+            batch_id:
+              $ref: ../Data-Dict/Batches/id_BATCHES.id.yaml
+              x-stoplight:
+                id: d60yt966yh25j
+        transactions:
+          type: array
+          x-stoplight:
+            id: g6blb4dw2ni6t
+          items:
+            x-stoplight:
+              id: 6j196gqipl0n4
+            type: object
+            properties:
+              id:
+                $ref: ../Data-Dict/Batches/id_BATCHES.transactions.id.yaml
+                x-stoplight:
+                  id: kr8pbi27ndzzs
+              time_created:
+                $ref: ../Data-Dict/Batches/time_created_BATCHES.transactions.time_created.yaml
+                x-stoplight:
+                  id: vcc8mgolhsy08
+              status:
+                $ref: ../Data-Dict/Batches/status_BATCHES.transactions.status.yaml
+                x-stoplight:
+                  id: nlcrjk6x1o3pl
+              type:
+                $ref: ../Data-Dict/Batches/type_BATCHES.transactions.type.yaml
+                x-stoplight:
+                  id: 8hn862u77fkzz
+              amount:
+                $ref: ../Data-Dict/Batches/amount_BATCHES.transactions.amount.yaml
+                x-stoplight:
+                  id: v1sc2azmeh30t
+              tax_amount:
+                $ref: ../Data-Dict/Batches/tax_amount_BATCHES.transactions.tax_amount.yaml
+                x-stoplight:
+                  id: ovfhrm9dg2h5x
+              currency:
+                $ref: ../Data-Dict/Batches/currency_BATCHES.transactions.currency.yaml
+                x-stoplight:
+                  id: 18r5ho50nde7x
+              gratuity_amount:
+                $ref: ../Data-Dict/Batches/gratuity_amount_BATCHES.transactions.gratuity_amount.yaml
+                x-stoplight:
+                  id: w4czjkkegssev
+              cashback_amount:
+                $ref: ../Data-Dict/Batches/cashback_amount_BATCHES.transactions.cashback_amount.yaml
+                x-stoplight:
+                  id: cgqau5648cvn0
+              reference:
+                $ref: ../Data-Dict/Batches/reference_BATCHES.transactions.reference.yaml
+                x-stoplight:
+                  id: ooln1ubvbnrnh
+              payment_method:
+                type: object
+                x-stoplight:
+                  id: nzikt54pkmrye
+                properties:
+                  name:
+                    $ref: ../Data-Dict/Batches/name_BATCHES.transactions.payment_method.name.yaml
+                    x-stoplight:
+                      id: zqd5zjv6csxpz
+                  entry_mode:
+                    $ref: ../Data-Dict/Batches/entry_mode_BATCHES.transactions.payment_method.entry_mode.yaml
+                    x-stoplight:
+                      id: j659s7vsycd3t
+                  card:
+                    type: object
+                    x-stoplight:
+                      id: bgcobm1szzkpn
+                    properties:
+                      funding:
+                        $ref: ../Data-Dict/Batches/funding_BATCHES.transactions.payment_method.card.funding.yaml
+                        x-stoplight:
+                          id: k62ymlpkrhr96
+                      brand:
+                        $ref: ../Data-Dict/Batches/brand_BATCHES.transactions.payment_method.card.brand.yaml
+                        x-stoplight:
+                          id: ce9ryepv6ym7v
+                      masked_number_first6last4:
+                        $ref: ../Data-Dict/Batches/masked_number_first6last4_BATCHES.transactions.payment_method.card.masked_number_first6last4.yaml
+                        x-stoplight:
+                          id: 6iku9yn8ctbih
+                      authcode:
+                        $ref: ../Data-Dict/Batches/authcode_BATCHES.transactions.payment_method.card.authcode.yaml
+                        x-stoplight:
+                          id: vahuyg7nahu28
+                      cvv_result:
+                        $ref: ../Data-Dict/Batches/cvv_result_BATCHES.transactions.payment_method.card.cvv_result.yaml
+                        x-stoplight:
+                          id: mb372f6sv1pfc
+                      avs_address:
+                        $ref: ../Data-Dict/Batches/avs_address_BATCHES.transactions.payment_method.card.avs_address.yaml
+                        x-stoplight:
+                          id: 26jaza1uwu6oe
+                      avs_address_result:
+                        $ref: ../Data-Dict/Batches/avs_address_result_BATCHES.transactions.payment_method.card.avs_address_result.yaml
+                        x-stoplight:
+                          id: n5m5fukjv2ldk
+                      avs_postal_code_result:
+                        $ref: ../Data-Dict/Batches/avs_postal_code_result_BATCHES.transactions.payment_method.card.avs_postal_code_result.yaml
+                        x-stoplight:
+                          id: roguiuo84jtg8
+        action:
+          type: object
+          x-stoplight:
+            id: 50fo33s29ent0
+          properties:
+            id:
+              $ref: ../Data-Dict/Batches/id_BATCHES.action.id.yaml
+              x-stoplight:
+                id: l8u3umvyb7l75
+            type:
+              $ref: ../Data-Dict/Batches/type_BATCHES.action.type.yaml
+              x-stoplight:
+                id: 5z3mc4wqou1x6
+            time_created:
+              $ref: ../Data-Dict/Batches/time_created_BATCHES.action.time_created.yaml
+              x-stoplight:
+                id: t8scaj2uivi4q
+            result_code:
+              $ref: ../Data-Dict/Batches/result_code_BATCHES.action.result_code.yaml
+              x-stoplight:
+                id: 6vdxm44a22zsl
+            app_id:
+              $ref: ../Data-Dict/Batches/app_id_BATCHES.action.app_id.yaml
+              x-stoplight:
+                id: pxecbq4cbm99d
+            app_name:
+              $ref: ../Data-Dict/Batches/app_name_BATCHES.action.app_name.yaml
+              x-stoplight:
+                id: mrg3oghjni7tu
 tags:
   - name: Get a Batch
   - name: Close a Batch

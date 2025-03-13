@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 2nvrvvo5437qt
+  id: 1kkqhyfgzr3ci
 description: The merchant name that is associated with the batch.
 example: MERCHANT ABC INC.
 minLength: 1

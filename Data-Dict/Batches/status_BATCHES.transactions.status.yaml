@@ -1,0 +1,11 @@
+type: string
+x-stoplight:
+  id: e6ye1aoxbohc4
+description: |
+  Indicates where a transaction is in its lifecycle. 
+                      * `BATCHED `- A Transaction has been successfully Batched 
+example: BATCHED
+enum:
+  - BATCHED
+minLength: 1
+maxLength: 50

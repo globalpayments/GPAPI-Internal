@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: h1t1e0biysppm
+  id: w3tyu8xzzyuyr
 description: A meaningful label that better identifies the account.
 example: transaction_processing
 minLength: 1

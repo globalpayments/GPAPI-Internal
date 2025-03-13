@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: 2x1omng3m1qhg
+  id: ifxy420pbyyag
 description: The amount that is an aggregation of all the transactions' gratuity amounts in the batch. It is always represented in the lowest denomination of the related currency.
 example: '500'

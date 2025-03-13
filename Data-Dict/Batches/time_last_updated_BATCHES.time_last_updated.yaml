@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 8h2f1wvfnlljr
+  id: 5lnptp894h0m6
 description: Global Payments time indicating when the batch was last updated in ISO-8601 format..
 example: '2021-05-03T21:23:39.718Z'
 minLength: 0

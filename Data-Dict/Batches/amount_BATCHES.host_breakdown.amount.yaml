@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: ufsbq5vgdip48
+  id: geu5oj86s0281
 description: The batch amount that is an aggregation of all the transactions' amounts in the batch. It is always represented in the lowest denomination of the related currency.
 example: '12300'
