@@ -588,6 +588,22 @@ paths:
                     return_url: 'https://www.example.com/returnUrl'
                     cancel_url: 'https://www.example.com/cancelUrl'
                     status_url: 'https://www.example.com/statusUrl'
+              'CNP Sale- Network Token ':
+                value:
+                  account_name: Transaction_Processing
+                  type: SALE
+                  channel: CNP
+                  amount: '1999'
+                  currency: EUR
+                  reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
+                  country: DE
+                  payment_method:
+                    name: James Mason
+                    entry_mode: ECOM
+                    card:
+                      network_token: '4895370019060711'
+                      network_token_expiry_month: '12'
+                      network_token_expiry_year: '30'
         required: true
         description: ''
       responses:
@@ -2281,6 +2297,10 @@ components:
           $ref: ../Data-Dict/Transactions/payer_relationship_mode_TRANSACTIONS.payment_method.payer_relationship_mode.yaml
           x-stoplight:
             id: qmbbj1g3jgyxm
+        usage_mode:
+          $ref: ../Data-Dict/Transactions/usage_mode_TRANSACTIONS.payment_method.usage_mode.yaml
+          x-stoplight:
+            id: pexrc9pdyk5ll
         encryption:
           type: object
           properties:
@@ -2387,6 +2407,8 @@ components:
                 id: rxxis9h4xf9a3
     card_request:
       type: object
+      x-stoplight:
+        id: h0hka87t43k5w
       properties:
         number:
           $ref: ../Data-Dict/Transactions/number_TRANSACTIONS.payment_method.card.number.yaml
@@ -2420,8 +2442,18 @@ components:
           $ref: ../Data-Dict/Transactions/authcode_TRANSACTIONS.payment_method.card.authcode.yaml
         brand_reference:
           $ref: ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.card.brand_reference.yaml
-      x-stoplight:
-        id: h0hka87t43k5w
+        network_token:
+          $ref: ../Data-Dict/Transactions/network_token_TRANSACTIONS.payment_method.card.network_token.yaml
+          x-stoplight:
+            id: 67ttymypv5svy
+        network_token_expiry_month:
+          $ref: ../Data-Dict/Transactions/network_token_expiry_month_TRANSACTIONS.payment_method.card.network_token_expiry_month.yaml
+          x-stoplight:
+            id: sv9uufinlt5f5
+        network_token_expiry_year:
+          $ref: ../Data-Dict/Transactions/network_token_expiry_year_TRANSACTIONS.payment_method.card.network_token_expiry_year.yaml
+          x-stoplight:
+            id: 4zs1oogdowjqy
     card_response:
       type: object
       x-stoplight:
@@ -2465,6 +2497,18 @@ components:
           $ref: ../Data-Dict/Transactions/avs_action_TRANSACTIONS.payment_method.card.avs_action.yaml
         provider:
           $ref: '#/components/schemas/card.provider'
+        masked_network_token_last4:
+          $ref: ../Data-Dict/Transactions/masked_network_token_last4_TRANSACTIONS.payment_method.card.masked_network_token_last4.yaml
+          x-stoplight:
+            id: a9hhxahwyjev8
+        network_token_expiry_month:
+          $ref: ../Data-Dict/Transactions/network_token_expiry_month_TRANSACTIONS.payment_method.card.network_token_expiry_month.yaml
+          x-stoplight:
+            id: l7df461qf8yf9
+        network_token_expiry_year:
+          $ref: ../Data-Dict/Transactions/network_token_expiry_year_TRANSACTIONS.payment_method.card.network_token_expiry_year.yaml
+          x-stoplight:
+            id: c4vllguk2qz6s
     digital_wallet_request:
       type: object
       x-stoplight:
@@ -3152,16 +3196,10 @@ components:
           $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.payment_method.card.funding.yaml
         issuer:
           $ref: ../Data-Dict/Transactions/issuer__TRANSACTIONS.payment_method.card.issuer.yaml
-          x-stoplight:
-            id: 7vl2o5kf26ag8
         country:
           $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.payment_method.card.country.yaml
-          x-stoplight:
-            id: enly0e8k4mt5w
         currency:
           $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.payment_method.card.currency.yaml
-          x-stoplight:
-            id: xwylmnkuskv5i
         cvv_indicator:
           $ref: ../Data-Dict/Transactions/cvv_indicator_TRANSACTIONS.payment_method.card.cvv_indicator.yaml
         cvv_result:
@@ -3170,6 +3208,8 @@ components:
           $ref: ../Data-Dict/Transactions/avs_address_result_TRANSACTIONS.payment_method.card.avs_address_result.yaml
         avs_postal_code_result:
           $ref: ../Data-Dict/Transactions/avs_postal_code_result_TRANSACTIONS.payment_method.card.avs_postal_code_result.yaml
+        masked_network_token_last4:
+          $ref: ../Data-Dict/Transactions/masked_network_token_last4_TRANSACTIONS.payment_method.card.masked_network_token_last4.yaml
     transactions_single_real_time:
       type: object
       x-stoplight:
@@ -3322,16 +3362,10 @@ components:
           $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.payment_method.card.funding.yaml
         issuer:
           $ref: ../Data-Dict/Transactions/issuer__TRANSACTIONS.payment_method.card.issuer.yaml
-          x-stoplight:
-            id: d0qc7dy17eaeh
         country:
           $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.payment_method.card.country.yaml
-          x-stoplight:
-            id: 3j524bs7fm0k1
         currency:
           $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.payment_method.card.currency.yaml
-          x-stoplight:
-            id: b1wbomwzx9xst
         cvv_indicator:
           $ref: ../Data-Dict/Transactions/cvv_indicator_TRANSACTIONS.payment_method.card.cvv_indicator.yaml
         cvv_result:
@@ -3340,6 +3374,8 @@ components:
           $ref: ../Data-Dict/Transactions/avs_address_result_TRANSACTIONS.payment_method.card.avs_address_result.yaml
         avs_postal_code_result:
           $ref: ../Data-Dict/Transactions/avs_postal_code_result_TRANSACTIONS.payment_method.card.avs_postal_code_result.yaml
+        masked_network_token_last4:
+          $ref: ../Data-Dict/Transactions/masked_network_token_last4_TRANSACTIONS.payment_method.card.masked_network_token_last4.yaml
     notifications:
       $ref: '#/components/schemas/notifications'
       x-stoplight:

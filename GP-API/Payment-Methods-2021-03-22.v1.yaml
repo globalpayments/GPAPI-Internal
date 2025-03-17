@@ -850,6 +850,12 @@ components:
                     $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
                   expiry_year:
                     $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+                  masked_network_token_last4:
+                    $ref: ../Data-Dict/Payment_Methods/masked_network_token_last4_PAYMENT_METHODS.card.masked_network_token_last4.yaml
+                  network_token_expiry_month:
+                    $ref: ../Data-Dict/Payment_Methods/network_token_expiry_month_PAYMENT_METHODS.card.network_token_expiry_month.yaml
+                  network_token_expiry_year:
+                    $ref: ../Data-Dict/Payment_Methods/network_token_expiry_year_PAYMENT_METHODS.card.network_token_expiry_year.yaml
         action:
           type: object
           x-stoplight:
@@ -927,6 +933,12 @@ components:
                     $ref: ../Data-Dict/Payment_Methods/expiry_month_PAYMENT_METHODS.card.expiry_month.yaml
                   expiry_year:
                     $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
+                  masked_network_token_last4:
+                    $ref: ../Data-Dict/Payment_Methods/masked_network_token_last4_PAYMENT_METHODS.card.masked_network_token_last4.yaml
+                  network_token_expiry_month:
+                    $ref: ../Data-Dict/Payment_Methods/network_token_expiry_month_PAYMENT_METHODS.card.network_token_expiry_month.yaml
+                  network_token_expiry_year:
+                    $ref: ../Data-Dict/Payment_Methods/network_token_expiry_year_PAYMENT_METHODS.card.network_token_expiry_year.yaml
         action:
           type: object
           x-stoplight:
