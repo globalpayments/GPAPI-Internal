@@ -776,6 +776,14 @@ paths:
           in: query
           schema:
             $ref: ../Data-Dict/Transactions/hierarchy_TRANSACTIONS.system.hierarchy.yaml
+        - name: fingerprint
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/fingerprint_TRANSACTIONS.payment_method.fingerprint.yaml
+        - name: fingerprint_presence_indicator
+          in: query
+          schema:
+            $ref: ../Data-Dict/Transactions/fingerprint_presence_indicator_TRANSACTIONS.payment_method.fingerprint_presence_indicator.yaml
         - schema:
             type: string
             enum:
@@ -3163,6 +3171,14 @@ components:
           $ref: ../Data-Dict/Transactions/entry_mode_TRANSACTIONS.payment_method.entry_mode.yaml
         card:
           $ref: '#/components/schemas/card_list_real_time_response'
+        fingerprint:
+          $ref: ../Data-Dict/Transactions/fingerprint_TRANSACTIONS.payment_method.fingerprint.yaml
+          x-stoplight:
+            id: ea6z9et260et7
+        fingerprint_presence_indicator:
+          $ref: ../Data-Dict/Transactions/fingerprint_presence_indicator_TRANSACTIONS.payment_method.fingerprint_presence_indicator.yaml
+          x-stoplight:
+            id: bgu99as8sevyg
         authentication:
           $ref: '#/components/schemas/authentication'
           x-stoplight:

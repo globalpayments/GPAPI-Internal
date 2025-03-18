@@ -3,3 +3,6 @@ description: The encryption method used when sending encrypted card data to Glob
 example: KTB
 minLength: 1
 maxLength: 50
+enum: 
+  - KTB
+  - KSN
