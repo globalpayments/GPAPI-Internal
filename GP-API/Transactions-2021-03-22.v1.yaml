@@ -1182,7 +1182,7 @@ paths:
         Adjust an existing Customer Present (CP) transaction. 
       description: |
         Adjusts an existing Customer Present (CP) transaction with new information. This action does not change the status of a transaction, only the data it contains. A common example is to add a gratuity amount to the transaction before the transaction is batched.
-        Availability of this feature in production depends on your allowed live configuration. 
+        Availability of this feature in production depends on your allowed live configuration. This request does not alter the authorization amount, if the authorization amount needs to be changed please carry out an incremental authorization request instead.
         Please contact Global Payments before coding this feature to confirm it will be available to you when you go live.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
@@ -3307,6 +3307,15 @@ components:
               $ref: ../Data-Dict/Transactions/grace_period_count_TRANSACTIONS.installment.grace_period_count.yaml
               x-stoplight:
                 id: tttu7xzhoi7vs
+        link:
+          type: object
+          x-stoplight:
+            id: s8s9x09qvq11n
+          properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.link.id.yaml
+              x-stoplight:
+                id: xfrm2khwalrck
         system:
           $ref: '#/components/schemas/system'
         action:

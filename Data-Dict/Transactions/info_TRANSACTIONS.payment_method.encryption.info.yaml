@@ -1,4 +1,9 @@
 type: string
-description: The encryption info used when sending encrypted card data to Global Payments.
+description: >
+  The encryption key id info used when sending encrypted data.
+  If encryption.method is 
+    * `KTB` then it is the Key Transmission Block key id value,
+    * `KSN` then it is the Key Serial Number key id value,
+    * `RSA` then it is the RSA key id value base64 encoded.
 minLength: 1
-maxLength: 50
+maxLength: 2000
