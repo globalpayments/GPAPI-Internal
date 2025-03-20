@@ -2,3 +2,4 @@ type: string
 description: The check in date for a lodging stay.
 minLength: 1
 maxLength: 50
+example: '2024-08-22'

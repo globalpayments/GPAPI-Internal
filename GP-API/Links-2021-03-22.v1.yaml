@@ -77,7 +77,7 @@ paths:
         - name: expiration_date
           in: query
           schema:
-            $ref: ../Data-Dict/Links/expriation_date_LINKS.expriation_date.yaml 
+            $ref: ../Data-Dict/Links/expriation_date_LINKS.expriation_date.yaml
       responses:
         '200':
           description: OK
@@ -878,7 +878,7 @@ paths:
                     email: jamesmason@example.com
                     mobile_phone:
                       country_code: '44'
-                      subsriber_number: '1801555888'
+                      subscriber_number: '1801555888'
                     billing_address:
                       line_1: bill_street1
                       line_2: bill_street2
