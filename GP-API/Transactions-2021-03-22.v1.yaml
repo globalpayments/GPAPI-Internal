@@ -1987,7 +1987,7 @@ components:
               $ref: ../Data-Dict/Transactions/print_receipt_mode_TRANSACTIONS.device.print_receipt_mode.yaml
             entry_modes:
               $ref: ../Data-Dict/Transactions/entry_modes_TRANSACTIONS.device.entry_modes.yaml
-            termianl_id:
+            terminal_id:
               $ref: ../Data-Dict/Transactions/terminal_id_TRANSACTIONS.device.terminal_id.yaml
               x-stoplight:
                 id: u5er78q6f4f88
