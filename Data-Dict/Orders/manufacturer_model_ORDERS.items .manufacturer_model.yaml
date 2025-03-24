@@ -1,5 +1,0 @@
-type: string
-x-stoplight:
-  id: 3vraqtlgblzex
-description: The manufacturer model or device name of the item being ordered
-example: A920

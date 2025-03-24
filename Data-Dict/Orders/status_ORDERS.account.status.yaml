@@ -1,0 +1,13 @@
+type: string
+x-stoplight:
+  id: ogszmjd91zbfp
+description: |
+  The overall status of the account.
+   *`ACTIVE` - The entity is ACTIVE and can be used.
+   *`INACTIVE` - The entity is INACTIVE and cannot be used.
+example: ACTIVE|INACTIVE
+enum:
+  - ACTIVE
+  - INACTIVE
+  - WITH_MERCHANT
+  - UNDER_REVIEW

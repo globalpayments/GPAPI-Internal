@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: feplekjvvo88u
+description: the email address associated with the address.
+example: Gerda.Johnston43@yahoo.com
+minLength: 1
+maxLength: 50

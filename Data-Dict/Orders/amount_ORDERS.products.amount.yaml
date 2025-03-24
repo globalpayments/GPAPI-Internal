@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: nfe1sa1ysje9s
+description: Amount or cost associated with the product
+example: 500

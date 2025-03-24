@@ -1,0 +1,16 @@
+type: string
+x-stoplight:
+  id: 245xwns10h3jr
+description: |
+  The format of the name for the Global Payment's account that will be linked to the device ordered. 
+                    * `SERIAL_NUMBER` - indicates that the name of the account will be the serial number of the device.  The device has a static serial number. 
+                    * `V_NUMBER` -  indicates that the name of the account will be the v number of the device.  The v number is a unique value created to associate a device with an account. 
+                    * `RANDOM_STRING` -  indicates that the name of the account will be a random string.  
+
+                   
+example: SERIAL_NUMBER
+enum:
+  - SERIAL_NUMBER
+  - V_NUMBER
+  - RANDOM_STRING
+maxLength: 50

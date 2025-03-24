@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: dvmlyr9znx69e
+description: GP/APIMCS assigned unique identifier for each instance/record of this resource.
+example: TRA_HP1XBe4tlWGp4ikejDmYrVFx2SMeS3

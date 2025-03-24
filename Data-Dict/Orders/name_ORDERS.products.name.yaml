@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: d7czf17r1pcq3
+description: Unique Global Payments generated name used to uniquely reference a product on the Global Payments system.

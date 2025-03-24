@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 3fq1n852r3wmc
+description: The amount or cost charged.
+example: 10000

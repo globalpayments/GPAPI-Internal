@@ -1,6 +1,0 @@
-type: string
-x-stoplight:
-  id: w91itypwmata7
-description: The billing postal code
-example: 90210
-maxLength: 50

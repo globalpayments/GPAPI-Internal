@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: c36oodzjmnxi6
+description: A unique identifier for the account set by Global Payments.
+example: TRA_6491c2bb5c5344f28a053f7698e522e9

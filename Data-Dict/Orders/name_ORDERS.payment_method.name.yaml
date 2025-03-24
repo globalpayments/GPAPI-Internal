@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: gbkzlzy26azf2
+  id: lroek8vq3a1sb
 description: First and last name on the card used.
 example: John Doe
 maxLength: 50

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: c6oexd3pouio6
+description: The quantity of the specified product ordered.
+example: 1
+minLength: 1
+maxLength: 2

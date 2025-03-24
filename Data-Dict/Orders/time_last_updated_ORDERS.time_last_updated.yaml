@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: ycc6l60xxyk7v
+  id: t50ds5amthmo4
 description: GP API specific last updated time when the instance of the resource was last updated.
 example: '2023-03-10T13:14:48.386Z'

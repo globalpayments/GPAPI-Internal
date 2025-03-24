@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: 5fwb21qs6kxlq
+description: |
+  Indicates the type of account that has been created. 
+                    * `TRANSACTION_PROCESSING` - indicates that the account is for use in processing payment transactions. 
+                   
+example: TRANSACTION_PROCESSING
+enum:
+  - TRANSACTION_PROCESSING

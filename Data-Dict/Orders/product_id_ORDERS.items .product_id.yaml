@@ -1,7 +1,0 @@
-type: string
-x-stoplight:
-  id: ycldmpcs3p5r8
-description: Unique Global Payments generated id used to uniquely reference a product on the Global Payments system.
-example: PRO_TRA_CP-US-CARD-A920_SP
-enum:
-  - PRO_TRA_CP-US-CARD-A920_SP
