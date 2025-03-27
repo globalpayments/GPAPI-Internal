@@ -2,3 +2,4 @@ type: string
 x-stoplight:
   id: dip17uzh9rdmb
 description: This field should be sent on all Deferred Authorizations and reflect the time the transaction was created in the POS application.
+format: date-time
