@@ -799,8 +799,10 @@ components:
                   $ref: ../Data-Dict/Authentications/line_2_AUTHENTICATIONS.order.shipping_address.line_2.yaml
                 line_3:
                   $ref: ../Data-Dict/Authentications/line_3_AUTHENTICATIONS.order.shipping_address.line_3.yaml
-                ctiy:
+                city:
                   $ref: ../Data-Dict/Authentications/city_AUTHENTICATIONS.order.shipping_address.city.yaml
+                  x-stoplight:
+                    id: hghqj1w0otowa
                 state:
                   $ref: ../Data-Dict/Authentications/state_AUTHENTICATIONS.order.shipping_address.state.yaml
                 postal_code:
