@@ -1,6 +1,6 @@
 openapi: 3.1.0
 x-stoplight:
-  id: 12jyvg3m8howv
+  id: yfpz6fcnbemdd
 info:
   title: Disputes
   description: 'Disputes are an act, initiated by a Payer or Payer’s bank to query or challenge the previous transfer of funds between that Payer and the Merchant.'
@@ -136,7 +136,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: zxilk90nnfvmc
+        id: ha08lml95tr0k
   '/disputes/{id}':
     get:
       operationId: getSingleDispute
@@ -189,7 +189,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: 96guzim1p5kay
+        id: yszly17cctdys
   '/disputes/{id}/acceptance':
     post:
       operationId: acceptDispute
@@ -246,7 +246,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: itcrf59qxmpwk
+        id: ha6r6wo3lpuwe
   '/disputes/{id}/challenge':
     post:
       operationId: challengeDispute
@@ -314,7 +314,7 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: fjlrcegd8ymk5
+        id: 3yyrwkyn8tpvr
   '/disputes/{id}/documents/{doc_id}':
     post:
       operationId: getDisputeDocument
@@ -381,11 +381,13 @@ paths:
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
-        id: 5bqjppsnrshqe
+        id: 1p706qa1hvhcq
 components:
   schemas:
     accept_response:
       type: object
+      x-stoplight:
+        id: 4fi46p9dfp82l
       properties:
         id:
           $ref: ../Data-Dict/Disputes/id_DISPUTES.id.yaml
@@ -406,7 +408,7 @@ components:
         action:
           type: object
           x-stoplight:
-            id: kjzyl4okaaome
+            id: bruymwy5tw6vs
           properties:
             id:
               $ref: ../Data-Dict/Disputes/id_DISPUTES.action.id.yaml
@@ -420,8 +422,6 @@ components:
               $ref: ../Data-Dict/Disputes/app_id_DISPUTES.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Disputes/app_name_DISPUTES.action.app_name.yaml
-      x-stoplight:
-        id: ulbvnryk4vgrl
     challenge_request:
       type: object
       properties:
@@ -434,11 +434,11 @@ components:
               b64_content:
                 $ref: ../Data-Dict/Disputes/b64_content_DISPUTES.documents.b64_content.yaml
       x-stoplight:
-        id: enrhozwkgso0p
+        id: smcsdp26zaw5s
     challenge_response:
       type: object
       x-stoplight:
-        id: c3f4gsuxosg3y
+        id: vwgn5nijhek51
       properties:
         id:
           $ref: ../Data-Dict/Disputes/id_DISPUTES.id.yaml
@@ -457,7 +457,7 @@ components:
           description: A list of evidence provided by the Merchant that relate to the Dispute.
           items:
             x-stoplight:
-              id: 7dezts326mb76
+              id: e0ctl7crrfpie
             type: object
             properties:
               id:
@@ -482,7 +482,7 @@ components:
     disputes_list_item:
       type: object
       x-stoplight:
-        id: imy6fsvikyvxv
+        id: 2ycxfdgwx3vvi
       properties:
         id:
           $ref: ../Data-Dict/Disputes/id_DISPUTES.id.yaml
@@ -507,11 +507,11 @@ components:
         acquirer_code:
           $ref: ../Data-Dict/Disputes/acquirer_code_DISPUTES.acquirer_code.yaml
           x-stoplight:
-            id: fbkd9wmbnyipc
+            id: hxf0rks2mw93s
         system:
           type: object
           x-stoplight:
-            id: amtg24v9vao9i
+            id: kctnjnpgnrdw7
           properties:
             mid:
               $ref: ../Data-Dict/Disputes/mid_DISPUTES.system.mid.yaml
@@ -532,24 +532,24 @@ components:
         transaction:
           type: object
           x-stoplight:
-            id: c5z7oizzklfyz
+            id: ylkq8to5mgr82
           properties:
             order:
               type: object
               x-stoplight:
-                id: cuf3r2anlfm54
+                id: eypspj8m0qhjs
               properties:
                 reference:
                   $ref: ../Data-Dict/Disputes/reference_DISPUTES.transaction.order.reference.yaml
         payment_method:
           type: object
           x-stoplight:
-            id: mc77cnee6kr1g
+            id: msnvp7flba9rj
           properties:
             card:
               type: object
               x-stoplight:
-                id: j9jf2ihw04ul6
+                id: 7xdyf868vdxjb
               properties:
                 number:
                   $ref: ../Data-Dict/Disputes/number_DISPUTES.transaction.payment_method.card.number.yaml
@@ -597,11 +597,11 @@ components:
             app_name:
               $ref: ../Data-Dict/Disputes/app_name_DISPUTES.action.app_name.yaml
       x-stoplight:
-        id: syappliabxtos
+        id: m1xqcv4y1y19t
     dispute_single_real_time:
       type: object
       x-stoplight:
-        id: v698rwu4xne6s
+        id: 5rrzv487kmkyn
       properties:
         id:
           $ref: ../Data-Dict/Disputes/id_DISPUTES.id.yaml
@@ -648,15 +648,15 @@ components:
         funding_type:
           $ref: ../Data-Dict/Disputes/funding_type_DISPUTES.funding_type.yaml
           x-stoplight:
-            id: cxnu1q4xtrfiv
+            id: 03ipnfof0pgie
         deposit_time_created:
           $ref: ../Data-Dict/Disputes/deposit_time_created_DISPUTES.deposit_time_created.yaml
           x-stoplight:
-            id: 94gkxasid3ge0
+            id: gdyx6ki5z0xbk
         deposit_id:
           $ref: ../Data-Dict/Disputes/deposit_id_DISPUTES.deposit_id.yaml
           x-stoplight:
-            id: 28ftupphtnb71
+            id: 8wvah9fvb4a9m
         system:
           type: object
           properties:
@@ -687,23 +687,23 @@ components:
         foreign_issued_card:
           $ref: ../Data-Dict/Disputes/foreign_issued_card_DISPUTES.foreign_issued_card.yaml
           x-stoplight:
-            id: r5v9bpv4vmcvp
+            id: cv80a5e9kea0b
         disposition_description:
           $ref: ../Data-Dict/Disputes/disposition_description_DISPUTES.disposition_description.yaml
           x-stoplight:
-            id: v9nwyuey61jjr
+            id: 8opcgdpg5554b
         disposition_date:
           $ref: ../Data-Dict/Disputes/disposition_date_DISPUTES.disposition_date.yaml
           x-stoplight:
-            id: ggm5cdb0evaxl
+            id: os6r7b83p99h7
         case_time_created:
           $ref: ../Data-Dict/Disputes/case_time_created_DISPUTES.case_time_created.yaml
           x-stoplight:
-            id: f6ejpkwh1zww0
+            id: 24w3jsk91yhip
         store_reference:
           $ref: ../Data-Dict/Disputes/store_reference_DISPUTES.store_reference.yaml
           x-stoplight:
-            id: 5au588x754gvp
+            id: d1g5k9uwq1eye
         payment_method_provider:
           type: array
           items:
@@ -719,7 +719,7 @@ components:
                 description: A list of evidence provided by the Merchant that relate to the Dispute.
                 items:
                   x-stoplight:
-                    id: lry1f314ba2um
+                    id: q8sslqy37c4cu
                   type: object
                   properties:
                     id:
@@ -745,16 +745,16 @@ components:
             terminal_capability_code:
               $ref: ../Data-Dict/Disputes/terminal_capability_code_DISPUTES.transaction.terminal_capability_code.yaml
               x-stoplight:
-                id: anc4xq64j86ox
+                id: 4uwm6ejpzqf60
             provider:
               type: object
               x-stoplight:
-                id: dfxl3d4heicot
+                id: rbjmfrz494ibt
               properties:
                 avs_result:
                   $ref: ../Data-Dict/Disputes/avs_result_DISPUTES.transaction.provider.avs_result.yaml
                   x-stoplight:
-                    id: 9gvt4wutqnjmo
+                    id: bcl0s3j9mu8k3
             payment_method:
               type: object
               properties:
@@ -774,7 +774,7 @@ components:
             order:
               type: object
               x-stoplight:
-                id: wpdhnyz84ky7w
+                id: 2pa4ne2lev0u0
               properties:
                 reference:
                   $ref: ../Data-Dict/Disputes/reference_DISPUTES.transaction.order.reference.yaml
@@ -782,7 +782,7 @@ components:
           type: array
           items:
             x-stoplight:
-              id: a0av2ppcsfo5u
+              id: uuh6ng0vyv21n
             type: object
             properties:
               id:
@@ -844,11 +844,11 @@ components:
             app_name:
               $ref: ../Data-Dict/Disputes/app_name_DISPUTES.action.app_name.yaml
       x-stoplight:
-        id: tskf01t7povf3
+        id: vcb3vgshw8615
     settled_disputes_list_item:
       type: object
       x-stoplight:
-        id: c7zx594839wy5
+        id: 02afk4i3dd1ey
       properties:
         id:
           $ref: ../Data-Dict/Disputes/id_DISPUTES.id.yaml
@@ -933,7 +933,7 @@ components:
             order:
               type: object
               x-stoplight:
-                id: 0wejh9eqgkcb0
+                id: te2zuj9srn0ev
               properties:
                 reference:
                   $ref: ../Data-Dict/Disputes/reference_DISPUTES.transaction.order.reference.yaml
@@ -955,7 +955,7 @@ components:
     filter:
       title: disputes_filter
       x-stoplight:
-        id: 70zhbcvgve8pe
+        id: 6w6os0p6u8lpd
       type: object
       properties:
         page:
