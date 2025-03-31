@@ -3,7 +3,7 @@ x-stoplight:
   id: 12jyvg3m8howv
 info:
   title: Orders
-  description: 'Orders allow an embedded partner to order devices, check the price of a potential order, and track device shipments.'
+  description: 'Orders allow an embedded partner to order devices for merchants, check the price of a potential order, and track device shipments.'
   contact:
     name: API Integrations
     url: 'https://developer.globalpay.com/?gp-api=true'
@@ -14,6 +14,11 @@ servers:
     description: Sandbox Environment
   - url: 'https://apis.globalpay.com/ucp'
     description: Production Environment
+tags:
+  - name: Create an Order
+  - name: Get Orders
+  - name: Get an Order
+  - name: Complete an Order
 paths:
   'merchants/{id}orders':
     post:
@@ -29,6 +34,12 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - name: id
+          in: path
+          description: This is the merchant id to uniquely identify the entity on the Global Payments system.
+          required: true
+          schema:
+            $ref: ../Data-Dict/Merchants/id_MERCHANTS.id.yaml
       requestBody:
         content:
           application/json:
@@ -72,10 +83,18 @@ paths:
     get:
       operationId: getOrders
       summary: Get a list of Orders
-      description: ''
+      description: Get a list of orders made for a paticular merchant. Page through the result set to access all records.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - name: id
+          in: path
+          description: This is the merchant id to uniquely identify the entity on the Global Payments system.
+          required: true
+          schema:
+            $ref: ../Data-Dict/Merchants/id_MERCHANTS.id.yaml
       responses:
         '200':
           description: OK
@@ -92,7 +111,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/disputes_list'
+                $ref: '#/components/schemas/order_list'
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -113,19 +132,17 @@ paths:
       x-stoplight:
         id: zxilk90nnfvmc
       tags:
-        - getOrders
+        - Get Orders
     parameters:
       - schema:
           type: string
         name: id
         in: path
         required: true
-  '/orders/{id}':
+  'merchants/{id}/orders/{ORD_id}':
     get:
-      operationId: getSingleDispute
-      tags:
-        - Get a Dispute
-      summary: Get info about a Order on the Global Payments system using the unique id created by Global Payments for that Order
+      operationId: getOrder
+      summary: Get info about a Order
       description: ''
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
@@ -135,7 +152,12 @@ paths:
           in: path
           required: true
           schema:
-            $ref: ../Data-Dict/Disputes/id_DISPUTES.id.yaml
+            $ref: ../Data-Dict/Merchants/id_MERCHANTS.id.yaml
+        - name: ORD_id
+          in: path
+          required: true
+          schema:
+            $ref: ../Data-Dict/Orders/id_ORDERS.id.yaml
       responses:
         '200':
           description: OK
@@ -173,21 +195,39 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
       x-stoplight:
         id: 96guzim1p5kay
+      tags:
+        - Get an Order
     parameters:
       - schema:
           type: string
         name: id
         in: path
         required: true
-  '/orders/{id}/initiation':
+      - schema:
+          type: string
+        name: ORD_id
+        in: path
+        required: true
+  'merchants/{id}/orders/{ORD_id}/initiation':
     parameters:
       - schema:
           type: string
         name: id
+        in: path
+        required: true
+      - schema:
+          type: string
+        name: ORD_id
         in: path
         required: true
     post:
-      description: ''
+      description: 'Complete an order where the price has been checked. This will finalize the order and the device will be shipped. '
+      summary: Complete an Order
+      operationId: completeOrder
+      tags:
+        - Complete an Order
+      x-stoplight:
+        id: lmb4f71gmaeqg
 components:
   schemas:
     order_request:
@@ -435,46 +475,85 @@ components:
                 id: hl1zfileolkyx
     order_list:
       type: object
+      x-stoplight:
+        id: syappliabxtos
       properties:
         total_record_count:
           $ref: ../Data-Dict/Shared/total_record_count.yaml
         current_page_size:
           $ref: ../Data-Dict/Shared/current_page_size.yaml
         merchant_id:
-          $ref: ../Data-Dict/Disputes/merchant_id_DISPUTES.merchant_id.yaml
+          $ref: ../Data-Dict/Orders/merchant_id_ORDERS.merchant_id.yaml
         merchant_name:
-          $ref: ../Data-Dict/Disputes/merchant_name_DISPUTES.merchant_name.yaml
+          $ref: ../Data-Dict/Orders/merchant_name_ORDERS.merchant_name.yaml
         account_id:
-          $ref: ../Data-Dict/Disputes/account_id_DISPUTES.account_id.yaml
+          $ref: ../Data-Dict/Orders/account_id_ORDERS.account_id.yaml
         account_name:
-          $ref: ../Data-Dict/Disputes/account_name_DISPUTES.account_name.yaml
+          $ref: ../Data-Dict/Orders/account_name_ORDERS.account_name.yaml
         filter:
           $ref: '#/components/schemas/filter'
         paging:
           $ref: ../Data-Dict/Shared/Paging.yaml
-        disputes:
+        orders:
           type: array
-          description: A list of disputes
+          x-stoplight:
+            id: k6kqvg0wwucv0
           items:
-            $ref: '#/components/schemas/disputes_list_item'
+            x-stoplight:
+              id: s11gmh2p7gtsu
+            type: object
+            properties:
+              id:
+                $ref: ../Data-Dict/Orders/id_ORDERS.id.yaml
+                x-stoplight:
+                  id: futn2od3pn9bw
+              merchant_id:
+                $ref: ../Data-Dict/Orders/merchant_id_ORDERS.merchant_id.yaml
+                x-stoplight:
+                  id: ii3ebpla8drl6
+              merchant_name:
+                $ref: ../Data-Dict/Orders/merchant_name_ORDERS.merchant_name.yaml
+                x-stoplight:
+                  id: wb8bkl4pa1737
+              status:
+                $ref: ../Data-Dict/Orders/status_ORDERS.status.yaml
+                x-stoplight:
+                  id: n6cw4f4xlogbx
+              account_id:
+                $ref: ../Data-Dict/Orders/account_id_ORDERS.account_id.yaml
+                x-stoplight:
+                  id: gbzkqbdhbfuxs
+              account_name:
+                $ref: ../Data-Dict/Orders/account_name_ORDERS.account_name.yaml
+                x-stoplight:
+                  id: 4gk5dpc46mfe5
+              time_created:
+                $ref: ../Data-Dict/Orders/time_created_ORDERS.time_created.yaml
+                x-stoplight:
+                  id: 2mczdmsmu5gq6
+              time_last_updated:
+                $ref: ../Data-Dict/Orders/time_last_updated_ORDERS.time_last_updated.yaml
+                x-stoplight:
+                  id: vitaxhykr9e0j
+              reference:
+                $ref: ../Data-Dict/Orders/reference_ORDERS.reference.yaml
+                x-stoplight:
+                  id: w96sigqx49t9a
         action:
           type: object
           properties:
             id:
-              $ref: ../Data-Dict/Disputes/id_DISPUTES.action.id.yaml
+              $ref: ../Data-Dict/Orders/id_ORDERS.action.id.yaml
             type:
-              $ref: ../Data-Dict/Disputes/type_DISPUTES.action.type.yaml
+              $ref: ../Data-Dict/Orders/type_ORDERS.action.type.yaml
             time_created:
-              $ref: ../Data-Dict/Disputes/time_created_DISPUTES.action.time_created.yaml
+              $ref: ../Data-Dict/Orders/time_created_ORDERS.time_created.yaml
             result_code:
-              $ref: ../Data-Dict/Disputes/result_code_DISPUTES.action.result_code.yaml
+              $ref: ../Data-Dict/Orders/result_code_ORDERS.action.result_code.yaml
             app_id:
-              $ref: ../Data-Dict/Disputes/app_id_DISPUTES.action.app_id.yaml
+              $ref: ../Data-Dict/Orders/app_id_ORDERS.action.app_id.yaml
             app_name:
-              $ref: ../Data-Dict/Disputes/app_name_DISPUTES.action.app_name.yaml
-      x-stoplight:
-        id: syappliabxtos
-      title: ''
+              $ref: ../Data-Dict/Orders/app_name_ORDERS.action.app_name.yaml
     order_single:
       type: object
       x-stoplight:
