@@ -3,7 +3,7 @@ x-stoplight:
   id: 12jyvg3m8howv
 info:
   title: Orders
-  description: 'Orders allows an embedded partner to order physical devices which are used for CP transactions. '
+  description: 'Orders allow an embedded partner to order devices, check the price of a potential order, and track device shipments.'
   contact:
     name: API Integrations
     url: 'https://developer.globalpay.com/?gp-api=true'
@@ -15,15 +15,60 @@ servers:
   - url: 'https://apis.globalpay.com/ucp'
     description: Production Environment
 paths:
-  /orders:
+  'merchants/{id}orders':
     post:
       summary: Create an Order
-      responses: {}
       operationId: createOrder
       x-stoplight:
         id: we5587g8fenh3
+      description: 'Allows an embedded partner to order a device or check the price of a potential order. '
       tags:
-        - createOrder
+        - Create an Order
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/order_request'
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/order_response'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
     get:
       operationId: getOrders
       summary: Get a list of Orders
@@ -69,7 +114,12 @@ paths:
         id: zxilk90nnfvmc
       tags:
         - getOrders
-    parameters: []
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
   '/orders/{id}':
     get:
       operationId: getSingleDispute
@@ -140,180 +190,250 @@ paths:
       description: ''
 components:
   schemas:
-    accept_response:
+    order_request:
       type: object
-      properties:
-        id:
-          $ref: ../Data-Dict/Disputes/id_DISPUTES.id.yaml
-        status:
-          $ref: ../Data-Dict/Disputes/status_DISPUTES.status.yaml
-        stage:
-          $ref: ../Data-Dict/Disputes/stage_DISPUTES.stage.yaml
-        amount:
-          $ref: ../Data-Dict/Disputes/amount_DISPUTES.amount.yaml
-        currency:
-          $ref: ../Data-Dict/Disputes/currency_DISPUTES.currency.yaml
-        reason_code:
-          $ref: ../Data-Dict/Disputes/reason_code_DISPUTES.reason_code.yaml
-        reason_description:
-          $ref: ../Data-Dict/Disputes/reason_description_DISPUTES.reason_description.yaml
-        result:
-          $ref: ../Data-Dict/Disputes/result_DISPUTES.result.yaml
-        action:
-          type: object
-          x-stoplight:
-            id: kjzyl4okaaome
-          properties:
-            id:
-              $ref: ../Data-Dict/Disputes/id_DISPUTES.action.id.yaml
-            type:
-              $ref: ../Data-Dict/Disputes/type_DISPUTES.action.type.yaml
-            time_created:
-              $ref: ../Data-Dict/Disputes/time_created_DISPUTES.action.time_created.yaml
-            result_code:
-              $ref: ../Data-Dict/Disputes/result_code_DISPUTES.action.result_code.yaml
-            app_id:
-              $ref: ../Data-Dict/Disputes/app_id_DISPUTES.action.app_id.yaml
-            app_name:
-              $ref: ../Data-Dict/Disputes/app_name_DISPUTES.action.app_name.yaml
       x-stoplight:
         id: ulbvnryk4vgrl
-    challenge_request:
-      type: object
       properties:
-        documents:
-          type: array
-          description: A list of evidence provided by the Merchant that relate to the Dispute.
-          items:
-            type: object
-            properties:
-              b64_content:
-                $ref: ../Data-Dict/Disputes/b64_content_DISPUTES.documents.b64_content.yaml
-      x-stoplight:
-        id: enrhozwkgso0p
-    challenge_response:
+        products:
+          type: object
+          x-stoplight:
+            id: ih2dhtr9a6nz7
+          properties:
+            id:
+              $ref: ../Data-Dict/Orders/id_ORDERS.products.id.yaml
+              x-stoplight:
+                id: wqqzg2tmvxkz6
+            name:
+              $ref: ../Data-Dict/Orders/name_ORDERS.products.name.yaml
+              x-stoplight:
+                id: rz8n20wdb26jp
+            device:
+              type: object
+              x-stoplight:
+                id: 3f1bvp2s9nljn
+              properties:
+                quantity:
+                  $ref: ../Data-Dict/Orders/quantity_ORDERS.products.device.quantity.yaml
+                  x-stoplight:
+                    id: 9ah6kg2ho5m3f
+                manufacturer_model:
+                  $ref: ../Data-Dict/Orders/manufacturer_model_ORDERS.products.device.manufacturer_model.yaml
+                  x-stoplight:
+                    id: 232s8bwycoaum
+                account_name_format:
+                  $ref: ../Data-Dict/Orders/account_name_format_ORDERS.products.device.account_name_format.yaml
+                  x-stoplight:
+                    id: 5kx1vg7pqpe8y
+        pricing_profile:
+          $ref: ../Data-Dict/Orders/pricing_profile_ORDERS.pricing_profile.yaml
+          x-stoplight:
+            id: 1gozzq0cr8xjf
+        status:
+          $ref: ../Data-Dict/Orders/status_ORDERS.status.yaml
+          x-stoplight:
+            id: lly4q1wk8enhs
+        addresses:
+          type: object
+          x-stoplight:
+            id: ddnyro62cgu8l
+          properties:
+            functions:
+              type: array
+              x-stoplight:
+                id: b6pnyghmq4r6y
+              items:
+                x-stoplight:
+                  id: xnbqiv8ex6qwk
+                enum: []
+            name:
+              $ref: ../Data-Dict/Orders/name_ORDERS.addresses.name.yaml
+              x-stoplight:
+                id: gxmrp2e9vb6l3
+            email:
+              $ref: ../Data-Dict/Orders/email_ORDERS.addresses.email.yaml
+              x-stoplight:
+                id: d923k4mtd99gm
+            line_1:
+              $ref: ../Data-Dict/Orders/line_1_ORDERS.addresses.line_1.yaml
+              x-stoplight:
+                id: tcj175vjd6ifx
+            line_2:
+              $ref: ../Data-Dict/Orders/line_2_ORDERS.addresses.line_2.yaml
+              x-stoplight:
+                id: xey3y3jsmqdf3
+            line_3:
+              $ref: ../Data-Dict/Orders/line_3_ORDERS.addresses.line_3.yaml
+              x-stoplight:
+                id: 1cj1oemedjik9
+            city:
+              $ref: ../Data-Dict/Orders/city_ORDERS.addresses.city.yaml
+              x-stoplight:
+                id: fsqg042ef648b
+            state:
+              $ref: ../Data-Dict/Orders/state_ORDERS.addresses.state.yaml
+              x-stoplight:
+                id: nrou1du8vx6wy
+            postal_code:
+              $ref: ../Data-Dict/Orders/postal_code_ORDERS.addresses.postal_code.yaml
+              x-stoplight:
+                id: 4pcm406n9lmeh
+            country:
+              $ref: ../Data-Dict/Orders/country_ORDERS.addresses.country.yaml
+              x-stoplight:
+                id: h6t5wzxnzqh33
+            contact_phone:
+              type: object
+              x-stoplight:
+                id: 5cahtl84w6yxa
+              properties:
+                country_code:
+                  $ref: ../Data-Dict/Orders/country_code_ORDERS.addresses.contact_phone.country_code.yaml
+                  x-stoplight:
+                    id: yh63gjxoi3ivf
+                subscriber_number:
+                  $ref: ../Data-Dict/Orders/subscriber_number_ORDERS.addresses.contact_phone.subscriber_number.yaml
+                  x-stoplight:
+                    id: td9ovc7v5pmau
+        payment_method:
+          type: object
+          x-stoplight:
+            id: oiodm2us6f1x4
+          properties:
+            name:
+              $ref: ../Data-Dict/Orders/name_ORDERS.payment_method.name.yaml
+              x-stoplight:
+                id: 8aargpoamxwjb
+            card:
+              type: object
+              x-stoplight:
+                id: odjbfy1td0tb4
+              properties:
+                number:
+                  $ref: ../Data-Dict/Orders/number_ORDERS.payment_method.card.number.yaml
+                  x-stoplight:
+                    id: 6tctnjc4696qp
+                cvv:
+                  $ref: ../Data-Dict/Orders/cvv_ORDERS.payment_method.card.cvv.yaml
+                  x-stoplight:
+                    id: yqejk6rfk04az
+                expiry_month:
+                  $ref: ../Data-Dict/Orders/expiry_month_ORDERS.payment_method.card.expiry_month.yaml
+                  x-stoplight:
+                    id: 4nrcwrv3xbsvm
+                expiry_year:
+                  $ref: ../Data-Dict/Orders/expiry_year_ORDERS.payment_method.card.expiry_year.yaml
+                  x-stoplight:
+                    id: f0j5l2tovwt63
+                avs_postal_code:
+                  $ref: ../Data-Dict/Orders/avs_postal_code_ORDERS.payment_method.card.avs_postal_code.yaml
+                  x-stoplight:
+                    id: yef493ogc6nm8
+        notifications:
+          type: object
+          x-stoplight:
+            id: kpd77wq2iyy3e
+          properties:
+            status_url:
+              $ref: ../Data-Dict/Orders/status_url_ORDERS.notifications.status_url.yaml
+              x-stoplight:
+                id: viqnn05d4kyke
+    order_response:
       type: object
       x-stoplight:
         id: c3f4gsuxosg3y
       properties:
         id:
-          $ref: ../Data-Dict/Disputes/id_DISPUTES.id.yaml
+          $ref: ../Data-Dict/Orders/id_ORDERS.id.yaml
+          x-stoplight:
+            id: rdc5pbnbcf9tp
+        merchant_id:
+          $ref: ../Data-Dict/Orders/merchant_id_ORDERS.merchant_id.yaml
+          x-stoplight:
+            id: d9r2emqpb2ca2
+        merchant_name:
+          $ref: ../Data-Dict/Orders/merchant_name_ORDERS.merchant_name.yaml
+          x-stoplight:
+            id: xkqy8xxwt7o36
         status:
-          $ref: ../Data-Dict/Disputes/status_DISPUTES.status.yaml
-        stage:
-          $ref: ../Data-Dict/Disputes/stage_DISPUTES.stage.yaml
-        amount:
-          $ref: ../Data-Dict/Disputes/amount_DISPUTES.amount.yaml
-        currency:
-          $ref: ../Data-Dict/Disputes/currency_DISPUTES.currency.yaml
-        result:
-          $ref: ../Data-Dict/Disputes/result_DISPUTES.result.yaml
-        documents:
-          type: array
-          description: A list of evidence provided by the Merchant that relate to the Dispute.
-          items:
-            x-stoplight:
-              id: 7dezts326mb76
-            type: object
-            properties:
-              id:
-                $ref: ../Data-Dict/Disputes/id_DISPUTES.documents.id.yaml
-              b64_content:
-                $ref: ../Data-Dict/Disputes/b64_content_DISPUTES.documents.b64_content.yaml
-        action:
+          $ref: ../Data-Dict/Orders/status_ORDERS.status.yaml
+          x-stoplight:
+            id: ibvygswtv2i8h
+        tax_amount:
+          $ref: ../Data-Dict/Orders/tax_amount_ORDERS.tax_amount.yaml
+          x-stoplight:
+            id: nmwcmwe19xvnr
+        tax_percentage:
+          $ref: ../Data-Dict/Orders/tax_percentage_ORDERS.tax_percentage.yaml
+          x-stoplight:
+            id: jzzg5nasmhd0b
+        total_amount:
+          $ref: ../Data-Dict/Orders/total_amount_ORDERS.total_amount.yaml
+          x-stoplight:
+            id: lln59dezn97o2
+        time_created:
+          $ref: ../Data-Dict/Orders/time_created_ORDERS.time_created.yaml
+          x-stoplight:
+            id: 2urcbftktii6k
+        time_last_updated:
+          $ref: ../Data-Dict/Orders/time_last_updated_ORDERS.time_last_updated.yaml
+          x-stoplight:
+            id: ox1uufkeryg2f
+        products:
           type: object
+          x-stoplight:
+            id: 5sle6ehc37bpk
           properties:
             id:
-              $ref: ../Data-Dict/Disputes/id_DISPUTES.action.id.yaml
-            type:
-              $ref: ../Data-Dict/Disputes/type_DISPUTES.action.type.yaml
-            time_created:
-              $ref: ../Data-Dict/Disputes/time_created_DISPUTES.action.time_created.yaml
-            result_code:
-              $ref: ../Data-Dict/Disputes/result_code_DISPUTES.action.result_code.yaml
-            app_id:
-              $ref: ../Data-Dict/Disputes/app_id_DISPUTES.action.app_id.yaml
-            app_name:
-              $ref: ../Data-Dict/Disputes/app_name_DISPUTES.action.app_name.yaml
-    disputes_list_item:
-      type: object
-      x-stoplight:
-        id: imy6fsvikyvxv
-      properties:
-        id:
-          $ref: ../Data-Dict/Disputes/id_DISPUTES.id.yaml
-        status:
-          $ref: ../Data-Dict/Disputes/status_DISPUTES.status.yaml
-        stage:
-          $ref: ../Data-Dict/Disputes/stage_DISPUTES.stage.yaml
-        stage_time_created:
-          $ref: ../Data-Dict/Disputes/stage_time_created_DISPUTES.stage_time_created.yaml
-        amount:
-          $ref: ../Data-Dict/Disputes/amount_DISPUTES.amount.yaml
-        currency:
-          $ref: ../Data-Dict/Disputes/currency_DISPUTES.currency.yaml
-        reason_code:
-          $ref: ../Data-Dict/Disputes/reason_code_DISPUTES.reason_code.yaml
-        reason_description:
-          $ref: ../Data-Dict/Disputes/reason_description_DISPUTES.reason_description.yaml
-        time_to_respond_by:
-          $ref: ../Data-Dict/Disputes/time_to_respond_by_DISPUTES.time_to_respond_by.yaml
-        result:
-          $ref: ../Data-Dict/Disputes/result_DISPUTES.result.yaml
-        acquirer_code:
-          $ref: ../Data-Dict/Disputes/acquirer_code_DISPUTES.acquirer_code.yaml
-          x-stoplight:
-            id: fbkd9wmbnyipc
-        system:
-          type: object
-          x-stoplight:
-            id: amtg24v9vao9i
-          properties:
-            mid:
-              $ref: ../Data-Dict/Disputes/mid_DISPUTES.system.mid.yaml
-            tid:
-              $ref: ../Data-Dict/Disputes/tid_DISPUTES.system.tid.yaml
-            hierarchy:
-              $ref: ../Data-Dict/Disputes/hierarchy_DISPUTES.system.hierarchy.yaml
+              $ref: ../Data-Dict/Orders/id_ORDERS.products.id.yaml
+              x-stoplight:
+                id: 7u6e80c130mx4
             name:
-              $ref: ../Data-Dict/Disputes/name_DISPUTES.system.name.yaml
-            dba:
-              $ref: ../Data-Dict/Disputes/dba_DISPUTES.system.dba.yaml
-        last_adjustment_amount:
-          $ref: ../Data-Dict/Disputes/last_adjustment_amount_DISPUTES.last_adjustment_amount.yaml
-        last_adjustment_currency:
-          $ref: ../Data-Dict/Disputes/last_adjustment_currency_DISPUTES.last_adjustment_currency.yaml
-        last_adjustment_funding:
-          $ref: ../Data-Dict/Disputes/last_adjustment_funding_DISPUTES.last_adjustment_funding.yaml
-        transaction:
+              $ref: ../Data-Dict/Orders/name_ORDERS.products.name.yaml
+              x-stoplight:
+                id: i5f3wzjfg3xe0
+            quantity:
+              $ref: ../Data-Dict/Orders/quantity_ORDERS.products.quantity.yaml
+              x-stoplight:
+                id: rq6wgvob54izw
+            manufacturer_model:
+              $ref: ../Data-Dict/Orders/manufacturer_model_ORDERS.products.manufacturer_model.yaml
+              x-stoplight:
+                id: acdps232oyp9g
+            amount:
+              $ref: ../Data-Dict/Orders/amount_ORDERS.products.amount.yaml
+              x-stoplight:
+                id: 5t8mufw4lwwf0
+        action:
           type: object
           x-stoplight:
-            id: c5z7oizzklfyz
+            id: kee62ug9dr3rf
           properties:
-            order:
-              type: object
+            id:
+              $ref: ../Data-Dict/Orders/id_ORDERS.action.id.yaml
               x-stoplight:
-                id: cuf3r2anlfm54
-              properties:
-                reference:
-                  $ref: ../Data-Dict/Disputes/reference_DISPUTES.transaction.order.reference.yaml
-        payment_method:
-          type: object
-          x-stoplight:
-            id: mc77cnee6kr1g
-          properties:
-            card:
-              type: object
+                id: ldypsk1ucoli4
+            type:
+              $ref: ../Data-Dict/Orders/type_ORDERS.action.type.yaml
               x-stoplight:
-                id: j9jf2ihw04ul6
-              properties:
-                number:
-                  $ref: ../Data-Dict/Disputes/number_DISPUTES.transaction.payment_method.card.number.yaml
-                arn:
-                  $ref: ../Data-Dict/Disputes/arn_DISPUTES.transaction.payment_method.card.arn.yaml
-                brand:
-                  $ref: ../Data-Dict/Disputes/brand_DISPUTES.transaction.payment_method.card.brand.yaml
-    disputes_list:
+                id: 6b9tvls9p6tr0
+            time_created:
+              $ref: ../Data-Dict/Orders/time_created_ORDERS.action.time_created.yaml
+              x-stoplight:
+                id: i3h08hplcmbnn
+            result_code:
+              $ref: ../Data-Dict/Orders/result_code_ORDERS.action.result_code.yaml
+              x-stoplight:
+                id: sr6b79r13izy2
+            app_id:
+              $ref: ../Data-Dict/Orders/app_id_ORDERS.action.app_id.yaml
+              x-stoplight:
+                id: 83x4t83snl3q2
+            app_name:
+              $ref: ../Data-Dict/Orders/app_name_ORDERS.action.app_name.yaml
+              x-stoplight:
+                id: hl1zfileolkyx
+    order_list:
       type: object
       properties:
         total_record_count:
@@ -354,7 +474,8 @@ components:
               $ref: ../Data-Dict/Disputes/app_name_DISPUTES.action.app_name.yaml
       x-stoplight:
         id: syappliabxtos
-    dispute_single_real_time:
+      title: ''
+    order_single:
       type: object
       x-stoplight:
         id: v698rwu4xne6s
@@ -560,184 +681,6 @@ components:
               $ref: ../Data-Dict/Disputes/app_id_DISPUTES.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Disputes/app_name_DISPUTES.action.app_name.yaml
-    settled_disputes_list:
-      type: object
-      properties:
-        total_record_count:
-          $ref: ../Data-Dict/Shared/total_record_count.yaml
-        current_page_size:
-          $ref: ../Data-Dict/Shared/current_page_size.yaml
-        merchant_id:
-          $ref: ../Data-Dict/Disputes/merchant_id_DISPUTES.merchant_id.yaml
-        merchant_name:
-          $ref: ../Data-Dict/Disputes/merchant_name_DISPUTES.merchant_name.yaml
-        account_id:
-          $ref: ../Data-Dict/Disputes/account_id_DISPUTES.account_id.yaml
-        account_name:
-          $ref: ../Data-Dict/Disputes/account_name_DISPUTES.account_name.yaml
-        filter:
-          $ref: '#/components/schemas/filter'
-        paging:
-          $ref: ../Data-Dict/Shared/Paging.yaml
-        disputes:
-          type: array
-          description: A list of disputes
-          items:
-            $ref: '#/components/schemas/settled_disputes_list_item'
-        action:
-          type: object
-          properties:
-            id:
-              $ref: ../Data-Dict/Disputes/id_DISPUTES.action.id.yaml
-            type:
-              $ref: ../Data-Dict/Disputes/type_DISPUTES.action.type.yaml
-            time_created:
-              $ref: ../Data-Dict/Disputes/time_created_DISPUTES.action.time_created.yaml
-            result_code:
-              $ref: ../Data-Dict/Disputes/result_code_DISPUTES.action.result_code.yaml
-            app_id:
-              $ref: ../Data-Dict/Disputes/app_id_DISPUTES.action.app_id.yaml
-            app_name:
-              $ref: ../Data-Dict/Disputes/app_name_DISPUTES.action.app_name.yaml
-      x-stoplight:
-        id: tskf01t7povf3
-    settled_disputes_list_item:
-      type: object
-      x-stoplight:
-        id: c7zx594839wy5
-      properties:
-        id:
-          $ref: ../Data-Dict/Disputes/id_DISPUTES.id.yaml
-        status:
-          $ref: ../Data-Dict/Disputes/status_DISPUTES.status.yaml
-        stage:
-          $ref: ../Data-Dict/Disputes/stage_DISPUTES.stage.yaml
-        stage_time_created:
-          $ref: ../Data-Dict/Disputes/stage_time_created_DISPUTES.stage_time_created.yaml
-        funding_type:
-          $ref: ../Data-Dict/Disputes/funding_type_DISPUTES.funding_type.yaml
-        deposit_id:
-          $ref: ../Data-Dict/Disputes/deposit_id_DISPUTES.deposit_id.yaml
-        deposit_time_created:
-          $ref: ../Data-Dict/Disputes/deposit_time_created_DISPUTES.deposit_time_created.yaml
-        amount:
-          $ref: ../Data-Dict/Disputes/amount_DISPUTES.amount.yaml
-        currency:
-          $ref: ../Data-Dict/Disputes/currency_DISPUTES.currency.yaml
-        system:
-          type: object
-          properties:
-            mid:
-              $ref: ../Data-Dict/Disputes/mid_DISPUTES.system.mid.yaml
-            tid:
-              $ref: ../Data-Dict/Disputes/tid_DISPUTES.system.tid.yaml
-            hierarchy:
-              $ref: ../Data-Dict/Disputes/hierarchy_DISPUTES.system.hierarchy.yaml
-            name:
-              $ref: ../Data-Dict/Disputes/name_DISPUTES.system.name.yaml
-            dba:
-              $ref: ../Data-Dict/Disputes/dba_DISPUTES.system.dba.yaml
-        reason_code:
-          $ref: ../Data-Dict/Disputes/reason_code_DISPUTES.reason_code.yaml
-        reason_description:
-          $ref: ../Data-Dict/Disputes/reason_description_DISPUTES.reason_description.yaml
-        time_to_respond_by:
-          $ref: ../Data-Dict/Disputes/time_to_respond_by_DISPUTES.time_to_respond_by.yaml
-        result:
-          $ref: ../Data-Dict/Disputes/result_DISPUTES.result.yaml
-        last_adjustment_amount:
-          $ref: ../Data-Dict/Disputes/last_adjustment_amount_DISPUTES.last_adjustment_amount.yaml
-        last_adjustment_currency:
-          $ref: ../Data-Dict/Disputes/last_adjustment_currency_DISPUTES.last_adjustment_currency.yaml
-        last_adjustment_funding:
-          $ref: ../Data-Dict/Disputes/last_adjustment_funding_DISPUTES.last_adjustment_funding.yaml
-        last_adjustment_time_created:
-          $ref: ../Data-Dict/Disputes/last_adjustment_time_created_DISPUTES.last_adjustment_time_created.yaml
-        transaction:
-          type: object
-          description: Information about the original Sale Transaction the Dispute relates to.
-          properties:
-            time_created:
-              $ref: ../Data-Dict/Disputes/time_created_DISPUTES.transaction.time_created.yaml
-            merchant_time_created:
-              $ref: ../Data-Dict/Disputes/merchant_time_created_DISPUTES.transaction.merchant_time_created.yaml
-            type:
-              $ref: ../Data-Dict/Disputes/type_DISPUTES.transaction.type.yaml
-            amount:
-              $ref: ../Data-Dict/Disputes/amount_DISPUTES.transaction.amount.yaml
-            currency:
-              $ref: ../Data-Dict/Disputes/currency_DISPUTES.transaction.currency.yaml
-            reference:
-              $ref: ../Data-Dict/Disputes/reference_DISPUTES.transaction.reference.yaml
-            payment_method:
-              type: object
-              properties:
-                card:
-                  type: object
-                  description: Data relating to the card payment method.
-                  properties:
-                    masked_number_first6last4:
-                      $ref: ../Data-Dict/Disputes/masked_number_first6last4_DISPUTES.transaction.payment_method.card.masked_number_first6last4.yaml
-                    arn:
-                      $ref: ../Data-Dict/Disputes/arn_DISPUTES.transaction.payment_method.card.arn.yaml
-                    brand:
-                      $ref: ../Data-Dict/Disputes/brand_DISPUTES.transaction.payment_method.card.brand.yaml
-                    authcode:
-                      $ref: ../Data-Dict/Disputes/authcode_DISPUTES.transaction.payment_method.card.authcode.yaml
-                    brand_reference:
-                      $ref: ../Data-Dict/Disputes/brand_reference_DISPUTES.transaction.payment_method.card.brand_reference.yaml
-            order:
-              type: object
-              x-stoplight:
-                id: 0wejh9eqgkcb0
-              properties:
-                reference:
-                  $ref: ../Data-Dict/Disputes/reference_DISPUTES.transaction.order.reference.yaml
-        action:
-          type: object
-          properties:
-            id:
-              $ref: ../Data-Dict/Disputes/id_DISPUTES.action.id.yaml
-            type:
-              $ref: ../Data-Dict/Disputes/type_DISPUTES.action.type.yaml
-            time_created:
-              $ref: ../Data-Dict/Disputes/time_created_DISPUTES.action.time_created.yaml
-            result_code:
-              $ref: ../Data-Dict/Disputes/result_code_DISPUTES.action.result_code.yaml
-            app_id:
-              $ref: ../Data-Dict/Disputes/app_id_DISPUTES.action.app_id.yaml
-            app_name:
-              $ref: ../Data-Dict/Disputes/app_name_DISPUTES.action.app_name.yaml
-    filter:
-      title: disputes_filter
-      x-stoplight:
-        id: 70zhbcvgve8pe
-      type: object
-      properties:
-        page:
-          $ref: ../Data-Dict/Shared/page.paging.page.yaml
-        page_size:
-          $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
-        order:
-          $ref: ../Data-Dict/Shared/order.paging.order.yaml
-        order_by:
-          $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
-        arn:
-          $ref: ../Data-Dict/Disputes/arn_DISPUTES.transaction.payment_method.card.arn.yaml
-        brand:
-          $ref: ../Data-Dict/Disputes/brand_DISPUTES.transaction.payment_method.card.brand.yaml
-        status:
-          $ref: ../Data-Dict/Disputes/status_DISPUTES.status.yaml
-        stage:
-          $ref: ../Data-Dict/Disputes/stage_DISPUTES.stage.yaml
-        from_stage_time_created:
-          $ref: ../Data-Dict/Shared/from_stage_time_created.yaml
-        to_stage_time_created:
-          $ref: ../Data-Dict/Shared/to_stage_time_created.yaml
-        system.mid:
-          $ref: ../Data-Dict/Disputes/mid_DISPUTES.system.mid.yaml
-        system.hierarchy:
-          $ref: ../Data-Dict/Disputes/hierarchy_DISPUTES.system.hierarchy.yaml
   securitySchemes:
     bearerAuth:
       type: http

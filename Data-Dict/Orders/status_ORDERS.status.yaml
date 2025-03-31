@@ -5,9 +5,10 @@ description: |
   The overall status of the instance of the resource.
                     * `INITIATED` - indicates that the order request has been submitted for fulfillment.  
                     * `IN_PROGRESS` -  indicates that order request was successful, an account has been created and a device will be shipped. 
-                    * `FULFILLED` -  indicates that the order has been shipped.
+                    * `FULFILLED` -  indicates that the device has been shipped.
                     * `FAILED` -  indicates that there was an error processing the order request. 
-                    * `FOR_REIVEW` -  indicates the order is ready for review and requires an initation to complete 
+                    * `FOR_REIVEW` -  When passed in order request body, the price of the potential order will be shown. Device will not be requrested until order has been completed (see complete order). 
+                      * `UNDER_REIVEW` -  The price of the potential order is availabe for review. Device will not be shipped until order has been completed (see complete order). 
 example: INITIATED
 enum:
   - INITIATED
