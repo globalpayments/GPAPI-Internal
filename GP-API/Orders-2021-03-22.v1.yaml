@@ -26,7 +26,7 @@ paths:
       operationId: createOrder
       x-stoplight:
         id: we5587g8fenh3
-      description: 'Allows an embedded partner to order a device or check the price of a potential order. '
+      description: 'Allows an embedded partner to order a devic used for card present transactions or check the price of a potential order. '
       tags:
         - Create an Order
       parameters:
@@ -146,8 +146,9 @@ paths:
       description: Get info about a Order event on the Global Payments system.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
         - name: id
           in: path
           required: true
@@ -197,37 +198,65 @@ paths:
         id: 96guzim1p5kay
       tags:
         - Get an Order
-    parameters:
-      - schema:
-          type: string
-        name: id
-        in: path
-        required: true
-      - schema:
-          type: string
-        name: ORD_id
-        in: path
-        required: true
   'merchants/{id}/orders/{ORD_id}/initiation':
-    parameters:
-      - schema:
-          type: string
-        name: id
-        in: path
-        required: true
-      - schema:
-          type: string
-        name: ORD_id
-        in: path
-        required: true
     post:
       description: 'Complete an order where the price has been checked. This will finalize the order and the device will be shipped. '
       summary: Complete an Order
       operationId: completeOrder
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: ../Data-Dict/Merchants/id_MERCHANTS.id.yaml
+        - name: ORD_id
+          in: path
+          required: true
+          schema:
+            $ref: ../Data-Dict/Orders/id_ORDERS.id.yaml
       tags:
         - Complete an Order
       x-stoplight:
         id: lmb4f71gmaeqg
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+            Content-Encoding:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
+            X-GP-Version:
+              schema:
+                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/complete_order_response'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
 components:
   schemas:
     order_request:
@@ -772,6 +801,65 @@ components:
               $ref: ../Data-Dict/Orders/app_name_ORDERS.action.app_name.yaml
               x-stoplight:
                 id: l02mq2pjc1plj
+    complete_order_response:
+      title: complete_order_response
+      x-stoplight:
+        id: fojx35imwcqhl
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Orders/id_ORDERS.id.yaml
+          x-stoplight:
+            id: rm2tx6nxtt422
+        merchant_id:
+          $ref: ../Data-Dict/Orders/merchant_id_ORDERS.merchant_id.yaml
+          x-stoplight:
+            id: sw1njzz65g61n
+        merchant_name:
+          $ref: ../Data-Dict/Orders/merchant_name_ORDERS.merchant_name.yaml
+          x-stoplight:
+            id: l4yvgz6qoqv4c
+        status:
+          $ref: ../Data-Dict/Orders/status_ORDERS.status.yaml
+          x-stoplight:
+            id: 1ta8r8s0ptb43
+        time_created:
+          $ref: ../Data-Dict/Orders/time_created_ORDERS.time_created.yaml
+          x-stoplight:
+            id: ip7952x7fh4tx
+        time_last_updated:
+          $ref: ../Data-Dict/Orders/time_last_updated_ORDERS.time_last_updated.yaml
+          x-stoplight:
+            id: c0j1t7thu17c9
+        action:
+          type: object
+          x-stoplight:
+            id: vpee398pkleym
+          properties:
+            id:
+              $ref: ../Data-Dict/Orders/id_ORDERS.action.id.yaml
+              x-stoplight:
+                id: k2vqk2e8epih0
+            type:
+              $ref: ../Data-Dict/Orders/type_ORDERS.action.type.yaml
+              x-stoplight:
+                id: 5y0s9w2m8vw2l
+            time_created:
+              $ref: ../Data-Dict/Orders/time_created_ORDERS.action.time_created.yaml
+              x-stoplight:
+                id: pdag1hn4v5wfi
+            result_code:
+              $ref: ../Data-Dict/Orders/result_code_ORDERS.action.result_code.yaml
+              x-stoplight:
+                id: o4c3eys6qmi6l
+            app_id:
+              $ref: ../Data-Dict/Orders/app_id_ORDERS.action.app_id.yaml
+              x-stoplight:
+                id: fo68dk598w1am
+            app_name:
+              $ref: ../Data-Dict/Orders/app_name_ORDERS.action.app_name.yaml
+              x-stoplight:
+                id: zhe7yvw6d5wej
   securitySchemes:
     bearerAuth:
       type: http
