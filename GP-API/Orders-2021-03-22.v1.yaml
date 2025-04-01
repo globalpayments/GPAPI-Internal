@@ -378,6 +378,7 @@ components:
               $ref: ../Data-Dict/Orders/status_url_ORDERS.notifications.status_url.yaml
               x-stoplight:
                 id: viqnn05d4kyke
+      title: ''
     order_response:
       type: object
       x-stoplight:

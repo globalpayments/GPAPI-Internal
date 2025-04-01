@@ -15,3 +15,5 @@ enum:
   - IN_PROGRESS
   - FULFILLED
   - FAILED
+  - FOR_REVIEW
+  - UNDER_REVIEW
