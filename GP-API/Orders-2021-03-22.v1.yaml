@@ -473,7 +473,10 @@ components:
               $ref: ../Data-Dict/Orders/app_name_ORDERS.action.app_name.yaml
               x-stoplight:
                 id: hl1zfileolkyx
-
+        '':
+          type: string
+          x-stoplight:
+            id: 694wjn2tnb88w
     order_list:
       type: object
       x-stoplight:
