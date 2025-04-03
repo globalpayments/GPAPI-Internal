@@ -1,0 +1,16 @@
+title: status_ORDERS.filter.status
+x-stoplight:
+  id: 178uk5d7ob7nj
+enum:
+  - INITIATED
+  - IN_PROGRESS
+  - FULFILLED
+  - FAILED
+  - UNDER_REVIEW
+description: |2-
+   The overall status of the instance of the resource.
+                    * `INITIATED` - indicates that the order request has been submitted for fulfillment.  
+                    * `IN_PROGRESS` -  indicates that order request was successful, an account has been created and a device will be shipped. 
+                    * `FULFILLED` -  indicates that the device has been shipped.
+                    * `FAILED` -  indicates that there was an error processing the order request. 
+                    * `UNDER_REIVEW` -  The price of the potential order is availabe for review. Device will not be shipped until order has been completed (see complete order). 

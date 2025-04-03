@@ -299,7 +299,7 @@ components:
           x-stoplight:
             id: 1gozzq0cr8xjf
         status:
-          $ref: ../Data-Dict/Orders/status_ORDERS.status.yaml
+          $ref: ../Data-Dict/Orders/status_ORDERS.status.request.yaml
           x-stoplight:
             id: lly4q1wk8enhs
         addresses:
@@ -407,7 +407,6 @@ components:
               $ref: ../Data-Dict/Orders/status_url_ORDERS.notifications.status_url.yaml
               x-stoplight:
                 id: viqnn05d4kyke
-      title: ''
     order_response:
       type: object
       x-stoplight:
@@ -525,7 +524,24 @@ components:
         account_name:
           $ref: ../Data-Dict/Orders/account_name_ORDERS.account_name.yaml
         filter:
-          $ref: '#/components/schemas/filter'
+          type: object
+          properties:
+            from__time_created:
+              $ref: ../Data-Dict/Orders/from_time_created_ORDERS.filter.from_time_created.yaml
+              x-stoplight:
+                id: xn7j2pu4vglyg
+            to_time_created:
+              $ref: ../Data-Dict/Shared/to_time_created.yaml
+              x-stoplight:
+                id: 6xwyqug9x4ihm
+            id:
+              $ref: ../Data-Dict/Orders/id_ORDERS.filter.id.yaml
+              x-stoplight:
+                id: 9m5tg9ay43a03
+            status:
+              $ref: ../Data-Dict/Orders/status_ORDERS.filter.status.yaml
+              x-stoplight:
+                id: d3g0mevovhhja
         paging:
           $ref: ../Data-Dict/Shared/Paging.yaml
         orders:
@@ -588,7 +604,6 @@ components:
               $ref: ../Data-Dict/Orders/app_id_ORDERS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Orders/app_name_ORDERS.action.app_name.yaml
-      title: ''
     order_single:
       type: object
       x-stoplight:

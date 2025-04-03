@@ -1,0 +1,6 @@
+title: from_time_created_ORDERS.filter.from_time_created
+x-stoplight:
+  id: kgveu5o5svmev
+type: string
+format: date
+description: 'The start date and time to search for in a range, using the resource time_created value.'
