@@ -48,7 +48,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Updateedcreaterequest'
+              $ref: '#/components/schemas/Updatedcreaterequest'
             examples:
               Store a Card:
                 value:
