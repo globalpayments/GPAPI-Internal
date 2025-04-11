@@ -695,7 +695,7 @@ components:
               $ref: ../Data-Dict/Payment_Methods/expiry_year_PAYMENT_METHODS.card.expiry_year.yaml
             cvv:
               $ref: ../Data-Dict/Payment_Methods/cvv_PAYMENT_METHODS.card.cvv.yaml
-    Updateedcreaterequest:
+    Updatedcreaterequest:
       title: CreateRequest
       x-stoplight:
         id: vogzevxc5ufrg
