@@ -26,7 +26,7 @@ paths:
       operationId: createOrder
       x-stoplight:
         id: we5587g8fenh3
-      description: 'Allows an embedded partner to order a devic used for card present transactions or check the price of a potential order. '
+      description: 'Allows an embedded partner to order a device used for card present transactions or check the price of a potential order. '
       tags:
         - Create an Order
       parameters:
@@ -83,7 +83,7 @@ paths:
     get:
       operationId: getOrders
       summary: Get a list of Orders
-      description: Get a list of orders made for a paticular merchant. Page through the result set to access all records.
+      description: Get a list of orders made for a particular merchant. Page through the result set to access all records.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
@@ -143,7 +143,7 @@ paths:
     get:
       operationId: getOrder
       summary: Get info about a Order
-      description: Get info about a Order event on the Global Payments system.
+      description: Get info about an Order event on the Global Payments system.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
