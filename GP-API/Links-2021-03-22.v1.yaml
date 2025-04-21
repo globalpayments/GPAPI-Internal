@@ -577,6 +577,19 @@ paths:
                   $ref: ../Data-Dict/Links/ip_address_LINKS.ip_address.yaml
                 ip_subnet_mask:
                   $ref: ../Data-Dict/Links/ip_subnet_mask_LINKS.ip_subnet_mask.yaml
+                display_configuration:
+                  type: object
+                  x-stoplight:
+                    id: 66wrx60xlj89m
+                  properties:
+                    iframe_dimensions_domain:
+                      $ref: ../Data-Dict/Links/iframe_dimensions_domain_LINKS.display_configuration.iframe_dimensions_domain.yaml
+                      x-stoplight:
+                        id: ybn4vgqs9wsni
+                    iframe_response_domain:
+                      $ref: ../Data-Dict/Links/iframe_response_domain_LINKS.display_configuration.iframe_response_domain.yaml
+                      x-stoplight:
+                        id: anot858cttaky
                 transactions:
                   type: object
                   x-stoplight:

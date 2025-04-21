@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: qo5ksit1lm0en
+description: This field must contain the domain of the application hosting the iFrame or WebView. This will tell the HPP to post back the transaction response to the parent frame or window. The response is posted back as a name/value pair JSON string with the values Base64 encoded. (string)

@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: h1qhnztad516a
+description: 'This field must contain the domain of the application hosting the iFrame or WebView. This will tell the HPP to post back the height and width any time it changes, for example if an input warning is displayed.'
