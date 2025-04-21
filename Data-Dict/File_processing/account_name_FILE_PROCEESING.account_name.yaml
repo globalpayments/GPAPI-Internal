@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: p8bjur4zwy18q
+description: A meaningful label that better identifies the account.
+example: file_processing

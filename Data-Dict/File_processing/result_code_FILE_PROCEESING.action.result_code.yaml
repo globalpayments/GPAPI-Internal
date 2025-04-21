@@ -1,0 +1,12 @@
+type: string
+x-stoplight:
+  id: 18jp8nsv95cak
+description: The result of the action executed.
+example: SUCCESS
+enum:
+  - SUCCESS
+  - DECLINED
+  - PENDING
+  - ERROR
+minLength: 1
+maxLength: 50

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: kyfk1fv7bqmhg
+description: Indicates to Global Payments where the merchant wants to receive notifications of certain events that occur on the platform.This URL will be used to send a webhook once the file has finished processing.
+example: 'https://www.example.com/notifications/return'
+minLength: 1
+maxLength: 255
