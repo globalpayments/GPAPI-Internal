@@ -2,6 +2,6 @@ type: string
 x-stoplight:
   id: c6oexd3pouio6
 description: The quantity of the specified product ordered. Currently the quantity is limited to 1 per order.
-example: 1
+example: "1"
 minLength: 1
 maxLength: 2

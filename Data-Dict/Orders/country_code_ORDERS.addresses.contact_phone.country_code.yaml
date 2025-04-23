@@ -2,6 +2,6 @@ type: string
 x-stoplight:
   id: laubad1cqvvvy
 description: The country code of the phone number.
-example: 1
+example: '01'
 minLength: 2
 maxLength: 2
