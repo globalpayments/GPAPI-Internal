@@ -1421,7 +1421,7 @@ components:
             time_created:
               $ref: ../Data-Dict/Authentications/time_created_AUTHENTICATIONS.action.time_created.yaml
             result_code:
-              $ref: ../Data-Dict/Actions/result_code_ACTIONS.result_code.yaml
+              $ref: ../Data-Dict/Authentications/result_code_AUTHENTICATIONS.action.result_code.yaml
             app_id:
               $ref: ../Data-Dict/Authentications/app_id_AUTHENTICATIONS.action.app_id.yaml
             app_name:
