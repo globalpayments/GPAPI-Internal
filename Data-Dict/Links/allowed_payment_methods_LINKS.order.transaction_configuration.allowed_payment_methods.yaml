@@ -3,9 +3,12 @@ x-stoplight:
   id: vqpdes7ek9o2h
 description: 'Indicates which payment method(s) to offer the customer, or route customers to a specific one.'
 example: CARD
-items:
-  type: string
-  x-stoplight:
-    id: dmoz7vhnqgkfn
 minLength: 1
 maxLength: 50
+items:
+  x-stoplight:
+    id: dmoz7vhnqgkfn
+  enum:
+    - CARD
+    - BLIK
+    - BANK_PAYMENT
