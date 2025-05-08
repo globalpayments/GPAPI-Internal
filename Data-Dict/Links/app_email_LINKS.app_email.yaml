@@ -1,0 +1,6 @@
+title: app_email_LINKS.app_email
+x-stoplight:
+  id: 7ng5a04e1gckd
+type: string
+description: Indicates the email where app credentials should be sent. Used with EXCHANGE_APP_CREDENTIALS.
+example: someone@email.com
