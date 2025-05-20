@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: vecd1vpszcjc3
+description: The 2 digit expiry date month of the card.
+example: '11'
+maxLength: 2

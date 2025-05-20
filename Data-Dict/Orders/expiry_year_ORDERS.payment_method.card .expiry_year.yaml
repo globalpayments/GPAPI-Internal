@@ -1,6 +1,0 @@
-type: string
-x-stoplight:
-  id: bb6hfr4aenq23
-description: The 2 digit expiry date year of the card.
-example: 25
-maxLength: 2

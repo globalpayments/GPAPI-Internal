@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 243g30omf3qik
+description: The tax percentage charged for the order

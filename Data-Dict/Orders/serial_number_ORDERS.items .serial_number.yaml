@@ -1,5 +1,0 @@
-type: string
-x-stoplight:
-  id: sqkfav8i5efdc
-description: The serial number of the device ordered.
-example: 123456ASD

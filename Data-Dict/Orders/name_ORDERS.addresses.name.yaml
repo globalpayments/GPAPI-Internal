@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 8p2kh4xr9756i
+description: The name associated with the address.
+example: John Doe
+minLength: 1
+maxLength: 50

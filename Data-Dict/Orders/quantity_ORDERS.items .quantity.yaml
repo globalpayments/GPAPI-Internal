@@ -1,5 +1,0 @@
-type: string
-x-stoplight:
-  id: 75fx3gajng683
-description: The quantity of the specified product ordered.
-example: '1'

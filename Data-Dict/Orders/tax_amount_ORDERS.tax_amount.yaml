@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 0qdbndemlt2zb
+description: The total amouint of tax charged for the order
+example: "299"

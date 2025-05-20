@@ -1,5 +1,0 @@
-type: string
-x-stoplight:
-  id: p31qgup66nwlr
-description: The amount of cost charged for the device ordered.
-example: 10000

@@ -1,0 +1,6 @@
+title: to_time_created_ORDERS.filter.to_time_created
+x-stoplight:
+  id: siqahgikc4myx
+type: string
+format: date
+description: 'The end date and time to search for in a range, using the resource time_created value.'

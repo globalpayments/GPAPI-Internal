@@ -1,6 +1,0 @@
-type: string
-x-stoplight:
-  id: roy3n0jb0sj1p
-description: Second line of the address.
-example: Suite 2
-maxLength: 50

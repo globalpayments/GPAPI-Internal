@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 5o0kc89p5hzqz
+description: The serial number of the device ordered.
+example: 123456ASD
