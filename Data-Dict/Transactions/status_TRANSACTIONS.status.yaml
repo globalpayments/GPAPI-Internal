@@ -17,9 +17,11 @@ enum:
   - REVERSED
   - DECLINED
   - FUNDED
+  - FAILED
   - REJECTED
   - FOR_REVIEW
   - INITIATED
+  - PENDING
   - PREAUTHORIZED
 minLength: 1
 maxLength: 50

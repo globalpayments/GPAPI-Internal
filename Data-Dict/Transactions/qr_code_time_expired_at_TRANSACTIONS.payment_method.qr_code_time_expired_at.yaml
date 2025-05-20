@@ -2,3 +2,4 @@ type: string
 description: The time the QR Code expires and cannot be used.
 minLength: 1
 maxLength: 50
+format: date-time
