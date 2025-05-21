@@ -529,7 +529,7 @@ paths:
           $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
         '504':
           $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
-  '/authentication/{id}':
+  '/authentications/{id}':
     parameters:
       - schema:
           type: string
