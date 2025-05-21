@@ -1,4 +1,4 @@
-openapi: 3.1.0
+openapi: 3.0.3
 x-stoplight:
   id: u6jl58ytf2za6
 info:
@@ -766,7 +766,7 @@ components:
         usage_mode:
           $ref: ../Data-Dict/Payment_Methods/usage_mode_PAYMENT_METHODS.usage_mode.yaml
         fingerprint_mode:
-          $ref: ../Data-Dict/Payment_Methods/fingerprint_PAYMENT_METHODS.fingerprint.yaml
+          $ref: ../Data-Dict/Payment_Methods/fingerprint_mode_PAYMENT_METHODS.fingerprint_mode.yaml
         name:
           $ref: ../Data-Dict/Payment_Methods/name_PAYMENT_METHODS.name.yaml
         card:
