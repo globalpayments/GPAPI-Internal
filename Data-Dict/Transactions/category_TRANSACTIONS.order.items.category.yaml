@@ -1,4 +1,4 @@
 type: string
-description: Indicates the category if item being purchased
+description: Indicates the category if item being purchased.
 minLength: 1
 maxLength: 50
