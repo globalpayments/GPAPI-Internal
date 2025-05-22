@@ -10,5 +10,7 @@ enum:
   - OPEN_BANKING
   - ALIPAY
   - WECHAT
+  - BLIK
+  - BANK_PAYMENT
 minLength: 1
 maxLength: 50
