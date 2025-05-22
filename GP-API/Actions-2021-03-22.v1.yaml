@@ -91,7 +91,7 @@ paths:
           in: query
           schema:
             $ref: ../Data-Dict/Actions/response_code_ACTIONS.response_code.yaml
-        - name: http_code
+        - name: http_response_code
           in: query
           schema:
             $ref: ../Data-Dict/Actions/http_response_code_ACTIONS.http_response_code.yaml
