@@ -45,6 +45,76 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/order_request'
+            examples:
+              'Complete full order ':
+                value:
+                  products:
+                    id: PRO_TRA_CP-US-CARD-A920_SP
+                    name: string
+                    device:
+                      quantity: '1'
+                      manufacturer_model: A920
+                      account_name_format: SERIAL_NUMBER
+                  pricing_profile: test
+                  addresses:
+                    functions: SHIPPING
+                    name: John Doe
+                    email: Gerda.Johnston43@yahoo.com
+                    line_1: 123 Merchant Street
+                    line_2: Suite 2
+                    line_3: foyer
+                    city: Beverly Hills
+                    state: CA
+                    postal_code: '90210'
+                    country: US
+                    contact_phone:
+                      country_code: '01'
+                      subscriber_number: '8008675309'
+                  payment_method:
+                    name: John Doe
+                    card:
+                      number: '4111111111111111'
+                      cvv: '852'
+                      expiry_month: '11'
+                      expiry_year: '25'
+                      avs_postal_code: '90210'
+                  notifications:
+                    status_url: 'https://www.example.com/notifications/status'
+              'Check order price ':
+                value:
+                  products:
+                    id: PRO_TRA_CP-US-CARD-A920_SP
+                    name: string
+                    device:
+                      quantity: '1'
+                      manufacturer_model: A920
+                      account_name_format: SERIAL_NUMBER
+                  pricing_profile: test
+                  status: FOR_REVIEW
+                  addresses:
+                    functions: SHIPPING
+                    name: John Doe
+                    email: Gerda.Johnston43@yahoo.com
+                    line_1: 123 Merchant Street
+                    line_2: Suite 2
+                    line_3: foyer
+                    city: Beverly Hills
+                    state: CA
+                    postal_code: '90210'
+                    country: US
+                    contact_phone:
+                      country_code: '01'
+                      subscriber_number: '8008675309'
+                  payment_method:
+                    name: John Doe
+                    card:
+                      number: '4111111111111111'
+                      cvv: '852'
+                      expiry_month: '11'
+                      expiry_year: '25'
+                      avs_postal_code: '90210'
+                  notifications:
+                    status_url: 'https://www.example.com/notifications/status'
       responses:
         '200':
           description: OK
@@ -62,7 +132,60 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/order_response'
-              examples: {}
+              examples:
+                'Complete full order ':
+                  value:
+                    id: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+                    merchant_id: MER_c4c0df11039c48a9b63701adeaa296c3
+                    merchant_name: Curtis_Douglas49
+                    status: INITIATED
+                    time_created: '2023-03-10T13:14:48.386Z'
+                    time_last_updated: '2023-03-10T13:14:48.386Z'
+                    action:
+                      id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type: ORDER_INITIATED
+                      time_created: '2021-05-03T21:23:39.718Z'
+                      result_code: SUCCESS
+                      app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name: my_lovely_app
+                Check order price:
+                  value:
+                    id: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+                    merchant_id: MER_c4c0df11039c48a9b63701adeaa296c3
+                    merchant_name: Curtis_Douglas49
+                    status: UNDER_REVIEW
+                    tax_amount: '0'
+                    tax_percentage: '0'
+                    total_amount: '0'
+                    time_created: '2023-03-10T13:14:48.386Z'
+                    time_last_updated: '2023-03-10T13:14:48.386Z'
+                    products:
+                      id: PRO_TRA_CP-US-CARD-A920_SP
+                      name: string
+                      quantity: '1'
+                      manufacturer_model: A920
+                      amount: '0'
+                    addresses:
+                      functions: SHIPPING
+                      name: John Doe
+                      email: Gerda.Johnston43@yahoo.com
+                      line_1: 123 Merchant Street
+                      line_2: Suite 2
+                      line_3: foyer
+                      city: Beverly Hills
+                      state: CA
+                      postal_code: '90210'
+                      country: US
+                      contact_phone:
+                        country_code: '01'
+                        subscriber_number: '8008675309'
+                    action:
+                      id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type: ORDER_PRICE
+                      time_created: '2021-05-03T21:23:39.718Z'
+                      result_code: SUCCESS
+                      app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name: my_lovely_app
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -308,13 +431,9 @@ components:
             id: ddnyro62cgu8l
           properties:
             functions:
-              type: array
+              $ref: ../Data-Dict/Orders/functions_ORDERS.addresses.functions.yaml
               x-stoplight:
                 id: b6pnyghmq4r6y
-              items:
-                x-stoplight:
-                  id: xnbqiv8ex6qwk
-                enum: []
             name:
               $ref: ../Data-Dict/Orders/name_ORDERS.addresses.name.yaml
               x-stoplight:
@@ -473,6 +592,64 @@ components:
               $ref: ../Data-Dict/Orders/amount_ORDERS.products.amount.yaml
               x-stoplight:
                 id: 5t8mufw4lwwf0
+        addresses:
+          type: object
+          x-stoplight:
+            id: qhjw69a5no7n7
+          properties:
+            functions:
+              $ref: ../Data-Dict/Orders/functions_ORDERS.addresses.functions.yaml
+              x-stoplight:
+                id: n7jivjirewy76
+            name:
+              $ref: ../Data-Dict/Orders/name_ORDERS.addresses.name.yaml
+              x-stoplight:
+                id: z6m0awwzxb59q
+            email:
+              $ref: ../Data-Dict/Orders/email_ORDERS.addresses.email.yaml
+              x-stoplight:
+                id: 0fyud6g11mtmy
+            line_1:
+              $ref: ../Data-Dict/Orders/line_1_ORDERS.addresses.line_1.yaml
+              x-stoplight:
+                id: cxgxbic26iyim
+            line_2:
+              $ref: ../Data-Dict/Orders/line_2_ORDERS.addresses.line_2.yaml
+              x-stoplight:
+                id: sjh17ptwjr8pp
+            line_3:
+              $ref: ../Data-Dict/Orders/line_3_ORDERS.addresses.line_3.yaml
+              x-stoplight:
+                id: rj51n2jpa8yri
+            city:
+              $ref: ../Data-Dict/Orders/city_ORDERS.addresses.city.yaml
+              x-stoplight:
+                id: non48umyse3ja
+            state:
+              $ref: ../Data-Dict/Orders/state_ORDERS.addresses.state.yaml
+              x-stoplight:
+                id: putqsmb3ein1s
+            postal_code:
+              $ref: ../Data-Dict/Orders/postal_code_ORDERS.addresses.postal_code.yaml
+              x-stoplight:
+                id: i3sjf0dq0u08g
+            country:
+              $ref: ../Data-Dict/Orders/country_ORDERS.addresses.country.yaml
+              x-stoplight:
+                id: eu0illae9iseo
+            contact_phone:
+              type: object
+              x-stoplight:
+                id: q0vpi5lv3iipd
+              properties:
+                country_code:
+                  $ref: ../Data-Dict/Orders/country_code_ORDERS.addresses.contact_phone.country_code.yaml
+                  x-stoplight:
+                    id: s5e9rh313txgl
+                subscriber_number:
+                  $ref: ../Data-Dict/Orders/subscriber_number_ORDERS.addresses.contact_phone.subscriber_number.yaml
+                  x-stoplight:
+                    id: ewfnnckqme9kn
         action:
           type: object
           x-stoplight:
