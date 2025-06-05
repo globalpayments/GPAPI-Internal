@@ -1,0 +1,12 @@
+type: string
+x-stoplight:
+  id: rkyfdfxcrkk0w
+description: |
+  This flag is set by the merchant to indicate if the billing address for 3DS authentication of a transaction can be skipped.
+example: NO
+enum:
+  - YES
+  - NO
+
+minLength: 1
+maxLength: 50
