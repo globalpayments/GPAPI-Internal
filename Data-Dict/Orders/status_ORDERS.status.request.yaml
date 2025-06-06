@@ -3,6 +3,6 @@ x-stoplight:
   id: cx2f5xzc8efr3
 description: |-
   The only option for an orders request is FOR_REVIEW.
-  * `FOR_REIVEW` -  When passed in order request body, the price of the potential order will be shown. Device will not be requrested until order has been completed (see complete order).
+  * `FOR_REIVEW` -  When passed in order request body, the price of the potential order will be shown. Device will not be requested until order has been completed (see complete order).
 enum:
   - FOR_REVIEW
