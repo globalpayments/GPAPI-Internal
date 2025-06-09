@@ -3857,9 +3857,15 @@ components:
     card.provider:
       type: object
       description: The result codes directly from the card issuer.
+      x-stoplight:
+        id: i6e6mw89fze3w
       properties:
         result:
           $ref: ../Data-Dict/Transactions/result_TRANSACTIONS.payment_method.card.provider.result.yaml
+        message:
+          $ref: ../Data-Dict/Transactions/message_TRANSACTIONS.payment_method.card.provider.message.yaml
+          x-stoplight:
+            id: uj4s6bq53dgxv
         cvv_result:
           $ref: ../Data-Dict/Transactions/cvv_result_TRANSACTIONS.payment_method.card.provider.cvv_result.yaml
         avs_result:
@@ -3868,8 +3874,6 @@ components:
           $ref: ../Data-Dict/Transactions/avs_address_result_TRANSACTIONS.payment_method.card.provider.avs_address_result.yaml
         avs_postal_code_result:
           $ref: ../Data-Dict/Transactions/avs_postal_code_result_TRANSACTIONS.payment_method.card.provider.avs_postal_code_result.yaml
-      x-stoplight:
-        id: i6e6mw89fze3w
     authentication_response:
       type: object
       description: Information outlining the degree of authentication executed as part of a transaction.
