@@ -3711,9 +3711,9 @@ components:
       description: Indicates what fields and values used to filter the current list of resource objects in the current response.
       properties:
         from_time_created:
-          $ref: ../Data-Dict/Shared/from_time_created.yaml
+          $ref: ../Data-Dict/Shared/from_time_last_updated.yaml
         to_time_created:
-          $ref: ../Data-Dict/Shared/to_time_created.yaml
+          $ref: ../Data-Dict/Shared/to_time_last_updated.yaml
     transaction.fees:
       type: object
       description: A breakdown of the fees associated with the transaction.
