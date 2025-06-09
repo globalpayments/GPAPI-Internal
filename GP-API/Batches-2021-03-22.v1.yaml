@@ -340,9 +340,7 @@ components:
           items:
             $ref: '#/components/schemas/brand_breakdown_item'
         host_breakdown:
-          type: array
-          items:
-            $ref: '#/components/schemas/host_breakdown_item'
+          $ref: '#/components/schemas/host_breakdown_item'
         action:
           type: object
           x-stoplight:
