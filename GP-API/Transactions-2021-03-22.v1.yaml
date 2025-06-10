@@ -2640,6 +2640,48 @@ components:
       properties:
         amount:
           $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.amount.yaml
+        gratuity_amount:
+          $ref: ../Data-Dict/Transactions/gratuity_amount_TRANSACTIONS.gratuity_amount.yaml
+          x-stoplight:
+            id: 4o3wnbimgwulh
+        surcharge_amount:
+          $ref: ../Data-Dict/Transactions/surcharge_amount_TRANSACTIONS.surcharge_amount.yaml
+          x-stoplight:
+            id: jelsmrl9oq7oo
+        tax_amount:
+          $ref: ../Data-Dict/Transactions/tax_amount_TRANSACTIONS.tax_amount.yaml
+          x-stoplight:
+            id: bfec554du5nsf
+        order:
+          type: object
+          x-stoplight:
+            id: zim6vxnq6m7vf
+          properties:
+            shipping_amount:
+              $ref: ../Data-Dict/Transactions/shipping_amount_TRANSACTIONS.order.shipping_amount.yaml
+              x-stoplight:
+                id: qcterdqt9n5vv
+            duty_amount:
+              $ref: ../Data-Dict/Transactions/duty_amount_TRANSACTIONS.order.duty_amount.yaml
+              x-stoplight:
+                id: cddpqarii1m8f
+            taxes:
+              type: object
+              x-stoplight:
+                id: jei1zkigx6lkg
+              properties:
+                type:
+                  $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.order.taxes.type.yaml
+                  x-stoplight:
+                    id: de52j37d08agk
+                amount:
+                  $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.order.taxes.amount.yaml
+                  x-stoplight:
+                    id: 5ppskjlgwvw27
+                percentage:
+                  $ref: ../Data-Dict/Transactions/percentage_TRANSACTIONS.order.taxes.percentage.yaml
+                  x-stoplight:
+                    id: 4aa1gfhylskcy
         currency_conversion:
           type: object
           x-stoplight:

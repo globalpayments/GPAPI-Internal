@@ -2,3 +2,4 @@ type: string
 description: The total amount of tax charges associated with this transaction.
 minLength: 1
 maxLength: 50
+example: '100'

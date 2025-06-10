@@ -1,0 +1,27 @@
+title: type_TRANSACTIONS.order.taxes.type
+x-stoplight:
+  id: aaith30k2lheg
+description: |-
+  The type of tax being charged.
+    * `VAT` -  Value-added tax
+    * `NATIONAL` -  National tax.
+    * `SERVICE` - Service tax.
+    * `DUTY` -  Duty tax or sometimes referred to as a tariff.
+    * `STATE` -  State or provinical tax.
+    * `HST` -  Harmonized sales tax. 
+    * `GST` -  Goods and services tax.
+    * `QST` -  Quebec Sales tax.
+    * `SHIPPING` -  Shippig tax.
+    * `ALTERNATE` - Use if tax does not apply to other types listed.
+    
+enum:
+  - VAT
+  - NATIONAL
+  - SERVICE
+  - DUTY
+  - ALTERNATE
+  - STATE
+  - HST
+  - GST
+  - QST
+  - SHIPPING
