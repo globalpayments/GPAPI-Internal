@@ -134,20 +134,22 @@ paths:
                       date_of_birth: '1988-01-31'
                       job_title: CEO
                       national_id_reference: '132435169'
-                      address:
-                        line_1: 1 Business Address
-                        line_2: Suite 2
-                        line_3: foyer
-                        city: Winnipeg
-                        state: MB
-                        postal_code: R2J 1Z6
-                        country: CA
-                      contact_phone:
-                        country_code: '1'
-                        subscriber_number: '8008675309'
-                      work_phone:
-                        country_code: '1'
-                        subscriber_number: '8008675309'
+                      addresses:
+                        - functions:
+                            - PERSONAL
+                          line_1: 1 Business Address
+                          line_2: Suite 2
+                          line_3: foyer
+                          city: Winnipeg
+                          state: MB
+                          postal_code: R2J 1Z6
+                          country: CA
+                          contact_phone:
+                            country_code: '1'
+                            subscriber_number: '8008675309'
+                          work_phone:
+                            country_code: '1'
+                            subscriber_number: '8008675309'
                   products:
                     - id: PRO_FMA_PUSH-FUNDS_PP
                     - id: PRO_TRA_CNP_PPP
@@ -250,20 +252,22 @@ paths:
                       job_title: CEO
                       equity_percentage: '25'
                       national_id_reference: '132435169'
-                      address:
-                        line_1: 1 Business Address
-                        line_2: Suite 2
-                        line_3: foyer
-                        city: Atlanta
-                        state: GA
-                        postal_code: '30346'
-                        country: US
-                      contact_phone:
-                        country_code: '01'
-                        subscriber_number: '8008675309'
-                      work_phone:
-                        country_code: '01'
-                        subscriber_number: '8008675309'
+                      addresses:
+                        - functions:
+                            - PERSONAL
+                          line_1: 1 Business Address
+                          line_2: Suite 2
+                          line_3: foyer
+                          city: Atlanta
+                          state: GA
+                          postal_code: '30346'
+                          country: US
+                          contact_phone:
+                            country_code: '01'
+                            subscriber_number: '8008675309'
+                          work_phone:
+                            country_code: '01'
+                            subscriber_number: '8008675309'
                   products:
                     - id: PRO_TRA_CNP_US_BANK-TRANSFER_PP
                     - id: PRO_FMA_PUSH-FUNDS_PP
@@ -510,18 +514,20 @@ paths:
                       national_id_reference: '123456789'
                       job_title: Owner
                       equity_percentage: '25'
-                      address:
-                        line_1: 1 Business Address
-                        city: Atlanta
-                        state: GA
-                        postal_code: '30346'
-                        country: US
-                      contact_phone:
-                        country_code: '01'
-                        subscriber_number: '8008675309'
-                      work_phone:
-                        country_code: '01'
-                        subscriber_number: '8008675309'
+                      addresses:
+                        - functions:
+                            - PERSONAL
+                          line_1: 1 Business Address
+                          city: Atlanta
+                          state: GA
+                          postal_code: '30346'
+                          country: US
+                          contact_phone:
+                            country_code: '01'
+                            subscriber_number: '8008675309'
+                          work_phone:
+                            country_code: '01'
+                            subscriber_number: '8008675309'
                   products:
                     - quantity: 1
                       id: PRO_TRA_CP-US-CARD-A920_SP
@@ -1375,57 +1381,85 @@ components:
                 $ref: ../Data-Dict/Merchants/birth_country_MERCHANTS.persons.birth_country.yaml
               citizenship_country:
                 $ref: ../Data-Dict/Merchants/citizenship_country_MERCHANTS.persons.citizenship_country.yaml
-              address:
-                type: object
+              addresses:
+                type: array
                 x-stoplight:
                   id: j1621cjvea0dh
-                properties:
-                  building_number:
-                    $ref: ../Data-Dict/Merchants/building_number_MERCHANTS.persons.addresses.building_number.yaml
-                    x-stoplight:
-                      id: w2w9y74s48ucf
-                  building_name:
-                    $ref: ../Data-Dict/Merchants/building_name_MERCHANTS.addresses.building_name.yaml
-                    x-stoplight:
-                      id: wmsyi3ekxy1jt
-                  line_1:
-                    $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.persons.addresses.line_1.yaml
-                  line_2:
-                    $ref: ../Data-Dict/Merchants/line_2_MERCHANTS.persons.addresses.line_2.yaml
-                  line_3:
-                    $ref: ../Data-Dict/Merchants/line_3_MERCHANTS.persons.addresses.line_3.yaml
-                  months_at_address:
-                    $ref: ../Data-Dict/Merchants/months_at_address_MERCHANTS.persons.addresses.months_at_address.yaml
-                  city:
-                    $ref: ../Data-Dict/Merchants/city_MERCHANTS.persons.addresses.city.yaml
-                  post_town:
-                    $ref: ../Data-Dict/Merchants/post_town_MERCHANTS.persons.addresses.post_town.yaml
-                    x-stoplight:
-                      id: kz1cbwnrdbz4r
-                  state:
-                    $ref: ../Data-Dict/Merchants/state_MERCHANTS.persons.addresses.state.yaml
-                  postal_code:
-                    $ref: ../Data-Dict/Merchants/postal_code_MERCHANTS.persons.addresses.postal_code.yaml
-                  country:
-                    $ref: ../Data-Dict/Merchants/country_MERCHANTS.persons.addresses.country.yaml
-              contact_phone:
-                type: object
-                x-stoplight:
-                  id: z08ib94ptu59m
-                properties:
-                  country_code:
-                    $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.persons.contact_phone.country_code.yaml
-                  subscriber_number:
-                    $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.persons.contact_phone.subscriber_number.yaml
-              work_phone:
-                type: object
-                x-stoplight:
-                  id: pxde6fbsf93xy
-                properties:
-                  country_code:
-                    $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.persons.work_phone.country_code.yaml
-                  subscriber_number:
-                    $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.persons.work_phone.subscriber_number.yaml
+                items:
+                  x-stoplight:
+                    id: xoqtl1mjmpjeo
+                  type: object
+                  properties:
+                    building_number:
+                      $ref: ../Data-Dict/Merchants/building_number_MERCHANTS.persons.addresses.building_number.yaml
+                      x-stoplight:
+                        id: rkz44kbwd4j5b
+                    building_name:
+                      $ref: ../Data-Dict/Merchants/building_name_MERCHANTS.persons.addresses.building_name.yaml
+                      x-stoplight:
+                        id: fgt5ymyus90iz
+                    line_1:
+                      $ref: ../Data-Dict/Merchants/line_1_MERCHANTS.persons.addresses.line_1.yaml
+                      x-stoplight:
+                        id: 4apzph1t0wi2c
+                    line_2:
+                      $ref: ../Data-Dict/Merchants/line_2_MERCHANTS.persons.addresses.line_2.yaml
+                      x-stoplight:
+                        id: fv5rcoedx4kvz
+                    line_3:
+                      $ref: ../Data-Dict/Merchants/line_3_MERCHANTS.persons.addresses.line_3.yaml
+                      x-stoplight:
+                        id: k3329gum30db8
+                    months_at_address:
+                      $ref: ../Data-Dict/Merchants/months_at_address_MERCHANTS.persons.addresses.months_at_address.yaml
+                      x-stoplight:
+                        id: lwi39hpji166h
+                    city:
+                      $ref: ../Data-Dict/Merchants/city_MERCHANTS.persons.addresses.city.yaml
+                      x-stoplight:
+                        id: ccda2hbtq0jll
+                    post_town:
+                      $ref: ../Data-Dict/Merchants/post_town_MERCHANTS.persons.addresses.post_town.yaml
+                      x-stoplight:
+                        id: bulqyhbd3ho80
+                    state:
+                      $ref: ../Data-Dict/Merchants/state_MERCHANTS.persons.addresses.state.yaml
+                      x-stoplight:
+                        id: 53t5ut0vf0llq
+                    postal_code:
+                      $ref: ../Data-Dict/Merchants/postal_code_MERCHANTS.persons.addresses.postal_code.yaml
+                      x-stoplight:
+                        id: pp3worbyzf1vi
+                    country:
+                      $ref: ../Data-Dict/Merchants/country_MERCHANTS.persons.addresses.country.yaml
+                      x-stoplight:
+                        id: 283dqaxfhy80f
+                    contact_phone:
+                      type: object
+                      x-stoplight:
+                        id: 26ugzk9wiar22
+                      properties:
+                        country_code:
+                          $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.persons.contact_phone.country_code.yaml
+                          x-stoplight:
+                            id: viag24da9x949
+                        subscriber_number:
+                          $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.persons.contact_phone.subscriber_number.yaml
+                          x-stoplight:
+                            id: qgcpjnpf6rwmj
+                    work_phone:
+                      type: object
+                      x-stoplight:
+                        id: hjezy2axahxwj
+                      properties:
+                        country_code:
+                          $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.persons.work_phone.country_code.yaml
+                          x-stoplight:
+                            id: vkcya434n13xd
+                        subsriber_number:
+                          $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.persons.work_phone.subscriber_number.yaml
+                          x-stoplight:
+                            id: ksh5mxfkywpxy
         products:
           type: array
           items:
