@@ -1460,26 +1460,6 @@ components:
                           $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.persons.work_phone.subscriber_number.yaml
                           x-stoplight:
                             id: ksh5mxfkywpxy
-              contact_phone:
-                type: object
-                x-stoplight:
-                  id: z08ib94ptu59m
-                properties:
-                  country_code:
-                    $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.persons.contact_phone.country_code.yaml
-                  subscriber_number:
-                    $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.persons.contact_phone.subscriber_number.yaml
-                  subscriber_number_copy:
-                    $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.persons.contact_phone.subscriber_number.yaml
-              work_phone:
-                type: object
-                x-stoplight:
-                  id: pxde6fbsf93xy
-                properties:
-                  country_code:
-                    $ref: ../Data-Dict/Merchants/country_code_MERCHANTS.persons.work_phone.country_code.yaml
-                  subscriber_number:
-                    $ref: ../Data-Dict/Merchants/subscriber_number_MERCHANTS.persons.work_phone.subscriber_number.yaml
         products:
           type: array
           items:
