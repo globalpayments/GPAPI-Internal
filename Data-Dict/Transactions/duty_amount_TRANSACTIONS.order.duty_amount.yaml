@@ -1,0 +1,8 @@
+title: duty_amount_TRANSACTIONS.order.duty_amount
+x-stoplight:
+  id: 75v2smn3uj7ua
+type: string
+description: The total import or export duties amount included in the order.
+example: '1000'
+minLength: 1
+maxLength: 50
