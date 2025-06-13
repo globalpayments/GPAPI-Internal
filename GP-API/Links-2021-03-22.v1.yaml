@@ -799,6 +799,10 @@ paths:
                               $ref: ../Data-Dict/Links/preference_LINKS.order.payment_method_configuration.authentication.preference.yaml
                               x-stoplight:
                                 id: w09ywppsn35fn
+                            exempt_status:
+                              $ref: ../Data-Dict/Links/exempt_status_LINKS.order.payment_method_configuration.authentication.exempt_status.yaml
+                              x-stoplight:
+                                id: 2qq498hkvpndg
                             billing_address_required:
                               $ref: ../Data-Dict/Links/billing_address_required_LINKS.order.payment_method_configuration.authentication.billing_address_required.yaml
                               x-stoplight:
@@ -951,6 +955,8 @@ paths:
                     payment_method_configuration:
                       authentications:
                         preference: CHALLENGE_PREFERRED
+                        exempt_status: LOW_VALUE
+                        billing_address_required: 'YES'
                       apm:
                         shipping_address_enabled: 'YES'
                         address_override: 'YES'
