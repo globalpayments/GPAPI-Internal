@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: f5vwavz9as8ph
+description: This is the BIN of the Acquirer. This is identifed by the 2nd to 7th digits of the ARN.
+example: '1234'

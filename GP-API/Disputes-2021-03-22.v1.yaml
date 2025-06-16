@@ -88,7 +88,6 @@ paths:
             $ref: ../Data-Dict/Disputes/mid_DISPUTES.system.mid.yaml
         - name: system.hierarchy
           in: query
-          description: The system merchant hierarchy
           schema:
             $ref: ../Data-Dict/Disputes/hierarchy_DISPUTES.system.hierarchy.yaml
         - name: deposit_id
@@ -704,6 +703,10 @@ components:
           $ref: ../Data-Dict/Disputes/store_reference_DISPUTES.store_reference.yaml
           x-stoplight:
             id: ty3f9quzh4k0f
+        region_code:
+          $ref: ../Data-Dict/Disputes/region_code_DISPUTES.region_code.yaml
+          x-stoplight:
+            id: gl78bf78at5y7
         payment_method_provider:
           type: array
           items:
@@ -726,6 +729,10 @@ components:
                       $ref: ../Data-Dict/Disputes/id_DISPUTES.payment_method_provider.documents.id.yaml
                     b64_content:
                       $ref: ../Data-Dict/Disputes/b64_content_DISPUTES.payment_method_provider.documents.b64_content.yaml
+                    type:
+                      $ref: ../Data-Dict/Disputes/type_DISPUTES.documents.type.yaml
+                      x-stoplight:
+                        id: o4gajlxojtt8v
         transaction:
           type: object
           description: Information about the original Sale Transaction the Dispute relates to.
@@ -746,6 +753,10 @@ components:
               $ref: ../Data-Dict/Disputes/terminal_capability_code_DISPUTES.transaction.terminal_capability_code.yaml
               x-stoplight:
                 id: mv887vq0105gw
+            merchant_category_code:
+              $ref: ../Data-Dict/Disputes/merchant_category_code_DISPUTES.transaction.merchant_category_code.yaml
+              x-stoplight:
+                id: 26wi904lrwtqd
             provider:
               type: object
               x-stoplight:
@@ -758,6 +769,10 @@ components:
             payment_method:
               type: object
               properties:
+                entry_mode_code:
+                  $ref: ../Data-Dict/Disputes/entry_mode_code_DISPUTES.transaction.payment_method.entry_mode_code.yaml
+                  x-stoplight:
+                    id: hgg7bfpo2d0y3
                 card:
                   type: object
                   properties:
@@ -771,6 +786,14 @@ components:
                       $ref: ../Data-Dict/Disputes/authcode_DISPUTES.transaction.payment_method.card.authcode.yaml
                     brand_reference:
                       $ref: ../Data-Dict/Disputes/brand_reference_DISPUTES.transaction.payment_method.card.brand_reference.yaml
+                    issuer_bin:
+                      $ref: ../Data-Dict/Disputes/issuer_bin_DISPUTES.transaction.payment_method.card.issuer_bin.yaml
+                      x-stoplight:
+                        id: e0ucuuhy2inae
+                    acquirer_bin:
+                      $ref: ../Data-Dict/Disputes/acquirer_bin_DISPUTES.transaction.payment_method.card.acquirer_bin.yaml
+                      x-stoplight:
+                        id: auuxxhv9ctmf7
             order:
               type: object
               x-stoplight:
@@ -778,6 +801,10 @@ components:
               properties:
                 reference:
                   $ref: ../Data-Dict/Disputes/reference_DISPUTES.transaction.order.reference.yaml
+                invoice_number:
+                  $ref: ../Data-Dict/Disputes/invoice_number_DISPUTES.transaction.order.invoice_number.yaml
+                  x-stoplight:
+                    id: zx1v9i85bflwt
         documents:
           type: array
           items:
@@ -789,6 +816,19 @@ components:
                 $ref: ../Data-Dict/Disputes/id_DISPUTES.documents.id.yaml
               b64_conent:
                 $ref: ../Data-Dict/Disputes/b64_content_DISPUTES.documents.b64_content.yaml
+              type:
+                $ref: ../Data-Dict/Disputes/type_DISPUTES.documents.type.yaml
+                x-stoplight:
+                  id: ey27s7hf31o13
+        device:
+          type: object
+          x-stoplight:
+            id: 5y25csq3qg73m
+          properties:
+            terminal_capacity_code:
+              $ref: ../Data-Dict/Disputes/terminal_capacity_code_DISPUTES.device.terminal_capacity_code.yaml
+              x-stoplight:
+                id: acjw1wphkjrap
         action:
           type: object
           properties:

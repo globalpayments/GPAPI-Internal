@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ki6fpnxaeil9k
+  id: lkm4169bodyyb
 description: Indicates the result of the dispute
 example: PENDING
 enum:

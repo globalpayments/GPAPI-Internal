@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: jstszwsitwjbo
-description: Unique identifier for the document on the Global Payments system
+  id: n1ahafiewsbmz
+description: Unique identifier for the document on the platform
 example: DOC_lskdnfosdfjsdfsdf23dasd
 minLength: 1
 maxLength: 50

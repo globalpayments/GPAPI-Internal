@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 27ikctv88pekg
+description: This is the invoice number of the transaction
+example: 1234'

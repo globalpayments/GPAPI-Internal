@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: aoa6ia5y22bek
+  id: vzw9mlijj7o2t
 description: Indicates if the amount relates to a Debit or Credit to the merchant's bank account.
 example: DEBIT

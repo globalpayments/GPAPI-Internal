@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 3tvz63ebujbo6
+  id: srtuzv1kvvjg9
 description: The currency of the payer amount in ISO-4217(alpha-3)
 example: USD
 minLength: 3

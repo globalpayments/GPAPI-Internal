@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 01ny4ta29xlmi
+  id: vmcoxrx8fi5b1
 description: |
   This field indicates the distinct step a dispute is at, within the dispute lifecycle.
           * `RETRIEVAL` - Request for proof that a transaction was valid. Merchant must supply documentation within a specific timeframe. No financial adjustments are performed however, if the timeframe expires before there is a response, the merchant can be held liable.
@@ -12,7 +12,6 @@ description: |
           * `PRE_COMPLIANCE` - An initial compliance violation of the card processing rules that are defined by the relevant card association.
           * `COMPLIANCE` - This is the final compliance escalation stage created wherein the card brand is asked to rule on the dispute.
           * `GOODFAITH` - This is a request to accept liability for a case on a good faith basis, even though the final deadline for resolving the case has passed.
-          * `CHARGE_BACK_REVERSAL` - The issuing bank restores funds to a merchant's account after the merchant successfully challenges a chargeback
 example: RETRIEVAL
 enum:
   - RETRIEVAL
@@ -24,6 +23,5 @@ enum:
   - PRE_COMPLIANCE
   - COMPLIANCE
   - GOODFAITH
-  - CHARGEBACK_REVERSAL
 minLength: 1
 maxLength: 50

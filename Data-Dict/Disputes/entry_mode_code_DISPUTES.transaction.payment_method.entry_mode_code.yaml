@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: xwdvfyx2lhtr6
+description: This is a two-digit code used to identify the method to accept the cardholders payment details.
+example: '81'

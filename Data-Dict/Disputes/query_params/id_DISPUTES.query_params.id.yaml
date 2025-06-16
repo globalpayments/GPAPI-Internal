@@ -1,8 +1,0 @@
-name: id
-in: query
-description: Unique identifier for the Dispute on the Global Payments system.
-schema:
-  type: string
-  example: DIS_SAND_abcd1236
-  minLength: 1
-  maxLength: 50

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: cpm6agiws9t46
+description: A four-digit number used to classify the merchant into an industry or market segment.
+example: '5999'

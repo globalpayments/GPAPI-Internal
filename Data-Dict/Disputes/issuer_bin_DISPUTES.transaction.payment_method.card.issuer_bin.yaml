@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 6rdys6c57rgks
+description: This is the Issuer BIN. It is identified by the first 6 digits of the card number
+example: '123456'

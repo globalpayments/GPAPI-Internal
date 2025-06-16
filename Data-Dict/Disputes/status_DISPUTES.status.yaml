@@ -1,11 +1,12 @@
 type: string
 x-stoplight:
-  id: b6t8z21ihje0t
+  id: 9xbu2dvx8iblb
 description: Indicated where the dispute is in the life-cycle.
 example: UNDER_REVIEW
 enum:
   - UNDER_REVIEW
   - WITH_MERCHANT
   - CLOSED
+  - FUNDED
 minLength: 1
 maxLength: 50

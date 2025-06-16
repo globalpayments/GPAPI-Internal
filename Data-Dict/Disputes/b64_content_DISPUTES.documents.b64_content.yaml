@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: pmdcnlgrd7425
+  id: cl8hkpys43035
 description: The document represented as a base64 encoded string.
 example: R0lGODlhigPCAXAAACwAAAAAigPCAYf
 minLength: 1

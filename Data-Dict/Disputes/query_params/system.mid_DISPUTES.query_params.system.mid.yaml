@@ -1,8 +1,0 @@
-name: system.mid
-in: query
-description: Merchant Identifier from the Global Payments acquiring system.
-schema:
-  type: string
-  example: 84345562'
-  minLength: 1
-  maxLength: 50

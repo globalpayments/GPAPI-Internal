@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 5bau11q0fq2xs
+description: This is the type of document that is provided by the Issuing Bank
+example: ACQUIRER_DOC_FOR_ISSUER

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: nk24ibxrojxhi
+  id: fyfjkcbw78rvc
 description: Indicates if the total amount impacted is a Debit or Credit to merchant's bank account.
 example: DEBIT
 enum:

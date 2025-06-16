@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: 6gn81irmnskyd
-description: Unique identifier for the Dispute on the Global Payments system.
+  id: 6085ielobdocp
+description: Unique identifier for the Dispute on the platform.
 example: DIS_SAND_abcd1236
 minLength: 1
 maxLength: 50

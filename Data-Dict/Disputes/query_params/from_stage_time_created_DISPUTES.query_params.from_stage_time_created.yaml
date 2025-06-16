@@ -1,8 +1,0 @@
-name: from_stage_time_created
-in: query
-description: 'The start time to search for in a range,  using the dispute stage time value.'
-schema:
-  type: string
-  example: '2026-05-03'
-  minLength: 1
-  maxLength: 10

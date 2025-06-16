@@ -1,8 +1,0 @@
-name: transaction_amount
-in: query
-description: The amount of the transaction that is being disputed.
-schema:
-  type: string
-  example: '11099'
-  minLength: 1
-  maxLength: 50
