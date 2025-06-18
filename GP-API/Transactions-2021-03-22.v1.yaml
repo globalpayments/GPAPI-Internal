@@ -2652,6 +2652,10 @@ components:
           $ref: ../Data-Dict/Transactions/tax_amount_TRANSACTIONS.tax_amount.yaml
           x-stoplight:
             id: bfec554du5nsf
+        reference:
+          $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
+          x-stoplight:
+            id: i4olglmi35ifu
         order:
           type: object
           x-stoplight:
@@ -2689,6 +2693,7 @@ components:
           properties:
             id:
               $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.currency_conversion.id.yaml
+      title: refund_request
     change_amount_request_reversal:
       type: object
       x-stoplight:
