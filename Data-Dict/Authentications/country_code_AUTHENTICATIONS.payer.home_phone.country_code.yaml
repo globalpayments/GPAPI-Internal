@@ -1,12 +1,6 @@
 type: string
-description: >
-
+description: |
   The country code that is used when dialling the phone number from another country. 
-  For example 
-  for USA or Canada  it would be +1
-  for England it would be +44
-  for Germany it would be +49
-
-  Note for European merchants: This field is mandatory for SCA unless customer Email is being sent by the Merchant. 
+  For example, USA or Canada  it would be 1, England it would be 44, Germany it would be 49. Note for European merchants: This field is mandatory for SCA unless customer Email is being sent by the Merchant. 
 minLength: 1
 maxLength: 50

@@ -258,7 +258,7 @@ paths:
                       city: Chicago
                       postal_code: '50001'
                       state: IL
-                      country: US
+                      country: '840'
                     gift_card_count: 1
                     gift_card_currency: EUR
                     gift_card_amount: '25000'
@@ -342,7 +342,7 @@ paths:
                       city: Chicago
                       postal_code: '50001'
                       state: IL
-                      country: US
+                      country: '840'
                     gift_card_count: 1
                     gift_card_currency: EUR
                     gift_card_amount: '25000'
@@ -971,6 +971,7 @@ components:
               $ref: ../Data-Dict/Authentications/frequency_AUTHENTICATIONS.recurring_authorization_data.frequency.yaml
             expiry_date:
               $ref: ../Data-Dict/Authentications/expiry_date_AUTHENTICATIONS.recurring_authorization_data.expiry_date.yaml
+      description: ''
     initiate_response:
       type: object
       x-stoplight:
