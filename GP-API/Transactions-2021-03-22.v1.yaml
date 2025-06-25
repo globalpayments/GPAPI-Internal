@@ -2536,6 +2536,10 @@ components:
           $ref: ../Data-Dict/Transactions/expiry_year_TRANSACTIONS.payment_method.digital_wallet.expiry_year.yaml
         eci:
           $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.digital_wallet.eci.yaml
+        brand:
+          $ref: ../Data-Dict/Transactions/brand_TRANSACTIONS.payment_method.digital_wallet.brand.yaml
+          x-stoplight:
+            id: 3om8fs4h79ibo
         cvv:
           $ref: ../Data-Dict/Transactions/cvv_TRANSACTIONS.payment_method.digital_wallet.cvv.yaml
         cvv_indicator:
@@ -2544,6 +2548,10 @@ components:
           $ref: ../Data-Dict/Transactions/avs_address_TRANSACTIONS.payment_method.digital_wallet.avs_address.yaml
         avs_postal_code:
           $ref: ../Data-Dict/Transactions/avs_postal_code_TRANSACTIONS.payment_method.digital_wallet.avs_postal_code.yaml
+        payment_token:
+          $ref: '#/components/schemas/payment_method.digital_wallet.payment_token_req'
+          x-stoplight:
+            id: nkrad1rrsoqk6
     digital_wallet:
       type: object
       x-stoplight:
@@ -3984,3 +3992,21 @@ components:
               $ref: ../Data-Dict/Transactions/exempt_status_TRANSACTIONS.payment_method.authentication.three_ds.exempt_status.yaml
               x-stoplight:
                 id: gz6mvda6hk9r9
+    payment_method.digital_wallet.payment_token_req:
+      title: payment_method.digital_wallet.payment_token_req
+      x-stoplight:
+        id: 27c9c7ms7eoqj
+      type: object
+      properties:
+        data:
+          $ref: ../Data-Dict/Transactions/data_TRANSACTIONS.payment_method.digital_wallet.payment_token.data.yaml
+          x-stoplight:
+            id: isgl6z1wdehuf
+        dpa_reference:
+          $ref: ../Data-Dict/Transactions/dpa_reference_TRANSACTIONS.payment_method.digital_wallet.payment_token.dpa_reference.yaml
+          x-stoplight:
+            id: 2pa07ugguon86
+        data_type_indicator:
+          $ref: ../Data-Dict/Transactions/data_type_indicator_TRANSACTIONS.payment_method.digital_wallet.payment_token.data_type_indicator.yaml
+          x-stoplight:
+            id: cxvc29ypix072
