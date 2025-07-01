@@ -1,7 +1,7 @@
-title: card_update_TRANSACTIONS.device.capabilities.card_update
+title: card_updated_TRANSACTIONS.device.capabilities.card_update
 x-stoplight:
-  id: 4ede2idx7tgkm
-description: This field indicates the ability of the device and software to update or change the card information.
+  id: pgraktfgjldoj
+description: This field indicates the ability of the device and software to update or change the card information
 enum:
   - 'YES'
   - 'NO'

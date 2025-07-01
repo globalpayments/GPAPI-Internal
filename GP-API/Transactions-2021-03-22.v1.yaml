@@ -1975,6 +1975,10 @@ components:
         device:
           type: object
           properties:
+            type:
+              $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.device.type.yaml
+              x-stoplight:
+                id: q1831zuizmkmc
             time:
               $ref: ../Data-Dict/Transactions/time_TRANSACTIONS.device.time.yaml
             sequence_number:
@@ -1995,6 +1999,10 @@ components:
               $ref: ../Data-Dict/Transactions/application_version_TRANSACTIONS.device.application_version.yaml
               x-stoplight:
                 id: z2j8vetg5r1qv
+            payer_verifcations:
+              $ref: ../Data-Dict/Transactions/payer_verifications_TRANSACTIONS.device.payer_verifications.yaml
+              x-stoplight:
+                id: kzdp768fcvmee
             os:
               $ref: ../Data-Dict/Transactions/os_TRANSACTIONS.device.os.yaml
               x-stoplight:
@@ -2462,6 +2470,10 @@ components:
           $ref: ../Data-Dict/Transactions/network_token_expiry_year_TRANSACTIONS.payment_method.card.network_token_expiry_year.yaml
           x-stoplight:
             id: 4zs1oogdowjqy
+        swipe_reason:
+          $ref: ../Data-Dict/Transactions/swipe_reason_TRANSACTIONS.payment_method.card.swipe_reason.yaml
+          x-stoplight:
+            id: n6eqd0gglv01f
     card_response:
       type: object
       x-stoplight:
@@ -3673,6 +3685,22 @@ components:
           $ref: ../Data-Dict/Transactions/fraud_TRANSACTIONS.device.capabilities.fraud.yaml
         display_line_count:
           $ref: ../Data-Dict/Transactions/display_line_count_TRANSACTIONS.device.capabilities.display_line_count.yaml
+        max_pin_count:
+          $ref: ../Data-Dict/Transactions/max_pin_count_TRANSACTIONS.device.capabilities.max_pin_count.yaml
+          x-stoplight:
+            id: 6ks219xnb3kdy
+        location:
+          $ref: ../Data-Dict/Transactions/location_TRANSACTIONS.device.capabilities.location.yaml
+          x-stoplight:
+            id: koa2p7p1pk2ov
+        card_update:
+          $ref: ../Data-Dict/Transactions/card_update_TRANSACTIONS.device.capabilities.card_update.yaml
+          x-stoplight:
+            id: ipdczqwk6g0yx
+        output:
+          $ref: ../Data-Dict/Transactions/output_TRANSACTIONS.device.capabilities.output.yaml
+          x-stoplight:
+            id: a461dif5kxt5b
     challenge_dispute:
       type: object
       x-stoplight:
