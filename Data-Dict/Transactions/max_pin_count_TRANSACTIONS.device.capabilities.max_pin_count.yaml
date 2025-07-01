@@ -1,0 +1,7 @@
+title: max_pin_count_TRANSACTIONS.device.capabilities.max_pin_count
+x-stoplight:
+  id: 8986s5g7jv5jz
+description: 'Indicates the maximum accepted length for PIN number. '
+enum:
+  - UNKNOWN
+  - NOT_SUPPORTED
