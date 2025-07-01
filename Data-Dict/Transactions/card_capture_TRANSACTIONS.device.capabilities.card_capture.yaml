@@ -1,0 +1,7 @@
+title: card_capture_TRANSACTIONS.device.capabilities.card_capture
+x-stoplight:
+  id: rmpb5y6jmcirk
+description: Indicates if the device is capable of pulling the card into the device while the transaction is taking place
+enum:
+  - 'YES'
+  - 'NO'

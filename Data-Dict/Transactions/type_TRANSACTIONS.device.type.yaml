@@ -1,11 +1,23 @@
 type: string
 description: |
-  Indicates the type of physical device.
+  Indicates the type of physical device used to process the transaction.
          * `TERMINAL` - A device used to prompt the payer to enter their payment method credentials to process a transaction.
+         * `MOBILE_PHONE` - A mobile phone was used as the processing device.
+         * `MOBILE_POS` - Mobile device with no add-on hardware.
+         * `MOBILE_POS_PLUS_HARDWARE` - Mobile device with add-on hardware.
+         * `MOBILE_POS_PLUS_DONGLE` - Dedicated mPOS Terminal with PCI compliant dongle.
+         * `DONGLE_PIN` - Dongle with software-based application that supports PIN entry on glass.
+         * `MOBILE_POS_PIN` - Off the shelf mobile device with software-based application that supports PIN entry on glass.
+                   
 example: TERMINAL
 enum:
   - TERMINAL
   - MOBILE_PHONE
   - POS
+  - MOBILE_POS
+  - MOBILE_POS_PLUS_HARDWARE
+  - MOBILE_POS_PLUS_DONGLE
+  - DONGLE_PIN
+  - MOBILE_POS_PIN
 minLength: 1
 maxLength: 50

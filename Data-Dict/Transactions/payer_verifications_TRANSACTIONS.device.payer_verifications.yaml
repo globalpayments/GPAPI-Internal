@@ -1,0 +1,12 @@
+title: payer_verifications_TRANSACTIONS.device.payer_verifications
+x-stoplight:
+  id: 49akqsbd2cixv
+description: 'Indicates the method used to verify the payer. '
+enum:
+  - NOT_VERIFIED
+  - PINPAD
+  - ELECTRONIC_SIGNATURE_ANALYSIS
+  - MANUAL_SIGNATURE_ANALYSIS
+  - MANUAL_OTHER
+  - UNKNOWN
+  - SYSTEMATIC_OTHER
