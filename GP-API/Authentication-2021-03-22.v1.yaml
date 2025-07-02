@@ -283,6 +283,9 @@ paths:
                     account_change_indicator: THIS_TRANSACTION
                     account_password_change_date: '2019-01-15'
                     account_password_change_indicator: LESS_THAN_THIRTY_DAYS
+                    mobile_phone:
+                      country_code: '44'
+                      subscriber_number: '987654321'
                     home_phone:
                       country_code: '44'
                       subscriber_number: '123456789'
@@ -367,6 +370,9 @@ paths:
                     account_change_indicator: THIS_TRANSACTION
                     account_password_change_date: '2019-01-15'
                     account_password_change_indicator: LESS_THAN_THIRTY_DAYS
+                    mobile_phone:
+                      country_code: '44'
+                      subscriber_number: '987654321'
                     home_phone:
                       country_code: '44'
                       subscriber_number: '123456789'
@@ -886,10 +892,6 @@ components:
               $ref: ../Data-Dict/Authentications/account_password_change_date_AUTHENTICATIONS.payer.account_password_change_date.yaml
             account_password_change_indicator:
               $ref: ../Data-Dict/Authentications/account_change_indicator_AUTHENTICATIONS.payer.account_change_indicator.yaml
-            landline_phone:
-              $ref: ../Data-Dict/Authentications/landline_phone_AUTHENTICATIONS.payer.landline_phone.yaml
-            mobile_phone:
-              $ref: ../Data-Dict/Authentications/mobile_phone_AUTHENTICATIONS.payer.mobile_phone.yaml
             email:
               $ref: ../Data-Dict/Authentications/email_AUTHENTICATIONS.payer.email.yaml
             billing_address:
@@ -930,6 +932,15 @@ components:
                   $ref: ../Data-Dict/Authentications/country_code_AUTHENTICATIONS.payer.work_phone.country_code.yaml
                 subscriber_number:
                   $ref: ../Data-Dict/Authentications/subscriber_number_AUTHENTICATIONS.payer.work_phone.subscriber_number.yaml
+            mobile_phone:
+              type: object
+              x-stoplight:
+                id: 32rclt87pznvm
+              properties:
+                country_code:
+                  $ref: ../Data-Dict/Authentications/country_code_AUTHENTICATIONS.payer.mobile_phone.country_code.yaml
+                subscriber_number:
+                  $ref: ../Data-Dict/Authentications/subscriber_number_AUTHENTICATIONS.payer.mobile_phone.subscriber_number.yaml
             payment_account_creation_date:
               $ref: ../Data-Dict/Authentications/payment_account_creation_date_AUTHENTICATIONS.payer.payment_account_creation_date.yaml
             payment_account_age_indicator:
@@ -971,7 +982,6 @@ components:
               $ref: ../Data-Dict/Authentications/frequency_AUTHENTICATIONS.recurring_authorization_data.frequency.yaml
             expiry_date:
               $ref: ../Data-Dict/Authentications/expiry_date_AUTHENTICATIONS.recurring_authorization_data.expiry_date.yaml
-      description: ''
     initiate_response:
       type: object
       x-stoplight:
