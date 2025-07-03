@@ -29,7 +29,6 @@ enum:
   - BGN
   - BIF
   - CVE
-  - CAD
   - CLP
   - COP
   - KMF
@@ -49,7 +48,6 @@ enum:
   - EGP
   - SVC
   - ETB
-  - EUR
   - FKP
   - FJD
   - HUF
@@ -153,7 +151,6 @@ enum:
   - UGX
   - CLF
   - COU
-  - USD
   - UZS
   - VUV
   - KRW
