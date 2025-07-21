@@ -145,6 +145,10 @@ components:
                   $ref: ../Data-Dict/Verifications/version_VERIFICATIONS.payment_method.encryption.version.yaml
                 info:
                   $ref: ../Data-Dict/Verifications/info_VERIFICATIONS.payment_method.encryption.info.yaml
+                type:
+                  $ref: ../Data-Dict/Verifications/type_VERIFICATIONS.payment_method.encryption.type.yaml
+                  x-stoplight:
+                    id: 3lmw49m6d7hf9
             authentication:
               type: object
               x-stoplight:
