@@ -250,7 +250,7 @@ paths:
                     amount: '5089'
                     currency: EUR
                     reference: 3400dd37-101d-4940-be15-3c963b6109b3
-                    address_match_indicator: 'YES'
+                    address_match_indicator: 'TRUE'
                     shipping_address:
                       line1: Apartment 852
                       line2: Complex 741
@@ -337,7 +337,7 @@ paths:
                     amount: '5089'
                     currency: EUR
                     reference: 3400dd37-101d-4940-be15-3c963b6109b3
-                    address_match_indicator: 'YES'
+                    address_match_indicator: 'TRUE'
                     shipping_address:
                       line1: Apartment 852
                       line2: Complex 741
