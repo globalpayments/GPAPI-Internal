@@ -604,6 +604,46 @@ paths:
                       network_token: '4895370019060711'
                       network_token_expiry_month: '12'
                       network_token_expiry_year: '30'
+              BLIK:
+                value:
+                  account_name: APM_Transaction_Processing
+                  channel: CNP
+                  capture_mode: AUTO
+                  type: SALE
+                  amount: '1000'
+                  currency: PLN
+                  country: PL
+                  reference: Test BLIK 412191210000
+                  payment_method:
+                    entry_mode: ECOM
+                    apm:
+                      provider: BLIK
+                  notifications:
+                    return_url: 'https://webhook.site/b628afed-2245-49f2-8a87-39286b26e0ef'
+                    status_url: 'https://webhook.site/b628afed-2245-49f2-8a87-39286b26e0ef'
+                    cancel_url: 'https://webhook.site/b628afed-2245-49f2-8a87-39286b26e0ef'
+              PayU:
+                value:
+                  account_name: APM_Transaction_Processing
+                  channel: CNP
+                  capture_mode: AUTO
+                  type: SALE
+                  amount: '1000'
+                  currency: PLN
+                  country: PL
+                  reference: PayU Test
+                  payment_method:
+                    name: Jane Doe
+                    entry_mode: ECOM
+                    apm:
+                      provider: BANK_PAYMENT
+                    bank_transfer:
+                      bank:
+                        name: mbank
+                  notifications:
+                    return_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
+                    status_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
+                    cancel_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
         required: true
         description: ''
       responses:
@@ -626,7 +666,113 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/create_response'
-              examples: {}
+              examples:
+                BLIK:
+                  value:
+                    id: TRN_Nbvdyqxxxx8p5CMr67me2MwEq7xxxx_412191210000
+                    time_created: '2025-07-09T12:28:42.704Z'
+                    type: SALE
+                    status: INITIATED
+                    channel: CNP
+                    capture_mode: AUTO
+                    amount: '1000'
+                    currency: PLN
+                    country: PL
+                    merchant_id: MER_28c5fcexxxxxx95bb1a5125xxxxxxxxx
+                    merchant_name: Test_Merchant
+                    account_id: TRA_a5d4xxxxxxx24195b1efe85xxxxxxxxx
+                    account_name: APM_Transaction_Processing
+                    reference: Test BLIK 202412191212769
+                    payment_method:
+                      result: '01'
+                      message: PENDING
+                      entry_mode: ECOM
+                      provider_narrative: ''
+                      apm:
+                        redirect_url: url
+                        provider: blik
+                        provider_payer_name: NAME NOT PROVIDED
+                        wait_notification: ''
+                        fund_status: ''
+                        optional_redirect: ''
+                        bank:
+                          account_number: ''
+                          iban: ''
+                          identifier_code: ''
+                          name: ''
+                          code: ''
+                        mandate:
+                          reference: ''
+                    platforms:
+                      - type: ECOM
+                        transaction_id: ''
+                        order_id: TRN_Nbvdyqxxxx8p5CMr67me2MwEq7xxxx_412191210000
+                        authcode: ''
+                        pasref: '17520641213700000'
+                    payer:
+                      country: PL
+                      email: ''
+                    batch_id: BATCH_ID
+                    action:
+                      id: ACT_NbvdyqZ1GE8p5CMr67me2MwEq7qNhp
+                      type: INITIATE
+                      time_created: '2025-07-09T12:28:42.704Z'
+                      result_code: SUCCESS
+                      app_id: p2GgW0PntEUiUh4qXhJHPoDqj3xxxxxx
+                      app_name: Test_Automation_App
+                PayU:
+                  value:
+                    id: TRN_JrTB4BDYxxxxxxxHr1iMvxxxxxxrIF_59010000
+                    time_created: '2025-07-09T17:21:11.636Z'
+                    type: SALE
+                    status: INITIATED
+                    channel: CNP
+                    capture_mode: AUTO
+                    amount: '1000'
+                    currency: CZK
+                    country: CZ
+                    merchant_id: MER_28c5fcexxxxxx95bb1a5125xxxxxxxxx
+                    merchant_name: Test_Merchant
+                    account_id: TRA_a5d4xxxxxxx24195b1efe85xxxxxxxxx
+                    account_name: APM_CZ_Transaction_Processing
+                    reference: Test PayU 59010000
+                    payment_method:
+                      result: '01'
+                      message: PENDING
+                      entry_mode: ECOM
+                      provider_narrative: ''
+                      apm:
+                        redirect_url: <<url>>
+                        provider: BANK_PAYMENT
+                        provider_payer_name: Jane
+                        wait_notification: ''
+                        fund_status: ''
+                        optional_redirect: ''
+                        bank:
+                          account_number: ''
+                          iban: ''
+                          identifier_code: ''
+                          name: ''
+                          code: ''
+                        mandate:
+                          reference: ''
+                    platforms:
+                      - type: ECOM
+                        transaction_id: ''
+                        order_id: TRN_JrTB4BDYxxxxxxxHr1iMvxxxxxxrIF_59010000
+                        authcode: ''
+                        pasref: '17520816701800000'
+                    payer:
+                      country: CZ
+                      email: ''
+                    batch_id: BATCH_ID
+                    action:
+                      id: ACT_JrTB4BDY7pB481xHr1iMv8Fo4uNrIF
+                      type: INITIATE
+                      time_created: '2025-07-09T17:21:11.636Z'
+                      result_code: SUCCESS
+                      app_id: p2GgW0xxxxxxUh4qXhJHPoDqjxxxxxxx
+                      app_name: Test_App
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
