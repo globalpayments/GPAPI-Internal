@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: gf2qhebvuf7zs
 info:
-  x-gp-yaml-file-version: 1
+  x-gp-yaml-file-version: 1.0
   title: Links
   version: 2021 03 22
   description: 'Links allow you create a unique URL to share with your customers. '
@@ -511,6 +511,14 @@ paths:
                       result_code: SUCCESS
                       app_id: U1lRHKomEn7DN907RCDPxVhyMfiMLcfy
                       app_name: demo_app
+                  x-gp-example:
+                    excluded-brands:
+                      - BOIPAIE
+                      - BOIPAUK
+                      - NBGPAY
+                      - ESERVICE
+                      - ERSTEJV
+                      - COMMERZBANK
                 Third Party Page:
                   value:
                     id: LNK_XaIqQX1YiueBWAqv7yYsr6epE2WWhK
@@ -528,6 +536,14 @@ paths:
                       result_code: SUCCESS
                       app_id: QSokpqb8huzaGIgBJNTTundAQXIACpDH
                       app_name: PayAbli
+                  x-gp-example:
+                    excluded-brands:
+                      - BOIPAIE
+                      - BOIPAUK
+                      - NBGPAY
+                      - ESERVICE
+                      - ERSTEJV
+                      - COMMERZBANK
                 Exchange APP Credentials:
                   value:
                     id: LNK_4875d13e2922426eb7bf657c12a787

@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 21wp6k53athg9
 info:
+  x-gp-yaml-file-version: 1.0
   title: Deposits
   description: 'Deposits represent the initiation of a Debit or a Credit to a Merchant''s Bank Account that relates to Transactions and Disputes processed, or fees charged to the Merchant.'
   contact:

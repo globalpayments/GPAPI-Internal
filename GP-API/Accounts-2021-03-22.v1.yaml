@@ -2,6 +2,7 @@ openapi: 3.0.3
 x-stoplight:
   id: f4til8cxqcd0b
 info:
+  x-gp-yaml-file-version: 1.0
   title: Accounts
   description: Accounts represent the payment processing capability a merchant is set up for on the Global Payments API.
   contact:

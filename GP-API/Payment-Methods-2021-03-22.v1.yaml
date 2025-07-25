@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: u6jl58ytf2za6
 info:
+  x-gp-yaml-file-version: 1.0
   title: Payment Methods
   version: 2021 03 22
   description: 'Payment Method storage is the Global Payments service where sensitive information is securely stored in exchange for a Global Payments unique identifier. This identifier, commonly referred to as a token, is then used to create Sale and Refund Transactions.'
