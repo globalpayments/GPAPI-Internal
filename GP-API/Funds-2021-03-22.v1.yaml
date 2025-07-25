@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: xa5400mqutk9m
 info:
+  x-gp-yaml-file-version: 1.0
   title: Funds
   description: 'Funds represents the capability to move funds between a Global Payments Funds Management Account (FMA) and a business bank account or debit card. '
   contact:

@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: zi794k5mexh52
 info:
+  x-gp-yaml-file-version: 1.0
   title: Payers
   version: 2021 03 22
   description: 'Payers represents entities on the Global Payments system that pay for a Merchants goods and services. Merchants can store data against a Payer and their associated Stored Payment Methods which can be used to make a sale. '

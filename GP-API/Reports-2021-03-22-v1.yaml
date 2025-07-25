@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: jc3r8mmkolf0x
 info:
+  x-gp-yaml-file-version: 1.0
   title: Reports
   description: Reports are a consolidated or aggregrated view of a merchant's data from the Global Payments platform.
   contact:

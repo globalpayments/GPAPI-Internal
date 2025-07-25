@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 236npehhvomkz
 info:
+  x-gp-yaml-file-version: 1.0
   title: Access Token
   description: 'Access Tokens are required to execute all API actions, you can use this resource to obtain one. The authority of the bearer token; the actions it can execute, is determined by the associated Merchant ID, Accounts and Permissions of the app used to create it.'
   contact:

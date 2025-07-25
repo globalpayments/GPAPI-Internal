@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: qtf53s11zgr8d
 info:
+  x-gp-yaml-file-version: 1.0
   title: Transfers
   description: Transfers represent the movement of funds from one Global Merchant Account to another.
   contact:
