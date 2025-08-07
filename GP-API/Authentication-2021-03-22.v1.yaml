@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 26wk6gkvm3us1
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Authentications
   description: Authentications represent the attempt to validate the payer and reduce the risk of fraud when transaction is in processing.
   contact:
@@ -954,8 +954,19 @@ components:
               $ref: ../Data-Dict/Authentications/transactions_last_24hours_count_AUTHENTICATIONS.payer.transactions_last_24hours_count.yaml
             shipping_address_time_created_reference:
               $ref: ../Data-Dict/Authentications/shipping_address_time_created_reference_AUTHENTICATIONS.payer.shipping_address_time_created_reference.yaml
-            shipping_address_creation_indicator:
-              $ref: ../Data-Dict/Authentications/shipping_address_creation_indicator_AUTHENTICATIONS.payer.shipping_address_creation_indicator.yaml
+            acct_info:
+              type: object
+              x-stoplight:
+                id: nekbqcxqu5c9q
+              properties:
+                shipping_address_creation_indicator:
+                  $ref: ../Data-Dict/Authentications/shipping_address_creation_indicator_AUTHENTICATIONS.payer.shipping_address_creation_indicator.yaml
+                  x-stoplight:
+                    id: rkphswey2oidu
+            '':
+              type: string
+              x-stoplight:
+                id: ino8g41p445r1
         payer_login_data:
           type: object
           properties:
