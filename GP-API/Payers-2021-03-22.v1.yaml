@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: zi794k5mexh52
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Payers
   version: 2021 03 22
   description: 'Payers represents entities on the Global Payments system that pay for a Merchants goods and services. Merchants can store data against a Payer and their associated Stored Payment Methods which can be used to make a sale. '
@@ -27,7 +27,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateResponse'
-              examples: {}
+              examples:
+                Create a Payer:
+                  value:
+                    id: PYR_2ee5480308664428bef46d1094f22adc
+                    time_created: '2025-08-11T11:39:03.000Z'
+                    time_last_updated: '2025-08-11T11:39:03.000Z'
+                    first_name: JXXXXXX
+                    last_name: MXXXXXXX
+                    reference: Testing_Payer_Encrypted
+                    merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
+                    merchant_name: Sandbox_Merchant_4
+                    account_id: TKA_c1de85a8a5844c56abd9ca07bbd792c8
+                    account_name: tokenization
+                    action:
+                      id: ACT_YiMFP1AyT8984XMkfKdVvEv1IxbkSp
+                      type: PAYER_CREATE
+                      time_created: '2025-08-11T11:39:03.194Z'
+                      result_code: SUCCESS
+                      app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
+                      app_name: Postman_Collection_Test
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
