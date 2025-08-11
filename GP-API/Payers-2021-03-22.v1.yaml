@@ -112,22 +112,42 @@ paths:
               schema:
                 $ref: '#/components/schemas/ListResponse'
               examples:
-                Get a Payer:
+                Get Payers List:
                   value:
-                    id: PYR_2ee5480308664428bef46d1094f22adc
-                    time_created: '2025-08-11T11:39:03.000Z'
-                    time_last_updated: '2025-08-11T11:39:03.000Z'
+                    total_record_count: 2
+                    current_page_size: 2
                     merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
                     merchant_name: Sandbox_Merchant_4
                     account_id: TKA_c1de85a8a5844c56abd9ca07bbd792c8
                     account_name: tokenization
-                    first_name: JXXXXXX
-                    last_name: MXXXXXXX
-                    reference: Testing_Payer_Encrypted
+                    filter:
+                      from_time_created: '2025-08-08T00:00:00.000Z'
+                      to_time_created: '2025-08-11T23:59:59.999Z'
+                    paging:
+                      page_size: 5
+                      page: 1
+                      order: ASC
+                      order_by: TIME_CREATED
+                    payers:
+                      - id: PYR_7919a41f45e74ea4b8eada36ec1e1777
+                        time_created: '2025-08-08T09:24:59.000Z'
+                        time_last_updated: '2025-08-08T09:24:59.000Z'
+                        first_name: JXXXXXX
+                        last_name: MXXXXXXX
+                        reference: Testing_Payer_Encrypted
+                      - id: PYR_2ee5480308664428bef46d1094f22adc
+                        time_created: '2025-08-11T11:39:03.000Z'
+                        time_last_updated: '2025-08-11T11:46:42.000Z'
+                        first_name: JXXX
+                        last_name: JXXXX
+                        reference: Testing_Payer_Encrypted
+                        payment_methods:
+                          - id: PMT_ffc2fc7e-7292-4f3b-9798-5c231414158a
+                            default: 'YES'
                     action:
-                      id: ACT_tMbpPICyMawrwPFiaZ89O4bD9GvG79
-                      type: PAYER_SINGLE
-                      time_created: '2025-08-11T11:43:44.185Z'
+                      id: ACT_uFfh1AV7y6m0RJyu7HaJnwBvYhowkU
+                      type: PAYER_LIST
+                      time_created: '2025-08-11T11:49:37.525Z'
                       result_code: SUCCESS
                       app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
                       app_name: Postman_Collection_Test
@@ -170,7 +190,29 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateResponse'
-              examples: {}
+              examples:
+                Edit a Payer Name:
+                  value:
+                    id: PYR_2ee5480308664428bef46d1094f22adc
+                    time_created: '2025-08-11T11:39:03.000Z'
+                    time_last_updated: '2025-08-11T11:46:43.000Z'
+                    first_name: JXXX
+                    last_name: JXXXX
+                    reference: Testing_Payer_Encrypted
+                    merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
+                    merchant_name: Sandbox_Merchant_4
+                    account_id: TKA_c1de85a8a5844c56abd9ca07bbd792c8
+                    account_name: tokenization
+                    payment_methods:
+                      - id: PMT_ffc2fc7e-7292-4f3b-9798-5c231414158a
+                        default: 'YES'
+                    action:
+                      id: ACT_KXSqpFbwbZTyH8XHeN5Z6Bw6aaXarP
+                      type: PAYER_EDIT
+                      time_created: '2025-08-11T11:46:43.089Z'
+                      result_code: SUCCESS
+                      app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
+                      app_name: Postman_Collection_Test
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -245,6 +287,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateResponse'
+              examples:
+                Get a Payer:
+                  value:
+                    id: PYR_2ee5480308664428bef46d1094f22adc
+                    time_created: '2025-08-11T11:39:03.000Z'
+                    time_last_updated: '2025-08-11T11:39:03.000Z'
+                    merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
+                    merchant_name: Sandbox_Merchant_4
+                    account_id: TKA_c1de85a8a5844c56abd9ca07bbd792c8
+                    account_name: tokenization
+                    first_name: JXXXXXX
+                    last_name: MXXXXXXX
+                    reference: Testing_Payer_Encrypted
+                    action:
+                      id: ACT_tMbpPICyMawrwPFiaZ89O4bD9GvG79
+                      type: PAYER_SINGLE
+                      time_created: '2025-08-11T11:43:44.185Z'
+                      result_code: SUCCESS
+                      app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
+                      app_name: Postman_Collection_Test
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
