@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: i6u0eaf9k9p3f
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1.1
   title: Transactions
   description: 'Transactions represent the transfer, or the attempt to transfer funds between the Payer and the Merchant using a specific payment method.'
   contact:
@@ -2621,6 +2621,10 @@ components:
           $ref: ../Data-Dict/Transactions/swipe_reason_TRANSACTIONS.payment_method.card.swipe_reason.yaml
           x-stoplight:
             id: n6eqd0gglv01f
+        payment_account_reference_mode:
+          $ref: ../Data-Dict/Transactions/payment_account_reference_mode_TRANSACTIONS.payment_method.card.payment_account_reference_mode.yaml
+          x-stoplight:
+            id: sc0k30x37d3u5
     card_response:
       type: object
       x-stoplight:
@@ -2676,6 +2680,10 @@ components:
           $ref: ../Data-Dict/Transactions/network_token_expiry_year_TRANSACTIONS.payment_method.card.network_token_expiry_year.yaml
           x-stoplight:
             id: c4vllguk2qz6s
+        payment_account_reference:
+          $ref: ../Data-Dict/Transactions/payment_account_reference_TRANSACTIONS.payment_method.card.payment_account_reference.yaml
+          x-stoplight:
+            id: b1fn6y0yx7cjb
     digital_wallet_request:
       type: object
       x-stoplight:
@@ -2703,6 +2711,10 @@ components:
           $ref: ../Data-Dict/Transactions/avs_address_TRANSACTIONS.payment_method.digital_wallet.avs_address.yaml
         avs_postal_code:
           $ref: ../Data-Dict/Transactions/avs_postal_code_TRANSACTIONS.payment_method.digital_wallet.avs_postal_code.yaml
+        payment_account_reference_mode:
+          $ref: ../Data-Dict/Transactions/payment_account_reference_mode_TRANSACTIONS.payment_method.digital_wallet.payment_account_reference_mode.yaml
+          x-stoplight:
+            id: 36okdy1ldh1bx
     digital_wallet:
       type: object
       x-stoplight:
@@ -2742,6 +2754,10 @@ components:
           $ref: ../Data-Dict/Transactions/avs_address_TRANSACTIONS.payment_method.card.avs_address.yaml
         avs_postal_code:
           $ref: ../Data-Dict/Transactions/avs_postal_code_TRANSACTIONS.payment_method.card.avs_postal_code.yaml
+        payment_account_reference:
+          $ref: ../Data-Dict/Transactions/payment_account_reference_TRANSACTIONS.payment_method.digital_wallet.payment_account_reference.yaml
+          x-stoplight:
+            id: 0m6htyuegns1y
     bank_transfer_request:
       type: object
       properties:
