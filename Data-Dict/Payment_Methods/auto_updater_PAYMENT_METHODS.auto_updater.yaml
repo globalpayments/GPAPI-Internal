@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: tdlkgow0z5onf
+description: Indicates whether this payment token should be enabled for account updater services. Availability of this is dependent on your live configuration
+example: ENABLE
+enum:
+  - ENABLE
+  - DISABLE
+
