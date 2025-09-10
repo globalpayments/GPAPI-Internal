@@ -1403,6 +1403,10 @@ components:
               properties:
                 acs_trans_ref:
                   $ref: ../Data-Dict/Authentications/acs_trans_ref_AUTHENTICATIONS.three_ds.acs_trans_ref.yaml
+                acs_reference_number:
+                  $ref: ../Data-Dict/Authentications/acs_reference_number_AUTHENTICATIONS.three_ds.acs_reference_number.yaml
+                  x-stoplight:
+                    id: gpw7y114s6fda
                 ds_trans_ref:
                   $ref: ../Data-Dict/Authentications/ds_trans_ref_AUTHENTICATIONS.three_ds.ds_trans_ref.yaml
                 server_trans_ref:
