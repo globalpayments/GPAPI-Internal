@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 26wk6gkvm3us1
 info:
-  x-gp-yaml-file-version: 1
+  x-gp-yaml-file-version: 2
   title: Authentications
   description: Authentications represent the attempt to validate the payer and reduce the risk of fraud when transaction is in processing.
   contact:
