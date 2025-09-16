@@ -2073,6 +2073,10 @@ components:
         stored_credential:
           type: object
           properties:
+            contract_reference:
+              $ref: ../Data-Dict/Transactions/contract_reference_TRANSACTIONS.stored_credential.contract_reference.yaml
+              x-stoplight:
+                id: mhnsj6tma0qnq
             model:
               $ref: ../Data-Dict/Transactions/model_TRANSACTIONS.stored_credential.model.yaml
             reason:
