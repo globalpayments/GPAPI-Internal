@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: ju2su94e1o0dz
+description: The language for the terms and conditions text.
+example: en

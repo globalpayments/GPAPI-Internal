@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: coyp1ctbyr2oi
+description: The grace period before the first payment. 00 indicates no grace period. This field is available to Mexico merchants only.
+example: '30'

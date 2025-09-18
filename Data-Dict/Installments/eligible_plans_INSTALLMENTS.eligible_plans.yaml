@@ -1,0 +1,10 @@
+type: string
+description: >
+
+  This is used to specify the number of plans returned.
+    * `LIMITED`- Returns two plans. If no other filter parameters are provided, the first plan with the longest tenure and the lowest fee is retrieved. The second plan is selected from remaining plans with different fee/tenure.
+    * `FULL` - Returns all available plans 
+example: LIMITED
+enum:
+ - LIMITED
+ - FULL

@@ -1,0 +1,5 @@
+type: string
+description: Text of the terms and conditions for the installment plan.
+
+example: "You are selecting a 24-month installment plan. The total purchase amount will be deducted from your available credit limit. As set forth in your terms, your installment fee will be 13.99% APR calculated for 24 months. If you miss an installment payment, the standard rate of purchases will apply to the remaining installment balance."
+

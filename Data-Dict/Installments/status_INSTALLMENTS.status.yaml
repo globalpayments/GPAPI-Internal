@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: q5mnl9r5jo446
+  id: 0a9xf1jb5ydyc
 description: Indicates the status of the installment.
 example: AVAILABLE
 enum:

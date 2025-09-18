@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 6l8ym1smzwgeo
+description: The currency of the fees attached to the installment plan
+example: EUR

@@ -1,6 +1,7 @@
 type: string
-x-stoplight:
-  id: fe2n5x57kw9be
-description: This field indicates the installment program the merchant is participating in.
-example: SIP
-title: ''
+description: >
+  This field indicates the installment program the merchant is participating in.
+     * `VIS` - Visa Installments
+example: VIS
+enum:
+ - VIS

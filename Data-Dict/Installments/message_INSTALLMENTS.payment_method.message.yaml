@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: tc3v7fs0yc17g
+  id: c0nd6bo2cxeqe
 description: The result message that better explains the result code.
+example: APPROVAL
 minLength: 1
 maxLength: 50
-example: 'APPROVAL'

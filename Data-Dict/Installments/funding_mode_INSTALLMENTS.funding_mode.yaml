@@ -1,0 +1,22 @@
+type: string
+description: Used to filter out installment plans based on plan type.
+ * MERCHANT_FUNDED (if sent, will return merchant funded plans only)
+
+ * CONSUMER_FUNDED (if sent, will return consumer funded plans only)
+
+ * HYBRID_FUNDED (if sent, will return both merchant and consumer funded plans)
+
+ * BILATERAL (if sent, will return BILATERAL plans only)
+
+ * ANY (if sent, will return all available plans) (default)
+Note: If not present, request will be sent with default value.
+example: MERCHANT_FUNDED
+
+enum:
+ - MERCHANT_FUNDED
+ - CONSUMER_FUNDED
+ - HYBRID_FUNDED
+ - BILATERAL
+ - ANY
+
+

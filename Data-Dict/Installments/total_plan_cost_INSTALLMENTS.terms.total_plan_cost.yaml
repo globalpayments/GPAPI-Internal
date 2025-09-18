@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: rjlr2cevcmtkx
+description: It is calculated as totalFees + (numberOfInstallments x installmentAmount).
+example: '383883'

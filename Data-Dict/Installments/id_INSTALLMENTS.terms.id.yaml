@@ -1,5 +1,0 @@
-type: string
-x-stoplight:
-  id: 8ps4o8i069nzw
-description: The reference to the installment option being offered. This field is applicable only if the installment.program is SIP.
-example: "1"

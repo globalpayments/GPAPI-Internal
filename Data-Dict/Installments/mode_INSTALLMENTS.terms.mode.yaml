@@ -1,0 +1,13 @@
+type: string
+x-stoplight:
+  id: kpr632nxnyy16
+description: This is the type of Installment Plan.
+example: ISSUER_PROMOTION
+enum:
+  - ISSUER_PROMOTION
+  - BI_LATERAL
+  - ISSUER_DEFAULT
+  - NO_PROMOTION
+  - NO_INTEREST
+  - INTEREST
+  - BNPL
