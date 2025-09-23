@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: i6u0eaf9k9p3f
 info:
-  x-gp-yaml-file-version: 1.1
+  x-gp-yaml-file-version: 1.2
   title: Transactions
   description: 'Transactions represent the transfer, or the attempt to transfer funds between the Payer and the Merchant using a specific payment method.'
   contact:
@@ -2150,7 +2150,7 @@ components:
               $ref: ../Data-Dict/Transactions/application_version_TRANSACTIONS.device.application_version.yaml
               x-stoplight:
                 id: z2j8vetg5r1qv
-            payer_verifcations:
+            payer_verifications:
               $ref: ../Data-Dict/Transactions/payer_verifications_TRANSACTIONS.device.payer_verifications.yaml
               x-stoplight:
                 id: kzdp768fcvmee
