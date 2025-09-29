@@ -4,5 +4,6 @@ example: GOOGLE_PAY
 enum:
   - APPLEPAY
   - GOOGLE_PAY
+  - EXPRESS_PAY
 minLength: 1
 maxLength: 50
