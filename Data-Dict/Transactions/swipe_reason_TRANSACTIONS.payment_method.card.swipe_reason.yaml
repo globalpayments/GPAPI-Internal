@@ -1,0 +1,10 @@
+title: swipe_reason_TRANSACTIONS.payment_method.card.swipe_reason
+x-stoplight:
+  id: re0bexumvn2un
+description: |-
+  The condition that caused the chip or POS reader to fail. When this happens, the POS device offers a fallback option and provides the fallback condition.
+  * `TERMINAL_CONNECTION_ERROR` - Failure due to connection issues.The ICC and terminal could not exchange EMV data with each other to complete a flow.
+  * `CARD_COMPATIBILITY_ERROR` - Failure due to compatibiliyt issues.The ICC and terminal do not share a common AID that would have allowed a transaction to happen
+enum:
+  - TERMINAL_CONNECTION_ERROR
+  - CARD_COMPATIBILITY_ERROR

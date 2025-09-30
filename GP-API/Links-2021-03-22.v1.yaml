@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: gf2qhebvuf7zs
 info:
+  x-gp-yaml-file-version: 1.0
   title: Links
   version: 2021 03 22
   description: 'Links allow you create a unique URL to share with your customers. '
@@ -510,6 +511,14 @@ paths:
                       result_code: SUCCESS
                       app_id: U1lRHKomEn7DN907RCDPxVhyMfiMLcfy
                       app_name: demo_app
+                  x-gp-example:
+                    excluded-brands:
+                      - BOIPAIE
+                      - BOIPAUK
+                      - NBGPAY
+                      - ESERVICE
+                      - ERSTEJV
+                      - COMMERZBANK
                 Third Party Page:
                   value:
                     id: LNK_XaIqQX1YiueBWAqv7yYsr6epE2WWhK
@@ -527,6 +536,14 @@ paths:
                       result_code: SUCCESS
                       app_id: QSokpqb8huzaGIgBJNTTundAQXIACpDH
                       app_name: PayAbli
+                  x-gp-example:
+                    excluded-brands:
+                      - BOIPAIE
+                      - BOIPAUK
+                      - NBGPAY
+                      - ESERVICE
+                      - ERSTEJV
+                      - COMMERZBANK
                 Exchange APP Credentials:
                   value:
                     id: LNK_4875d13e2922426eb7bf657c12a787
@@ -543,6 +560,58 @@ paths:
                       result_code: SUCCESS
                       app_id: yAIeZMkreGxgyGt7Azvum6iLHZAmlqcM
                       app_name: test_app
+                Create a HPP Link - PayU:
+                  value:
+                    id: LNK_pxaTwigZVaa0wp4SZju99LPmjTBJ3f
+                    account_name: APM_Transaction_Processing
+                    url: 'https://apis.sandbox.globalpay.com/ucp/hpp/redirect/50b33850-988d-4e2c-af7c-b7c2fd978f6a'
+                    status: ACTIVE
+                    type: HOSTED_PAYMENT_PAGE
+                    usage_mode: SINGLE
+                    usage_limit: '1'
+                    name: Mobile Bill Payment
+                    description: March Invoice
+                    expiration_date: '2026-12-21T11:55:03Z'
+                    order:
+                      amount: '1000'
+                      currency: PLN
+                      reference: Test PayU HPP for March Invoice
+                      transaction_configuration:
+                        country: PL
+                        channel: CNP
+                    action:
+                      id: ACT_pxaTwigZVaa0wp4SZju99LPmjTBJ3f
+                      type: LINK_CREATE
+                      time_created: '2025-07-22T17:22:13.767Z'
+                      result_code: SUCCESS
+                      app_id: p2GgW0PntEUiUh4qXhJHPoDxxxxxxxx
+                      app_name: Test_App
+                Create a HPP Link - BLIK:
+                  value:
+                    id: LNK_6I2Ek6dhScaK3aOOqvsTrQUGIxxxxxL
+                    account_name: APM_Transaction_Processing
+                    url: 'https://apis.sandbox.globalpay.com/ucp/hpp/redirect/778488e8-c9c1-4039-b68c-ce40f452e3d2'
+                    status: ACTIVE
+                    type: HOSTED_PAYMENT_PAGE
+                    usage_mode: SINGLE
+                    usage_limit: '1'
+                    name: Mobile Bill Payment
+                    description: February Invoice
+                    expiration_date: '2026-12-21T11:55:03Z'
+                    order:
+                      amount: '1000'
+                      currency: PLN
+                      reference: BLIK February Invoice
+                      transaction_configuration:
+                        country: PL
+                        channel: CNP
+                    action:
+                      id: ACT_6I2Ek6dhScaK3aOOqvsTrQUGIxMyjL
+                      type: LINK_CREATE
+                      time_created: '2025-07-22T17:23:01.036Z'
+                      result_code: SUCCESS
+                      app_id: p2GgW0PntEUiUh4qXhJHPoDxxxxxxxx
+                      app_name: Test_App
         '400':
           description: Bad Request
           content:
@@ -799,6 +868,10 @@ paths:
                               $ref: ../Data-Dict/Links/preference_LINKS.order.payment_method_configuration.authentication.preference.yaml
                               x-stoplight:
                                 id: w09ywppsn35fn
+                            exempt_status:
+                              $ref: ../Data-Dict/Links/exempt_status_LINKS.order.payment_method_configuration.authentication.exempt_status.yaml
+                              x-stoplight:
+                                id: 2qq498hkvpndg
                             billing_address_required:
                               $ref: ../Data-Dict/Links/billing_address_required_LINKS.order.payment_method_configuration.authentication.billing_address_required.yaml
                               x-stoplight:
@@ -951,6 +1024,8 @@ paths:
                     payment_method_configuration:
                       authentications:
                         preference: CHALLENGE_PREFERRED
+                        exempt_status: LOW_VALUE
+                        billing_address_required: 'YES'
                       apm:
                         shipping_address_enabled: 'YES'
                         address_override: 'YES'
@@ -976,6 +1051,101 @@ paths:
                   app_email: someone@email.com
                   app_ids:
                     - yAIeZMkreGxgyGt7Azvum6iLHZAmlqcM
+              Create a HPP Link - PayU:
+                value:
+                  account_name: PAYU_APM_Transaction_Processing
+                  type: HOSTED_PAYMENT_PAGE
+                  name: Mobile Bill Payment
+                  description: March Invoice
+                  usage_mode: SINGLE
+                  usage_limit: '1'
+                  reference: Test PayU HPP for March Invoice
+                  expiration_date: '2026-12-21T11:55:03Z'
+                  payer:
+                    name: James Mason
+                    language: en
+                    email: jamesmason@example.com
+                    billing_address:
+                      line_1: 123 Maison Avenue
+                      line_2: Hill Road
+                      line_3: ''
+                      city: Warsaw
+                      postal_code: '123456'
+                      country: PL
+                  order:
+                    amount: '1000'
+                    currency: PLN
+                    reference: Test PayU HPP for March Invoice
+                    transaction_configuration:
+                      channel: CNP
+                      country: PL
+                      capture_mode: Auto
+                      currency_conversion_mode: 'YES'
+                      allowed_payment_methods:
+                        - card
+                        - bank_payment
+                    payment_method_configuration:
+                      authentication:
+                        preference: NO_CHALLENGE_REQUESTED
+                      apm:
+                        shipping_address_enabled: 'NO'
+                        address_override: 'NO'
+                      storage_mode: 'OFF'
+                    shipping_amount: '100'
+                    shipping_address:
+                      line_1: 123 Maison Avenue
+                      line_2: Hill Road
+                      line_3: ''
+                      city: Warsaw
+                      postal_code: '123456'
+                      country: PL
+                  notifications:
+                    return_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
+                    status_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
+                    cancel_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
+              Create a HPP Link - BLIK:
+                value:
+                  account_name: APM_Transaction_Processing
+                  type: HOSTED_PAYMENT_PAGE
+                  name: Mobile Bill Payment
+                  description: February Invoice
+                  usage_mode: SINGLE
+                  usage_limit: '1'
+                  reference: Test HPP BLIK February Invoice
+                  expiration_date: '2026-12-21T11:55:03Z'
+                  payer:
+                    name: James Mason
+                    language: en
+                    email: jamesmason@example.com
+                    billing_address:
+                      line_1: 123 Maison Avenue
+                      line_2: Hill Road
+                      line_3: ''
+                      city: Warsaw
+                      postal_code: '482002'
+                      country: PL
+                  order:
+                    amount: '1000'
+                    currency: PLN
+                    reference: BLIK February Invoice
+                    transaction_configuration:
+                      channel: CNP
+                      country: PL
+                      capture_mode: Auto
+                      currency_conversion_mode: 'YES'
+                      allowed_payment_methods:
+                        - card
+                        - blik
+                    payment_method_configuration:
+                      authentication:
+                        preference: NO_CHALLENGE_REQUESTED
+                      apm:
+                        shipping_address_enabled: 'NO'
+                        address_override: 'NO'
+                  notifications:
+                    return_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
+                    status_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
+                    cancel_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
       tags:
         - Create a link
       parameters:

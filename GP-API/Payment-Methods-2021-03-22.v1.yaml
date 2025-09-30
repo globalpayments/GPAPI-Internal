@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: u6jl58ytf2za6
 info:
+  x-gp-yaml-file-version: 1
   title: Payment Methods
   version: 2021 03 22
   description: 'Payment Method storage is the Global Payments service where sensitive information is securely stored in exchange for a Global Payments unique identifier. This identifier, commonly referred to as a token, is then used to create Sale and Refund Transactions.'
@@ -429,6 +430,10 @@ components:
           $ref: ../Data-Dict/Payment_Methods/usage_mode_PAYMENT_METHODS.usage_mode.yaml
         name:
           $ref: ../Data-Dict/Payment_Methods/name_PAYMENT_METHODS.name.yaml
+        auto_updater:
+          $ref: ../Data-Dict/Payment_Methods/auto_updater_PAYMENT_METHODS.auto_updater.yaml
+          x-stoplight:
+            id: 8n5t5bbnbflgh
         payer:
           type: object
           x-stoplight:
@@ -546,6 +551,10 @@ components:
           $ref: ../Data-Dict/Payment_Methods/usage_mode_PAYMENT_METHODS.usage_mode.yaml
         name:
           $ref: ../Data-Dict/Payment_Methods/name_PAYMENT_METHODS.name.yaml
+        auto_updater:
+          $ref: ../Data-Dict/Payment_Methods/auto_updater_PAYMENT_METHODS.auto_updater.yaml
+          x-stoplight:
+            id: f8znnuun32jcl
         card:
           type: object
           x-stoplight:
@@ -714,6 +723,10 @@ components:
           $ref: ../Data-Dict/Payment_Methods/fingerprint_mode_PAYMENT_METHODS.fingerprint_mode.yaml
         name:
           $ref: ../Data-Dict/Payment_Methods/name_PAYMENT_METHODS.name.yaml
+        auto_updater:
+          $ref: ../Data-Dict/Payment_Methods/auto_updater_PAYMENT_METHODS.auto_updater.yaml
+          x-stoplight:
+            id: i0i5yc8rkfml0
         payer:
           type: object
           properties:
@@ -769,6 +782,10 @@ components:
           $ref: ../Data-Dict/Payment_Methods/fingerprint_mode_PAYMENT_METHODS.fingerprint_mode.yaml
         name:
           $ref: ../Data-Dict/Payment_Methods/name_PAYMENT_METHODS.name.yaml
+        auto_updater:
+          $ref: ../Data-Dict/Payment_Methods/auto_updater_PAYMENT_METHODS.auto_updater.yaml
+          x-stoplight:
+            id: gzqepxj1kp0pu
         card:
           type: object
           x-stoplight:

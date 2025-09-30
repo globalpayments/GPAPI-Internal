@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 12jyvg3m8howv
 info:
+  x-gp-yaml-file-version: 1.0
   title: Orders
   description: 'Orders allow an embedded partner to order devices for merchants, check the price of a potential order, and track device shipments.'
   contact:

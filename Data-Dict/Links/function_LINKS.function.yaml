@@ -13,7 +13,6 @@ description: |
     * `SCHEDULED_FUND` is a page that allows a merchant to schedule a funds payout to thier primary payout payment method on file. 
     * `UPDATE_BUSINESS_INFORMATION` is a page that allows a merchant to update the business information associated on thier merchant account. 
     * `UPDATE_ADDRESS_PHONE` is a page that allows a merchant to update the phone and addresses associated with a merchant account. 
-    * `UPDATE_PIN` is a page that allows a merchant to update the pin to access the IVR line for thier merchant account. 
     * `UPDATE_EMAIL` is a page that allows a merchant to update the primary email address associated with a merchant account. 
     * `PREPAID_CARD_INDEX` is a page that allows a merchant to view information about their prepaid debit card linked to thier merchant account balance. 
     * `REQUEST_PREPAID_CARD` is a page that allows a merchant to agree to terms and conditions and request a prepaid debit card linked to the balance in a merchant account. 
@@ -43,7 +42,6 @@ enum:
   - SCHEDULED_FUND
   - UPDATE_BUSINESS_INFORMATION
   - UPDATE_ADDRESS_PHONE
-  - UPDATE_PIN
   - UPDATE_EMAIL
   - PREPAID_CARD_INDEX
   - REQUEST_PREPAID_CARD

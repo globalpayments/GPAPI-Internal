@@ -3,3 +3,4 @@ x-stoplight:
   id: p70f6p30ddebw
 description: Postal code of the address associated with the card.
 example: TGX562
+maxLength: 50

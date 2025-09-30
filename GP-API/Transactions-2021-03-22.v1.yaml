@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: i6u0eaf9k9p3f
 info:
+  x-gp-yaml-file-version: 1.2
   title: Transactions
   description: 'Transactions represent the transfer, or the attempt to transfer funds between the Payer and the Merchant using a specific payment method.'
   contact:
@@ -604,6 +605,46 @@ paths:
                       network_token: '4895370019060711'
                       network_token_expiry_month: '12'
                       network_token_expiry_year: '30'
+              BLIK:
+                value:
+                  account_name: APM_Transaction_Processing
+                  channel: CNP
+                  capture_mode: AUTO
+                  type: SALE
+                  amount: '1000'
+                  currency: PLN
+                  country: PL
+                  reference: Test BLIK 412191210000
+                  payment_method:
+                    entry_mode: ECOM
+                    apm:
+                      provider: BLIK
+                  notifications:
+                    return_url: 'https://webhook.site/b628afed-2245-49f2-8a87-39286b26e0ef'
+                    status_url: 'https://webhook.site/b628afed-2245-49f2-8a87-39286b26e0ef'
+                    cancel_url: 'https://webhook.site/b628afed-2245-49f2-8a87-39286b26e0ef'
+              PayU:
+                value:
+                  account_name: APM_Transaction_Processing
+                  channel: CNP
+                  capture_mode: AUTO
+                  type: SALE
+                  amount: '1000'
+                  currency: PLN
+                  country: PL
+                  reference: PayU Test
+                  payment_method:
+                    name: Jane Doe
+                    entry_mode: ECOM
+                    apm:
+                      provider: BANK_PAYMENT
+                    bank_transfer:
+                      bank:
+                        name: mbank
+                  notifications:
+                    return_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
+                    status_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
+                    cancel_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
         required: true
         description: ''
       responses:
@@ -626,7 +667,113 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/create_response'
-              examples: {}
+              examples:
+                BLIK:
+                  value:
+                    id: TRN_Nbvdyqxxxx8p5CMr67me2MwEq7xxxx_412191210000
+                    time_created: '2025-07-09T12:28:42.704Z'
+                    type: SALE
+                    status: INITIATED
+                    channel: CNP
+                    capture_mode: AUTO
+                    amount: '1000'
+                    currency: PLN
+                    country: PL
+                    merchant_id: MER_28c5fcexxxxxx95bb1a5125xxxxxxxxx
+                    merchant_name: Test_Merchant
+                    account_id: TRA_a5d4xxxxxxx24195b1efe85xxxxxxxxx
+                    account_name: APM_Transaction_Processing
+                    reference: Test BLIK 202412191212769
+                    payment_method:
+                      result: '01'
+                      message: PENDING
+                      entry_mode: ECOM
+                      provider_narrative: ''
+                      apm:
+                        redirect_url: url
+                        provider: blik
+                        provider_payer_name: NAME NOT PROVIDED
+                        wait_notification: ''
+                        fund_status: ''
+                        optional_redirect: ''
+                        bank:
+                          account_number: ''
+                          iban: ''
+                          identifier_code: ''
+                          name: ''
+                          code: ''
+                        mandate:
+                          reference: ''
+                    platforms:
+                      - type: ECOM
+                        transaction_id: ''
+                        order_id: TRN_Nbvdyqxxxx8p5CMr67me2MwEq7xxxx_412191210000
+                        authcode: ''
+                        pasref: '17520641213700000'
+                    payer:
+                      country: PL
+                      email: ''
+                    batch_id: BATCH_ID
+                    action:
+                      id: ACT_NbvdyqZ1GE8p5CMr67me2MwEq7qNhp
+                      type: INITIATE
+                      time_created: '2025-07-09T12:28:42.704Z'
+                      result_code: SUCCESS
+                      app_id: p2GgW0PntEUiUh4qXhJHPoDqj3xxxxxx
+                      app_name: Test_Automation_App
+                PayU:
+                  value:
+                    id: TRN_JrTB4BDYxxxxxxxHr1iMvxxxxxxrIF_59010000
+                    time_created: '2025-07-09T17:21:11.636Z'
+                    type: SALE
+                    status: INITIATED
+                    channel: CNP
+                    capture_mode: AUTO
+                    amount: '1000'
+                    currency: CZK
+                    country: CZ
+                    merchant_id: MER_28c5fcexxxxxx95bb1a5125xxxxxxxxx
+                    merchant_name: Test_Merchant
+                    account_id: TRA_a5d4xxxxxxx24195b1efe85xxxxxxxxx
+                    account_name: APM_CZ_Transaction_Processing
+                    reference: Test PayU 59010000
+                    payment_method:
+                      result: '01'
+                      message: PENDING
+                      entry_mode: ECOM
+                      provider_narrative: ''
+                      apm:
+                        redirect_url: <<url>>
+                        provider: BANK_PAYMENT
+                        provider_payer_name: Jane
+                        wait_notification: ''
+                        fund_status: ''
+                        optional_redirect: ''
+                        bank:
+                          account_number: ''
+                          iban: ''
+                          identifier_code: ''
+                          name: ''
+                          code: ''
+                        mandate:
+                          reference: ''
+                    platforms:
+                      - type: ECOM
+                        transaction_id: ''
+                        order_id: TRN_JrTB4BDYxxxxxxxHr1iMvxxxxxxrIF_59010000
+                        authcode: ''
+                        pasref: '17520816701800000'
+                    payer:
+                      country: CZ
+                      email: ''
+                    batch_id: BATCH_ID
+                    action:
+                      id: ACT_JrTB4BDY7pB481xHr1iMv8Fo4uNrIF
+                      type: INITIATE
+                      time_created: '2025-07-09T17:21:11.636Z'
+                      result_code: SUCCESS
+                      app_id: p2GgW0xxxxxxUh4qXhJHPoDqjxxxxxxx
+                      app_name: Test_App
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -1926,6 +2073,10 @@ components:
         stored_credential:
           type: object
           properties:
+            contract_reference:
+              $ref: ../Data-Dict/Transactions/contract_reference_TRANSACTIONS.stored_credential.contract_reference.yaml
+              x-stoplight:
+                id: mhnsj6tma0qnq
             model:
               $ref: ../Data-Dict/Transactions/model_TRANSACTIONS.stored_credential.model.yaml
             reason:
@@ -1975,6 +2126,10 @@ components:
         device:
           type: object
           properties:
+            type:
+              $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.device.type.yaml
+              x-stoplight:
+                id: q1831zuizmkmc
             time:
               $ref: ../Data-Dict/Transactions/time_TRANSACTIONS.device.time.yaml
             sequence_number:
@@ -1995,6 +2150,10 @@ components:
               $ref: ../Data-Dict/Transactions/application_version_TRANSACTIONS.device.application_version.yaml
               x-stoplight:
                 id: z2j8vetg5r1qv
+            payer_verifications:
+              $ref: ../Data-Dict/Transactions/payer_verifications_TRANSACTIONS.device.payer_verifications.yaml
+              x-stoplight:
+                id: kzdp768fcvmee
             os:
               $ref: ../Data-Dict/Transactions/os_TRANSACTIONS.device.os.yaml
               x-stoplight:
@@ -2462,6 +2621,14 @@ components:
           $ref: ../Data-Dict/Transactions/network_token_expiry_year_TRANSACTIONS.payment_method.card.network_token_expiry_year.yaml
           x-stoplight:
             id: 4zs1oogdowjqy
+        swipe_reason:
+          $ref: ../Data-Dict/Transactions/swipe_reason_TRANSACTIONS.payment_method.card.swipe_reason.yaml
+          x-stoplight:
+            id: n6eqd0gglv01f
+        payment_account_reference_mode:
+          $ref: ../Data-Dict/Transactions/payment_account_reference_mode_TRANSACTIONS.payment_method.card.payment_account_reference_mode.yaml
+          x-stoplight:
+            id: sc0k30x37d3u5
     card_response:
       type: object
       x-stoplight:
@@ -2517,6 +2684,10 @@ components:
           $ref: ../Data-Dict/Transactions/network_token_expiry_year_TRANSACTIONS.payment_method.card.network_token_expiry_year.yaml
           x-stoplight:
             id: c4vllguk2qz6s
+        payment_account_reference:
+          $ref: ../Data-Dict/Transactions/payment_account_reference_TRANSACTIONS.payment_method.card.payment_account_reference.yaml
+          x-stoplight:
+            id: b1fn6y0yx7cjb
     digital_wallet_request:
       type: object
       x-stoplight:
@@ -2552,6 +2723,10 @@ components:
           $ref: '#/components/schemas/payment_method.digital_wallet.payment_token_req'
           x-stoplight:
             id: nkrad1rrsoqk6
+        payment_account_reference_mode:
+          $ref: ../Data-Dict/Transactions/payment_account_reference_mode_TRANSACTIONS.payment_method.digital_wallet.payment_account_reference_mode.yaml
+          x-stoplight:
+            id: 36okdy1ldh1bx
     digital_wallet:
       type: object
       x-stoplight:
@@ -2591,6 +2766,10 @@ components:
           $ref: ../Data-Dict/Transactions/avs_address_TRANSACTIONS.payment_method.card.avs_address.yaml
         avs_postal_code:
           $ref: ../Data-Dict/Transactions/avs_postal_code_TRANSACTIONS.payment_method.card.avs_postal_code.yaml
+        payment_account_reference:
+          $ref: ../Data-Dict/Transactions/payment_account_reference_TRANSACTIONS.payment_method.digital_wallet.payment_account_reference.yaml
+          x-stoplight:
+            id: 0m6htyuegns1y
     bank_transfer_request:
       type: object
       properties:
@@ -3681,6 +3860,22 @@ components:
           $ref: ../Data-Dict/Transactions/fraud_TRANSACTIONS.device.capabilities.fraud.yaml
         display_line_count:
           $ref: ../Data-Dict/Transactions/display_line_count_TRANSACTIONS.device.capabilities.display_line_count.yaml
+        max_pin_count:
+          $ref: ../Data-Dict/Transactions/max_pin_count_TRANSACTIONS.device.capabilities.max_pin_count.yaml
+          x-stoplight:
+            id: 6ks219xnb3kdy
+        location:
+          $ref: ../Data-Dict/Transactions/location_TRANSACTIONS.device.capabilities.location.yaml
+          x-stoplight:
+            id: koa2p7p1pk2ov
+        card_update:
+          $ref: ../Data-Dict/Transactions/card_update_TRANSACTIONS.device.capabilities.card_update.yaml
+          x-stoplight:
+            id: ipdczqwk6g0yx
+        output:
+          $ref: ../Data-Dict/Transactions/output_TRANSACTIONS.device.capabilities.output.yaml
+          x-stoplight:
+            id: a461dif5kxt5b
     challenge_dispute:
       type: object
       x-stoplight:

@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 0ld5x4psh64y0
 info:
+  x-gp-yaml-file-version: 1.0
   title: Settlement Reporting
   description: 'Settlement Reports provide data from our settlement systems that helps merchants access reports on funds transferred to and from their bank account. This includes Transactions, Disputes, Deposits and Fees'
   contact:

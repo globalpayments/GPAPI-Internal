@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 26wk6gkvm3us1
 info:
+  x-gp-yaml-file-version: 1.2
   title: Authentications
   description: Authentications represent the attempt to validate the payer and reduce the risk of fraud when transaction is in processing.
   contact:
@@ -250,7 +251,7 @@ paths:
                     amount: '5089'
                     currency: EUR
                     reference: 3400dd37-101d-4940-be15-3c963b6109b3
-                    address_match_indicator: 'YES'
+                    address_match_indicator: 'TRUE'
                     shipping_address:
                       line1: Apartment 852
                       line2: Complex 741
@@ -283,6 +284,9 @@ paths:
                     account_change_indicator: THIS_TRANSACTION
                     account_password_change_date: '2019-01-15'
                     account_password_change_indicator: LESS_THAN_THIRTY_DAYS
+                    mobile_phone:
+                      country_code: '44'
+                      subscriber_number: '987654321'
                     home_phone:
                       country_code: '44'
                       subscriber_number: '123456789'
@@ -334,7 +338,7 @@ paths:
                     amount: '5089'
                     currency: EUR
                     reference: 3400dd37-101d-4940-be15-3c963b6109b3
-                    address_match_indicator: 'YES'
+                    address_match_indicator: 'TRUE'
                     shipping_address:
                       line1: Apartment 852
                       line2: Complex 741
@@ -367,6 +371,9 @@ paths:
                     account_change_indicator: THIS_TRANSACTION
                     account_password_change_date: '2019-01-15'
                     account_password_change_indicator: LESS_THAN_THIRTY_DAYS
+                    mobile_phone:
+                      country_code: '44'
+                      subscriber_number: '987654321'
                     home_phone:
                       country_code: '44'
                       subscriber_number: '123456789'
@@ -886,10 +893,6 @@ components:
               $ref: ../Data-Dict/Authentications/account_password_change_date_AUTHENTICATIONS.payer.account_password_change_date.yaml
             account_password_change_indicator:
               $ref: ../Data-Dict/Authentications/account_change_indicator_AUTHENTICATIONS.payer.account_change_indicator.yaml
-            landline_phone:
-              $ref: ../Data-Dict/Authentications/landline_phone_AUTHENTICATIONS.payer.landline_phone.yaml
-            mobile_phone:
-              $ref: ../Data-Dict/Authentications/mobile_phone_AUTHENTICATIONS.payer.mobile_phone.yaml
             email:
               $ref: ../Data-Dict/Authentications/email_AUTHENTICATIONS.payer.email.yaml
             billing_address:
@@ -930,6 +933,15 @@ components:
                   $ref: ../Data-Dict/Authentications/country_code_AUTHENTICATIONS.payer.work_phone.country_code.yaml
                 subscriber_number:
                   $ref: ../Data-Dict/Authentications/subscriber_number_AUTHENTICATIONS.payer.work_phone.subscriber_number.yaml
+            mobile_phone:
+              type: object
+              x-stoplight:
+                id: 32rclt87pznvm
+              properties:
+                country_code:
+                  $ref: ../Data-Dict/Authentications/country_code_AUTHENTICATIONS.payer.mobile_phone.country_code.yaml
+                subscriber_number:
+                  $ref: ../Data-Dict/Authentications/subscriber_number_AUTHENTICATIONS.payer.mobile_phone.subscriber_number.yaml
             payment_account_creation_date:
               $ref: ../Data-Dict/Authentications/payment_account_creation_date_AUTHENTICATIONS.payer.payment_account_creation_date.yaml
             payment_account_age_indicator:
@@ -942,8 +954,19 @@ components:
               $ref: ../Data-Dict/Authentications/transactions_last_24hours_count_AUTHENTICATIONS.payer.transactions_last_24hours_count.yaml
             shipping_address_time_created_reference:
               $ref: ../Data-Dict/Authentications/shipping_address_time_created_reference_AUTHENTICATIONS.payer.shipping_address_time_created_reference.yaml
-            shipping_address_creation_indicator:
-              $ref: ../Data-Dict/Authentications/shipping_address_creation_indicator_AUTHENTICATIONS.payer.shipping_address_creation_indicator.yaml
+            acct_info:
+              type: object
+              x-stoplight:
+                id: nekbqcxqu5c9q
+              properties:
+                shipping_address_creation_indicator:
+                  $ref: ../Data-Dict/Authentications/shipping_address_creation_indicator_AUTHENTICATIONS.payer.shipping_address_creation_indicator.yaml
+                  x-stoplight:
+                    id: rkphswey2oidu
+            '':
+              type: string
+              x-stoplight:
+                id: ino8g41p445r1
         payer_login_data:
           type: object
           properties:
@@ -971,7 +994,6 @@ components:
               $ref: ../Data-Dict/Authentications/frequency_AUTHENTICATIONS.recurring_authorization_data.frequency.yaml
             expiry_date:
               $ref: ../Data-Dict/Authentications/expiry_date_AUTHENTICATIONS.recurring_authorization_data.expiry_date.yaml
-      description: ''
     initiate_response:
       type: object
       x-stoplight:
@@ -1381,6 +1403,10 @@ components:
               properties:
                 acs_trans_ref:
                   $ref: ../Data-Dict/Authentications/acs_trans_ref_AUTHENTICATIONS.three_ds.acs_trans_ref.yaml
+                acs_reference_number:
+                  $ref: ../Data-Dict/Authentications/acs_reference_number_AUTHENTICATIONS.three_ds.acs_reference_number.yaml
+                  x-stoplight:
+                    id: gpw7y114s6fda
                 ds_trans_ref:
                   $ref: ../Data-Dict/Authentications/ds_trans_ref_AUTHENTICATIONS.three_ds.ds_trans_ref.yaml
                 server_trans_ref:

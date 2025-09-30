@@ -2,6 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 2ef1njer0rin1
 info:
+  x-gp-yaml-file-version: 1.0
   title: Disputes
   description: 'Disputes are an act, initiated by a Payer or Payer’s bank to query or challenge the previous transfer of funds between that Payer and the Merchant.'
   contact:

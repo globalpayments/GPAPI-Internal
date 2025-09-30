@@ -3,4 +3,5 @@ x-stoplight:
   id: t2wrs92j6iwao
 description: The numeric value printed on the physical card.
 example: '852'
+minLength: 3
 maxLength: 4
