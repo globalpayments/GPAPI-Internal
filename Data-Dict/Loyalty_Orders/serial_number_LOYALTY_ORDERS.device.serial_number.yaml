@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: i5lv8fkwp45ua
+description: A unique identifier for the physical device. This value persists with the device even if it is repurposed.

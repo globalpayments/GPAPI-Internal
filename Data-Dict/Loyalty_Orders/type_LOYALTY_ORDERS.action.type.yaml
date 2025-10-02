@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: vfubro1vlg7io
+description: The type of action executed for the Link.
+example: LOYALTY_ORDER_REDEEM|LOYALTY_ORDER_SINGLE|LOYALTY_ORDER_REVERSE
+enum:
+  - null
+minLength: 1
+maxLength: 50
