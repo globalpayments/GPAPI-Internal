@@ -950,21 +950,17 @@ paths:
                             id: ai4p80qf0km96
                           properties:
                             model:
-                              type: string
+                              $ref: ../Data-Dict/Links/model_LINKS.order.payment_method_configuration.stored_credential.model.yaml
                               x-stoplight:
                                 id: dwxaysi2fr1c0
                             initiator:
-                              type: string
+                              $ref: ../Data-Dict/Links/initiator_LINKS.order.payment_method_configuration.stored_credential.initiator.yaml
                               x-stoplight:
                                 id: ljltr8dob02rj
                             sequence:
-                              type: string
+                              $ref: ../Data-Dict/Links/sequence_LINKS.order.payment_method_configuration.stored_credential.sequence.yaml
                               x-stoplight:
                                 id: ojd76ukr5pvfv
-                            '':
-                              type: string
-                              x-stoplight:
-                                id: g3apza64nk9gj
                     shipping_address:
                       type: object
                       x-stoplight:
