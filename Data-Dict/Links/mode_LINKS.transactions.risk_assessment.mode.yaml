@@ -6,8 +6,7 @@ description: |
   * `ACTIVE` - The fraud rules were executed and the result can HOLD or BLOCK a transaction
   * `PASSIVE` - The fraud rules were executed but the result cannot affect the status of the transaction.
   * `OFF` - The fraud rules were not executed.
-example: US
 enum:
   - ACTIVE
   - PASSIVE
-  - 'OFF'
+  - OFF
