@@ -589,6 +589,14 @@ components:
       type: object
       x-stoplight:
         id: fw15cucu7866u
+      required:
+        - account_name
+        - country
+        - amount
+        - currency
+        - reference
+        - payment_method
+        - notifications
       properties:
         account_name:
           $ref: ../Data-Dict/Authentications/account_name_AUTHENTICATIONS.account_name.yaml
@@ -624,6 +632,9 @@ components:
                   $ref: ../Data-Dict/Authentications/expiry_year_AUTHENTICATIONS.payment_method.card.expiry_year.yaml
         notifications:
           type: object
+          required:
+            - challenge_return_url
+            - three_ds_method_return_url
           properties:
             return_url:
               $ref: ../Data-Dict/Authentications/return_url_AUTHENTICATIONS.notifications.return_url.yaml
@@ -635,14 +646,6 @@ components:
               $ref: ../Data-Dict/Authentications/three_ds_method_return_url_AUTHENTICATIONS.notifications.three_ds_method_return_url.yaml
             decoupled_challenge_return_url:
               $ref: ../Data-Dict/Authentications/decoupled_challenge_return_url_AUTHENTICATIONS.notifications.decoupled_challenge_return_url.yaml
-      required:
-        - account_name
-        - country
-        - amount
-        - currency
-        - reference
-        - payment_method
-        - notifications
     create_response:
       type: object
       x-stoplight:
