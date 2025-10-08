@@ -7,5 +7,7 @@ items:
   enum:
     - INTEGRATED_CARD_READER
     - SEPARATE_CARD_READER
+    - OFF_THE_SHELF
+    - SOFTWARE_BASED_PIN_ENTRY
 minLength: 1
 maxLength: 50
