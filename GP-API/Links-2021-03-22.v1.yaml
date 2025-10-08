@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: gf2qhebvuf7zs
 info:
-  x-gp-yaml-file-version: 1.1
+  x-gp-yaml-file-version: 1.2
   title: Links
   version: 2021 03 22
   description: 'Links allow you create a unique URL to share with your customers. '
