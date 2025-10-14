@@ -142,6 +142,50 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/transaction_batch_response'
+              examples:
+                List of Transactions within a Batch:
+                  value:
+                    total_record_count: 1000
+                    batch_transaction_count: 126
+                    merchant_id: MER_A6A1EC44522F96630ABEA17A
+                    merchant_name: ABC INDUSTRIES
+                    account_id: TRA_86920f927028745yt34d077d88beb29b
+                    account_name: transaction_processing
+                    site_reference: string
+                    device_reference: string
+                    filter:
+                      batch_id: BAT_855049-899
+                    transactions:
+                      - id: TRN_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        time_created: '2026-05-03T21:23:39.718Z'
+                        status: BATCHED
+                        type: SALE
+                        amount: '11099'
+                        tax_amount: string
+                        currency: USD
+                        gratuity_amount: '11099'
+                        surcharge_amount: '500'
+                        cashback_amount: '11099'
+                        reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                        payment_method:
+                          name: JANE DOE
+                          entry_mode: ECOM
+                          card:
+                            funding: CREDIT
+                            brand: VISA
+                            masked_number_first6last4: 426397xxxxxx5262
+                            authcode: string
+                            cvv_result: MATCHED
+                            avs_address: string
+                            avs_address_result: MATCHED
+                            avs_postal_code_result: MATCHED
+                    action:
+                      id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type: BATCH_LIST
+                      time_created: '2021-05-03T21:23:39.718Z'
+                      result_code: SUCCESS
+                      app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name: my_lovely_app
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
