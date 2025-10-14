@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 1hu2gl50xopc1
 info:
-  x-gp-yaml-file-version: 1
+  x-gp-yaml-file-version: 1.1
   title: Batches
   version: 2021 03 22
   description: |
