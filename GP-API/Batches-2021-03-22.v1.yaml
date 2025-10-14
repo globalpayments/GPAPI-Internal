@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 1hu2gl50xopc1
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Batches
   version: 2021 03 22
   description: |
@@ -531,6 +531,10 @@ components:
                 $ref: ../Data-Dict/Batches/gratuity_amount_BATCHES.transactions.gratuity_amount.yaml
                 x-stoplight:
                   id: w4czjkkegssev
+              surcharge_amount:
+                $ref: ../Data-Dict/Batches/surcharge_amount_BATCHES.transactions.surcharge_amount.yaml
+                x-stoplight:
+                  id: 703yetac53cm0
               cashback_amount:
                 $ref: ../Data-Dict/Batches/cashback_amount_BATCHES.transactions.cashback_amount.yaml
                 x-stoplight:
