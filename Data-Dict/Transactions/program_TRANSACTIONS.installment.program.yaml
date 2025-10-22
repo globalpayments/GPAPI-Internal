@@ -1,8 +1,8 @@
 type: string
-x-stoplight:
-  id: ekfh9jye9eytr
-description: The installment payment plan program.
-example: mIPP
+description: >
+  This field indicates the installment program the merchant is participating in.
+     * `VIS` - Visa Installments
+example: VIS
 enum:
-  - mIPP
-  - SIP
+ - VIS
+

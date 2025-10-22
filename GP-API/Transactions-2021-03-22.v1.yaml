@@ -2215,6 +2215,14 @@ components:
           x-stoplight:
             id: 721ldprogekjo
           properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.installment.id.yaml
+              x-stoplight:
+                id: 0q9igg86owb93
+            reference:
+              $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.installment.reference.yaml
+              x-stoplight:
+                id: odye77kgahfqg
             program:
               $ref: ../Data-Dict/Transactions/program_TRANSACTIONS.installment.program.yaml
               x-stoplight:

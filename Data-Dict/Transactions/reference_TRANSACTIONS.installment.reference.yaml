@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 4478i28syxo2f
+description: A unique identifier used to identify the installment plan.
+example: 7533d4f7-6a10-5557-2e92-132d06157502
