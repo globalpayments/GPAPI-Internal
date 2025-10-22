@@ -2,10 +2,10 @@ openapi: 3.1.0
 x-stoplight:
   id: a3sv1hopqpohp
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Installments
   version: 2021 03 22
-  description: 'Installments represent the installment payment programs that are available to your customers for a specific transaction. We support installment payment programs in both Asia Pacific and Mexico. These programs allow the cardholder to select the terms and the number of payments.  The merchant''s transaction settles for the full amount, but the cardholder gets billed a flat amount for a set number of months.'
+  description: 'Installments represent the installment payment programs that are available to your customers for a specific transaction. We support installment payment programs in Mexico. These programs allow the cardholder to select the terms and the number of payments.  The merchant''s transaction settles for the full amount, but the cardholder gets billed a flat amount for a set number of months.'
   contact:
     name: API Integrations
     email: api.integrations@globalpay.com
@@ -27,175 +27,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                x-examples:
-                  Example 1:
-                    id: INS_ltYS39jFJO8HUvFRAbYzQgbZBu0Yzo
-                    time_created: '2024-04-08T08:45:10.605Z'
-                    type: INSTALLMENT_QUERY
-                    status: AVAILABLE
-                    channel: CP
-                    amount: '0'
-                    currency: USD
-                    country: US
-                    merchant_id: MER_5f74ce576da3417f9f7f3a03f59ee0a0
-                    merchant_name: AP IPP SIP
-                    account_id: TRA_065bd008015542efa80a6d8e34dd0098
-                    account_name: SIP_Transaction_Processing
-                    reference: TRANS-20180114123459878
-                    program: SIP
-                    terms:
-                      - id: '01'
-                        time_unit: MONTH
-                        time_unit_numbers:
-                          - 3
-                          - 6
-                          - 9
-                          - 12
-                          - 24
-                          - 36
-                      - id: '02'
-                        time_unit: MONTH
-                        time_unit_numbers:
-                          - 12
-                          - 24
-                          - 36
-                      - id: '03'
-                        time_unit: MONTH
-                        time_unit_numbers:
-                          - 3
-                          - 6
-                          - 12
-                    payment_method:
-                      result: '00'
-                      message: APPROVAL
-                      entry_mode: ECOM
-                      card:
-                        brand: VISA
-                        masked_number_last4: XXXXXXXXXXXX5512
-                        authcode: ''
-                        brand_reference: '409916002706'
-                    action:
-                      id: ACT_ltYS39jFJO8HUvFRAbYzQgbZBu0Yzo
-                      type: INSTALLMENT_QUERY
-                      time_created: '2024-04-08T08:45:10.605Z'
-                      result_code: SUCCESS
-                      app_id: GPuBZzGzNyywi2bk08i18L2FOgtHS3v3
-                      app_name: gpqa_ap_sip
-                properties:
-                  id:
-                    $ref: ../Data-Dict/Installments/id_INSTALLMENTS.id.yaml
-                  time_created:
-                    $ref: ../Data-Dict/Installments/time_created_INSTALLMENTS.time_created.yaml
-                  type:
-                    $ref: ../Data-Dict/Installments/type_INSTALLMENTS.type.yaml
-                  status:
-                    $ref: ../Data-Dict/Installments/status_INSTALLMENTS.status.yaml
-                  channel:
-                    $ref: ../Data-Dict/Installments/channel_INSTALLMENTS.channel.yaml
-                  amount:
-                    $ref: ../Data-Dict/Installments/amount_INSTALLMENTS.amount.yaml
-                  currency:
-                    $ref: ../Data-Dict/Installments/currency_INSTALLMENTS.currency.yaml
-                  country:
-                    $ref: ../Data-Dict/Installments/country_INSTALLMENTS.country.yaml
-                  merchant_id:
-                    $ref: ../Data-Dict/Installments/merchant_id_INSTALLMENTS.merchant_id.yaml
-                  merchant_name:
-                    $ref: ../Data-Dict/Installments/merchant_name_INSTALLMENTS.merchant_name.yaml
-                  account_id:
-                    $ref: ../Data-Dict/Installments/account_id_INSTALLMENTS.account_id.yaml
-                  account_name:
-                    $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
-                  reference:
-                    $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.reference.yaml
-                  program:
-                    $ref: ../Data-Dict/Installments/program_INSTALLMENTS.program.yaml
-                  terms:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        id:
-                          $ref: ../Data-Dict/Installments/id_INSTALLMENTS.terms.id.yaml
-                        time_unit:
-                          $ref: ../Data-Dict/Installments/time_unit_INSTALLMENTS.terms.time_unit.yaml
-                        time_unit_numbers:
-                          $ref: ../Data-Dict/Installments/time_unit_numbers_INSTALLMENTS.terms.time_unit_numbers.yaml
-                  payment_method:
-                    type: object
-                    properties:
-                      result:
-                        $ref: ../Data-Dict/Installments/result_INSTALLMENTS.payment_method.result.yaml
-                      message:
-                        $ref: ../Data-Dict/Installments/message_INSTALLMENTS.payment_method.message.yaml
-                      entry_mode:
-                        $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
-                      card:
-                        type: object
-                        properties:
-                          brand:
-                            $ref: ../Data-Dict/Installments/brand_INSTALLMENTS.payment_method.card.brand.yaml
-                          masked_number_last4:
-                            $ref: ../Data-Dict/Installments/masked_number_last4_INSTALLMENTS.payment_method.card.masked_number_last4.yaml
-                          authcode:
-                            $ref: ../Data-Dict/Installments/authcode_INSTALLMENTS.payment_method.card.authcode.yaml
-                          brand_reference:
-                            $ref: ../Data-Dict/Installments/brand_reference_INSTALLMENTS.payment_method.card.brand_reference.yaml
-                  action:
-                    type: object
-                    properties:
-                      id:
-                        $ref: ../Data-Dict/Installments/id_INSTALLMENTS.action.id.yaml
-                      type:
-                        $ref: ../Data-Dict/Installments/type_INSTALLMENTS.action.type.yaml
-                      time_created:
-                        $ref: ../Data-Dict/Installments/time_created_INSTALLMENTS.action.time_created.yaml
-                      result_code:
-                        $ref: ../Data-Dict/Installments/result_code_INSTALLMENTS.action.result_code.yaml
-                      app_id:
-                        $ref: ../Data-Dict/Installments/app_id_INSTALLMENTS.action.app_id.yaml
-                      app_name:
-                        $ref: ../Data-Dict/Installments/app_name_INSTALLMENTS.action.app_name.yaml
-              examples:
-                Example 1:
-                  value:
-                    id: INS_hAxxDJ3C4pWKh039jkGNqQ8xF1Oa4w
-                    time_created: '2019-08-24T14:15:22Z'
-                    type: INSTALLMENT_QUERY
-                    status: AVAILABLE
-                    channel: CP
-                    amount: '11099'
-                    currency: USD
-                    country: US
-                    merchant_id: MER_A6A1EC44522F96630ABEA17A
-                    merchant_name: ABC INDUSTRIES
-                    account_id: TRA_86920f927028745yt34d077d88beb29b
-                    account_name: transaction_processing
-                    reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
-                    program: SIP
-                    terms:
-                      - id: '1'
-                        time_unit: MONTH
-                        time_unit_numbers:
-                          - '3'
-                          - '6'
-                    payment_method:
-                      result: string
-                      message: string
-                      entry_mode: ECOM
-                      card:
-                        brand: VISA
-                        masked_number_last4: xxxxxxxxxxxx5262
-                        authcode: string
-                        brand_reference: string
-                    action:
-                      id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
-                      type: INSTALLMENT_QUERY
-                      time_created: '2026-05-03T21:23:39.718Z'
-                      result_code: SUCCESS
-                      app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
-                      app_name: my_lovely_app
+                $ref: '#/components/schemas/post_installments_response'
         '404':
           description: User Not Found
       operationId: create-installment
@@ -210,96 +42,260 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                account_name:
-                  $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
-                  x-stoplight:
-                    id: k8pdvb273hvah
-                channel:
-                  $ref: ../Data-Dict/Installments/channel_INSTALLMENTS.channel.yaml
-                  x-stoplight:
-                    id: uydgxk0vk0jic
-                amount:
-                  $ref: ../Data-Dict/Installments/amount_INSTALLMENTS.amount.yaml
-                  x-stoplight:
-                    id: w794nwxet8inu
-                currency:
-                  $ref: ../Data-Dict/Installments/currency_INSTALLMENTS.currency.yaml
-                  x-stoplight:
-                    id: lltobcl338mwc
-                country:
-                  $ref: ../Data-Dict/Installments/country_INSTALLMENTS.country.yaml
-                  x-stoplight:
-                    id: xq42nth4qkmy4
-                reference:
-                  $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.reference.yaml
-                  x-stoplight:
-                    id: rctbn0oufuv42
-                program:
-                  $ref: ../Data-Dict/Installments/program_INSTALLMENTS.program.yaml
-                  x-stoplight:
-                    id: p1fh2gzzcdfar
-                payment_method:
-                  type: object
-                  x-stoplight:
-                    id: e6s3xsj2tzjsv
-                  properties:
-                    entry_mode:
-                      $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
-                      x-stoplight:
-                        id: y29er06rdatif
-                    card:
-                      type: object
-                      x-stoplight:
-                        id: ejnuk0mrxwzsj
-                      properties:
-                        number:
-                          $ref: ../Data-Dict/Installments/number_INSTALLMENTS.payment_method.card.number.yaml
-                          x-stoplight:
-                            id: 3sal7v9097xdm
-                        expiry_month:
-                          $ref: ../Data-Dict/Installments/expiry_month_INSTALLMENTS.payment_method.card.expiry_month.yaml
-                          x-stoplight:
-                            id: j3kpjiv8kurw4
-                        expiry_year:
-                          $ref: ../Data-Dict/Installments/expiry_year_INSTALLMENTS.payment_method.card.expiry_year.yaml
-                          x-stoplight:
-                            id: m6po9lfkad1q4
+              $ref: '#/components/schemas/post_installments_request'
             examples:
-              SIP Example:
+              Confirm Available Installment Plans:
                 value:
-                  merchant_id: MER_296e3eef9a65478190177f1e9de2e70a
-                  account_id: TRA_ba6413db6d6b484482b1906f8ecab400
+                  account_name: transaction_processing
                   channel: CP
-                  amount: '16310'
-                  currency: SGD
-                  country: SG
-                  reference: TRANS-202302271030111001
-                  program: SIP
+                  amount: '11099'
+                  currency: USD
+                  country: US
+                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
                   payment_method:
-                    entry_mode: MANUAL
+                    entry_mode: ECOM
                     card:
-                      number: '5488091111111117'
+                      number: '4263970000005262'
                       expiry_month: '12'
-                      expiry_year: '30'
-              MIPP Example:
-                value:
-                  merchant_id: MER_296e3eef9a65478190177f1e9de2e70a
-                  account_id: TRA_37b072da4e5e436293dce254e95f69ee
-                  channel: CP
-                  amount: '26101'
-                  currency: SGD
-                  country: SG
-                  reference: TRANS-202302271030111001
-                  program: mIPP
-                  payment_method:
-                    first_name: Jane
-                    last_name: Doe
-                    entry_mode: MANUAL
-                    card:
-                      number: '4512971111111113'
-                      expiry_month: '12'
-                      expiry_year: '30'
+                      expiry_year: '29'
 components:
-  schemas: {}
+  schemas:
+    post_installments_request:
+      title: post_installments_request
+      x-stoplight:
+        id: q3msowqgkd9zh
+      type: object
+      properties:
+        account_name:
+          $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
+          x-stoplight:
+            id: hl6lce541u0tu
+        channel:
+          $ref: ../Data-Dict/Installments/channel_INSTALLMENTS.channel.yaml
+          x-stoplight:
+            id: w51u6pywi8ewu
+        amount:
+          $ref: ../Data-Dict/Installments/amount_INSTALLMENTS.amount.yaml
+          x-stoplight:
+            id: atjw3im7un98r
+        currency:
+          $ref: ../Data-Dict/Installments/currency_INSTALLMENTS.currency.yaml
+          x-stoplight:
+            id: zp8oqvh1v76k0
+        country:
+          $ref: ../Data-Dict/Installments/country_INSTALLMENTS.country.yaml
+          x-stoplight:
+            id: rsx2cos9lg3tr
+        reference:
+          $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.reference.yaml
+          x-stoplight:
+            id: cotjl6hk55yht
+        payment_method:
+          type: object
+          x-stoplight:
+            id: fap4li5bgp4yb
+          properties:
+            entry_mode:
+              $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
+              x-stoplight:
+                id: es40mq69uadmr
+            card:
+              type: object
+              x-stoplight:
+                id: q6tn6eznadxyv
+              properties:
+                number:
+                  $ref: ../Data-Dict/Installments/number_INSTALLMENTS.payment_method.card.number.yaml
+                  x-stoplight:
+                    id: jhjee5z2meyrg
+                expiry_month:
+                  $ref: ../Data-Dict/Installments/expiry_month_INSTALLMENTS.payment_method.card.expiry_month.yaml
+                  x-stoplight:
+                    id: 6jaab4o05xuwf
+                expiry_year:
+                  $ref: ../Data-Dict/Installments/expiry_year_INSTALLMENTS.payment_method.card.expiry_year.yaml
+                  x-stoplight:
+                    id: aian9vbn3p9ry
+                track:
+                  $ref: ../Data-Dict/Installments/track_INSTALLMENTS.payment_method.card.track.yaml
+                  x-stoplight:
+                    id: m6mdmv2y2ri0g
+                tag:
+                  $ref: ../Data-Dict/Installments/tag_INSTALLMENTS.payment_method.card.tag.yaml
+                  x-stoplight:
+                    id: gzu7plwg2vzlm
+            encryption:
+              type: object
+              x-stoplight:
+                id: 32090mmyhqhs4
+              properties:
+                method:
+                  $ref: ../Data-Dict/Installments/method_INSTALLMENTS.payment_method.encryption.method.yaml
+                  x-stoplight:
+                    id: kjvq9gnydalqn
+                version:
+                  $ref: ../Data-Dict/Installments/version_INSTALLMENTS.payment_method.encryption.version.yaml
+                  x-stoplight:
+                    id: z1299o0zq3z7x
+                info:
+                  $ref: ../Data-Dict/Installments/info_INSTALLMENTS.payment_method.encryption.info.yaml
+                  x-stoplight:
+                    id: 3tgo5cs5ij4n6
+                type:
+                  $ref: ../Data-Dict/Installments/type_INSTALLMENTS.payment_method.encryption.type.yaml
+                  x-stoplight:
+                    id: 6zurtkhs0d4jh
+    post_installments_response:
+      title: post_installments_response
+      x-stoplight:
+        id: gcpfaer9opd4d
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Installments/id_INSTALLMENTS.id.yaml
+          x-stoplight:
+            id: m5i5x918vhg8f
+        time_created:
+          $ref: ../Data-Dict/Installments/time_created_INSTALLMENTS.time_created.yaml
+          x-stoplight:
+            id: ujq889e6t39x5
+        type:
+          $ref: ../Data-Dict/Installments/type_INSTALLMENTS.type.yaml
+          x-stoplight:
+            id: 41w8bnlgw9mm5
+        status:
+          $ref: ../Data-Dict/Installments/status_INSTALLMENTS.status.yaml
+          x-stoplight:
+            id: c6ibhshg75dbo
+        channel:
+          $ref: ../Data-Dict/Installments/channel_INSTALLMENTS.channel.yaml
+          x-stoplight:
+            id: p7ke6d8vxxcee
+        amount:
+          $ref: ../Data-Dict/Installments/amount_INSTALLMENTS.amount.yaml
+          x-stoplight:
+            id: f5dq859tayvra
+        currency:
+          $ref: ../Data-Dict/Installments/currency_INSTALLMENTS.currency.yaml
+          x-stoplight:
+            id: c2shuglxo7m7r
+        country:
+          $ref: ../Data-Dict/Installments/country_INSTALLMENTS.country.yaml
+          x-stoplight:
+            id: 6jts4mpyp14iu
+        merchant_id:
+          $ref: ../Data-Dict/Installments/merchant_id_INSTALLMENTS.merchant_id.yaml
+          x-stoplight:
+            id: fu34y4i9tz77h
+        merchant_name:
+          $ref: ../Data-Dict/Installments/merchant_name_INSTALLMENTS.merchant_name.yaml
+          x-stoplight:
+            id: 81m7ane7874y4
+        account_id:
+          $ref: ../Data-Dict/Installments/account_id_INSTALLMENTS.account_id.yaml
+          x-stoplight:
+            id: rv1odchz17b5i
+        account_name:
+          $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
+          x-stoplight:
+            id: q8qfar7ur6s3v
+        terms:
+          type: array
+          x-stoplight:
+            id: thq28z7wapqnl
+          items:
+            x-stoplight:
+              id: q2i1z24cdkuxn
+            type: object
+            properties:
+              reference:
+                $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.terms.reference.yaml
+                x-stoplight:
+                  id: ljnklhmigmotf
+              name:
+                $ref: ../Data-Dict/Installments/name_INSTALLMENTS.terms.name.yaml
+                x-stoplight:
+                  id: 83ncgodunnc8n
+              mode:
+                $ref: ../Data-Dict/Installments/mode_INSTALLMENTS.terms.mode.yaml
+                x-stoplight:
+                  id: n06md26qpl440
+              count:
+                $ref: ../Data-Dict/Installments/count_INSTALLMENTS.terms.count.yaml
+                x-stoplight:
+                  id: 0y59yx1whf0wp
+              grace_period_count:
+                $ref: ../Data-Dict/Installments/grace_period_count_INSTALLMENTS.terms.grace_period_count.yaml
+                x-stoplight:
+                  id: 5qz2ezy5ndfwd
+        payment_method:
+          type: object
+          x-stoplight:
+            id: jufv17xf5gf56
+          properties:
+            entry_mode:
+              $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
+              x-stoplight:
+                id: 3kuxk95aonbfy
+            card:
+              type: object
+              x-stoplight:
+                id: xscfc5uduyoj4
+              properties:
+                masked_number_last4:
+                  $ref: ../Data-Dict/Installments/masked_number_last4_INSTALLMENTS.payment_method.card.masked_number_last4.yaml
+                  x-stoplight:
+                    id: s3q4h57ta97yz
+                expiry_month:
+                  $ref: ../Data-Dict/Installments/expiry_month_INSTALLMENTS.payment_method.card.expiry_month.yaml
+                  x-stoplight:
+                    id: w78d6ndcgui33
+                expiry_year:
+                  $ref: ../Data-Dict/Installments/expiry_year_INSTALLMENTS.payment_method.card.expiry_year.yaml
+                  x-stoplight:
+                    id: yqo28hcnx6jdv
+                funding:
+                  $ref: ../Data-Dict/Installments/funding_INSTALLMENTS.payment_method.card.funding.yaml
+                  x-stoplight:
+                    id: 36d4cm21p83vb
+                brand:
+                  $ref: ../Data-Dict/Installments/brand_INSTALLMENTS.payment_method.card.brand.yaml
+                  x-stoplight:
+                    id: dbpasdp01wskv
+                issuer:
+                  $ref: ../Data-Dict/Installments/issuer_INSTALLMENTS.payment_method.card.issuer.yaml
+                  x-stoplight:
+                    id: khiq2pxwn14zm
+                country:
+                  $ref: ../Data-Dict/Installments/country_INSTALLMENTS.payment_method.card.country.yaml
+                  x-stoplight:
+                    id: phbki3cgrkfya
+        action:
+          type: object
+          x-stoplight:
+            id: tm17tvomot7w6
+          properties:
+            id:
+              $ref: ../Data-Dict/Installments/id_INSTALLMENTS.action.id.yaml
+              x-stoplight:
+                id: bowqrd7sbzhw2
+            type:
+              $ref: ../Data-Dict/Installments/type_INSTALLMENTS.action.type.yaml
+              x-stoplight:
+                id: c28ftod1bh85e
+            time_created:
+              $ref: ../Data-Dict/Installments/time_created_INSTALLMENTS.action.time_created.yaml
+              x-stoplight:
+                id: dpyg8fnvxvxqm
+            result_code:
+              $ref: ../Data-Dict/Installments/result_code_INSTALLMENTS.action.result_code.yaml
+              x-stoplight:
+                id: fz6tb0gl3sbyw
+            app_id:
+              $ref: ../Data-Dict/Installments/app_id_INSTALLMENTS.action.app_id.yaml
+              x-stoplight:
+                id: q9zy4e2381p68
+            app_name:
+              $ref: ../Data-Dict/Installments/app_name_INSTALLMENTS.action.app_name.yaml
+              x-stoplight:
+                id: vfwvw2zja9hct
