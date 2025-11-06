@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: r024n6d7zqtuz
+description: Total fees charged calculated as total upfront fees + total recurring fees
+example: '10000'

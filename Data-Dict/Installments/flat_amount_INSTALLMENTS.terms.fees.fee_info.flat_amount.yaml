@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: vrt9lryfrwrdt
+description: Flat fee applied on the first installment payment in Issuer currency.
+example: '0'

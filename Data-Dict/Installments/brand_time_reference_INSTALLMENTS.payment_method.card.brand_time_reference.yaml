@@ -1,6 +1,0 @@
-type: string
-x-stoplight:
-  id: ma54fsattu9lh
-description: The time returned by the card brand indicating when the transaction was processed on the brand's system.
-minLength: 1
-maxLength: 50

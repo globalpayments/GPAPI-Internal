@@ -1,9 +1,11 @@
 type: string
 x-stoplight:
-  id: mo9uyjq0uivjs
+  id: ft0o1enmct0ba
 description: Indicates the specific action taken.
 example: INSTALLMENT_QUERY
 enum:
   - INSTALLMENT_QUERY
+  - INSTALLMENT_SINGLE
+  - INSTALLMENT_LIST
 minLength: 1
 maxLength: 50

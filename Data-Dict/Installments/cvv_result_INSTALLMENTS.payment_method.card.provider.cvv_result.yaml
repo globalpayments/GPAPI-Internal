@@ -1,6 +1,0 @@
-type: string
-x-stoplight:
-  id: d30st3mvui86v
-description: CVV result code from the card provider (issuer) .
-minLength: 1
-maxLength: 50

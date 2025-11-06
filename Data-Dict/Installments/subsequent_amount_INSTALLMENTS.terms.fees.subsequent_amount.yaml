@@ -1,0 +1,3 @@
+type: string
+description: The consumer fee for every installment period, including the first one. This fee corresponds to the feeType 
+example: "1270"

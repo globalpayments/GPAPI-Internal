@@ -1,7 +1,0 @@
-type: string
-x-stoplight:
-  id: uvq12uw8py0tq
-description: Masked card number with the front 6 and last 4 digits visible.
-example: 426397xxxxxx5262
-minLength: 1
-maxLength: 50

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: cqof3c3ucfyk8
+description: Total recurring fees for this installment plan. This is calculated as numberOfInstallments * feePerInstallmentPeriod.
+example: '12700'

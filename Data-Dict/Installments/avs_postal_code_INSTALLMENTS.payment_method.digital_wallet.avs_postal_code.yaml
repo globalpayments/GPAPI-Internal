@@ -1,6 +1,0 @@
-type: string
-x-stoplight:
-  id: xql1pobmme2cz
-description: Postal code of the address associated with the card.
-minLength: 1
-maxLength: 50

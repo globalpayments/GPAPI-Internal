@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: m0qo2l10r0xhk
+  id: 5byeraboigiov
 description: The version of encryption being used.
 minLength: 1
 maxLength: 50

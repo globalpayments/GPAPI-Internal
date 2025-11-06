@@ -1,6 +1,0 @@
-type: string
-x-stoplight:
-  id: 0sfkl7w9m7qvb
-description: The authentication value use to verify the validity of the digit wallet transaction.
-minLength: 1
-maxLength: 50

@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: zy82dchnlyom9
-description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.'
-example: MER_A6A1EC44522F96630ABEA17A
+  id: nbo3h3wnvvghy
+description: A unique identifier for the merchant account set by Global Payments.
+example: MER_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
 minLength: 1
 maxLength: 50

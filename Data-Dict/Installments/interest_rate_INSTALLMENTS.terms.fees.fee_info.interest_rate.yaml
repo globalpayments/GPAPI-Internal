@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 3kly0sc1v6uwk
+description: Interest fee rate in percentage applied on Installment payment.
+example: '5'
