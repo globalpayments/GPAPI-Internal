@@ -155,6 +155,100 @@ paths:
         - List Payment Methods
       x-stoplight:
         id: nrh47ju71ocax
+  '/payment-methods/{id}/cryptogram':
+    post:
+      summary: Generate Cryptogram
+      operationId: generate-cryptogram
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateResponse'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Updatedcreaterequest'
+            examples:
+              Store a Card:
+                value:
+                  reference: CustABC_Card_1
+                  usage_mode: MULTIPLE
+                  card:
+                    number: '4263970000005262'
+                    expiry_month: '05'
+                    expiry_year: '25'
+                    cvv: '233'
+              Create Single Use Token:
+                value:
+                  reference: CustABC_Card_1
+                  usage_mode: SINGLE
+                  card:
+                    number: '4263970000005262'
+                    expiry_month: '05'
+                    expiry_year: '25'
+                    cvv: '233'
+              Create a Network Token:
+                value:
+                  reference: CustABC_Card_1
+                  first_name: Jane
+                  last_name: Doe
+                  usage_mode: USE_NETWORK_TOKEN
+                  card:
+                    number: '4622943123052988'
+                    expiry_month: '12'
+                    expiry_year: '25'
+                    cvv: '291'
+              Create a Token Associated With a Payer:
+                value:
+                  account_name: Tokenization
+                  reference: CustABC_Card_10
+                  fingerprint_mode: ALWAYS
+                  name: John's payment method
+                  payer:
+                    id: PYR_84fd9c9c07c442339cee215d974819b5
+                  card:
+                    number: '4263970000005262'
+                    expiry_month: '05'
+                    expiry_year: '25'
+                    cvv: '852'
+        description: ''
+      description: Create a stored payment method on the Global Payments system and return a unique Global Payments ID  that can be used to create future Sale or Refund Transactions.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+      tags:
+        - Create
+      x-stoplight:
+        id: 0i1swjv36raef
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
   '/payment-methods/{id}':
     parameters:
       - $ref: '#/components/parameters/id'
