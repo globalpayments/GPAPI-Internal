@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: v567qxgrr5yc1
+description: This is the cryptogram expiry month
+example: "05"
