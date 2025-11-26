@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: gp7ykknlvg69g
+description: This is the region the card used for the transaction was issued in and geographically associated with cardholders region
+minLength: 1
+maxLength: 50
