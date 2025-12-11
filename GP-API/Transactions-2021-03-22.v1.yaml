@@ -2551,6 +2551,10 @@ components:
           $ref: ../Data-Dict/Transactions/usage_mode_TRANSACTIONS.payment_method.usage_mode.yaml
           x-stoplight:
             id: pexrc9pdyk5ll
+        program_type:
+          $ref: ../Data-Dict/Transactions/program_type_TRANSACTIONS.payment_method.program_type.yaml
+          x-stoplight:
+            id: y2t5pagjjpu56
         encryption:
           type: object
           properties:
