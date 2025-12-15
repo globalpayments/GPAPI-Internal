@@ -1,0 +1,270 @@
+openapi: 3.1.0
+x-stoplight:
+  id: 92lytaiaq2sel
+info:
+  title: Consents
+  version: '1.0'
+  summary: ''
+  description: 'Consents enable merchants to obtain explicit authorization from payers, allowing Global Payments to collect, use, and disclose their personal information for defined purposes like fraud detection and prevention, transaction processing. '
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: 'Sandbox Environment '
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production
+paths:
+  /consents:
+    parameters: []
+    post:
+      summary: Create a Consent
+      tags: []
+      responses: {}
+      operationId: post-consents
+      x-stoplight:
+        id: g8tiveno97njj
+      description: Merchant will create consent with Global Payments to take authorisation from Payer to initiate the payment process.
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: Authorization
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+        - schema:
+            type: string
+          in: header
+          name: X-GP-Version
+          description: The version of the API to execute the request.
+        - schema:
+            type: string
+          in: header
+          name: Content-type
+          description: Format of the message body.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                '':
+                  type: string
+                  x-stoplight:
+                    id: 48sgrpvy1zhlf
+    patch:
+      description: ''
+      x-stoplight:
+        id: hgf6fro790yoo
+    get:
+      description: ''
+      x-stoplight:
+        id: wtvhod63je28o
+components:
+  schemas:
+    testmodel:
+      type: object
+      x-examples:
+        Example 1:
+          account_name: '{{acc_name}}'
+          account_id: string
+          channel: CNP
+          merchant_category_code: store.mcc
+          referecne: Nikita_consent
+          addresses:
+            - functions:
+                - BUSINESS
+              reference: store.store_id
+              building_name: 'store.name '
+              line_1: store.address.apartment
+              line_2: store.address.street_number
+              line_3: store.address.street_name
+              city: store.address.city
+              state: store.address.province
+              postal_code: store.address.postal_code
+              country: store.address.country
+              po_box_numer: store.address.rural_postal_address
+              contact_phone:
+                country_code: '1'
+                subscriber_number: '7458985244'
+          order:
+            reference: merchant_order_ref
+            delivery_timeframe: STANDARD | EXPRESS
+            shipping_type: SINGLE|SPLIT|NONE
+            shipping_cost: '300'
+            amount: payment.sub_total
+            currency: payment.currency
+            tax_amount: 'payment.tax  '
+            first_amount: payment.amount
+            items:
+              - label: items.item_name
+                reference: items.item_ref
+                type: GIFT_CARD |CRYPTO_CURRENCY |TOP_UP |OTHER
+                quantity: items.qty
+                descritpion: items.description
+                payment_type: SINGLE|SPLIT|RECURRING
+                recurring:
+                  type: items.recurring_info.recurring_type
+                  amount_capped: items.recurring_info.amount_capped
+                  amount_variance: items.recurring_info.amount_variance
+                  interval: items.recurring_info.frequency_type
+                  interval_count: items.recurring_info.frequency_rate
+                  day_of_month: items.recurring_info.day_of_month
+                  day_of_week: SUN
+                  week_of_month: items.recurring_info.day_of_month
+                  start_date: items.recurring_info.start_date
+                  end_date: items.recurring_info.end_date
+                  max_count: items.recurring_info.max_number_of_payments
+          fees:
+            - name: additional_fees.name
+              amount: additional_fees.amount
+            - name: additional_fees.name
+              amount: additional_fees.amount
+          payment_method:
+            digital_wallet:
+              provider: KONEK
+          supported_payment_methods:
+            - MASTERCARD_CREDIT
+            - MASTERCARD_DEBIT
+            - VISA_CREDIT
+            - VISA_DEBIT
+            - AMEX_CREDIT
+            - BANK_TRANSFER_SAVINGS
+            - BANK_TRANSFER_CHECKING
+            - BANK_TRANSFER_LINE_OF_CREDIT
+      title: createRequest
+      x-stoplight:
+        id: gbv8bpcm7dp5i
+      required:
+        - account_name
+      properties:
+        account_name:
+          $ref: ../Data-Dict/Consents/account_name_CONSENTS.account_name.yaml
+        account_id:
+          type: string
+        channel:
+          type: string
+        merchant_category_code:
+          type: string
+        reference:
+          type: string
+          x-stoplight:
+            id: iytvh870p4v79
+        addresses:
+          type: array
+          items:
+            type: object
+            properties:
+              functions:
+                type: array
+                items:
+                  type: string
+              reference:
+                type: string
+              building_name:
+                type: string
+              line_1:
+                type: string
+              line_2:
+                type: string
+              line_3:
+                type: string
+              city:
+                type: string
+              state:
+                type: string
+              postal_code:
+                type: string
+              country:
+                type: string
+              po_box_numer:
+                type: string
+              contact_phone:
+                type: object
+                properties:
+                  country_code:
+                    type: string
+                  subscriber_number:
+                    type: string
+        order:
+          type: object
+          properties:
+            reference:
+              type: string
+            delivery_timeframe:
+              type: string
+            shipping_type:
+              type: string
+            shipping_cost:
+              type: string
+            amount:
+              type: string
+            currency:
+              type: string
+            tax_amount:
+              type: string
+            first_amount:
+              type: string
+            items:
+              type: array
+              items:
+                type: object
+                properties:
+                  label:
+                    type: string
+                  reference:
+                    type: string
+                  type:
+                    type: string
+                  quantity:
+                    type: string
+                  descritpion:
+                    type: string
+                  payment_type:
+                    type: string
+                  recurring:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      amount_capped:
+                        type: string
+                      amount_variance:
+                        type: string
+                      interval:
+                        type: string
+                      interval_count:
+                        type: string
+                      day_of_month:
+                        type: string
+                      day_of_week:
+                        type: string
+                      week_of_month:
+                        type: string
+                      start_date:
+                        type: string
+                      end_date:
+                        type: string
+                      max_count:
+                        type: string
+        fees:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              amount:
+                type: string
+        payment_method:
+          type: object
+          properties:
+            digital_wallet:
+              type: object
+              properties:
+                provider:
+                  type: string
+        supported_payment_methods:
+          type: array
+          items:
+            type: string
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
