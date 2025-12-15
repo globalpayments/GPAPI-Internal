@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: am1pm2w6sc36j
+description: End date of the RECURRING payment.Format  ISO-8601 format.
+example: 2026-05-03T212339.718Z

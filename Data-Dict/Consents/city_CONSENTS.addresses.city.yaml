@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: al8008ybfxzp9
+description: The city associated with the address.
+minLength: 1
+maxLength: 255

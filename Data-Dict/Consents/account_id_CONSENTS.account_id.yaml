@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: zfumt482egoep
+description: A unique identifier that is used to identify and reference an instance of the resource which would would hold the permission and configuration to perform the action. Example  TRA_uid
+example: transaction_processing
+minLength: 1
+maxLength: 50

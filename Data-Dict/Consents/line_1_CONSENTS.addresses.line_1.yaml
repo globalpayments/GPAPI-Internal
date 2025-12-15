@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 9b2j3lkajscew
+description: 'First line of address. Specifies Apartment, Suite or Unit number'
+minLength: 1
+maxLength: 255

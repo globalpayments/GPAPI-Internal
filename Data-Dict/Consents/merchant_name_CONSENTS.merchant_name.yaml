@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: a3wusmo1llnnh
+description: The merchant name of the account that sent the transfer.
+example: James_Mason49

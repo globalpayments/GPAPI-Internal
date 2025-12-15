@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: enacbgu7vzgw7
+description: Any additional fee amount merchant included.
+minLength: 1
+maxLength: 50

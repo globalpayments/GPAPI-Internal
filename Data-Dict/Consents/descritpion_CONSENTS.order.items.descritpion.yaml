@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: qpv7hd7nomudn
+description: A description of the group of items being purchased with the order.
+minLength: 1
+maxLength: 50

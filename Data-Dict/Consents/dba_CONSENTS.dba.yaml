@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 1zl9iyha8m176
+description: The merchant's DBA (Doing Business As) name or the alternate name the merchant may be known as.
+example: MERCHANT XYZ
+minLength: 1
+maxLength: 255

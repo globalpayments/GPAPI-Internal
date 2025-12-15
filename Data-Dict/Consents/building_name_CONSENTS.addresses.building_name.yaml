@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: r6n22fefbnxdb
+description: 'The name associated with the address home/building, Example The name of the store/merchant making the request.'
+minLength: 1
+maxLength: 50

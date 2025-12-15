@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: r4o5h7fdktdi7
+description: Identifies the digital wallet provider to the payer.
+minLength: 1
+maxLength: 50

@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: bsl0i45s7693q
+description: Total number of payments in the RECURRING setup.

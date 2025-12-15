@@ -1,0 +1,8 @@
+type: array
+x-stoplight:
+  id: r481a9pmgkhyu
+description: Specifies the list of payment methods the merchant supports for the transaction
+items:
+  type: string
+  x-stoplight:
+    id: cyxzo0i5f0iff

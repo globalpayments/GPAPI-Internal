@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 8w3kq9ombyi0o
+description: A label / name asociated with the items being purchased.
+minLength: 1
+maxLength: 50

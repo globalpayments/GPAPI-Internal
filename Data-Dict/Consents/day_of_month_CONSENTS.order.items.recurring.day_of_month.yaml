@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 7yxsvh6wojjl9
+description: Day of month that the RECURRING payment occurs on. Required if bothfrequency_type is MONTHday_of_week or week_of_month is not specified
+example: 1

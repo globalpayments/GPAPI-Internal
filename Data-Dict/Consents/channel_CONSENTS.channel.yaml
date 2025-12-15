@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: z6ymvj72hhpgm
+description: Describes whether the transaction was processed in a face to face(CP) scenario or a Customer Not Present (CNP) scenario.
+example: CNP
+default: CNP

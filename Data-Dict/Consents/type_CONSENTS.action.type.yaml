@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 3e6bmisqfr588
+description: Indicates the specific action taken.
+minLength: 1
+maxLength: 50
