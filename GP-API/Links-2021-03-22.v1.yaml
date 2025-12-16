@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: gf2qhebvuf7zs
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Links
   version: 2021 03 22
   description: 'Links allow you create a unique URL to share with your customers. '
@@ -728,6 +728,10 @@ paths:
                   $ref: ../Data-Dict/Links/shipping_amount_LINKS.shipping_amount.yaml
                 expiration_date:
                   $ref: ../Data-Dict/Links/expriation_date_LINKS.expriation_date.yaml
+                message_type:
+                  $ref: ../Data-Dict/Links/message_type_LINKS.message_type.yaml
+                  x-stoplight:
+                    id: odh9cim2isqcr
                 'images ':
                   type: object
                   properties:
