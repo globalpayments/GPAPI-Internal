@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: ii36o1v00qown
+description: "The name associated with a link invoice"
+example: "Invoice_1234"
