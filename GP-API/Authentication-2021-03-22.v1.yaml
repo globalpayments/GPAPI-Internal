@@ -763,6 +763,10 @@ components:
               $ref: ../Data-Dict/Authentications/source_AUTHENTICATIONS.three_ds.source.yaml
             preference:
               $ref: ../Data-Dict/Authentications/preference_AUTHENTICATIONS.three_ds.preference.yaml
+            whitelist_status:
+              $ref: ../Data-Dict/Authentications/whitelist_status_AUTHENTICATIONS.three_ds.whitelist_status.yaml
+              x-stoplight:
+                id: lzfi06pj1ctu4
         merchant_contact_url:
           $ref: ../Data-Dict/Authentications/merchant_contact_url_AUTHENTICATIONS.merchant_contact_url.yaml
         payment_method:
