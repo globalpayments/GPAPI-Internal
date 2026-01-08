@@ -808,6 +808,10 @@ components:
                   $ref: ../Data-Dict/Consents/provider_CONSENTS.payment_method.digital_wallet.provider.yaml
                 reference:
                   $ref: ../Data-Dict/Consents/reference_CONSENTS.payment_method.digital_wallet.reference.yaml
+                provider_reference:
+                  $ref: ../Data-Dict/Consents/provider_reference_CONSENTS.payment_method.digital_wallet.provider_reference.yaml
+                  x-stoplight:
+                    id: 3a0rlyqo1uevg
         action:
           type: object
           properties:
