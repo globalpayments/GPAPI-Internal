@@ -619,7 +619,7 @@ components:
                 $ref: ../Data-Dict/Consents/country_CONSENTS.addresses.country.yaml
                 x-stoplight:
                   id: hf3ewq47vpb68
-              po_box_numer:
+              po_box_number:
                 $ref: ../Data-Dict/Consents/po_box_numer_CONSENTS.addresses.po_box_numer.yaml
                 x-stoplight:
                   id: gp1fbc0mvtj93
