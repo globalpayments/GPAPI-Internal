@@ -47,6 +47,7 @@ paths:
                       digital_wallet:
                         provider: KONEK
                         reference: 2ee5480308664428bef46d1094f22adc
+                        provider_reference: 2ee54803086tyui4567d1094f22adc
                     action:
                       id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
                       type: CONSENT_CREATE
@@ -110,7 +111,7 @@ paths:
                       state: 'ON'
                       postal_code: N1T 0G9
                       country: Canada
-                      po_box_numer: '1234'
+                      po_box_number: '1234'
                   order:
                     reference: James_order
                     delivery_timeframe: STANDARD
@@ -620,7 +621,7 @@ components:
                 x-stoplight:
                   id: hf3ewq47vpb68
               po_box_number:
-                $ref: ../Data-Dict/Consents/po_box_numer_CONSENTS.addresses.po_box_numer.yaml
+                $ref: ../Data-Dict/Consents/po_box_number_CONSENTS.addresses.po_box_number.yaml
                 x-stoplight:
                   id: gp1fbc0mvtj93
               contact_phone:
@@ -811,7 +812,7 @@ components:
                 provider_reference:
                   $ref: ../Data-Dict/Consents/provider_reference_CONSENTS.payment_method.digital_wallet.provider_reference.yaml
                   x-stoplight:
-                    id: 3a0rlyqo1uevg
+                    id: 3kxks83g81nz0
         action:
           type: object
           properties:
@@ -971,8 +972,8 @@ components:
                 $ref: ../Data-Dict/Consents/postal_code_CONSENTS.addresses.postal_code.yaml
               country:
                 $ref: ../Data-Dict/Consents/country_CONSENTS.addresses.country.yaml
-              po_box_numer:
-                $ref: ../Data-Dict/Consents/po_box_numer_CONSENTS.addresses.po_box_numer.yaml
+              po_box_number:
+                $ref: ../Data-Dict/Consents/po_box_number_CONSENTS.addresses.po_box_number.yaml
               name:
                 $ref: ../Data-Dict/Consents/name_CONSENTS.addresses.name.yaml
                 x-stoplight:
