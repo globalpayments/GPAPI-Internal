@@ -217,6 +217,294 @@ paths:
           schema:
             $ref: ../Data-Dict/Batches/id_BATCHES.id.yaml
     servers: []
+  /batches:
+    post:
+      summary: Your POST endpoint
+      tags: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+                  time_created:
+                    type: string
+                  time_last_updated:
+                    type: string
+                  time_closed:
+                    type: string
+                  open_action_id:
+                    type: string
+                  close_action_id:
+                    type: string
+                  merchant_id:
+                    type: string
+                  merchant_name:
+                    type: string
+                  account_id:
+                    type: string
+                  account_name:
+                    type: string
+                  site_reference:
+                    type: string
+                  device_reference:
+                    type: string
+                  transaction_count:
+                    type: integer
+                  amount:
+                    type: string
+                  currency:
+                    type: string
+                  gratuity_amount:
+                    type: string
+                  sales:
+                    type: object
+                    properties:
+                      count:
+                        type: integer
+                      amount:
+                        type: string
+                  refunds:
+                    type: object
+                    properties:
+                      count:
+                        type: integer
+                      amount:
+                        type: string
+                  funding_debit:
+                    type: object
+                    properties:
+                      count:
+                        type: integer
+                      amount:
+                        type: string
+                  funding_credit:
+                    type: object
+                    properties:
+                      count:
+                        type: integer
+                      amount:
+                        type: string
+                  brand_breakdown:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        brand:
+                          type: string
+                        count:
+                          type: integer
+                        amount:
+                          type: string
+                        gratuity_amount:
+                          type: string
+                        sales:
+                          type: object
+                          properties:
+                            count:
+                              type: integer
+                            amount:
+                              type: string
+                        refunds:
+                          type: object
+                          properties:
+                            count:
+                              type: integer
+                            amount:
+                              type: string
+                        funding_debit:
+                          type: object
+                          properties:
+                            count:
+                              type: integer
+                            amount:
+                              type: string
+                        funding_credit:
+                          type: object
+                          properties:
+                            count:
+                              type: integer
+                            amount:
+                              type: string
+                  host_breakdown:
+                    type: object
+                    properties:
+                      merchant_name:
+                        type: string
+                      reference:
+                        type: string
+                      count:
+                        type: integer
+                      amount:
+                        type: string
+                      funding_debit:
+                        type: object
+                        properties:
+                          sales:
+                            type: object
+                            properties:
+                              count:
+                                type: integer
+                              amount:
+                                type: string
+                          refunds:
+                            type: object
+                            properties:
+                              count:
+                                type: integer
+                              amount:
+                                type: string
+                      funding_credit:
+                        type: object
+                        properties:
+                          sales:
+                            type: object
+                            properties:
+                              count:
+                                type: integer
+                              amount:
+                                type: string
+                          refunds:
+                            type: object
+                            properties:
+                              count:
+                                type: integer
+                              amount:
+                                type: string
+                  action:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      type:
+                        type: string
+                      time_created:
+                        type: string
+                      result_code:
+                        type: string
+                      app_id:
+                        type: string
+                      app_name:
+                        type: string
+                x-examples:
+                  Example 1:
+                    id: BAT_1268247-316
+                    status: CLOSED
+                    time_created: '2026-01-16T10:26:00Z'
+                    time_last_updated: '2026-01-16T12:06:51.077Z'
+                    time_closed: '2026-01-16T12:07:00Z'
+                    open_action_id: '200119426624'
+                    close_action_id: ACT_kddxEJ0w0vSs5nPxBAnqDrHrsGpkwN
+                    merchant_id: MER_55c9b33741794b06906989eeed580933
+                    merchant_name: Test_Automation_CERT_Batch_Close
+                    account_id: TRA_caf22df171064069a54709d7b4003bc2
+                    account_name: Portico_Transaction
+                    site_reference: '151699'
+                    device_reference: '3748'
+                    transaction_count: 10
+                    amount: '3500'
+                    currency: USD
+                    gratuity_amount: '0'
+                    sales:
+                      count: 9
+                      amount: '5500'
+                    refunds:
+                      count: 1
+                      amount: '-2000'
+                    funding_debit:
+                      count: 0
+                      amount: '0'
+                    funding_credit:
+                      count: 10
+                      amount: '3500'
+                    brand_breakdown:
+                      - brand: VISA
+                        count: 10
+                        amount: '3500'
+                        gratuity_amount: '0'
+                        sales:
+                          count: 9
+                          amount: '5500'
+                        refunds:
+                          count: 1
+                          amount: '-2000'
+                        funding_debit:
+                          count: 0
+                          amount: '0'
+                        funding_credit:
+                          count: 10
+                          amount: '3500'
+                    host_breakdown:
+                      merchant_name: GP API 3CV
+                      reference: '7689'
+                      count: 9
+                      amount: '5500'
+                      funding_debit:
+                        sales:
+                          count: 0
+                          amount: '0'
+                        refunds:
+                          count: 0
+                          amount: '0'
+                      funding_credit:
+                        sales:
+                          count: 9
+                          amount: '5500'
+                        refunds:
+                          count: 0
+                          amount: '0'
+                    action:
+                      id: ACT_kddxEJ0w0vSs5nPxBAnqDrHrsGpkwN
+                      type: CLOSE
+                      time_created: '2026-01-16T12:06:51.077Z'
+                      result_code: SUCCESS
+                      app_id: h8dP17P6ZHqoxYuYQAt2uZPvsOjrJfzy
+                      app_name: Test_Automation_CERT_Batch_Close
+      operationId: post-batches
+      x-stoplight:
+        id: 20bkipmvrx2qv
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                account_name:
+                  type: string
+                channel:
+                  type: string
+                currency:
+                  type: string
+                country:
+                  type: string
+                payment_methods:
+                  type: array
+                  items:
+                    type: string
+              x-examples:
+                Example 1:
+                  account_name: transaction_account
+                  channel: CNP
+                  currency: MXN
+                  country: MX
+                  payment_methods:
+                    - APM
+            examples:
+              Example 1:
+                value:
+                  account_name: transaction_account
+                  channel: CNP
+                  currency: MXN
+                  country: MX
+                  payment_methods:
+                    - APM
+        description: ''
 components:
   schemas:
     GetResponse:
