@@ -228,48 +228,124 @@ paths:
             application/json:
               schema:
                 type: object
+                x-examples:
+                  Example 1:
+                    id: BAT_1268247-316
+                    status: CLOSED
+                    time_created: '2026-01-16T10:26:00Z'
+                    time_last_updated: '2026-01-16T12:06:51.077Z'
+                    time_closed: '2026-01-16T12:07:00Z'
+                    open_action_id: '200119426624'
+                    close_action_id: ACT_kddxEJ0w0vSs5nPxBAnqDrHrsGpkwN
+                    merchant_id: MER_55c9b33741794b06906989eeed580933
+                    merchant_name: Test_Automation_CERT_Batch_Close
+                    account_id: TRA_caf22df171064069a54709d7b4003bc2
+                    account_name: Portico_Transaction
+                    site_reference: '151699'
+                    device_reference: '3748'
+                    transaction_count: 10
+                    amount: '3500'
+                    currency: USD
+                    gratuity_amount: '0'
+                    sales:
+                      count: 9
+                      amount: '5500'
+                    refunds:
+                      count: 1
+                      amount: '-2000'
+                    funding_debit:
+                      count: 0
+                      amount: '0'
+                    funding_credit:
+                      count: 10
+                      amount: '3500'
+                    brand_breakdown:
+                      - brand: VISA
+                        count: 10
+                        amount: '3500'
+                        gratuity_amount: '0'
+                        sales:
+                          count: 9
+                          amount: '5500'
+                        refunds:
+                          count: 1
+                          amount: '-2000'
+                        funding_debit:
+                          count: 0
+                          amount: '0'
+                        funding_credit:
+                          count: 10
+                          amount: '3500'
+                    host_breakdown:
+                      merchant_name: GP API 3CV
+                      reference: '7689'
+                      count: 9
+                      amount: '5500'
+                      funding_debit:
+                        sales:
+                          count: 0
+                          amount: '0'
+                        refunds:
+                          count: 0
+                          amount: '0'
+                      funding_credit:
+                        sales:
+                          count: 9
+                          amount: '5500'
+                        refunds:
+                          count: 0
+                          amount: '0'
+                    action:
+                      id: ACT_kddxEJ0w0vSs5nPxBAnqDrHrsGpkwN
+                      type: CLOSE
+                      time_created: '2026-01-16T12:06:51.077Z'
+                      result_code: SUCCESS
+                      app_id: h8dP17P6ZHqoxYuYQAt2uZPvsOjrJfzy
+                      app_name: Test_Automation_CERT_Batch_Close
                 properties:
                   id:
-                    type: string
+                    $ref: ../Data-Dict/Batches/id_BATCHES.id.yaml
                   status:
-                    type: string
+                    $ref: ../Data-Dict/Batches/status_BATCHES.status.yaml
                   time_created:
-                    type: string
+                    $ref: ../Data-Dict/Batches/time_created_BATCHES.time_created.yaml
                   time_last_updated:
-                    type: string
+                    $ref: ../Data-Dict/Batches/time_last_updated_BATCHES.time_last_updated.yaml
                   time_closed:
-                    type: string
+                    $ref: ../Data-Dict/Batches/time_closed_BATCHES.time_closed.yaml
                   open_action_id:
-                    type: string
+                    $ref: ../Data-Dict/Batches/open_action_id_BATCHES.open_action_id.yaml
                   close_action_id:
-                    type: string
+                    $ref: ../Data-Dict/Batches/close_action_id_BATCHES.close_action_id.yaml
                   merchant_id:
-                    type: string
+                    $ref: ../Data-Dict/Batches/merchant_id_BATCHES.merchant_id.yaml
                   merchant_name:
-                    type: string
+                    $ref: ../Data-Dict/Batches/merchant_name_BATCHES.merchant_name.yaml
                   account_id:
-                    type: string
+                    $ref: ../Data-Dict/Batches/account_id_BATCHES.account_id.yaml
                   account_name:
-                    type: string
+                    $ref: ../Data-Dict/Batches/account_name_BATCHES.account_name.yaml
                   site_reference:
-                    type: string
+                    $ref: ../Data-Dict/Batches/site_reference_BATCHES.site_reference.yaml
                   device_reference:
-                    type: string
+                    $ref: ../Data-Dict/Batches/device_reference_BATCHES.device_reference.yaml
                   transaction_count:
-                    type: integer
+                    $ref: ../Data-Dict/Batches/transaction_count_BATCHES.transaction_count.yaml
                   amount:
-                    type: string
+                    $ref: ../Data-Dict/Batches/amount_BATCHES.amount.yaml
                   currency:
-                    type: string
+                    $ref: ../Data-Dict/Batches/currency_BATCHES.currency.yaml
                   gratuity_amount:
-                    type: string
+                    $ref: ../Data-Dict/Batches/gratuity_amount_BATCHES.gratuity_amount.yaml
                   sales:
                     type: object
+                    x-stoplight:
+                      id: ecu1ugcu7yc8g
                     properties:
                       count:
-                        type: integer
+                        $ref: ../Data-Dict/Batches/count_BATCHES.sales.count.yaml
                       amount:
-                        type: string
+                        $ref: ../Data-Dict/Batches/amount_BATCHES.sales.amount.yaml
                   refunds:
                     type: object
                     properties:
@@ -392,80 +468,6 @@ paths:
                         type: string
                       app_name:
                         type: string
-                x-examples:
-                  Example 1:
-                    id: BAT_1268247-316
-                    status: CLOSED
-                    time_created: '2026-01-16T10:26:00Z'
-                    time_last_updated: '2026-01-16T12:06:51.077Z'
-                    time_closed: '2026-01-16T12:07:00Z'
-                    open_action_id: '200119426624'
-                    close_action_id: ACT_kddxEJ0w0vSs5nPxBAnqDrHrsGpkwN
-                    merchant_id: MER_55c9b33741794b06906989eeed580933
-                    merchant_name: Test_Automation_CERT_Batch_Close
-                    account_id: TRA_caf22df171064069a54709d7b4003bc2
-                    account_name: Portico_Transaction
-                    site_reference: '151699'
-                    device_reference: '3748'
-                    transaction_count: 10
-                    amount: '3500'
-                    currency: USD
-                    gratuity_amount: '0'
-                    sales:
-                      count: 9
-                      amount: '5500'
-                    refunds:
-                      count: 1
-                      amount: '-2000'
-                    funding_debit:
-                      count: 0
-                      amount: '0'
-                    funding_credit:
-                      count: 10
-                      amount: '3500'
-                    brand_breakdown:
-                      - brand: VISA
-                        count: 10
-                        amount: '3500'
-                        gratuity_amount: '0'
-                        sales:
-                          count: 9
-                          amount: '5500'
-                        refunds:
-                          count: 1
-                          amount: '-2000'
-                        funding_debit:
-                          count: 0
-                          amount: '0'
-                        funding_credit:
-                          count: 10
-                          amount: '3500'
-                    host_breakdown:
-                      merchant_name: GP API 3CV
-                      reference: '7689'
-                      count: 9
-                      amount: '5500'
-                      funding_debit:
-                        sales:
-                          count: 0
-                          amount: '0'
-                        refunds:
-                          count: 0
-                          amount: '0'
-                      funding_credit:
-                        sales:
-                          count: 9
-                          amount: '5500'
-                        refunds:
-                          count: 0
-                          amount: '0'
-                    action:
-                      id: ACT_kddxEJ0w0vSs5nPxBAnqDrHrsGpkwN
-                      type: CLOSE
-                      time_created: '2026-01-16T12:06:51.077Z'
-                      result_code: SUCCESS
-                      app_id: h8dP17P6ZHqoxYuYQAt2uZPvsOjrJfzy
-                      app_name: Test_Automation_CERT_Batch_Close
       operationId: post-batches
       x-stoplight:
         id: 20bkipmvrx2qv
@@ -474,19 +476,6 @@ paths:
           application/json:
             schema:
               type: object
-              properties:
-                account_name:
-                  type: string
-                channel:
-                  type: string
-                currency:
-                  type: string
-                country:
-                  type: string
-                payment_methods:
-                  type: array
-                  items:
-                    type: string
               x-examples:
                 Example 1:
                   account_name: transaction_account
@@ -495,6 +484,19 @@ paths:
                   country: MX
                   payment_methods:
                     - APM
+              properties:
+                account_name:
+                  $ref: ../Data-Dict/Batches/account_name_BATCHES.account_name.yaml
+                channel:
+                  type: string
+                currency:
+                  $ref: ../Data-Dict/Batches/currency_BATCHES.currency.yaml
+                country:
+                  type: string
+                payment_methods:
+                  type: array
+                  items:
+                    type: string
             examples:
               Example 1:
                 value:
@@ -505,6 +507,10 @@ paths:
                   payment_methods:
                     - APM
         description: ''
+      parameters:
+        - schema:
+            type: string
+          in: header
 components:
   schemas:
     GetResponse:
