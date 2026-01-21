@@ -350,36 +350,36 @@ paths:
                     type: object
                     properties:
                       count:
-                        type: integer
+                        $ref: ../Data-Dict/Batches/count_BATCHES.refunds.count.yaml
                       amount:
-                        type: string
+                        $ref: ../Data-Dict/Batches/amount_BATCHES.refunds.amount.yaml
                   funding_debit:
                     type: object
                     properties:
                       count:
-                        type: integer
+                        $ref: ../Data-Dict/Batches/count_BATCHES.funding_credit.count.yaml
                       amount:
-                        type: string
+                        $ref: ../Data-Dict/Batches/amount_BATCHES.funding_debit.amount.yaml
                   funding_credit:
                     type: object
                     properties:
                       count:
-                        type: integer
+                        $ref: ../Data-Dict/Batches/count_BATCHES.funding_credit.count.yaml
                       amount:
-                        type: string
+                        $ref: ../Data-Dict/Batches/amount_BATCHES.funding_debit.amount.yaml
                   brand_breakdown:
                     type: array
                     items:
                       type: object
                       properties:
                         brand:
-                          type: string
+                          $ref: ../Data-Dict/Batches/brand_BATCHES.brand_breakdown.brand.yaml
                         count:
-                          type: integer
+                          $ref: ../Data-Dict/Batches/count_BATCHES.brand_breakdown.count.yaml
                         amount:
-                          type: string
+                          $ref: ../Data-Dict/Batches/amount_BATCHES.brand_breakdown.amount.yaml
                         gratuity_amount:
-                          type: string
+                          $ref: ../Data-Dict/Batches/gratuity_amount_BATCHES.brand_breakdown.gratuity_amount.yaml
                         sales:
                           type: object
                           properties:
@@ -412,30 +412,32 @@ paths:
                     type: object
                     properties:
                       merchant_name:
-                        type: string
+                        $ref: ../Data-Dict/Batches/merchant_name_BATCHES.host_breakdown.merchant_name.yaml
                       reference:
                         type: string
                       count:
-                        type: integer
+                        $ref: ../Data-Dict/Batches/count_BATCHES.host_breakdown.count.yaml
                       amount:
-                        type: string
+                        $ref: ../Data-Dict/Batches/amount_BATCHES.host_breakdown.amount.yaml
                       funding_debit:
                         type: object
                         properties:
                           sales:
                             type: object
+                            x-stoplight:
+                              id: 2ib3ef6qhw3dv
                             properties:
                               count:
-                                type: integer
+                                $ref: ../Data-Dict/Batches/count_BATCHES.host_breakdown.funding_debit.sales.count.yaml
                               amount:
-                                type: string
+                                $ref: ../Data-Dict/Batches/amount_BATCHES.host_breakdown.funding_debit.sales.amount.yaml
                           refunds:
                             type: object
                             properties:
                               count:
-                                type: integer
+                                $ref: ../Data-Dict/Batches/count_BATCHES.host_breakdown.funding_debit.refunds.count.yaml
                               amount:
-                                type: string
+                                $ref: ../Data-Dict/Batches/amount_BATCHES.host_breakdown.funding_debit.refunds.amount.yaml
                       funding_credit:
                         type: object
                         properties:
@@ -443,31 +445,31 @@ paths:
                             type: object
                             properties:
                               count:
-                                type: integer
+                                $ref: ../Data-Dict/Batches/count_BATCHES.host_breakdown.funding_credit.sales.count.yaml
                               amount:
-                                type: string
+                                $ref: ../Data-Dict/Batches/amount_BATCHES.host_breakdown.funding_debit.sales.amount.yaml
                           refunds:
                             type: object
                             properties:
                               count:
-                                type: integer
+                                $ref: ../Data-Dict/Batches/count_BATCHES.host_breakdown.funding_credit.refunds.count.yaml
                               amount:
-                                type: string
+                                $ref: ../Data-Dict/Batches/amount_BATCHES.host_breakdown.funding_credit.refunds.amount.yaml
                   action:
                     type: object
                     properties:
                       id:
-                        type: string
+                        $ref: ../Data-Dict/Batches/id_BATCHES.action.id.yaml
                       type:
-                        type: string
+                        $ref: ../Data-Dict/Batches/type_BATCHES.action.type.yaml
                       time_created:
-                        type: string
+                        $ref: ../Data-Dict/Batches/time_created_BATCHES.action.time_created.yaml
                       result_code:
-                        type: string
+                        $ref: ../Data-Dict/Batches/result_code_BATCHES.action.result_code.yaml
                       app_id:
-                        type: string
+                        $ref: ../Data-Dict/Batches/app_id_BATCHES.action.app_id.yaml
                       app_name:
-                        type: string
+                        $ref: ../Data-Dict/Batches/app_name_BATCHES.action.app_name.yaml
       operationId: post-batches
       x-stoplight:
         id: 20bkipmvrx2qv
