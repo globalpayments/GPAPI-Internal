@@ -19,8 +19,6 @@ paths:
     parameters: []
     post:
       summary: Confirm installment plans available
-      tags:
-        - Create an Installment
       responses:
         '200':
           description: ''
@@ -180,6 +178,8 @@ paths:
                   terms:
                     max_time_unit_number: 24
                     max_amount: '1000000'
+      tags:
+        - Get Available Installment Plans
 components:
   schemas:
     post_installments_request:

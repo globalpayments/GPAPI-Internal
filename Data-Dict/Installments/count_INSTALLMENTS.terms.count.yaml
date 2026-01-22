@@ -2,4 +2,4 @@ type: integer
 x-stoplight:
   id: bzu4g3avfpzsc
 description: Indicates the total number of payments to be made over the course of the installment payment plan.
-example: '99'
+example: 99
