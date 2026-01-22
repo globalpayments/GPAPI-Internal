@@ -1,4 +1,7 @@
 type: string
-description: Used to determine whether to return the longest or shortest tenure/duration plans depending on the amount sent. The amount should be sent in the smallest unit of the required currency.
+description: >
+  This is used to set the max amount of each installment in an available plan. It determines how plans are returned. 
+  if amount > max_amout then Installment plans are returned in order of longest duration 
+  if amount < max_amount then Installment plans are returned in order of shortest duration
 
 example: "200"

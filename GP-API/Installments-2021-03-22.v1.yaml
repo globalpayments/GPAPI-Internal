@@ -5,7 +5,7 @@ info:
   x-gp-yaml-file-version: 1.1
   title: Installments
   version: 2021 03 22
-  description: 'Installments represent the installment payment programs that are available to your customers for a specific transaction. We support installment payment programs in Mexico. These programs allow the cardholder to select the terms and the number of payments.  The merchant''s transaction settles for the full amount, but the cardholder gets billed a flat amount for a set number of months.'
+  description: 'Installments represent the installment payment programs that are available to your customers for a specific transaction. We support installment payment programs in multiple regions. These programs allow the cardholder to select the terms and the number of payments.  The merchant''s transaction settles for the full amount, but the cardholder gets billed a flat amount for a set number of months.'
   contact:
     name: API Integrations
     email: api.integrations@globalpay.com
@@ -58,6 +58,26 @@ paths:
                       number: '4263970000005262'
                       expiry_month: '12'
                       expiry_year: '29'
+              Visa Installments - Confirm Available Plans:
+                value:
+                  account_name: Portico_VISA_IPP_CNP_CERT
+                  channel: CNP
+                  amount: '50000'
+                  currency: CAD
+                  country: CA
+                  reference: TRANS-20251009090941938Z60065ea
+                  payment_method:
+                    entry_mode: ECOM
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '11'
+                      expiry_year: '28'
+                  program: VIS
+                  funding_mode: CONSUMER_FUNDED
+                  eligible_plans: LIMITED
+                  terms:
+                    max_time_unit_number: 24
+                    max_amount: '1000000'
 components:
   schemas:
     post_installments_request:
@@ -90,6 +110,10 @@ components:
           $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.reference.yaml
           x-stoplight:
             id: cotjl6hk55yht
+        program:
+          $ref: ../Data-Dict/Installments/program_INSTALLMENTS.program.yaml
+          x-stoplight:
+            id: 4q7s5uj62g44o
         payment_method:
           type: object
           x-stoplight:
@@ -99,6 +123,10 @@ components:
               $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
               x-stoplight:
                 id: es40mq69uadmr
+            usage_mode:
+              $ref: ../Data-Dict/Installments/usage_mode_INSTALLMENTS.payment_method.usage_mode.yaml
+              x-stoplight:
+                id: j2cu3wpxk08kj
             card:
               type: object
               x-stoplight:
@@ -124,6 +152,10 @@ components:
                   $ref: ../Data-Dict/Installments/tag_INSTALLMENTS.payment_method.card.tag.yaml
                   x-stoplight:
                     id: gzu7plwg2vzlm
+                network_token:
+                  $ref: ../Data-Dict/Installments/network_token_INSTALLMENTS.payment_method.card.network_token.yaml
+                  x-stoplight:
+                    id: ee0oh24hl5pkt
             encryption:
               type: object
               x-stoplight:
@@ -145,6 +177,27 @@ components:
                   $ref: ../Data-Dict/Installments/type_INSTALLMENTS.payment_method.encryption.type.yaml
                   x-stoplight:
                     id: 6zurtkhs0d4jh
+        funding_mode:
+          $ref: ../Data-Dict/Installments/funding_mode_INSTALLMENTS.funding_mode.yaml
+          x-stoplight:
+            id: w2ya3dpjhixr7
+        eligible_plans:
+          $ref: ../Data-Dict/Installments/eligible_plans_INSTALLMENTS.eligible_plans.yaml
+          x-stoplight:
+            id: nrws840msrc0i
+        terms:
+          type: object
+          x-stoplight:
+            id: 43ufqep26zzq7
+          properties:
+            max_time_unit_number:
+              $ref: ../Data-Dict/Installments/max_time_unit_number_INSTALLMENTS.terms.max_time_unit_number.yaml
+              x-stoplight:
+                id: mhm0zyr94uhil
+            max_amount:
+              $ref: ../Data-Dict/Installments/max_amount_INSTALLMENTS.terms.max_amount.yaml
+              x-stoplight:
+                id: 6ve2t2cl9s7d3
     post_installments_response:
       title: post_installments_response
       x-stoplight:
