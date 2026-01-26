@@ -1,347 +1,277 @@
 openapi: 3.1.0
 x-stoplight:
-  id: w7p3n7nu0sib5
+  id: o97542k1mbbsa
 info:
-  x-gp-yaml-file-version: 1
-  title: Actions
-  description: Actions represent request and response messages sent to GP API.
+  x-gp-yaml-file-version: 1.1
+  title: Decrypt
+  version: 2021 03 22
+  description: 'Decrypt represent the installment payment programs that are available to your customers for a specific transaction. We support installment payment programs in Mexico. These programs allow the cardholder to select the terms and the number of payments.  The merchant''s transaction settles for the full amount, but the cardholder gets billed a flat amount for a set number of months.'
   contact:
     name: API Integrations
-    url: 'https://developer.globalpay.com/?gp-api=true'
     email: api.integrations@globalpay.com
-  version: 2021 03 22
 servers:
   - url: 'https://apis.sandbox.globalpay.com/ucp'
     description: Sandbox Environment
   - url: 'https://apis.globalpay.com/ucp'
     description: Production Environment
-tags:
-  - name: Get a list of Actions
-    description: Get a list of Actions using criteria passed in the query string. Page through the result set to access all records.
-  - name: Get a Single Action
-    description: Get the details of a single action using its unique id.
 paths:
-  /actions:
-    get:
-      operationId: getActionList
+  /decrypt:
+    parameters: []
+    post:
+      summary: Decrypt Digital Wallet
       tags:
-        - Get a list of Actions
-      summary: Get a list of Actions using criteria passed in the query string. Page through the result set to access all records.
-      description: Get a list of Actions using criteria passed in the query string. Page through the result set to access all records.
-      parameters:
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-        - name: page
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/page.paging.page.yaml
-        - name: page_size
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
-        - name: order
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/order.paging.order.yaml
-        - name: order_by
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
-        - name: id
-          in: query
-          schema:
-            $ref: ../Data-Dict/Actions/id_ACTIONS.id.yaml
-        - name: type
-          in: query
-          schema:
-            $ref: ../Data-Dict/Actions/type_ACTIONS.type.yaml
-        - name: resource
-          in: query
-          example: TRANSACTIONS
-          schema:
-            $ref: ../Data-Dict/Actions/resource_ACTIONS.resource.yaml
-        - name: resource_status
-          in: query
-          schema:
-            $ref: ../Data-Dict/Actions/resource_status_ACTIONS.resource_status.yaml
-        - name: from_time_created
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/from_time_created.yaml
-        - name: to_time_created
-          in: query
-          schema:
-            $ref: ../Data-Dict/Shared/to_time_created.yaml
-        - name: merchant_name
-          in: query
-          schema:
-            $ref: ../Data-Dict/Actions/merchant_name_ACTIONS.merchant_name.yaml
-        - name: account_name
-          in: query
-          schema:
-            $ref: ../Data-Dict/Actions/account_name_ACTIONS.account_name.yaml
-        - name: app_name
-          in: query
-          schema:
-            $ref: ../Data-Dict/Actions/app_name_ACTIONS.app_name.yaml
-        - name: version
-          in: query
-          schema:
-            $ref: ../Data-Dict/Actions/version_ACTIONS.version.yaml
-        - name: response_code
-          in: query
-          schema:
-            $ref: ../Data-Dict/Actions/response_code_ACTIONS.response_code.yaml
-        - name: http_response_code
-          in: query
-          schema:
-            $ref: ../Data-Dict/Actions/http_response_code_ACTIONS.http_response_code.yaml
-        - schema:
-            type: string
-          in: query
-          name: resource_id
-          description: The Id of a specific resource linked to the action.
+        - Decrypt a Digital Wallet
       responses:
         '200':
-          description: OK
-          headers:
-            Content-Type:
-              schema:
-                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-            Content-Encoding:
-              schema:
-                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
-            X-GP-Version:
-              schema:
-                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+          description: ''
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/actions_list'
-        '400':
-          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
-        '401':
-          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
-        '403':
-          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+                $ref: '#/components/schemas/post_decrypt_response'
         '404':
-          description: Resource Not Found
-          content: {}
-        '500':
-          $ref: ./models/errors.yaml#/components/responses/ServerError_500
-        '501':
-          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
-        '502':
-          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
-        '504':
-          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+          description: User Not Found
+      operationId: create-decryption
+      description: "Decrypt a digital wallet which allows merchants to perfrom additional Fraud or Risk management actions and send the transaction for 3DS authentication.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
       x-stoplight:
-        id: y2u6w7fup9ae3
-  '/actions/{id}':
-    get:
-      operationId: getActionSingle
-      tags:
-        - Get a Single Action
-      summary: Get the details of a single action using its unique id.
-      description: Get the details of a single action using its unique id.
+        id: b26d41l6dt9ec
       parameters:
-        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-        - name: id
-          in: path
-          required: true
-          schema:
-            $ref: ../Data-Dict/Actions/id_ACTIONS.id.yaml
-      responses:
-        '200':
-          description: OK
-          headers:
-            Content-Type:
-              schema:
-                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-            Content-Encoding:
-              schema:
-                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-Encoding
-            X-GP-Version:
-              schema:
-                $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/action_single'
-        '400':
-          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
-        '401':
-          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
-        '403':
-          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
-        '404':
-          description: Resource Not Found
-          content: {}
-        '500':
-          $ref: ./models/errors.yaml#/components/responses/ServerError_500
-        '501':
-          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
-        '502':
-          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
-        '504':
-          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
-      x-stoplight:
-        id: nyynndk1kf60i
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization_installment
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/post_decrypt_request'
+            examples:
+              Confirm Available Installment Plans:
+                value:
+                  account_name: transaction_processing
+                  channel: CP
+                  amount: '11099'
+                  currency: USD
+                  country: US
+                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  payment_method:
+                    entry_mode: ECOM
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '12'
+                      expiry_year: '29'
 components:
   schemas:
-    actions_list:
-      type: object
+    post_decrypt_request:
+      title: post_decrypt_request
       x-stoplight:
-        id: n4h7fhi018zr5
+        id: 7q2rti24kjnqe
+      type: object
       properties:
-        total_record_count:
-          $ref: ../Data-Dict/Shared/total_record_count.yaml
-        current_page_size:
-          $ref: ../Data-Dict/Shared/current_page_size.yaml
-        merchant_id:
-          $ref: ../Data-Dict/Actions/merchant_id_ACTIONS.merchant_id.yaml
-        merchant_name:
-          $ref: ../Data-Dict/Actions/merchant_name_ACTIONS.merchant_name.yaml
-        filter:
+        id:
+          $ref: ../Data-Dict/Decrypt/id_DECRYPT.id.yaml
+          x-stoplight:
+            id: 2tfhmk2ks7rek
+        type:
+          $ref: ../Data-Dict/Decrypt/type_DECRYPT.type.yaml
+          x-stoplight:
+            id: 0s37827zga42u
+        account_name:
+          $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
+          x-stoplight:
+            id: czjkwjhppxey8
+        payment_method:
           type: object
+          x-stoplight:
+            id: w3pk1k2nbfvy2
           properties:
-            from_time_created:
-              $ref: ../Data-Dict/Shared/from_time_created.yaml
-            to_time_created:
-              $ref: ../Data-Dict/Shared/to_time_created.yaml
-        paging:
-          $ref: ../Data-Dict/Shared/Paging.yaml
-        actions:
+            entry_mode:
+              $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
+              x-stoplight:
+                id: nq3ad0xeej5pq
+            name:
+              $ref: ../Data-Dict/Decrypt/name_DECRYPT.payment_method.name.yaml
+              x-stoplight:
+                id: 8hufnrxwve2wm
+            digital_wallet:
+              type: object
+              x-stoplight:
+                id: aemq5lf0z6dm1
+              properties:
+                provider:
+                  $ref: ../Data-Dict/Installments/number_INSTALLMENTS.payment_method.card.number.yaml
+                  x-stoplight:
+                    id: btyy0l7bqs5as
+                brand:
+                  $ref: ../Data-Dict/Installments/expiry_month_INSTALLMENTS.payment_method.card.expiry_month.yaml
+                  x-stoplight:
+                    id: lwpveahcbu1ul
+                payment_token:
+                  type: object
+                  x-stoplight:
+                    id: k2ca51fq1sx4f
+                  properties:
+                    data:
+                      $ref: ../Data-Dict/Decrypt/data_Decrypt.payment_method.digital_wallet.payment_token.data.yaml
+                      x-stoplight:
+                        id: yah5x7oytsr6n
+                    dpa_reference:
+                      $ref: ../Data-Dict/Decrypt/dpa_reference_Decrypt.payment_method.digital_wallet.payment_token.dpa_reference.yaml
+                      x-stoplight:
+                        id: pe0ibh65rsxca
+                    data_type_indicator:
+                      $ref: ../Data-Dict/Decrypt/data_type_indicator_Decrypt.payment_method.digital_wallet.payment_token.data_type_indicator.yaml
+                      x-stoplight:
+                        id: 4frg7y9xff7lo
+    post_decrypt_response:
+      title: post_decrypt_response
+      x-stoplight:
+        id: ftwx37thi48oh
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Installments/id_INSTALLMENTS.id.yaml
+          x-stoplight:
+            id: hfg8q2re515fa
+        time_created:
+          $ref: ../Data-Dict/Installments/time_created_INSTALLMENTS.time_created.yaml
+          x-stoplight:
+            id: 3v1en90edkc72
+        type:
+          $ref: ../Data-Dict/Installments/type_INSTALLMENTS.type.yaml
+          x-stoplight:
+            id: 8knpyay5kdxaa
+        status:
+          $ref: ../Data-Dict/Installments/status_INSTALLMENTS.status.yaml
+          x-stoplight:
+            id: wpfprn83rdvuo
+        channel:
+          $ref: ../Data-Dict/Installments/channel_INSTALLMENTS.channel.yaml
+          x-stoplight:
+            id: buz0m7l43op9y
+        amount:
+          $ref: ../Data-Dict/Installments/amount_INSTALLMENTS.amount.yaml
+          x-stoplight:
+            id: g72zvijdu4rpc
+        currency:
+          $ref: ../Data-Dict/Installments/currency_INSTALLMENTS.currency.yaml
+          x-stoplight:
+            id: w7uhujbbdzfng
+        country:
+          $ref: ../Data-Dict/Installments/country_INSTALLMENTS.country.yaml
+          x-stoplight:
+            id: mmccufnn3v8qr
+        merchant_id:
+          $ref: ../Data-Dict/Installments/merchant_id_INSTALLMENTS.merchant_id.yaml
+          x-stoplight:
+            id: bmlj78flm044j
+        merchant_name:
+          $ref: ../Data-Dict/Installments/merchant_name_INSTALLMENTS.merchant_name.yaml
+          x-stoplight:
+            id: jvou3djcwzevs
+        account_id:
+          $ref: ../Data-Dict/Installments/account_id_INSTALLMENTS.account_id.yaml
+          x-stoplight:
+            id: 7hxrjb26v1591
+        account_name:
+          $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
+          x-stoplight:
+            id: drria0lkvjphe
+        terms:
           type: array
-          description: A list of action records.
+          x-stoplight:
+            id: 3rjokoydsp0m9
           items:
-            $ref: '#/components/schemas/actions_list_single'
+            x-stoplight:
+              id: xdftbdi1rlvp8
+            type: object
+            properties:
+              reference:
+                $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.terms.reference.yaml
+                x-stoplight:
+                  id: jb02t4cctq4gw
+              name:
+                $ref: ../Data-Dict/Installments/name_INSTALLMENTS.terms.name.yaml
+                x-stoplight:
+                  id: z8gyizi3ukjs2
+              mode:
+                $ref: ../Data-Dict/Installments/mode_INSTALLMENTS.terms.mode.yaml
+                x-stoplight:
+                  id: lw1bzi7ufw4jy
+              count:
+                $ref: ../Data-Dict/Installments/count_INSTALLMENTS.terms.count.yaml
+                x-stoplight:
+                  id: yzufl6l68inma
+              grace_period_count:
+                $ref: ../Data-Dict/Installments/grace_period_count_INSTALLMENTS.terms.grace_period_count.yaml
+                x-stoplight:
+                  id: lrixmfsb6bl37
+        payment_method:
+          type: object
+          x-stoplight:
+            id: 97izyctj9qqmc
+          properties:
+            entry_mode:
+              $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
+              x-stoplight:
+                id: 426ndk81tp5jn
+            card:
+              type: object
+              x-stoplight:
+                id: ywqybdmk9727m
+              properties:
+                masked_number_last4:
+                  $ref: ../Data-Dict/Installments/masked_number_last4_INSTALLMENTS.payment_method.card.masked_number_last4.yaml
+                  x-stoplight:
+                    id: l9we8cwmxtm04
+                expiry_month:
+                  $ref: ../Data-Dict/Installments/expiry_month_INSTALLMENTS.payment_method.card.expiry_month.yaml
+                  x-stoplight:
+                    id: 3hd52563nznh2
+                expiry_year:
+                  $ref: ../Data-Dict/Installments/expiry_year_INSTALLMENTS.payment_method.card.expiry_year.yaml
+                  x-stoplight:
+                    id: dmy9cuykyifyr
+                funding:
+                  $ref: ../Data-Dict/Installments/funding_INSTALLMENTS.payment_method.card.funding.yaml
+                  x-stoplight:
+                    id: rc34fgijokcqi
+                brand:
+                  $ref: ../Data-Dict/Installments/brand_INSTALLMENTS.payment_method.card.brand.yaml
+                  x-stoplight:
+                    id: hj14v7aw9k0ie
+                issuer:
+                  $ref: ../Data-Dict/Installments/issuer_INSTALLMENTS.payment_method.card.issuer.yaml
+                  x-stoplight:
+                    id: e9pac2jybkxz3
+                country:
+                  $ref: ../Data-Dict/Installments/country_INSTALLMENTS.payment_method.card.country.yaml
+                  x-stoplight:
+                    id: ibef18nt92dtz
         action:
           type: object
           x-stoplight:
-            id: 8kccvhhqblle1
+            id: v7d7fd053qwa5
           properties:
             id:
-              $ref: ../Data-Dict/Actions/id_ACTIONS.action.id.yaml
+              $ref: ../Data-Dict/Installments/id_INSTALLMENTS.action.id.yaml
+              x-stoplight:
+                id: rzvy5vw6tgrcg
             type:
-              $ref: ../Data-Dict/Actions/type_ACTIONS.action.type.yaml
+              $ref: ../Data-Dict/Installments/type_INSTALLMENTS.action.type.yaml
+              x-stoplight:
+                id: k62eu2t88lhf4
             time_created:
-              $ref: ../Data-Dict/Actions/time_created_ACTIONS.action.time_created.yaml
+              $ref: ../Data-Dict/Installments/time_created_INSTALLMENTS.action.time_created.yaml
+              x-stoplight:
+                id: 5epp7a7o6vyie
             result_code:
-              $ref: ../Data-Dict/Actions/result_code_ACTIONS.action.result_code.yaml
+              $ref: ../Data-Dict/Installments/result_code_INSTALLMENTS.action.result_code.yaml
+              x-stoplight:
+                id: 8v3gyo9x9c0qg
             app_id:
-              $ref: ../Data-Dict/Actions/app_id_ACTIONS.action.app_id.yaml
+              $ref: ../Data-Dict/Installments/app_id_INSTALLMENTS.action.app_id.yaml
+              x-stoplight:
+                id: 84asfpyp63qwr
             app_name:
-              $ref: ../Data-Dict/Actions/app_name_ACTIONS.action.app_name.yaml
-    actions_list_single:
-      type: object
-      x-stoplight:
-        id: bwexx6hb3mq84
-      properties:
-        id:
-          $ref: ../Data-Dict/Actions/id_ACTIONS.id.yaml
-        type:
-          $ref: ../Data-Dict/Actions/type_ACTIONS.type.yaml
-        time_created:
-          $ref: ../Data-Dict/Actions/time_created_ACTIONS.time_created.yaml
-        resource:
-          $ref: ../Data-Dict/Actions/resource_ACTIONS.resource.yaml
-        resource_id:
-          $ref: ../Data-Dict/Actions/resource_id_ACTIONS.resource_id.yaml
-        resource_status:
-          $ref: ../Data-Dict/Actions/resource_status_ACTIONS.resource_status.yaml
-        version:
-          $ref: ../Data-Dict/Actions/version_ACTIONS.version.yaml
-        http_response_code:
-          $ref: ../Data-Dict/Actions/http_response_code_ACTIONS.http_response_code.yaml
-        response_code:
-          $ref: ../Data-Dict/Actions/response_code_ACTIONS.response_code.yaml
-        app_id:
-          $ref: ../Data-Dict/Actions/app_id_ACTIONS.app_id.yaml
-        app_name:
-          $ref: ../Data-Dict/Actions/app_name_ACTIONS.app_name.yaml
-        merchant_name:
-          $ref: ../Data-Dict/Actions/merchant_name_ACTIONS.merchant_name.yaml
-        account_name:
-          $ref: ../Data-Dict/Actions/account_name_ACTIONS.account_name.yaml
-    action_single:
-      type: object
-      x-stoplight:
-        id: 0bdpufhzmqngd
-      properties:
-        id:
-          $ref: ../Data-Dict/Actions/id_ACTIONS.id.yaml
-        type:
-          $ref: ../Data-Dict/Actions/type_ACTIONS.type.yaml
-        time_created:
-          $ref: ../Data-Dict/Actions/time_created_ACTIONS.time_created.yaml
-        resource:
-          $ref: ../Data-Dict/Actions/resource_ACTIONS.resource.yaml
-        resource_id:
-          $ref: ../Data-Dict/Actions/resource_id_ACTIONS.resource_id.yaml
-        resource_parent_id:
-          $ref: ../Data-Dict/Actions/resource_parent_id_ACTIONS.resource_parent_id.yaml
-        resource_status:
-          $ref: ../Data-Dict/Actions/resource_status_ACTIONS.resource_status.yaml
-        resource_request_url:
-          $ref: ../Data-Dict/Actions/resource_request_url_ACTIONS.resource_request_url.yaml
-        version:
-          $ref: ../Data-Dict/Actions/version_ACTIONS.version.yaml
-        http_response_code:
-          $ref: ../Data-Dict/Actions/http_response_code_ACTIONS.http_response_code.yaml
-        response_code:
-          $ref: ../Data-Dict/Actions/response_code_ACTIONS.response_code.yaml
-        response_detailed_code:
-          $ref: ../Data-Dict/Actions/response_detailed_code_ACTIONS.response_detailed_code.yaml
-        response_detailed_message:
-          $ref: ../Data-Dict/Actions/response_detailed_message_ACTIONS.response_detailed_message.yaml
-        app_id:
-          $ref: ../Data-Dict/Actions/app_id_ACTIONS.app_id.yaml
-        app_name:
-          $ref: ../Data-Dict/Actions/app_name_ACTIONS.app_name.yaml
-        email:
-          $ref: ../Data-Dict/Actions/email_ACTIONS.email.yaml
-        merchant_id:
-          $ref: ../Data-Dict/Actions/merchant_id_ACTIONS.merchant_id.yaml
-        merchant_name:
-          $ref: ../Data-Dict/Actions/merchant_name_ACTIONS.merchant_name.yaml
-        account_id:
-          $ref: ../Data-Dict/Actions/account_id_ACTIONS.account_id.yaml
-        account_name:
-          $ref: ../Data-Dict/Actions/account_name_ACTIONS.account_name.yaml
-        source_location:
-          $ref: ../Data-Dict/Actions/source_location_ACTIONS.source_location.yaml
-        destination_location:
-          $ref: ../Data-Dict/Actions/destination_location_ACTIONS.destination_location.yaml
-        message_received:
-          $ref: ../Data-Dict/Actions/message_received_ACTIONS.message_received.yaml
-        message_sent:
-          $ref: ../Data-Dict/Actions/message_sent_ACTIONS.message_sent.yaml
-        metrics:
-          $ref: ../Data-Dict/Actions/metrics_ACTIONS.metrics.yaml
-        total_time_milliseconds:
-          $ref: ../Data-Dict/Actions/total_time_milliseconds_ACTIONS.total_time_milliseconds.yaml
-        total_time_downstream_milliseconds:
-          $ref: ../Data-Dict/Actions/total_time_downstreams_milliseconds_ACTIONS.total_time_downstreams_milliseconds.yaml
-        action:
-          type: object
-          properties:
-            id:
-              $ref: ../Data-Dict/Actions/id_ACTIONS.action.id.yaml
-            type:
-              $ref: ../Data-Dict/Actions/type_ACTIONS.action.type.yaml
-            time_created:
-              $ref: ../Data-Dict/Actions/time_created_ACTIONS.action.time_created.yaml
-            result_code:
-              $ref: ../Data-Dict/Actions/result_code_ACTIONS.action.result_code.yaml
-            app_id:
-              $ref: ../Data-Dict/Actions/app_id_ACTIONS.action.app_id.yaml
-            app_name:
-              $ref: ../Data-Dict/Actions/app_name_ACTIONS.action.app_name.yaml
-  securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-security:
-  - bearerAuth: []
+              $ref: ../Data-Dict/Installments/app_name_INSTALLMENTS.action.app_name.yaml
+              x-stoplight:
+                id: ptwqf5hvodqv4
