@@ -128,15 +128,15 @@ components:
       type: object
       properties:
         id:
-          $ref: ../Data-Dict/Installments/id_INSTALLMENTS.id.yaml
+          $ref: ../Data-Dict/Decrypt/id_DECRYPT.id.yaml
           x-stoplight:
             id: hfg8q2re515fa
         time_created:
-          $ref: ../Data-Dict/Installments/time_created_INSTALLMENTS.time_created.yaml
+          $ref: ../Data-Dict/Decrypt/time_created_DECRYPT.time_created.yaml
           x-stoplight:
             id: 3v1en90edkc72
         type:
-          $ref: ../Data-Dict/Installments/type_INSTALLMENTS.type.yaml
+          $ref: ../Data-Dict/Decrypt/status_DECRYPT.status.yaml
           x-stoplight:
             id: 8knpyay5kdxaa
         status:
@@ -144,66 +144,84 @@ components:
           x-stoplight:
             id: wpfprn83rdvuo
         channel:
-          $ref: ../Data-Dict/Installments/channel_INSTALLMENTS.channel.yaml
+          $ref: ../Data-Dict/Decrypt/channel_DECRYPT.channel.yaml
           x-stoplight:
             id: buz0m7l43op9y
-        amount:
-          $ref: ../Data-Dict/Installments/amount_INSTALLMENTS.amount.yaml
-          x-stoplight:
-            id: g72zvijdu4rpc
-        currency:
-          $ref: ../Data-Dict/Installments/currency_INSTALLMENTS.currency.yaml
-          x-stoplight:
-            id: w7uhujbbdzfng
-        country:
-          $ref: ../Data-Dict/Installments/country_INSTALLMENTS.country.yaml
-          x-stoplight:
-            id: mmccufnn3v8qr
         merchant_id:
-          $ref: ../Data-Dict/Installments/merchant_id_INSTALLMENTS.merchant_id.yaml
+          $ref: ../Data-Dict/Decrypt/merchant_id_DECRYPT.merchant_id.yaml
           x-stoplight:
             id: bmlj78flm044j
         merchant_name:
-          $ref: ../Data-Dict/Installments/merchant_name_INSTALLMENTS.merchant_name.yaml
+          $ref: ../Data-Dict/Decrypt/merchant_name_DECRYPT.merchant_name.yaml
           x-stoplight:
             id: jvou3djcwzevs
         account_id:
-          $ref: ../Data-Dict/Installments/account_id_INSTALLMENTS.account_id.yaml
+          $ref: ../Data-Dict/Decrypt/account_id_DECRYPT.account_id.yaml
           x-stoplight:
             id: 7hxrjb26v1591
         account_name:
-          $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
+          $ref: ../Data-Dict/Decrypt/account_name_DECRYPT.account_name.yaml
           x-stoplight:
             id: drria0lkvjphe
-        terms:
-          type: array
+        payer:
+          type: object
           x-stoplight:
             id: 3rjokoydsp0m9
-          items:
-            x-stoplight:
-              id: xdftbdi1rlvp8
-            type: object
-            properties:
-              reference:
-                $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.terms.reference.yaml
-                x-stoplight:
-                  id: jb02t4cctq4gw
-              name:
-                $ref: ../Data-Dict/Installments/name_INSTALLMENTS.terms.name.yaml
-                x-stoplight:
-                  id: z8gyizi3ukjs2
-              mode:
-                $ref: ../Data-Dict/Installments/mode_INSTALLMENTS.terms.mode.yaml
-                x-stoplight:
-                  id: lw1bzi7ufw4jy
-              count:
-                $ref: ../Data-Dict/Installments/count_INSTALLMENTS.terms.count.yaml
-                x-stoplight:
-                  id: yzufl6l68inma
-              grace_period_count:
-                $ref: ../Data-Dict/Installments/grace_period_count_INSTALLMENTS.terms.grace_period_count.yaml
-                x-stoplight:
-                  id: lrixmfsb6bl37
+          properties:
+            first_name:
+              $ref: ../Data-Dict/Decrypt/first_name_DECRYPT.payer.first_name.yaml
+              x-stoplight:
+                id: iwetkcmtlvi87
+            last_name:
+              $ref: ../Data-Dict/Decrypt/last_name_DECRYPT.payer.last_name.yaml
+              x-stoplight:
+                id: gw7rjy1xe6gxr
+            name:
+              $ref: ../Data-Dict/Decrypt/name_DECRYPT.payer.name.yaml
+              x-stoplight:
+                id: qo9zik6f2fjkf
+            email:
+              $ref: ../Data-Dict/Decrypt/email_DECRYPT.payer.email.yaml
+              x-stoplight:
+                id: jhmwx9nycq5we
+            reference:
+              $ref: ../Data-Dict/Decrypt/reference_DECRYPT.payer.reference.yaml
+              x-stoplight:
+                id: q31yl6fnync1t
+            language:
+              $ref: ../Data-Dict/Decrypt/language_DECRYPT.payer.language.yaml
+              x-stoplight:
+                id: 9lxhoizyt97nc
+            mobile_phone:
+              type: object
+              x-stoplight:
+                id: n5j3v4nf5qff0
+              properties:
+                country_code:
+                  $ref: ../Data-Dict/Decrypt/country_code_DECRYPT.payer.mobile_phone.country_code.yaml
+                  x-stoplight:
+                    id: xwm23q7kmal6q
+                subscriber_number:
+                  $ref: ../Data-Dict/Decrypt/subscriber_number_DECRYPT.payer.mobile_phone.subscriber_number.yaml
+                  x-stoplight:
+                    id: z516a1jvv6r5q
+            enrollment_method:
+              type: string
+              x-stoplight:
+                id: 1pqsy4r8bcxt9
+            time_created:
+              $ref: ../Data-Dict/Decrypt/time_created_DECRYPT.payer.time_created.yaml
+              x-stoplight:
+                id: prckog0s91ixx
+            addresses:
+              type: object
+              x-stoplight:
+                id: ynjbk97pc2zbh
+              properties:
+                country:
+                  $ref: ../Data-Dict/Decrypt/country_DECRYPT.payer.addresses.country.yaml
+                  x-stoplight:
+                    id: 5i3lp8xh6z1kr
         payment_method:
           type: object
           x-stoplight:
