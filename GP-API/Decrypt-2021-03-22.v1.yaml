@@ -28,6 +28,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/post_decrypt_response'
+              examples: {}
         '404':
           description: User Not Found
       operationId: create-decryption
@@ -44,20 +45,21 @@ paths:
             schema:
               $ref: '#/components/schemas/post_decrypt_request'
             examples:
-              Confirm Available Installment Plans:
+              Decrypt Click to Pay:
                 value:
-                  account_name: transaction_processing
-                  channel: CP
-                  amount: '11099'
-                  currency: USD
-                  country: US
-                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  account_name: Transaction_Processing
+                  type: DECRYPT
+                  channel: CNP
                   payment_method:
-                    entry_mode: ECOM
-                    card:
-                      number: '4263970000005262'
-                      expiry_month: '12'
-                      expiry_year: '29'
+                    name: James Mason
+                    entry_mode: IN_APP
+                    digital_wallet:
+                      provider: CLICK_TO_PAY
+                      brand: VISA
+                      payment_token:
+                        data: eyJraWQiOiJ...
+                        dpa_reference: eyJraWQiOiJ...
+                        data_type_indicator: FULL
 components:
   schemas:
     post_decrypt_request:
@@ -121,6 +123,20 @@ components:
                       $ref: ../Data-Dict/Decrypt/data_type_indicator_Decrypt.payment_method.digital_wallet.payment_token.data_type_indicator.yaml
                       x-stoplight:
                         id: 4frg7y9xff7lo
+      examples:
+        - id: DEC_qoXEeNvhABgzRTRNbNpWtVjWMc1off
+          type: DECRYPT
+          account_name: transaction_processing
+          payment_method:
+            entry_mode: ECOM
+            name: John Doe
+            digital_wallet:
+              provider: '4263970000005262'
+              brand: '12'
+              payment_token:
+                data: string
+                dpa_reference: e4ff70d9-a345-f0cc-9e06-196ac1bb6801
+                data_type_indicator: FULL
     post_decrypt_response:
       title: post_decrypt_response
       x-stoplight:
