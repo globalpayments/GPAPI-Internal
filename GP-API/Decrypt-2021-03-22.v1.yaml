@@ -2,10 +2,10 @@ openapi: 3.1.0
 x-stoplight:
   id: o97542k1mbbsa
 info:
-  x-gp-yaml-file-version: 1.1
+  x-gp-yaml-file-version: 1
   title: Decrypt
   version: 2021 03 22
-  description: 'Decrypt represent the installment payment programs that are available to your customers for a specific transaction. We support installment payment programs in Mexico. These programs allow the cardholder to select the terms and the number of payments.  The merchant''s transaction settles for the full amount, but the cardholder gets billed a flat amount for a set number of months.'
+  description: Decrypt represents the decryption of a digital wallet for a specific transaction.
   contact:
     name: API Integrations
     email: api.integrations@globalpay.com
