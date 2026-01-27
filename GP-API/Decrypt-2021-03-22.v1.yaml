@@ -163,6 +163,85 @@ components:
           $ref: ../Data-Dict/Decrypt/account_name_DECRYPT.account_name.yaml
           x-stoplight:
             id: drria0lkvjphe
+        payment_method:
+          type: object
+          x-stoplight:
+            id: 97izyctj9qqmc
+          properties:
+            id:
+              $ref: ../Data-Dict/Decrypt/id_DECRYPT.payment_method.id.yaml
+              x-stoplight:
+                id: z695newkjelg1
+            entry_mode:
+              $ref: ../Data-Dict/Decrypt/entry_mode_DECRYPT.payment_method.entry_mode.yaml
+              x-stoplight:
+                id: 426ndk81tp5jn
+            narrative:
+              $ref: ../Data-Dict/Decrypt/narrative_DECRYPT.payment_method.narrative.yaml
+              x-stoplight:
+                id: 3u6d1xyvdol66
+            digital_wallet:
+              type: object
+              x-stoplight:
+                id: ywqybdmk9727m
+              properties:
+                provider:
+                  $ref: ../Data-Dict/Decrypt/provider_DECRYPT.payment_method.digital_wallet.provider.yaml
+                  x-stoplight:
+                    id: 15txen3zgs08x
+                funding:
+                  $ref: ../Data-Dict/Decrypt/funding_DECRYPT.payment_method.digital_wallet.funding.yaml
+                  x-stoplight:
+                    id: rc34fgijokcqi
+                token_format:
+                  $ref: ../Data-Dict/Decrypt/token_format_DECRYPT.payment_method.digital_wallet.token_format.yaml
+                  x-stoplight:
+                    id: 3hd52563nznh2
+                token_last4:
+                  $ref: ../Data-Dict/Decrypt/token_last4_DECRYPT.payment_method.digital_wallet.token_last4.yaml
+                  x-stoplight:
+                    id: l9we8cwmxtm04
+                eci:
+                  $ref: ../Data-Dict/Decrypt/eci_DECRYPT.payment_method.digital_wallet.eci.yaml
+                  x-stoplight:
+                    id: dmy9cuykyifyr
+                payment_account_reference:
+                  $ref: ../Data-Dict/Decrypt/payment_account_reference_DECRYPT.payment_method.digital_wallet.payment_account_reference.yaml
+                  x-stoplight:
+                    id: e9pac2jybkxz3
+                brand:
+                  $ref: ../Data-Dict/Installments/brand_INSTALLMENTS.payment_method.card.brand.yaml
+                  x-stoplight:
+                    id: hj14v7aw9k0ie
+                authcode:
+                  $ref: ../Data-Dict/Decrypt/authcode_DECRYPT.payment_method.digital_wallet.authcode.yaml
+                  x-stoplight:
+                    id: ibef18nt92dtz
+                brand_reference:
+                  $ref: ../Data-Dict/Decrypt/brand_reference_DECRYPT.payment_method.digital_wallet.brand_reference.yaml
+                  x-stoplight:
+                    id: 584801lzpkm8f
+                image:
+                  type: object
+                  x-stoplight:
+                    id: 1kq5rc1lxxx8h
+                  properties:
+                    width:
+                      $ref: ../Data-Dict/Decrypt/width_DECRYPT.payment_method.digital_wallet.image.width.yaml
+                      x-stoplight:
+                        id: 41yjhfryrgq29
+                    height:
+                      $ref: ../Data-Dict/Decrypt/height_DECRYPT.payment_method.digital_wallet.image.height.yaml
+                      x-stoplight:
+                        id: pt5m4sl6g90iq
+                    url:
+                      $ref: ../Data-Dict/Decrypt/url_DECRYPT.payment_method.digital_wallet.image.url.yaml
+                      x-stoplight:
+                        id: t092qyk3938m6
+                    status:
+                      $ref: ../Data-Dict/Decrypt/status_DECRYPT.payment_method.digital_wallet.image.status.yaml
+                      x-stoplight:
+                        id: gn5r7u0n2tm16
         payer:
           type: object
           x-stoplight:
@@ -205,8 +284,8 @@ components:
                   $ref: ../Data-Dict/Decrypt/subscriber_number_DECRYPT.payer.mobile_phone.subscriber_number.yaml
                   x-stoplight:
                     id: z516a1jvv6r5q
-            enrollment_method:
-              type: string
+            identity_type:
+              $ref: ../Data-Dict/Decrypt/identity_type_DECRYPT.payer.identity_type.yaml
               x-stoplight:
                 id: 1pqsy4r8bcxt9
             time_created:
@@ -222,48 +301,6 @@ components:
                   $ref: ../Data-Dict/Decrypt/country_DECRYPT.payer.addresses.country.yaml
                   x-stoplight:
                     id: 5i3lp8xh6z1kr
-        payment_method:
-          type: object
-          x-stoplight:
-            id: 97izyctj9qqmc
-          properties:
-            entry_mode:
-              $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
-              x-stoplight:
-                id: 426ndk81tp5jn
-            card:
-              type: object
-              x-stoplight:
-                id: ywqybdmk9727m
-              properties:
-                masked_number_last4:
-                  $ref: ../Data-Dict/Installments/masked_number_last4_INSTALLMENTS.payment_method.card.masked_number_last4.yaml
-                  x-stoplight:
-                    id: l9we8cwmxtm04
-                expiry_month:
-                  $ref: ../Data-Dict/Installments/expiry_month_INSTALLMENTS.payment_method.card.expiry_month.yaml
-                  x-stoplight:
-                    id: 3hd52563nznh2
-                expiry_year:
-                  $ref: ../Data-Dict/Installments/expiry_year_INSTALLMENTS.payment_method.card.expiry_year.yaml
-                  x-stoplight:
-                    id: dmy9cuykyifyr
-                funding:
-                  $ref: ../Data-Dict/Installments/funding_INSTALLMENTS.payment_method.card.funding.yaml
-                  x-stoplight:
-                    id: rc34fgijokcqi
-                brand:
-                  $ref: ../Data-Dict/Installments/brand_INSTALLMENTS.payment_method.card.brand.yaml
-                  x-stoplight:
-                    id: hj14v7aw9k0ie
-                issuer:
-                  $ref: ../Data-Dict/Installments/issuer_INSTALLMENTS.payment_method.card.issuer.yaml
-                  x-stoplight:
-                    id: e9pac2jybkxz3
-                country:
-                  $ref: ../Data-Dict/Installments/country_INSTALLMENTS.payment_method.card.country.yaml
-                  x-stoplight:
-                    id: ibef18nt92dtz
         action:
           type: object
           x-stoplight:
