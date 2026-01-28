@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: uqkb4yny1y3xt
+description: 'The waiting interval between payments for the RECURRING transactions.For example, interval=MONTH and interval_count=3 bills every 3 months.'

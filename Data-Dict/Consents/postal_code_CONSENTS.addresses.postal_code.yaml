@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 2hgtwe9zcmvbm
+description: The postal code of the address.
+minLength: 1
+maxLength: 255

@@ -1,0 +1,4 @@
+type: string
+description: Used to determine whether to return the longest or shortest tenure/duration plans depending on the amount sent. The amount should be sent in the smallest unit of the required currency.
+
+example: "200"

@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 9bbqn9knw8klr
+description: 'The network token,provided by the brands as a more secure alternative to the card number.'

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: dnc0a01h2nyan
+description: This is the Terms and conditions (T&C)  URL hosted by the Issuer to be displayed to the cardholder for acceptance when initiating a plan acceptance for this plan
+example: www.myurl.com

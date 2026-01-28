@@ -1,6 +1,0 @@
-type: string
-x-stoplight:
-  id: trgf33ryxmxx9
-description: The card providers description of their card product.
-minLength: 1
-maxLength: 50

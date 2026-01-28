@@ -1,7 +1,0 @@
-type: string
-x-stoplight:
-  id: pwvo07xyrvqq2
-description: The last 4 digits of the card number.
-example: '1234'
-minLength: 1
-maxLength: 4

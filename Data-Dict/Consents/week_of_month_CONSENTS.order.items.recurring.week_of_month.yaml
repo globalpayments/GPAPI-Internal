@@ -1,0 +1,5 @@
+type: string
+description: >
+  Week of month that the RECURRING payment occurs on.Required if both
+  frequency_type is MONTH
+  day_of_week is specified and day_of_month is not specified

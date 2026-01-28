@@ -749,6 +749,10 @@ paths:
                   $ref: ../Data-Dict/Links/shipping_amount_LINKS.shipping_amount.yaml
                 expiration_date:
                   $ref: ../Data-Dict/Links/expriation_date_LINKS.expriation_date.yaml
+                message_type:
+                  $ref: ../Data-Dict/Links/message_type_LINKS.message_type.yaml
+                  x-stoplight:
+                    id: odh9cim2isqcr
                 'images ':
                   type: object
                   properties:

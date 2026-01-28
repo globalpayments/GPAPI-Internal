@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
-  id: t21h3ptpajmgf
+  id: a77j7crg2p2s0
 description: The result code associated with the payment method used to process this transaction.
+example: 0
 minLength: 1
 maxLength: 50
-example: '00'

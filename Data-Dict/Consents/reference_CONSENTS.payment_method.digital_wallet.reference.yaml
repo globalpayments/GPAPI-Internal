@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: hqne8mpbr1q46
+description: The consent ID returned by provider. Merchant will use this reference to launch the KONEK UI.

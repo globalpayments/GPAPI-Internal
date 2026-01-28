@@ -645,6 +645,77 @@ paths:
                     return_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
                     status_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
                     cancel_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
+              Network Token - Merchant Initiated(MIT):
+                value:
+                  account_name: Transaction_Processing
+                  type: SALE
+                  channel: CNP
+                  amount: '1999'
+                  currency: EUR
+                  reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
+                  country: DE
+                  initiator: MERCHANT
+                  stored_credential:
+                    model: RECURRING
+                    reason: INCREMENTAL
+                    sequence: SUBSEQUENT
+                  payment_method:
+                    name: James Mason
+                    entry_mode: ECOM
+                    authentication:
+                      id: AUT_d455464a-115c-46b7-9622-6829e0326e23
+                    card:
+                      network_token_expiry_month: '12'
+                      network_token_expiry_year: '30'
+                      network_token: '4895370019013736'
+                      avs_address: Flat 123
+                      avs_postal_code: '50001'
+              Network Token - Customer Initiated (CIT):
+                value:
+                  account_name: Transaction_Processing
+                  type: SALE
+                  channel: CNP
+                  amount: '1999'
+                  currency: EUR
+                  reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
+                  country: DE
+                  initiator: PAYER
+                  stored_credential:
+                    model: RECURRING
+                    reason: INCREMENTAL
+                    sequence: SUBSEQUENT
+                  payment_method:
+                    name: James Mason
+                    entry_mode: ECOM
+                    authentication:
+                      id: AUT_d455464a-115c-46b7-9622-6829e0326e23
+                    card:
+                      network_token_expiry_month: '12'
+                      network_token_expiry_year: '30'
+                      cryptogram: AwAAAAABpS+FG8EAAABMgz0AAAA=
+                      eci: '07'
+                      network_token: '4895370019013736'
+                      avs_address: Flat 123
+                      avs_postal_code: '50001'
+              Network Token - Customer Initiated (CIT) with stored Card:
+                value:
+                  account_name: Transaction_Processing
+                  type: SALE
+                  channel: CNP
+                  amount: '1999'
+                  currency: EUR
+                  reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
+                  country: DE
+                  initiator: PAYER
+                  stored_credential:
+                    model: RECURRING
+                    reason: INCREMENTAL
+                    sequence: SUBSEQUENT
+                  payment_method:
+                    id: PMT_563277b7-277a-4795-955a-20a4af885026
+                    usage_mode: USE_NETWORK_TOKEN
+                    name: James Mason
+                    entry_mode: ECOM
         required: true
         description: ''
       responses:
@@ -2121,6 +2192,14 @@ components:
               $ref: ../Data-Dict/Transactions/storage_mode_TRANSACTIONS.payer.storage_mode.yaml
               x-stoplight:
                 id: sxheu51p3mxe6
+            email:
+              $ref: ../Data-Dict/Transactions/email_TRANSACTIONS.payer.email.yaml
+              x-stoplight:
+                id: 7gjzhilcapshe
+            language:
+              $ref: ../Data-Dict/Transactions/language_TRANSACTIONS.payer.language.yaml
+              x-stoplight:
+                id: w7ajhvq2f927c
         payment_method:
           $ref: '#/components/schemas/payment_method_request'
         device:
@@ -2215,6 +2294,14 @@ components:
           x-stoplight:
             id: 721ldprogekjo
           properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.installment.id.yaml
+              x-stoplight:
+                id: 0q9igg86owb93
+            reference:
+              $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.installment.reference.yaml
+              x-stoplight:
+                id: odye77kgahfqg
             program:
               $ref: ../Data-Dict/Transactions/program_TRANSACTIONS.installment.program.yaml
               x-stoplight:
@@ -2378,6 +2465,10 @@ components:
           x-stoplight:
             id: z2mmschcpg10u
           properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.installment.id.yaml
+              x-stoplight:
+                id: vhixxahco9xy9
             program:
               $ref: ../Data-Dict/Transactions/program_TRANSACTIONS.installment.program.yaml
               x-stoplight:
@@ -2468,6 +2559,10 @@ components:
           $ref: ../Data-Dict/Transactions/usage_mode_TRANSACTIONS.payment_method.usage_mode.yaml
           x-stoplight:
             id: pexrc9pdyk5ll
+        program_type:
+          $ref: ../Data-Dict/Transactions/program_type_TRANSACTIONS.payment_method.program_type.yaml
+          x-stoplight:
+            id: y2t5pagjjpu56
         encryption:
           type: object
           properties:
@@ -2629,6 +2724,14 @@ components:
           $ref: ../Data-Dict/Transactions/payment_account_reference_mode_TRANSACTIONS.payment_method.card.payment_account_reference_mode.yaml
           x-stoplight:
             id: sc0k30x37d3u5
+        cryptogram:
+          $ref: ../Data-Dict/Transactions/cryptogram_TRANSACTIONS.payment_method.card.cryptogram.yaml
+          x-stoplight:
+            id: zghbt2a9ci72s
+        eci:
+          $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.card.eci.yaml
+          x-stoplight:
+            id: l6zm5wn1pnx6j
     card_response:
       type: object
       x-stoplight:

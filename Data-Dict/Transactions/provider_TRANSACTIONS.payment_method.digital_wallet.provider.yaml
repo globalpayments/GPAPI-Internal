@@ -5,6 +5,5 @@ enum:
   - APPLEPAY
   - GOOGLE_PAY
   - CLICK_TO_PAY
-  - EXPRESS_PAY
 minLength: 1
 maxLength: 50

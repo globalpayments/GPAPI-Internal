@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: w05u1yhw023e1
+description: Status of the consent
+enum:
+  - INITIATED
+  - APPROVED
+  - CANCELLED
+  - DECLINED
+  - ACTIVE

@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: u9qkl0dm2iwjn
+description: A PO Box number to receive mail and packages
+minLength: 1
+maxLength: 255

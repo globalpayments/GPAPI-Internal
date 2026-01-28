@@ -1,6 +1,0 @@
-type: string
-x-stoplight:
-  id: 58ntk17jm5dtx
-description: Digital Wallet provider defined version.
-minLength: 1
-maxLength: 50

@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: c3l7hpxl58ih6
+description: Indicates the card brand that issued the card.

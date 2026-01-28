@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: jz19t6nnu5ap5
+description: The payment type of the  item purchased with order

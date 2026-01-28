@@ -1,0 +1,8 @@
+type: string
+description: >
+ Specifies the max amount the customer can be charged per billing cycle for RECURRING.
+ One of amount_capped and amount_variance must be specified. If amount_capped is specified
+    - The value must be greater than amount value
+    - The value in amount_variance is ignored
+minLength: 1
+maxLength: 50

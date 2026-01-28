@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: azzkitp72rz86
+description: The nature of the recurring transaction that the customer is initiating.

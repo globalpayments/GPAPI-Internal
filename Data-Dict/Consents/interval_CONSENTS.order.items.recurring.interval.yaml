@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 1sdo82ifbjmdn
+description: Interval of the payments in the billing cycle for RECURRING.

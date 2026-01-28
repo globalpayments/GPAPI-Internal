@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 74w05uvv2k2p9
+description: This indicated the version of the Terms and Conditions displayed to the cardholder
+example: '2'

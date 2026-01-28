@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: trkex051775ev
+description: Annual percentage rate (APR) as configured by the Issuer during plan creation.
+example: '13.99'
