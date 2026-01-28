@@ -2192,6 +2192,14 @@ components:
               $ref: ../Data-Dict/Transactions/storage_mode_TRANSACTIONS.payer.storage_mode.yaml
               x-stoplight:
                 id: sxheu51p3mxe6
+            email:
+              $ref: ../Data-Dict/Transactions/email_TRANSACTIONS.payer.email.yaml
+              x-stoplight:
+                id: 7gjzhilcapshe
+            language:
+              $ref: ../Data-Dict/Transactions/language_TRANSACTIONS.payer.language.yaml
+              x-stoplight:
+                id: w7ajhvq2f927c
         payment_method:
           $ref: '#/components/schemas/payment_method_request'
         device:
