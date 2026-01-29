@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: wclb1ttxkp9b3
+description: The amount that reflects the additional charge the merchant applied to the transaction for using a specific payment method.
+example: Chicago
+minLength: 1
+maxLength: 50

@@ -363,6 +363,14 @@ components:
           $ref: ../Data-Dict/Payers/last_name_PAYERS.last_name.yaml
         reference:
           $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
+        email:
+          $ref: ../Data-Dict/Payers/email_PAYERS.email.yaml
+          x-stoplight:
+            id: hapspomc3m3v6
+        language:
+          $ref: ../Data-Dict/Payers/language_PAYERS.language.yaml
+          x-stoplight:
+            id: i3vv7ismowqoq
         payment_methods:
           x-stoplight:
             id: mpd5vrsr64prs
@@ -552,6 +560,9 @@ components:
       x-stoplight:
         id: hcb2to3g8xcyl
       type: object
+      required:
+        - first_name
+        - last_name
       properties:
         first_name:
           $ref: ../Data-Dict/Payers/first_name_PAYERS.first_name.yaml
@@ -559,6 +570,14 @@ components:
           $ref: ../Data-Dict/Payers/last_name_PAYERS.last_name.yaml
         reference:
           $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
+        email:
+          $ref: ../Data-Dict/Payers/email_PAYERS.email.yaml
+          x-stoplight:
+            id: bmq75d8yscr4p
+        language:
+          $ref: ../Data-Dict/Payers/language_PAYERS.language.yaml
+          x-stoplight:
+            id: r9e5bd0jqdxyh
         payment_methods:
           x-stoplight:
             id: s2f25i0wwkk5v
@@ -572,9 +591,6 @@ components:
                 $ref: ../Data-Dict/Payers/id_PAYERS.payment_methods.id.yaml
               default:
                 $ref: ../Data-Dict/Payers/default_PAYERS.payment_methods.default.yaml
-      required:
-        - first_name
-        - last_name
     EditRequest:
       title: CreateRequest
       x-stoplight:
@@ -741,6 +757,14 @@ components:
                 $ref: ../Data-Dict/Payers/last_name_PAYERS.last_name.yaml
               reference:
                 $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
+              email:
+                $ref: ../Data-Dict/Payers/email_PAYERS.email.yaml
+                x-stoplight:
+                  id: mqka3z9o8no7w
+              language:
+                $ref: ../Data-Dict/Payers/language_PAYERS.language.yaml
+                x-stoplight:
+                  id: n116bnz15m1rv
               payment_methods:
                 type: object
                 x-stoplight:

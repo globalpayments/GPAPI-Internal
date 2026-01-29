@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: jbpv5de0t770v
+description: A meaningful label for the merchant account set by Global Payments.
+example: transaction_processing
+minLength: 1
+maxLength: 50

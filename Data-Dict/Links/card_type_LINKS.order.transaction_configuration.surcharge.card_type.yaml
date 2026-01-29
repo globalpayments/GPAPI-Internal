@@ -1,0 +1,8 @@
+x-stoplight:
+  id: 3ayjvui1pwxep
+description: 'This indicates whether the surcharge is for a DEBIT, CREDIT or COMMERCIAL card type by the merchant'
+example: Chicago
+enum:
+  - DEBIT
+  - CREDIT
+  - COMMERCIAL
