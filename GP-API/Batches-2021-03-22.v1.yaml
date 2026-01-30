@@ -219,7 +219,7 @@ paths:
     servers: []
   /batches:
     post:
-      summary: Your POST endpoint
+      summary: Close a Batch without using the Global Payments Batch id
       tags: []
       responses:
         '200':
@@ -227,7 +227,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
+                $ref: '#/components/schemas/CloseResponse'
                 x-examples:
                   Example 1:
                     id: BAT_1268247-316
@@ -302,174 +302,6 @@ paths:
                       result_code: SUCCESS
                       app_id: h8dP17P6ZHqoxYuYQAt2uZPvsOjrJfzy
                       app_name: Test_Automation_CERT_Batch_Close
-                properties:
-                  id:
-                    $ref: ../Data-Dict/Batches/id_BATCHES.id.yaml
-                  status:
-                    $ref: ../Data-Dict/Batches/status_BATCHES.status.yaml
-                  time_created:
-                    $ref: ../Data-Dict/Batches/time_created_BATCHES.time_created.yaml
-                  time_last_updated:
-                    $ref: ../Data-Dict/Batches/time_last_updated_BATCHES.time_last_updated.yaml
-                  time_closed:
-                    $ref: ../Data-Dict/Batches/time_closed_BATCHES.time_closed.yaml
-                  open_action_id:
-                    $ref: ../Data-Dict/Batches/open_action_id_BATCHES.open_action_id.yaml
-                  close_action_id:
-                    $ref: ../Data-Dict/Batches/close_action_id_BATCHES.close_action_id.yaml
-                  merchant_id:
-                    $ref: ../Data-Dict/Batches/merchant_id_BATCHES.merchant_id.yaml
-                  merchant_name:
-                    $ref: ../Data-Dict/Batches/merchant_name_BATCHES.merchant_name.yaml
-                  account_id:
-                    $ref: ../Data-Dict/Batches/account_id_BATCHES.account_id.yaml
-                  account_name:
-                    $ref: ../Data-Dict/Batches/account_name_BATCHES.account_name.yaml
-                  site_reference:
-                    $ref: ../Data-Dict/Batches/site_reference_BATCHES.site_reference.yaml
-                  device_reference:
-                    $ref: ../Data-Dict/Batches/device_reference_BATCHES.device_reference.yaml
-                  transaction_count:
-                    $ref: ../Data-Dict/Batches/transaction_count_BATCHES.transaction_count.yaml
-                  amount:
-                    $ref: ../Data-Dict/Batches/amount_BATCHES.amount.yaml
-                  currency:
-                    $ref: ../Data-Dict/Batches/currency_BATCHES.currency.yaml
-                  gratuity_amount:
-                    $ref: ../Data-Dict/Batches/gratuity_amount_BATCHES.gratuity_amount.yaml
-                  sales:
-                    type: object
-                    x-stoplight:
-                      id: ecu1ugcu7yc8g
-                    properties:
-                      count:
-                        $ref: ../Data-Dict/Batches/count_BATCHES.sales.count.yaml
-                      amount:
-                        $ref: ../Data-Dict/Batches/amount_BATCHES.sales.amount.yaml
-                  refunds:
-                    type: object
-                    properties:
-                      count:
-                        $ref: ../Data-Dict/Batches/count_BATCHES.refunds.count.yaml
-                      amount:
-                        $ref: ../Data-Dict/Batches/amount_BATCHES.refunds.amount.yaml
-                  funding_debit:
-                    type: object
-                    properties:
-                      count:
-                        $ref: ../Data-Dict/Batches/count_BATCHES.funding_credit.count.yaml
-                      amount:
-                        $ref: ../Data-Dict/Batches/amount_BATCHES.funding_debit.amount.yaml
-                  funding_credit:
-                    type: object
-                    properties:
-                      count:
-                        $ref: ../Data-Dict/Batches/count_BATCHES.funding_credit.count.yaml
-                      amount:
-                        $ref: ../Data-Dict/Batches/amount_BATCHES.funding_debit.amount.yaml
-                  brand_breakdown:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        brand:
-                          $ref: ../Data-Dict/Batches/brand_BATCHES.brand_breakdown.brand.yaml
-                        count:
-                          $ref: ../Data-Dict/Batches/count_BATCHES.brand_breakdown.count.yaml
-                        amount:
-                          $ref: ../Data-Dict/Batches/amount_BATCHES.brand_breakdown.amount.yaml
-                        gratuity_amount:
-                          $ref: ../Data-Dict/Batches/gratuity_amount_BATCHES.brand_breakdown.gratuity_amount.yaml
-                        sales:
-                          type: object
-                          properties:
-                            count:
-                              type: integer
-                            amount:
-                              type: string
-                        refunds:
-                          type: object
-                          properties:
-                            count:
-                              type: integer
-                            amount:
-                              type: string
-                        funding_debit:
-                          type: object
-                          properties:
-                            count:
-                              type: integer
-                            amount:
-                              type: string
-                        funding_credit:
-                          type: object
-                          properties:
-                            count:
-                              type: integer
-                            amount:
-                              type: string
-                  host_breakdown:
-                    type: object
-                    properties:
-                      merchant_name:
-                        $ref: ../Data-Dict/Batches/merchant_name_BATCHES.host_breakdown.merchant_name.yaml
-                      reference:
-                        type: string
-                      count:
-                        $ref: ../Data-Dict/Batches/count_BATCHES.host_breakdown.count.yaml
-                      amount:
-                        $ref: ../Data-Dict/Batches/amount_BATCHES.host_breakdown.amount.yaml
-                      funding_debit:
-                        type: object
-                        properties:
-                          sales:
-                            type: object
-                            x-stoplight:
-                              id: 2ib3ef6qhw3dv
-                            properties:
-                              count:
-                                $ref: ../Data-Dict/Batches/count_BATCHES.host_breakdown.funding_debit.sales.count.yaml
-                              amount:
-                                $ref: ../Data-Dict/Batches/amount_BATCHES.host_breakdown.funding_debit.sales.amount.yaml
-                          refunds:
-                            type: object
-                            properties:
-                              count:
-                                $ref: ../Data-Dict/Batches/count_BATCHES.host_breakdown.funding_debit.refunds.count.yaml
-                              amount:
-                                $ref: ../Data-Dict/Batches/amount_BATCHES.host_breakdown.funding_debit.refunds.amount.yaml
-                      funding_credit:
-                        type: object
-                        properties:
-                          sales:
-                            type: object
-                            properties:
-                              count:
-                                $ref: ../Data-Dict/Batches/count_BATCHES.host_breakdown.funding_credit.sales.count.yaml
-                              amount:
-                                $ref: ../Data-Dict/Batches/amount_BATCHES.host_breakdown.funding_debit.sales.amount.yaml
-                          refunds:
-                            type: object
-                            properties:
-                              count:
-                                $ref: ../Data-Dict/Batches/count_BATCHES.host_breakdown.funding_credit.refunds.count.yaml
-                              amount:
-                                $ref: ../Data-Dict/Batches/amount_BATCHES.host_breakdown.funding_credit.refunds.amount.yaml
-                  action:
-                    type: object
-                    properties:
-                      id:
-                        $ref: ../Data-Dict/Batches/id_BATCHES.action.id.yaml
-                      type:
-                        $ref: ../Data-Dict/Batches/type_BATCHES.action.type.yaml
-                      time_created:
-                        $ref: ../Data-Dict/Batches/time_created_BATCHES.action.time_created.yaml
-                      result_code:
-                        $ref: ../Data-Dict/Batches/result_code_BATCHES.action.result_code.yaml
-                      app_id:
-                        $ref: ../Data-Dict/Batches/app_id_BATCHES.action.app_id.yaml
-                      app_name:
-                        $ref: ../Data-Dict/Batches/app_name_BATCHES.action.app_name.yaml
       operationId: post-batches
       x-stoplight:
         id: 20bkipmvrx2qv
@@ -487,6 +319,10 @@ paths:
                   payment_methods:
                     - APM
               properties:
+                account_id:
+                  $ref: ../Data-Dict/Batches/account_id_BATCHES.account_id.yaml
+                  x-stoplight:
+                    id: kvb0tliwb3ht6
                 account_name:
                   $ref: ../Data-Dict/Batches/account_name_BATCHES.account_name.yaml
                 channel:
@@ -494,7 +330,7 @@ paths:
                 currency:
                   $ref: ../Data-Dict/Batches/currency_BATCHES.currency.yaml
                 country:
-                  type: string
+                  $ref: ../Data-Dict/Batches/currency_BATCHES.currency.yaml
                 payment_methods:
                   type: array
                   items:
@@ -510,9 +346,11 @@ paths:
                     - APM
         description: ''
       parameters:
-        - schema:
-            type: string
-          in: header
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+      description: "This endpoint is to make the batch_id field optional on batch close requests.\r\nUsing account name/id & routing config fields in the body of this request helps to enable the lookup of the portico credetials via GP-API to speed up the process of finding the batch. \r\nPortico does not require a batch_id for batch close, and if there are no txns (i.e. terminal is swapped, or merchant is closed on Sunday, etc.), the terminal will still end a batch close at the preset time and Portico will send back a 'no transactions' type response.   Thus, this is a solution introduced by GPAPI to make a batch_id value optional on batch close.\r\n"
 components:
   schemas:
     GetResponse:
