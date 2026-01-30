@@ -330,7 +330,7 @@ paths:
                 currency:
                   $ref: ../Data-Dict/Batches/currency_BATCHES.currency.yaml
                 country:
-                  $ref: ../Data-Dict/Batches/currency_BATCHES.currency.yaml
+                  type: string
                 payment_methods:
                   type: array
                   items:
