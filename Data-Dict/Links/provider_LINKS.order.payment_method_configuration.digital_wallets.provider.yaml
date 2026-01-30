@@ -1,0 +1,11 @@
+type: array
+x-stoplight:
+  id: njgwrwh39qlza
+description: 'This field is used to enable/disable Google Pay, Apple Pay, Click to Pay button on HPP.'
+items:
+  x-stoplight:
+    id: awf3en78p8h0z
+  enum:
+    - GOOGLE_PAY
+    - APPLE_PAY
+    - CLICK_TO_PAY

@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 8b671vgctggsu
+description: URL that houses the card art image to be used for presentation purposes
