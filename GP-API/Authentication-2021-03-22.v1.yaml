@@ -983,6 +983,10 @@ components:
               $ref: ../Data-Dict/Authentications/authentication_timestamp_AUTHENTICATIONS.payer_login_data.authentication_timestamp.yaml
             authentication_type:
               $ref: ../Data-Dict/Authentications/authentication_type_AUTHENTICATIONS.payer_login_data.authentication_type.yaml
+            authentication_data:
+              $ref: ../Data-Dict/Authentications/authentication_data_AUTHENTICATIONS.payer_login_data.authentication_data.yaml
+              x-stoplight:
+                id: 5t2fg6dbnvvqg
         payer_prior_three_ds_authentication_data:
           type: object
           properties:
