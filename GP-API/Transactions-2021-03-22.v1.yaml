@@ -1219,29 +1219,11 @@ paths:
             schema:
               $ref: '#/components/schemas/change_amount_request_reversal'
             examples:
-              Interac - Void:
-                value:
-                  account_name: UPAGAPI3
-                  amount: '103'
-                  reversal_reason: CUSTOMERCANCELLATION
-                  payment_method:
-                    first_name: Jane
-                    last_name: Doe
-                    entry_mode: CONTACTLESS_CHIP
-                    card:
-                      funding: DEBIT
-                      track: ;0012030000000003=28122200897740000001?
-                      account_type: CHECKING
-                      tag: 820219008407A0000002771010950500800080009A032209089C01005F280201245F2A0201245F3401019F02060000000010009F03060000000000009F080200029F090200019F10161502850400B100000000B280000000000000000000009F1A0201249F2608354C58202583C1B29F2701809F3303E0B0C89F34030403029F3501229F3602000E9F37044B17E5039F410400000003
-                  device:
-                    time: '2025-12-03T09:40:04'
-                    sequence_number: '000010011151'
-                    serial_number: '123456'
               Interac - Reversal:
                 value:
                   account_name: transaction_processing
                   amount: '103'
-                  reversal_reason: TERMINALERROR
+                  reversal_reason: CUSTOMERCANCELLATION
                   payment_method:
                     first_name: Jane
                     last_name: Doe

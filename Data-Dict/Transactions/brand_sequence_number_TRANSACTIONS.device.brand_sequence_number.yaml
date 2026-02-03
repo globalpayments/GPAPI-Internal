@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: ywuswlbitbejn
+description: Host advising expected POS sequence number that needs to be supplied
+minLength: 1
+maxLength: 50
