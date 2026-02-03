@@ -204,8 +204,8 @@ paths:
                     $ref: ../Data-Dict/Consents/account_name_CONSENTS.account_name.yaml
                   reference:
                     $ref: ../Data-Dict/Consents/reference_CONSENTS.reference.yaml
-                  reason:
-                    type: string
+                  description:
+                    $ref: ../Data-Dict/Consents/description_CONSENTS.description.yaml
                     x-stoplight:
                       id: zq1fs7h2apu47
                   action:
@@ -255,15 +255,15 @@ paths:
                   $ref: ../Data-Dict/Consents/reference_CONSENTS.reference.yaml
                   x-stoplight:
                     id: dd18ntvmjv7rv
-                reason:
-                  type: string
+                description:
+                  $ref: ../Data-Dict/Consents/description_CONSENTS.description.yaml
                   x-stoplight:
                     id: ltnf7o52inlt4
             examples:
               Cancel Consent:
                 value:
                   reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
-                  reason: Cancelled by customer
+                  description: Cancelled by customer
       parameters:
         - schema:
             type: string
