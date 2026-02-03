@@ -326,15 +326,13 @@ paths:
                 account_name:
                   $ref: ../Data-Dict/Batches/account_name_BATCHES.account_name.yaml
                 channel:
-                  type: string
+                  $ref: ../Data-Dict/Batches/channel_BATCHES.channel.yaml
                 currency:
                   $ref: ../Data-Dict/Batches/currency_BATCHES.currency.yaml
                 country:
-                  type: string
+                  $ref: ../Data-Dict/Batches/country_BATCHES.country.yaml
                 payment_methods:
-                  type: array
-                  items:
-                    type: string
+                  $ref: ../Data-Dict/Batches/payment_methods_BATCHES.payment_methods.yaml
             examples:
               Example 1:
                 value:
