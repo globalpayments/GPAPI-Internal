@@ -3014,6 +3014,10 @@ components:
             id: n19ag7ya18z2q
         amount:
           $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.reversal.amount.yaml
+        reversal_reason:
+          $ref: ../Data-Dict/Transactions/reversal_reason_TRANSACTIONS.reversal_reason.yaml
+          x-stoplight:
+            id: u79wurv0c0j1b
         currency_conversion:
           type: object
           x-stoplight:
@@ -3076,6 +3080,14 @@ components:
               $ref: ../Data-Dict/Transactions/serial_number_TRANSACTIONS.device.serial_number.yaml
               x-stoplight:
                 id: 458tq3ff39sw4
+            host_response_code:
+              $ref: ../Data-Dict/Transactions/host_response_code_TRANSACTIONS.device.host_response_code.yaml
+              x-stoplight:
+                id: vatma7y0gk1a1
+            brand_sequence_number:
+              $ref: ../Data-Dict/Transactions/brand_sequence_number_TRANSACTIONS.device.brand_sequence_number.yaml
+              x-stoplight:
+                id: lol4yvitg4e1t
     change_amount_and_lodging_request:
       type: object
       properties:
