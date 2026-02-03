@@ -2894,9 +2894,15 @@ components:
             id: 0m6htyuegns1y
     bank_transfer_request:
       type: object
+      x-stoplight:
+        id: 8pnttf967vrhn
       properties:
         account_number:
           $ref: ../Data-Dict/Transactions/account_number_TRANSACTIONS.payment_method.bank_transfer.account_number.yaml
+        account_holder_type:
+          $ref: ../Data-Dict/Transactions/account_holder_type_TRANSACTIONS.payment_method.bank_transfer.account_holder_type.yaml
+          x-stoplight:
+            id: f1wie50wx7l56
         number_type:
           $ref: ../Data-Dict/Transactions/number_type_TRANSACTIONS.payment_method.bank_transfer.number_type.yaml
         check_reference:
@@ -2931,8 +2937,6 @@ components:
                   $ref: ../Data-Dict/Transactions/postal_code_TRANSACTIONS.payment_method.bank_transfer.bank.address.postal_code.yaml
                 country:
                   $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.payment_method.bank_transfer.bank.address.country.yaml
-      x-stoplight:
-        id: 8pnttf967vrhn
     bank_transfer_response:
       type: object
       properties:
