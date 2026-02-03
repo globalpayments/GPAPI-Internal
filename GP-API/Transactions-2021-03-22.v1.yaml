@@ -1237,7 +1237,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/existing_transaction_response'
+                $ref: '#/components/schemas/reversal_response'
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -2989,6 +2989,10 @@ components:
       x-stoplight:
         id: 9e53ff61119c7
       properties:
+        account_name:
+          $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.account_name.yaml
+          x-stoplight:
+            id: n19ag7ya18z2q
         amount:
           $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.reversal.amount.yaml
         currency_conversion:
@@ -2998,6 +3002,61 @@ components:
           properties:
             id:
               $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.currency_conversion.id.yaml
+        payment_method:
+          type: object
+          x-stoplight:
+            id: 52uclbd14em66
+          properties:
+            first_name:
+              $ref: ../Data-Dict/Transactions/first_name_TRANSACTIONS.payment_method.first_name.yaml
+              x-stoplight:
+                id: of6kfh2l66h3u
+            last_name:
+              $ref: ../Data-Dict/Transactions/last_name_TRANSACTIONS.payment_method.last_name.yaml
+              x-stoplight:
+                id: d32qdef1eu18b
+            entry_mode:
+              $ref: ../Data-Dict/Transactions/entry_mode_TRANSACTIONS.payment_method.entry_mode.yaml
+              x-stoplight:
+                id: ce2fo9pdxtq8r
+            card:
+              type: object
+              x-stoplight:
+                id: gkvzwc9ncllif
+              properties:
+                funding:
+                  $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.payment_method.card.funding.yaml
+                  x-stoplight:
+                    id: qgqligh8l9glv
+                track:
+                  $ref: ../Data-Dict/Transactions/track_TRANSACTIONS.payment_method.card.track.yaml
+                  x-stoplight:
+                    id: a57ay7siscm5n
+                account_type:
+                  $ref: ../Data-Dict/Transactions/account_type_TRANSACTIONS.payment_method.card.account_type.yaml
+                  x-stoplight:
+                    id: jeao1wuncevj6
+                tag:
+                  $ref: ../Data-Dict/Transactions/tag_TRANSACTIONS.payment_method.card.tag.yaml
+                  x-stoplight:
+                    id: d4ecis9c310kh
+        device:
+          type: object
+          x-stoplight:
+            id: fkvm9zipzr214
+          properties:
+            sequence_number:
+              $ref: ../Data-Dict/Transactions/sequence_number_TRANSACTIONS.device.sequence_number.yaml
+              x-stoplight:
+                id: i4y92oc2arij4
+            time:
+              $ref: ../Data-Dict/Transactions/time_TRANSACTIONS.device.time.yaml
+              x-stoplight:
+                id: u1is0hm80hyce
+            serial_number:
+              $ref: ../Data-Dict/Transactions/serial_number_TRANSACTIONS.device.serial_number.yaml
+              x-stoplight:
+                id: 458tq3ff39sw4
     change_amount_and_lodging_request:
       type: object
       properties:
@@ -3095,6 +3154,38 @@ components:
           $ref: '#/components/schemas/action'
       x-stoplight:
         id: gb9k1wbtcumar
+    reversal_response:
+      type: object
+      x-stoplight:
+        id: fac5jpajgfa9q
+      title: reversal_response
+      properties:
+        id:
+          $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.time_created.yaml
+        time_last_updated:
+          $ref: ../Data-Dict/Transactions/time_last_updated_TRANSACTIONS.time_last_updated.yaml
+          x-stoplight:
+            id: syn44nbw4g9xk
+        type:
+          $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.type.yaml
+        status:
+          $ref: ../Data-Dict/Transactions/status_TRANSACTIONS.status.yaml
+        amount:
+          $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.currency.yaml
+        country:
+          $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.country.yaml
+        reference:
+          $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
+        batch_id:
+          $ref: ../Data-Dict/Transactions/batch_id_TRANSACTIONS.batch_id.yaml
+        payment_method:
+          $ref: '#/components/schemas/existing_transaction_payment_method_response'
+        action:
+          $ref: '#/components/schemas/action'
     existing_transaction_payment_method_response:
       type: object
       x-stoplight:
