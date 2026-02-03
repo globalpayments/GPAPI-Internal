@@ -983,6 +983,10 @@ components:
               $ref: ../Data-Dict/Authentications/authentication_timestamp_AUTHENTICATIONS.payer_login_data.authentication_timestamp.yaml
             authentication_type:
               $ref: ../Data-Dict/Authentications/authentication_type_AUTHENTICATIONS.payer_login_data.authentication_type.yaml
+            authentication_data:
+              $ref: ../Data-Dict/Authentications/authentication_data_AUTHENTICATIONS.payer_login_data.authentication_data.yaml
+              x-stoplight:
+                id: 5t2fg6dbnvvqg
         payer_prior_three_ds_authentication_data:
           type: object
           properties:
@@ -1071,6 +1075,10 @@ components:
               $ref: ../Data-Dict/Authentications/message_type_AUTHENTICATIONS.three_ds.message_type.yaml
             challenge_value:
               $ref: ../Data-Dict/Authentications/challenge_value_AUTHENTICATIONS.three_ds.challenge_value.yaml
+            exemption_optimization_result:
+              $ref: ../Data-Dict/Authentications/exemption_optimization_result_AUTHENTICATIONS.three_ds.exemption_optimization_result.yaml
+              x-stoplight:
+                id: cbid124ua2wj6
         notifications:
           type: object
           properties:
