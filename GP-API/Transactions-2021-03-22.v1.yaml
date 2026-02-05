@@ -416,7 +416,7 @@ paths:
                   notifications:
                     return_url: 'https://www.example.com/return_url'
                     status_url: 'https://www.example.com/status_url'
-              Payer Sale:
+              Payer - Sale:
                 value:
                   account_name: Transaction_Processing
                   type: SALE
@@ -716,6 +716,51 @@ paths:
                     usage_mode: USE_NETWORK_TOKEN
                     name: James Mason
                     entry_mode: ECOM
+              'Installment - Sale ':
+                value:
+                  account_name: transaction_processing
+                  channel: CNP
+                  capture_mode: AUTO
+                  type: SALE
+                  amount: '1000'
+                  currency: MXN
+                  country: MX
+                  reference: TRANS-202302271030111001
+                  payment_method:
+                    name: Jane Doe
+                    entry_mode: ECOM
+                    card:
+                      number: '4512971111111113'
+                      expiry_month: '12'
+                      expiry_year: '30'
+                      cvv: '123'
+                  installment:
+                    id: INS_iiOG5yfxJQnGtopjFiOy5nVAc4vYS1
+                    reference: 7533d4f7-6a10-5557-2e92-132d06157502
+              Installment - Sale - Specify Terms:
+                value:
+                  account_name: transaction_processing
+                  channel: CNP
+                  capture_mode: AUTO
+                  type: SALE
+                  amount: '1000'
+                  currency: MXN
+                  country: MX
+                  reference: TRANS-202302271030111001
+                  payment_method:
+                    name: Jane Doe
+                    entry_mode: ECOM
+                    card:
+                      number: '4512971111111113'
+                      expiry_month: '12'
+                      expiry_year: '30'
+                      cvv: '123'
+                  installment:
+                    reference: 7533d4f7-6a10-5557-2e92-132d06157502
+                    program: VIS
+                    terms:
+                      version: "02"
+                      language: eng
         required: true
         description: ''
       responses:
@@ -2339,6 +2384,19 @@ components:
               $ref: ../Data-Dict/Transactions/grace_period_count_TRANSACTIONS.installment.grace_period_count.yaml
               x-stoplight:
                 id: sjjw7xwc4qs2r
+            terms:
+              type: object
+              x-stoplight:
+                id: 2db182vo3es2h
+              properties:
+                version:
+                  $ref: ../Data-Dict/Transactions/version_TRANSACTIONS.installment.terms.version.yaml
+                  x-stoplight:
+                    id: vx2tg6303pu1z
+                language:
+                  $ref: ../Data-Dict/Transactions/language_TRANSACTIONS.installment.terms.lanuage.yaml
+                  x-stoplight:
+                    id: x4ntnrq8ruepy
         risk_assessment:
           type: array
           x-stoplight:
