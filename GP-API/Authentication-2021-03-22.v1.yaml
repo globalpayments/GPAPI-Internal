@@ -298,7 +298,7 @@ paths:
                     suspicious_account_activity: NO_SUSPICIOUS_ACTIVITY
                     purchases_last_6months_count: 3
                     transactions_last_24hours_count: 1
-                    transaction_last_year_count: '05'
+                    transaction_last_year_count: 5
                     provision_attempt_last_24hours_count: '01'
                     shipping_address_time_created_reference: '2019-01-28'
                     shipping_address_creation_indicator: THIS_TRANSACTION
@@ -385,7 +385,7 @@ paths:
                     suspicious_account_activity: NO_SUSPICIOUS_ACTIVITY
                     purchases_last_6months_count: 3
                     transactions_last_24hours_count: 1
-                    transaction_last_year_count: '05'
+                    transaction_last_year_count: 5
                     provision_attempt_last_24hours_count: '01'
                     shipping_address_time_created_reference: '2019-01-28'
                     shipping_address_creation_indicator: THIS_TRANSACTION
