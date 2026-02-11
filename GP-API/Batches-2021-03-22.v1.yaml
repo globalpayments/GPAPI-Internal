@@ -220,7 +220,6 @@ paths:
   /batches:
     post:
       summary: Close a Batch without using the Global Payments Batch id
-      tags: []
       responses:
         '200':
           description: OK
@@ -334,7 +333,7 @@ paths:
                 payment_methods:
                   $ref: ../Data-Dict/Batches/payment_methods_BATCHES.payment_methods.yaml
             examples:
-              Example 1:
+              'Close a Batch ':
                 value:
                   account_name: transaction_account
                   channel: CNP
@@ -348,7 +347,9 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
-      description: "This endpoint is to make the batch_id field optional on batch close requests.\r\nUsing account name/id & routing config fields in the body of this request helps to enable the lookup of the portico credetials via GP-API to speed up the process of finding the batch. \r\nPortico does not require a batch_id for batch close, and if there are no txns (i.e. terminal is swapped, or merchant is closed on Sunday, etc.), the terminal will still end a batch close at the preset time and Portico will send back a 'no transactions' type response.   Thus, this is a solution introduced by GPAPI to make a batch_id value optional on batch close.\r\n"
+      description: "Closing a batch results in commencement of funding to the merchant all the transactions in that batch. Here you can close the current open batch without the unique batch id.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live.\r\n"
+      tags:
+        - Close a Batch
 components:
   schemas:
     GetResponse:
