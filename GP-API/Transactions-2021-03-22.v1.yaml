@@ -759,7 +759,7 @@ paths:
                     reference: 7533d4f7-6a10-5557-2e92-132d06157502
                     program: VIS
                     terms:
-                      version: "02"
+                      version: '02'
                       language: eng
         required: true
         description: ''
@@ -1187,6 +1187,20 @@ paths:
               Indicate Amount to Refund:
                 value:
                   amount: '1199'
+              'Transit  Linked Refund Level 2 ':
+                value:
+                  amount: '1500'
+                  gratuity_amount: '20'
+                  tax_amount: '2'
+                  surcharge_amount: '0'
+                  order:
+                    reference: testreference2
+                    duty_amount: '300'
+                    shipping_amount: '250'
+                    taxes:
+                      - amount: '200'
+                        type: VAT
+                        percentage: '0.18'
         description: ''
       responses:
         '200':
@@ -1208,6 +1222,42 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/existing_transaction_response'
+              examples:
+                'Transit  Linked Refund Level 2 ':
+                  value:
+                    id: TRN_PARiD8CqLufPVm6xg5B6QEyvJ40qes
+                    time_created: '2026-02-13T11:30:51.221Z'
+                    time_last_updated: '2026-02-13T11:30:51.221Z'
+                    type: REFUND
+                    status: CAPTURED
+                    amount: '1500'
+                    gratuity_amount: '20'
+                    tax_amount: '2'
+                    surcharge_amount: '0'
+                    currency: USD
+                    country: US
+                    reference: TRANS-20210114123459948
+                    payment_method:
+                      result: A0014
+                      message: 'Return requested, Void successful'
+                      card:
+                        authcode: TAS153
+                        brand_reference: ''
+                    order:
+                      duty_amount: '300'
+                      shipping_amount: '250'
+                      taxes:
+                        - amount: '200'
+                          type: VAT
+                          percentage: '0.18'
+                    batch_id: BAT_88800013479401
+                    action:
+                      id: ACT_PARiD8CqLufPVm6xg5B6QEyvJ40qes
+                      type: REFUND
+                      time_created: '2026-02-13T11:30:51.221Z'
+                      result_code: SUCCESS
+                      app_id: VuT4qLPs98hwVMnGAPkWz3KDIuAumlwz
+                      app_name: demo_transit_app
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -3010,6 +3060,7 @@ components:
         id: lq116g4sihx2f
     change_amount_request:
       type: object
+      title: refund_request
       properties:
         amount:
           $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.amount.yaml
@@ -3017,10 +3068,6 @@ components:
           $ref: ../Data-Dict/Transactions/gratuity_amount_TRANSACTIONS.gratuity_amount.yaml
           x-stoplight:
             id: 4o3wnbimgwulh
-        surcharge_amount:
-          $ref: ../Data-Dict/Transactions/surcharge_amount_TRANSACTIONS.surcharge_amount.yaml
-          x-stoplight:
-            id: jelsmrl9oq7oo
         tax_amount:
           $ref: ../Data-Dict/Transactions/tax_amount_TRANSACTIONS.tax_amount.yaml
           x-stoplight:
@@ -3029,6 +3076,10 @@ components:
           $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
           x-stoplight:
             id: i4olglmi35ifu
+        surcharge_amount:
+          $ref: ../Data-Dict/Transactions/surcharge_amount_TRANSACTIONS.surcharge_amount.yaml
+          x-stoplight:
+            id: jelsmrl9oq7oo
         order:
           type: object
           x-stoplight:
@@ -3043,22 +3094,26 @@ components:
               x-stoplight:
                 id: cddpqarii1m8f
             taxes:
-              type: object
+              type: array
               x-stoplight:
                 id: jei1zkigx6lkg
-              properties:
-                type:
-                  $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.order.taxes.type.yaml
-                  x-stoplight:
-                    id: de52j37d08agk
-                amount:
-                  $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.order.taxes.amount.yaml
-                  x-stoplight:
-                    id: 5ppskjlgwvw27
-                percentage:
-                  $ref: ../Data-Dict/Transactions/percentage_TRANSACTIONS.order.taxes.percentage.yaml
-                  x-stoplight:
-                    id: 4aa1gfhylskcy
+              items:
+                x-stoplight:
+                  id: 0po92hu14q1ho
+                type: object
+                properties:
+                  type:
+                    $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.order.taxes.type.yaml
+                    x-stoplight:
+                      id: 7m37x9dwwh1z6
+                  amount:
+                    $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.order.taxes.amount.yaml
+                    x-stoplight:
+                      id: bvnjmhrzy53ty
+                  percentage:
+                    $ref: ../Data-Dict/Transactions/percentage_TRANSACTIONS.order.taxes.percentage.yaml
+                    x-stoplight:
+                      id: m8vk2fwohtv7s
         currency_conversion:
           type: object
           x-stoplight:
@@ -3066,7 +3121,6 @@ components:
           properties:
             id:
               $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.currency_conversion.id.yaml
-      title: refund_request
     change_amount_request_reversal:
       type: object
       x-stoplight:
@@ -3192,6 +3246,8 @@ components:
         id: 9re3shop5fimt
     existing_transaction_response:
       type: object
+      x-stoplight:
+        id: gb9k1wbtcumar
       properties:
         id:
           $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
@@ -3209,14 +3265,46 @@ components:
           $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.country.yaml
         reference:
           $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
-        batch_id:
-          $ref: ../Data-Dict/Transactions/batch_id_TRANSACTIONS.batch_id.yaml
         payment_method:
           $ref: '#/components/schemas/existing_transaction_payment_method_response'
+        order:
+          type: object
+          x-stoplight:
+            id: tsnjjm89xsc3y
+          properties:
+            taxes:
+              type: array
+              x-stoplight:
+                id: m3swgj2ahbqh5
+              items:
+                x-stoplight:
+                  id: ai3r5jblya56p
+                type: object
+                properties:
+                  type:
+                    $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.order.taxes.type.yaml
+                    x-stoplight:
+                      id: 7vvmfl108b76v
+                  amount:
+                    $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.order.taxes.amount.yaml
+                    x-stoplight:
+                      id: r1pk1l5a0gxfv
+                  percentage:
+                    $ref: ../Data-Dict/Transactions/percentage_TRANSACTIONS.order.taxes.percentage.yaml
+                    x-stoplight:
+                      id: cjda88k3kpr3h
+            duty_amount:
+              $ref: ../Data-Dict/Transactions/duty_amount_TRANSACTIONS.order.duty_amount.yaml
+              x-stoplight:
+                id: 28n7womopk4ct
+            shipping_amount:
+              $ref: ../Data-Dict/Transactions/shipping_amount_TRANSACTIONS.order.shipping_amount.yaml
+              x-stoplight:
+                id: j9hx66kt3trgj
+        batch_id:
+          $ref: ../Data-Dict/Transactions/batch_id_TRANSACTIONS.batch_id.yaml
         action:
           $ref: '#/components/schemas/action'
-      x-stoplight:
-        id: gb9k1wbtcumar
     reversal_response:
       type: object
       x-stoplight:
