@@ -3863,6 +3863,44 @@ components:
           $ref: ../Data-Dict/Transactions/parent_resource_id_TRANSACTIONS.parent_resource_id.yaml
         create_action_id:
           $ref: ../Data-Dict/Transactions/create_action_id_TRANSACTIONS.create_action_id.yaml
+        order:
+          type: object
+          x-stoplight:
+            id: isk7lsi08w86r
+          properties:
+            reference:
+              $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.order.reference.yaml
+              x-stoplight:
+                id: 9n6lt0xoytkqv
+            shipping_amount:
+              $ref: ../Data-Dict/Transactions/shipping_amount_TRANSACTIONS.order.shipping_amount.yaml
+              x-stoplight:
+                id: 0whxcqjeugnkz
+            duty_amount:
+              $ref: ../Data-Dict/Transactions/duty_amount_TRANSACTIONS.order.duty_amount.yaml
+              x-stoplight:
+                id: 4w7995zheaqtp
+            taxes:
+              type: array
+              x-stoplight:
+                id: nj17pfzd93eea
+              items:
+                x-stoplight:
+                  id: qh50dgrpkor4p
+                type: object
+                properties:
+                  type:
+                    $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.order.taxes.type.yaml
+                    x-stoplight:
+                      id: snhtv3yxqk9s6
+                  amount:
+                    $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.order.items.amount.yaml
+                    x-stoplight:
+                      id: a0109s4mouxqq
+                  percentage:
+                    $ref: ../Data-Dict/Transactions/percentage_TRANSACTIONS.order.taxes.percentage.yaml
+                    x-stoplight:
+                      id: bxyn7hhx6maa9
         payer:
           type: object
           x-stoplight:
