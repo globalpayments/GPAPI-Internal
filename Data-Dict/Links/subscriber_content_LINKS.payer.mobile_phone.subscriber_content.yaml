@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: z30dc4ck4uw4z
+description: The content for the SMS notification.
