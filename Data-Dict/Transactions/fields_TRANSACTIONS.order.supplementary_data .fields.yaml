@@ -1,0 +1,18 @@
+type: array
+x-stoplight:
+  id: vgrzyt54tzm8c
+description: Array of additional data to support the type of supplementary data provided
+example:
+  - 'merchantName:Adidas.com;mcc:1234;failedCardAttempts:2;productInformation:02;cart:name1'
+  - item_name1
+  - quantity1
+  - amount1
+  - desc1
+  - item_name2
+  - quantity2
+  - amount2
+  - desc2�
+items:
+  type: string
+  x-stoplight:
+    id: icz6rh8vsvl56
