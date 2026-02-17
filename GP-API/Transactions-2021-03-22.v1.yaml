@@ -759,8 +759,46 @@ paths:
                     reference: 7533d4f7-6a10-5557-2e92-132d06157502
                     program: VIS
                     terms:
-                      version: "02"
+                      version: '02'
                       language: eng
+              KONEK - Sale:
+                value:
+                  account_name: transaction_processing
+                  type: SALE
+                  channel: CNP
+                  amount: '75'
+                  currency: CAD
+                  country: CA
+                  capture_mode: AUTO
+                  reference: trans-415458525563
+                  payment_method:
+                    entry_mode: ECOM
+                    digital_wallet:
+                      provider: KONEK
+                    consent:
+                      id: CON_0ceedfde-05c4-4ee0-8656-b1ad51ec11eb
+              KONEK - Recurring:
+                value:
+                  account_name: transaction_processing
+                  type: SALE
+                  channel: CNP
+                  amount: '75'
+                  currency: CAD
+                  country: CA
+                  capture_mode: AUTO
+                  reference: trans-1245745852
+                  initiator: MERCHANT
+                  stored_credential:
+                    model: RECURRING
+                    sequence: FIRST
+                  payment_method:
+                    name: James Mason
+                    entry_mode: ECOM
+                    digital_wallet:
+                      provider: KONEK
+                      brand_reference: string
+                    consent:
+                      id: CON_0ceedfde-05c4-4ee0-8656-b1ad51ec11eb
         required: true
         description: ''
       responses:
@@ -2679,6 +2717,10 @@ components:
                   $ref: ../Data-Dict/Transactions/exempt_status_TRANSACTIONS.payment_method.authentication.three_ds.exempt_status.yaml
         card:
           $ref: '#/components/schemas/card_request'
+        consent:
+          $ref: '#/components/schemas/consent'
+          x-stoplight:
+            id: 3a3rbqd1ptflf
         digital_wallet:
           $ref: '#/components/schemas/digital_wallet_request'
         apm:
@@ -2909,6 +2951,10 @@ components:
           $ref: ../Data-Dict/Transactions/payment_account_reference_mode_TRANSACTIONS.payment_method.digital_wallet.payment_account_reference_mode.yaml
           x-stoplight:
             id: 36okdy1ldh1bx
+        brand_reference:
+          $ref: ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.digital_wallet.brand_reference.yaml
+          x-stoplight:
+            id: akcg3ummrijnq
     digital_wallet:
       type: object
       x-stoplight:
@@ -4451,6 +4497,14 @@ components:
               $ref: ../Data-Dict/Transactions/exempt_status_TRANSACTIONS.payment_method.authentication.three_ds.exempt_status.yaml
               x-stoplight:
                 id: gz6mvda6hk9r9
+    consent:
+      title: consent
+      x-stoplight:
+        id: iqz1g3znrm04f
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payment_method.consent.id.yaml
     payment_method.digital_wallet.payment_token_req:
       title: payment_method.digital_wallet.payment_token_req
       x-stoplight:
