@@ -2,9 +2,9 @@ openapi: 3.1.0
 x-stoplight:
   id: 92lytaiaq2sel
 info:
+  x-gp-yaml-file-version: 1.2
   title: Consents
   version: '1.0'
-  summary: ''
   description: 'Consents enable merchants to obtain explicit authorization from payers, allowing Global Payments to collect, use, and disclose their personal information for defined purposes like fraud detection and prevention, transaction processing. '
 servers:
   - url: 'https://apis.sandbox.globalpay.com/ucp'
@@ -16,7 +16,6 @@ paths:
     parameters: []
     post:
       summary: Create a Consent
-      tags: []
       responses:
         '200':
           description: ''
@@ -161,7 +160,6 @@ paths:
   /consents/id/cancel:
     post:
       summary: Cancel Consent
-      tags: []
       responses:
         '200':
           description: OK
@@ -280,10 +278,10 @@ paths:
           in: header
           name: X-GP-Version
           description: The version of the API to execute the request.
+      description: Merchant can cancel consent obtained previously with Global Payments.
   /consents/id:
     get:
       summary: Consent details
-      tags: []
       responses:
         '200':
           description: OK
@@ -403,6 +401,7 @@ paths:
           in: header
           name: X-GP-Version
           description: The version of the API to execute the request.
+      description: Merchant can get consent details from Global Payments.
 components:
   schemas:
     createRequest:
@@ -733,37 +732,10 @@ components:
             end_date: String
             max_count: String
       description: ''
+      x-stoplight:
+        id: x0z8wq8ggl9bp
     createResponse:
-      type: object
-      x-examples:
-        Example 1:
-          id: String
-          time_created: String
-          status: INITIATED
-          merchant_id: String
-          merchant_name: String
-          account_id: String
-          account_name: String
-          reference: String
-          dba: String
-          device:
-            session_reference: String
-          order:
-            amount: String
-            currency: String
-            tax_amount: String
-            first_amount: String
-          payment_method:
-            digital_wallet:
-              provider: KONEK
-              reference: String
-          action:
-            id: String
-            type: CONSENT_CREATE
-            time_created: String
-            result_code: SUCCESS
-            app_id: String
-            app_name: String
+      type: object      
       properties:
         id:
           $ref: ../Data-Dict/Consents/id_CONSENTS.id.yaml
@@ -828,6 +800,37 @@ components:
               $ref: ../Data-Dict/Consents/app_id_CONSENTS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Consents/app_name_CONSENTS.action.app_name.yaml
+      x-stoplight:
+        id: 33cbw2qkwrcdt
+      examples:
+        - id: CON_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+          time_created: 2026-05-03T212339.718Z
+          status: INITIATED
+          merchant_id: MER_880c34767b184d5e82b10e767201e648
+          merchant_name: James_Mason49
+          account_id: transaction_processing
+          account_name: TRA_86920f927028745yt34d077d88beb29b
+          reference: stringst
+          dba: MERCHANT XYZ
+          device:
+            session_reference: string
+          order:
+            amount: string
+            currency: string
+            tax_amount: string
+            first_amount: string
+          payment_method:
+            digital_wallet:
+              provider: string
+              reference: string
+              provider_reference: string
+          action:
+            id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type: string
+            time_created: 2026-05-03T212339.718Z
+            result_code: string
+            app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name: my_lovely_app
     getresponse:
       type: object
       x-examples:
@@ -1096,6 +1099,8 @@ components:
               $ref: ../Data-Dict/Consents/app_id_CONSENTS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Consents/app_name_CONSENTS.action.app_name.yaml
+      x-stoplight:
+        id: 9e6xmlfdrts1g
   securitySchemes:
     bearerAuth:
       type: http
