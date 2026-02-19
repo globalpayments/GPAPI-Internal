@@ -2238,6 +2238,19 @@ components:
                   $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.order.shipping_address.country.yaml
                   x-stoplight:
                     id: e3bvsa8iq3ruh
+            supplementary_data:
+              type: object
+              x-stoplight:
+                id: rkm2h0m6prj3f
+              properties:
+                type:
+                  $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.order.supplementary_data .type.yaml
+                  x-stoplight:
+                    id: r9h3jimvphfsf
+                fields:
+                  $ref: ../Data-Dict/Transactions/fields_TRANSACTIONS.order.supplementary_data .fields.yaml
+                  x-stoplight:
+                    id: j2f0q6mb4u8mf
         currency_conversion:
           type: object
           properties:
