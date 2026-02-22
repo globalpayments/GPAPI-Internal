@@ -157,7 +157,7 @@ paths:
                     - BANK_TRANSFER_SAVINGS
                     - BANK_TRANSFER_CHECKING
                     - BANK_TRANSFER_LINE_OF_CREDIT
-  /consents/id/cancel:
+  '/consents/{id}/cancel':
     post:
       summary: Cancel Consent
       responses:
@@ -279,7 +279,14 @@ paths:
           name: X-GP-Version
           description: The version of the API to execute the request.
       description: Merchant can cancel consent obtained previously with Global Payments.
-  /consents/id:
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+        description: Unique Global Payments generated id used to reference a consent on the Global Payments system. Often referred to as the consent id.
+  '/consents/{id}':
     get:
       summary: Consent details
       responses:
@@ -402,6 +409,13 @@ paths:
           name: X-GP-Version
           description: The version of the API to execute the request.
       description: Merchant can get consent details from Global Payments.
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+        description: Unique Global Payments generated id used to reference a consent on the Global Payments system. Often referred to as the consent id.
 components:
   schemas:
     createRequest:
@@ -735,7 +749,7 @@ components:
       x-stoplight:
         id: x0z8wq8ggl9bp
     createResponse:
-      type: object      
+      type: object
       properties:
         id:
           $ref: ../Data-Dict/Consents/id_CONSENTS.id.yaml
