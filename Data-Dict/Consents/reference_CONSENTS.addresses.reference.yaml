@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: hcc8wfhv45a1x
+description: The reference used for the address. It can also be a Store ID.
+minLength: 1
+maxLength: 50
