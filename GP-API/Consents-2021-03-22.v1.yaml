@@ -41,7 +41,7 @@ paths:
                       amount: '10000'
                       currency: CAD
                       tax_amount: '600'
-                      first_amount: '6000'
+                      item_amount: '6000'
                     payment_method:
                       digital_wallet:
                         provider: KONEK
@@ -93,7 +93,6 @@ paths:
             examples:
               Create a Consent:
                 value:
-                  account_id: TRA_86920f927028745yt34d077d88beb29b
                   account_name: transaction_processing
                   channel: CNP
                   reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
@@ -119,7 +118,7 @@ paths:
                     amount: '10000'
                     currency: CAD
                     tax_amount: '700'
-                    first_amount: '7000'
+                    item_amount: '7000'
                     items:
                       - label: T-shit Red
                         reference: ORD-23455
@@ -157,6 +156,136 @@ paths:
                     - BANK_TRANSFER_SAVINGS
                     - BANK_TRANSFER_CHECKING
                     - BANK_TRANSFER_LINE_OF_CREDIT
+  '/consents/{id}':
+    get:
+      summary: Consent details
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getresponse'
+              examples:
+                Consent Details:
+                  value:
+                    id: CON_cd1f16d0-b7ee-4a4c-8097-5579d61e721f
+                    time_created: '2021-05-03T21:23:39.718Z'
+                    time_last_updated: String
+                    status: APPROVED
+                    status_description: Cancelled by - FI
+                    merchant_id: MER_A6A1EC44522F96630ABEA17A
+                    merchant_name: ABC INDUSTRIES
+                    account_id: TRA_86920f927028745yt34d077d88beb29b
+                    account_name: transaction_processing
+                    reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                    merchant_category_code: String
+                    addresses:
+                      - functions:
+                          - BUSINESS
+                        building_name: Winners
+                        reference: Clothing store
+                        line_1: ' '
+                        line_2: '11'
+                        line_3: Shrubsall St
+                        city: Cambridge
+                        state: 'ON'
+                        postal_code: N1T 0G9
+                        country: Canada
+                        po_box_numer: '1234'
+                      - functions:
+                          - SHIPPING
+                        name: James Mason
+                        reference: Home Address
+                        line_1: '716'
+                        line_2: ' '
+                        line_3: Main St E
+                        city: Milton
+                        state: 'ON'
+                        postal_code: L9T 0G9
+                        country: CA
+                        po_box_numer: String
+                    order:
+                      reference: James_order
+                      delivery_timeframe: STANDARD
+                      shipping_type: SINGLE
+                      shipping_cost: '600'
+                      amount: '10000'
+                      currency: CAD
+                      tax_amount: '700'
+                      item_amount: '7000'
+                      items:
+                        - label: T-shit Red
+                          reference: ORD-23455
+                          type: OTHER
+                          amount: '1250'
+                          quantity: '2'
+                          descritpion: Red t-shirt Zango
+                          payment_type: RECURRING
+                          recurring:
+                            type: SUBSCRIPTION
+                            amount_capped: '7000'
+                            amount_variance: '10'
+                            interval: MONTH
+                            interval_count: '1'
+                            day_of_month: '5'
+                            day_of_week: MON
+                            week_of_month: FIRST
+                            interval_start_date: 2026-05-03T212339.718Z
+                            interval_end_date: ' 2026-09-03T212339.718Z'
+                            max_count: '6'
+                    payer:
+                      first_name: James
+                      last_name: Mason
+                      email: james.mason@test.com
+                      mobile_phone:
+                        country_code: '+1'
+                        subscriber_number: '9054628524'
+                      account_type: GUEST
+                      age: '35'
+                    payment_method:
+                      digital_wallet:
+                        provider: KONEK
+                        token_format: CARD_TOKEN
+                        masked_token_last4: XXXXXXXXXXX9876
+                        masked_number_last4: XXXXXXXX8765
+                        brand: VISA
+                        funding: CREDIT
+                        account_type: SAVING
+                    action:
+                      id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type: CONSENT_SINGLE
+                      time_created: '2021-05-03T21:23:39.718Z'
+                      result_code: SUCCESS
+                      app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name: my_lovely_app
+      operationId: get-consents-id
+      x-stoplight:
+        id: 70s563fv8uh8f
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: Authorization
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+        - schema:
+            type: string
+          in: header
+          name: Content-type
+          description: Format of the message body.
+        - schema:
+            type: string
+          in: header
+          name: X-GP-Version
+          description: The version of the API to execute the request.
+      description: Merchant can get consent details from Global Payments.
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+        description: Unique Global Payments generated id used to reference a consent on the Global Payments system. Often referred to as the consent id.
   '/consents/{id}/cancel':
     post:
       summary: Cancel Consent
@@ -286,136 +415,6 @@ paths:
         in: path
         required: true
         description: Unique Global Payments generated id used to reference a consent on the Global Payments system. Often referred to as the consent id.
-  '/consents/{id}':
-    get:
-      summary: Consent details
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/getresponse'
-              examples:
-                Consent Details:
-                  value:
-                    id: CON_cd1f16d0-b7ee-4a4c-8097-5579d61e721f
-                    time_created: '2021-05-03T21:23:39.718Z'
-                    time_last_updated: String
-                    status: APPROVED
-                    status_description: Cancelled by - FI
-                    merchant_id: MER_A6A1EC44522F96630ABEA17A
-                    merchant_name: ABC INDUSTRIES
-                    account_id: TRA_86920f927028745yt34d077d88beb29b
-                    account_name: transaction_processing
-                    reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
-                    merchant_category_code: String
-                    addresses:
-                      - functions:
-                          - BUSINESS
-                        building_name: Winners
-                        reference: Clothing store
-                        line_1: ' '
-                        line_2: '11'
-                        line_3: Shrubsall St
-                        city: Cambridge
-                        state: 'ON'
-                        postal_code: N1T 0G9
-                        country: Canada
-                        po_box_numer: '1234'
-                      - functions:
-                          - SHIPPING
-                        name: James Mason
-                        reference: Home Address
-                        line_1: '716'
-                        line_2: ' '
-                        line_3: Main St E
-                        city: Milton
-                        state: 'ON'
-                        postal_code: L9T 0G9
-                        country: CA
-                        po_box_numer: String
-                    order:
-                      reference: James_order
-                      delivery_timeframe: STANDARD
-                      shipping_type: SINGLE
-                      shipping_cost: '600'
-                      amount: '10000'
-                      currency: CAD
-                      tax_amount: '700'
-                      first_amount: '7000'
-                      items:
-                        - label: T-shit Red
-                          reference: ORD-23455
-                          type: OTHER
-                          amount: '1250'
-                          quantity: '2'
-                          descritpion: Red t-shirt Zango
-                          payment_type: RECURRING
-                          recurring:
-                            type: SUBSCRIPTION
-                            amount_capped: '7000'
-                            amount_variance: '10'
-                            interval: MONTH
-                            interval_count: '1'
-                            day_of_month: '5'
-                            day_of_week: MON
-                            week_of_month: FIRST
-                            interval_start_date: 2026-05-03T212339.718Z
-                            interval_end_date: ' 2026-09-03T212339.718Z'
-                            max_count: '6'
-                    payer:
-                      first_name: James
-                      last_name: Mason
-                      email: james.mason@test.com
-                      mobile_phone:
-                        country_code: '+1'
-                        subscriber_number: '9054628524'
-                      account_type: GUEST
-                      age: '35'
-                    payment_method:
-                      digital_wallet:
-                        provider: KONEK
-                        token_format: CARD_TOKEN
-                        masked_token_last4: XXXXXXXXXXX9876
-                        masked_number_last4: XXXXXXXX8765
-                        brand: VISA
-                        funding: CREDIT
-                        account_type: SAVING
-                    action:
-                      id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
-                      type: CONSENT_SINGLE
-                      time_created: '2021-05-03T21:23:39.718Z'
-                      result_code: SUCCESS
-                      app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
-                      app_name: my_lovely_app
-      operationId: get-consents-id
-      x-stoplight:
-        id: 70s563fv8uh8f
-      parameters:
-        - schema:
-            type: string
-          in: header
-          name: Authorization
-          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
-        - schema:
-            type: string
-          in: header
-          name: Content-type
-          description: Format of the message body.
-        - schema:
-            type: string
-          in: header
-          name: X-GP-Version
-          description: The version of the API to execute the request.
-      description: Merchant can get consent details from Global Payments.
-    parameters:
-      - schema:
-          type: string
-        name: id
-        in: path
-        required: true
-        description: Unique Global Payments generated id used to reference a consent on the Global Payments system. Often referred to as the consent id.
 components:
   schemas:
     createRequest:
@@ -433,10 +432,6 @@ components:
           $ref: ../Data-Dict/Consents/account_name_CONSENTS.account_name.yaml
           x-stoplight:
             id: s6nikzq1qzmv2
-        account_id:
-          $ref: ../Data-Dict/Consents/account_id_CONSENTS.account_id.yaml
-          x-stoplight:
-            id: tkc9ivlwx9l21
         channel:
           $ref: ../Data-Dict/Consents/channel_CONSENTS.channel.yaml
           x-stoplight:
@@ -487,7 +482,7 @@ components:
               $ref: ../Data-Dict/Consents/tax_amount_CONSENTS.order.tax_amount.yaml
               x-stoplight:
                 id: yd343ao1gx0ok
-            first_amount:
+            item_amount:
               $ref: ../Data-Dict/Consents/first_amount_CONSENTS.order.first_amount.yaml
               x-stoplight:
                 id: dv580gxtyvemu
@@ -685,71 +680,10 @@ components:
           $ref: ../Data-Dict/Consents/supported_payment_methods_CONSENTS.supported_payment_methods.yaml
           x-stoplight:
             id: dzqha75rass0w
-    orderItems:
-      type: object
-      properties:
-        label:
-          type: string
-        reference:
-          type: string
-        type:
-          type: string
-        quantity:
-          type: string
-        descritpion:
-          type: string
-        payment_type:
-          type: string
-        recurring:
-          type: object
-          properties:
-            type:
-              type: string
-            amount_capped:
-              type: string
-            amount_variance:
-              type: string
-            interval:
-              type: string
-            interval_count:
-              type: string
-            day_of_month:
-              type: string
-            day_of_week:
-              type: string
-            week_of_month:
-              type: string
-            start_date:
-              type: string
-            end_date:
-              type: string
-            max_count:
-              type: string
-      x-examples:
-        Example 1:
-          label: String
-          reference: String
-          type: String
-          quantity: String
-          descritpion: String
-          payment_type: String
-          recurring:
-            type: String
-            amount_capped: String
-            amount_variance: String
-            interval: String
-            interval_count: String
-            day_of_month: String
-            day_of_week: String
-            week_of_month: String
-            start_date: String
-            end_date: String
-            max_count: String
-      description: ''
-      x-stoplight:
-        id: x0z8wq8ggl9bp
     createResponse:
       type: object
+      x-stoplight:
+        id: 33cbw2qkwrcdt
       properties:
         id:
           $ref: ../Data-Dict/Consents/id_CONSENTS.id.yaml
@@ -783,8 +717,10 @@ components:
               $ref: ../Data-Dict/Consents/currency_CONSENTS.order.currency.yaml
             tax_amount:
               $ref: ../Data-Dict/Consents/tax_amount_CONSENTS.order.tax_amount.yaml
-            first_amount:
+            item_amount:
               $ref: ../Data-Dict/Consents/first_amount_CONSENTS.order.first_amount.yaml
+              x-stoplight:
+                id: yk85hi3by3z06
         payment_method:
           type: object
           properties:
@@ -814,37 +750,6 @@ components:
               $ref: ../Data-Dict/Consents/app_id_CONSENTS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Consents/app_name_CONSENTS.action.app_name.yaml
-      x-stoplight:
-        id: 33cbw2qkwrcdt
-      examples:
-        - id: CON_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
-          time_created: 2026-05-03T212339.718Z
-          status: INITIATED
-          merchant_id: MER_880c34767b184d5e82b10e767201e648
-          merchant_name: James_Mason49
-          account_id: transaction_processing
-          account_name: TRA_86920f927028745yt34d077d88beb29b
-          reference: stringst
-          dba: MERCHANT XYZ
-          device:
-            session_reference: string
-          order:
-            amount: string
-            currency: string
-            tax_amount: string
-            first_amount: string
-          payment_method:
-            digital_wallet:
-              provider: string
-              reference: string
-              provider_reference: string
-          action:
-            id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
-            type: string
-            time_created: 2026-05-03T212339.718Z
-            result_code: string
-            app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
-            app_name: my_lovely_app
     getresponse:
       type: object
       x-examples:
@@ -939,6 +844,8 @@ components:
             result_code: SUCCESS
             app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
             app_name: my_lovely_app
+      x-stoplight:
+        id: 9e6xmlfdrts1g
       properties:
         id:
           $ref: ../Data-Dict/Consents/id_CONSENTS.id.yaml
@@ -1012,8 +919,10 @@ components:
               $ref: ../Data-Dict/Consents/currency_CONSENTS.order.currency.yaml
             tax_amount:
               $ref: ../Data-Dict/Consents/tax_amount_CONSENTS.order.tax_amount.yaml
-            first_amount:
+            item_amount:
               $ref: ../Data-Dict/Consents/first_amount_CONSENTS.order.first_amount.yaml
+              x-stoplight:
+                id: jslzqc76f27rv
             items:
               type: array
               items:
@@ -1113,8 +1022,6 @@ components:
               $ref: ../Data-Dict/Consents/app_id_CONSENTS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Consents/app_name_CONSENTS.action.app_name.yaml
-      x-stoplight:
-        id: 9e6xmlfdrts1g
   securitySchemes:
     bearerAuth:
       type: http
