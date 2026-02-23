@@ -4,3 +4,4 @@ x-stoplight:
 description: A description of the group of items being purchased with the order.
 minLength: 1
 maxLength: 50
+title: ''

@@ -518,7 +518,7 @@ components:
                     x-stoplight:
                       id: p11p2p6i1dky4
                   description:
-                    $ref: ../Data-Dict/Consents/descritpion_CONSENTS.order.items.descritpion.yaml
+                    $ref: ../Data-Dict/Consents/description_CONSENTS.order.items.description.yaml
                     x-stoplight:
                       id: x9lu6ofvuw9mb
                   payment_type:
@@ -563,11 +563,11 @@ components:
                         x-stoplight:
                           id: w6t9oq34o0rt3
                       start_date:
-                        $ref: ../Data-Dict/Access_token/app_name_ACCESS_TOKENS.app_name.yaml
+                        $ref: ../Data-Dict/Consents/start_date_CONSENTS.order.items.recurring.start_date.yaml
                         x-stoplight:
                           id: 0thxi2mhvyjo2
                       end_date:
-                        $ref: ../Data-Dict/Access_token/app_name_ACCESS_TOKENS.app_name.yaml
+                        $ref: ../Data-Dict/Consents/end_date_CONSENTS.order.items.recurring.end_date.yaml
                         x-stoplight:
                           id: dccqsbu9andlj
                       max_count:
@@ -938,8 +938,10 @@ components:
                     $ref: ../Data-Dict/Consents/amount_CONSENTS.order.items.amount.yaml
                   quantity:
                     $ref: ../Data-Dict/Consents/quantity_CONSENTS.order.items.quantity.yaml
-                  descritpion:
-                    $ref: ../Data-Dict/Consents/descritpion_CONSENTS.order.items.descritpion.yaml
+                  description:
+                    $ref: ../Data-Dict/Consents/description_CONSENTS.order.items.description.yaml
+                    x-stoplight:
+                      id: p6m8zkvf6mflw
                   payment_type:
                     $ref: ../Data-Dict/Consents/payment_type_CONSENTS.order.items.payment_type.yaml
                   recurring:
@@ -962,11 +964,11 @@ components:
                       week_of_month:
                         $ref: ../Data-Dict/Consents/week_of_month_CONSENTS.order.items.recurring.week_of_month.yaml
                       start_date:
-                        $ref: ../Data-Dict/Access_token/app_name_ACCESS_TOKENS.app_name.yaml
+                        $ref: ../Data-Dict/Consents/start_date_CONSENTS.order.items.recurring.start_date.yaml
                         x-stoplight:
                           id: 6qes1uwbtejzp
                       end_date:
-                        $ref: ../Data-Dict/Access_token/app_name_ACCESS_TOKENS.app_name.yaml
+                        $ref: ../Data-Dict/Consents/end_date_CONSENTS.order.items.recurring.end_date.yaml
                         x-stoplight:
                           id: 4r9wmtgtaplfl
                       max_count:
