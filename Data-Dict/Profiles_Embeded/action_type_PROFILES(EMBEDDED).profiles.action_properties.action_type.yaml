@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: faeukh3usrp22
+description: Indicates the action type of an action
+example: CREATE_MERCHANT
+enum:
+  - CREATE_MERCHANT

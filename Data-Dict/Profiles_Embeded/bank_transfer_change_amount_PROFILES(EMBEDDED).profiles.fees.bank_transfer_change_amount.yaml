@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: jbd5yybq0p2s4
+description: The fee charged when an expired bank account is automatically updated (NOC)
+example: 1000'

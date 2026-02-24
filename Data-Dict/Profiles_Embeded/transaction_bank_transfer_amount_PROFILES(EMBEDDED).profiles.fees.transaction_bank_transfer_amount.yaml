@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: kpz7fnnp34s1m
+description: The fee charged to a merchant for a transactional bank transfer
+example: 10'

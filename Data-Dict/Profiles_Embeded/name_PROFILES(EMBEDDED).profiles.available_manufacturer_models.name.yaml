@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: faar2zldypxe9
+description: The name of an available device.
+example: test'

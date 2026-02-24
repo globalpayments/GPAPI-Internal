@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 51xdkdc98nny1
+description: The price of the device.
+example: 45000'

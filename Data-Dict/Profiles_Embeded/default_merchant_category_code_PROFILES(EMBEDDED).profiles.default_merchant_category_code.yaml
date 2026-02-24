@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 4hblq0mhn5j9y
+description: The merchant category code that each merchant is boarded with by default
+example: 5999'

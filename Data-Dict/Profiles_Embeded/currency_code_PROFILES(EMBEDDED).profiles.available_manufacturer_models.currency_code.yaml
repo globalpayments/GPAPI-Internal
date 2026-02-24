@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 5wccche3r22qi
+description: The currency which the device will process in.
+example: USD'

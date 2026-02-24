@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: q4z56s16rupqm
+description: The fee chareged to the merchant when performing a fund to their bank account.
+example: 10'

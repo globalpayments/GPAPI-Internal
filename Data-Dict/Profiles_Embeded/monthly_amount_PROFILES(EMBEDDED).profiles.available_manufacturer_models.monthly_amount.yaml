@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 61sc5ao0kvuc1
+description: The monthly price of renting a device.
+example: 500'

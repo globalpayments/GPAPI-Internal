@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: vw9d66se1d8eh
+description: 'The processing amount for card transactions permitted in a calendar month.  If this amount is exceeded, a merchant will generally be able to continue processing, but may have funding disabled until the account has been reviewed or additional underwriting has been performed. Represented as the lowest denomination of the currency (i.e. $1.00= 100).'
+example: 300000'
