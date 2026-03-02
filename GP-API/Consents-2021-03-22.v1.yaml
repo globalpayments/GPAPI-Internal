@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 92lytaiaq2sel
 info:
-  x-gp-yaml-file-version: 1.2
+  x-gp-yaml-file-version: 1.0
   title: Consents
   version: '1.0'
   description: 'Consents enable merchants to obtain explicit authorization from payers, allowing Global Payments to collect, use, and disclose their personal information for defined purposes like fraud detection and prevention, transaction processing. '
@@ -70,21 +70,9 @@ paths:
         id: g8tiveno97njj
       description: Merchant will create consent with Global Payments to take authorisation from Payer to initiate the payment process.
       parameters:
-        - schema:
-            type: string
-          in: header
-          name: Authorization
-          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
-        - schema:
-            type: string
-          in: header
-          name: X-GP-Version
-          description: The version of the API to execute the request.
-        - schema:
-            type: string
-          in: header
-          name: Content-type
-          description: Format of the message body.
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
       requestBody:
         content:
           application/json:
@@ -156,9 +144,11 @@ paths:
                     - BANK_TRANSFER_SAVINGS
                     - BANK_TRANSFER_CHECKING
                     - BANK_TRANSFER_LINE_OF_CREDIT
+      tags:
+        - Create a Consent
   '/consents/{id}':
     get:
-      summary: Consent details
+      summary: Get a Consent
       responses:
         '200':
           description: OK
@@ -263,22 +253,12 @@ paths:
       x-stoplight:
         id: 70s563fv8uh8f
       parameters:
-        - schema:
-            type: string
-          in: header
-          name: Authorization
-          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
-        - schema:
-            type: string
-          in: header
-          name: Content-type
-          description: Format of the message body.
-        - schema:
-            type: string
-          in: header
-          name: X-GP-Version
-          description: The version of the API to execute the request.
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
       description: Merchant can get consent details from Global Payments.
+      tags:
+        - Get a Consent
     parameters:
       - schema:
           type: string
@@ -288,7 +268,7 @@ paths:
         description: Unique Global Payments generated id used to reference a consent on the Global Payments system. Often referred to as the consent id.
   '/consents/{id}/cancel':
     post:
-      summary: Cancel Consent
+      summary: Cancel a Consent
       responses:
         '200':
           description: OK
@@ -392,22 +372,12 @@ paths:
                   reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
                   description: Cancelled by customer
       parameters:
-        - schema:
-            type: string
-          in: header
-          name: Authorization
-          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
-        - schema:
-            type: string
-          in: header
-          name: Content-type
-          description: Format of the message body.
-        - schema:
-            type: string
-          in: header
-          name: X-GP-Version
-          description: The version of the API to execute the request.
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
       description: Merchant can cancel consent obtained previously with Global Payments.
+      tags:
+        - Cancel a Consent
     parameters:
       - schema:
           type: string
