@@ -791,6 +791,14 @@ paths:
                       $ref: ../Data-Dict/Links/email_LINKS.payer.email.yaml
                       x-stoplight:
                         id: y8yjo4q8ercj9
+                    email_subject:
+                      $ref: ../Data-Dict/Links/email_subject_LINKS.payer.email_subject.yaml
+                      x-stoplight:
+                        id: plh704n45b5uf
+                    email_content:
+                      $ref: ../Data-Dict/Links/email_content_LINKS.payer.email_content.yaml
+                      x-stoplight:
+                        id: gy1j2xkb21osj
                     mobile_phone:
                       type: object
                       x-stoplight:
@@ -804,6 +812,10 @@ paths:
                           $ref: ../Data-Dict/Links/subscriber_number_LINKS.payer.mobile_phone.subscriber_number.yaml
                           x-stoplight:
                             id: xt9l56xwdyle1
+                        subscriber_content:
+                          $ref: ../Data-Dict/Links/subscriber_content_LINKS.payer.mobile_phone.subscriber_content.yaml
+                          x-stoplight:
+                            id: ntcgw2c1aobji
                     billing_address:
                       type: object
                       x-stoplight:
