@@ -1,15 +1,16 @@
 type: string
 x-stoplight:
-  id: hehxpqnbk43rr
-description: >
-    Indicates the encryption method used when sending encrypted card data.
-      * `KTB` -  Indicates Key Transmission Block is being used
-      * `KSN` -  Indicates Key Serial Number is being used
-      * `RSA_2048_OAEP_SHA_512` -  Indicates RSA algorithm is being used with OAEP SHA 512 padding
+  id: 7cs47jb13fr4l
+description: |
+  Indicates the encryption method used when sending encrypted card data.
+
+    *`KTB` -  Indicates Key Transmission Block is being used
+    *`KSN` -  Indicates Key Serial Number is being used
+    *`RSA_2048_OAEP_SHA_512` -  Indicates RSA algorithm is being used with OAEP SHA 512 padding.
 example: KTB
 enum:
   - KTB
   - KSN
-  - RSA_2048_OAEP_SHA_512 
+  - RSA_2048_OAEP_SHA_512
 minLength: 1
 maxLength: 50
