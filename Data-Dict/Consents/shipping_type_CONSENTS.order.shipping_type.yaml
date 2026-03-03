@@ -1,4 +1,8 @@
 type: string
 x-stoplight:
-  id: uj6qnlvoym68r
+  id: xb42kj1604sgw
 description: Indicates how the merchandise will be shipped to the customer.
+enum:
+  - SINGLE
+  - SPLIT
+  - NONE

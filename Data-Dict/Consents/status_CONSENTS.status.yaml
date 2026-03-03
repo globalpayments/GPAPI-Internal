@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: w05u1yhw023e1
+  id: 4j8bleucr4762
 description: Status of the consent
 enum:
   - INITIATED

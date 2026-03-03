@@ -1,4 +1,9 @@
 type: string
 x-stoplight:
-  id: azzkitp72rz86
+  id: pmnifivd7tzr3
 description: The nature of the recurring transaction that the customer is initiating.
+enum:
+  - SUBSCRIPTION
+  - TOP_UP
+  - ELECTRONIC_BILL_PAYMENT
+  - PAY_AS_YOU_GO

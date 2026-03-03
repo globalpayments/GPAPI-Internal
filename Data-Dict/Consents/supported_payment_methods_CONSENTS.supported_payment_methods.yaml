@@ -1,8 +1,17 @@
 type: array
 x-stoplight:
-  id: r481a9pmgkhyu
+  id: n4e643yb0kz6x
 description: Specifies the list of payment methods the merchant supports for the transaction
 items:
   type: string
+  enum:
+    - VISA_CREDIT
+    - VISA_DEBIT
+    - MASTERCARD_CREDIT
+    - MASTERCARD_DEBIT
+    - AMEX_CREDIT
+    - BANK_TRANSFER_SAVINGS
+    - BANK_TRANSFER_CHECKING
+    - BANK_TRANSFER_LINE_OF_CREDIT
   x-stoplight:
-    id: cyxzo0i5f0iff
+    id: e2vcqylmnnpq8

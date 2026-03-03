@@ -2,15 +2,15 @@ openapi: 3.1.0
 x-stoplight:
   id: 92lytaiaq2sel
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Consents
   version: '1.0'
   description: 'Consents enable merchants to obtain explicit authorization from payers, allowing Global Payments to collect, use, and disclose their personal information for defined purposes like fraud detection and prevention, transaction processing. '
 servers:
   - url: 'https://apis.sandbox.globalpay.com/ucp'
-    description: 'Sandbox Environment '
+    description: Sandbox Environment
   - url: 'https://apis.globalpay.com/ucp'
-    description: Production
+    description: Production Environment
 paths:
   /consents:
     parameters: []
@@ -120,8 +120,8 @@ paths:
                           amount_capped: '7000'
                           amount_variance: '10'
                           interval: MONTH
-                          interval_count: '1'
-                          day_of_month: '5'
+                          interval_count: 1
+                          day_of_month: 5
                           day_of_week: MON
                           week_of_month: FIRST
                           start_date: 2026-05-03T212339.718Z
@@ -217,8 +217,8 @@ paths:
                             amount_capped: '7000'
                             amount_variance: '10'
                             interval: MONTH
-                            interval_count: '1'
-                            day_of_month: '5'
+                            interval_count: 1
+                            day_of_month: 5
                             day_of_week: MON
                             week_of_month: FIRST
                             start_date: 2026-05-03T212339.718Z
@@ -232,7 +232,7 @@ paths:
                         country_code: '+1'
                         subscriber_number: '9054628524'
                       account_type: GUEST
-                      age: '35'
+                      age: 35
                     payment_method:
                       digital_wallet:
                         provider: KONEK

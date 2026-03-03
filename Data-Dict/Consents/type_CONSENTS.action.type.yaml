@@ -1,6 +1,10 @@
 type: string
 x-stoplight:
-  id: 3e6bmisqfr588
+  id: 9rg0h52cni7wn
 description: Indicates the specific action taken.
+enum:
+  - CONSENT_CREATE
+  - CONSENT_CANCEL
+  - CONSENT_SINGLE
 minLength: 1
 maxLength: 50
