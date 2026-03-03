@@ -1,5 +1,3 @@
 type: string
-description: >
- Specifies in % that the accepted variance in the amount per billing cycle for RECURRING.
- One of amount_capped and amount_variance must be specified. If amount_capped is specified this value is ignored.
+description: Specifies in % that the accepted variance in the amount per billing cycle for RECURRING. One of amount_capped and amount_variance must be specified. If amount_capped is specified this value is ignored.
 example: "100"

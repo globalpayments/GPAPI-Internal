@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 9hqutf4y984pr
+  id: pzqbpn7os21io
 description: A meaningful label that better identifies the GPAPI account.
 example: TRA_86920f927028745yt34d077d88beb29b
 minLength: 1

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: zg9yj7htwqo1r
+  id: fda5j21wfnx5k
 description: Name of the fee included
 minLength: 1
 maxLength: 50

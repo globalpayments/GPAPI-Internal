@@ -1,4 +1,8 @@
 type: string
 x-stoplight:
-  id: jz19t6nnu5ap5
+  id: zt73h58hpkkjb
 description: The payment type of the  item purchased with order
+enum:
+  - SINGLE
+  - SPLIT
+  - RECURRING

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: k1z2a8k4kwn9c
+  id: 6lx75uro1s8py
 description: Second line of address. Specifies street number.
 minLength: 1
 maxLength: 255

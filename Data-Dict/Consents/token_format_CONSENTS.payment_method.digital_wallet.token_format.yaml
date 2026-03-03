@@ -1,3 +1,10 @@
 type: string
 description: > 
-  Indicates if the actual card number or a token is being used to process the transaction.                               * `CARD_NUMBER` - The value in the digital wallet token field is a real card number (PAN)                               * `CARD_TOKEN` - The value in the digital wallet token field is a temporary token in the format of a card number (PAN) but is not a real card number.                              * `BANK_TRANSFER_TOKEN ` - The value in the digital wallet token field is a temporary token in the format of a card number (PAN) but is not a real card number.
+  Indicates if the actual card number or a token is being used to process the transaction.
+    * `CARD_NUMBER` - The value in the digital wallet token field is a real card number (PAN)    
+    * `CARD_TOKEN` - The value in the digital wallet token field is a temporary token in the format of a card number (PAN) but is not a real card number.   
+    * `BANK_TRANSFER_TOKEN ` - The value in the digital wallet token field is a temporary token in the format of a card number (PAN) but is not a real card number.
+enum:
+ - CARD_NUMBER
+ - CARD_TOKEN
+ - BANK_TRANSFER_TOKEN
