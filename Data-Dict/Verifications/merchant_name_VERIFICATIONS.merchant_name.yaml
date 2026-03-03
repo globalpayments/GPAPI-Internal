@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: nywjas9ay5cb2
+  id: rlvb3hfml3h4d
 description: A meaningful label for the merchant set by Global Payments.
 example: Sandbox_merchant_2
 minLength: 1
