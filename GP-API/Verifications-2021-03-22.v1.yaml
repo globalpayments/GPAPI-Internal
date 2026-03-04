@@ -53,7 +53,7 @@ paths:
                       expiry_year: '25'
               Perform a Balance Inquiry - Prepaid Card:
                 value:
-                  account_name: Transaction_processing
+                  account_name: Transaction_Processing
                   type: SALE
                   channel: CP
                   amount: '156'
@@ -302,8 +302,6 @@ components:
               properties:
                 funding:
                   $ref: ../Data-Dict/Verifications/funding_VERIFICATIONS.payment_method.card.funding.yaml
-                  x-stoplight:
-                    id: 75p68tyd7jec6
                 masked_number_last4:
                   $ref: ../Data-Dict/Verifications/masked_number_last4_VERIFICATIONS.payment_method.card.masked_number_last4.yaml
                 brand:
@@ -318,14 +316,12 @@ components:
                   $ref: ../Data-Dict/Verifications/avs_postal_code_result_VERIFICATIONS.payment_method.card.avs_postal_code_result.yaml
                 authcode:
                   $ref: ../Data-Dict/Verifications/authcode_VERIFICATIONS.payment_method.card.authcode.yaml
-                  x-stoplight:
-                    id: 2rv723rpeib5e
                 avs_action:
                   $ref: ../Data-Dict/Verifications/avs_action_VERIFICATIONS.payment_method.card.avs_action.yaml
                 available_balance:
                   $ref: ../Data-Dict/Verifications/available_balance_VERIFICATIONS.payment_method.card.available_balance.yaml
-                  x-stoplight:
-                    id: zprn0ygj72h1g
+        batch_id:
+          $ref: ../Data-Dict/Verifications/batch_id_VERIFICATIONS.batch_id.yaml
         action:
           type: object
           properties:
@@ -341,10 +337,6 @@ components:
               $ref: ../Data-Dict/Verifications/app_id_VERIFICATIONS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Verifications/app_name_VERIFICATIONS.action.app_name.yaml
-        batch_id:
-          $ref: ../Data-Dict/Verifications/batch_id_VERIFICATIONS.batch_id.yaml
-          x-stoplight:
-            id: s8vyeelykqzse
   securitySchemes:
     bearerAuth:
       type: http
