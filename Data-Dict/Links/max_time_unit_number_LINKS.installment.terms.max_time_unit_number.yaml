@@ -1,0 +1,7 @@
+type: number
+x-stoplight:
+  id: u8j2xtj0z6lx8
+description: This is used to set the maximum number of months for an available installment plan
+example: 24
+minLength: 1
+maxLength: 3

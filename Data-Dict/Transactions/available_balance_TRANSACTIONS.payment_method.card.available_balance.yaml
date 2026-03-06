@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: o4le276x3qqf5
+description: This field will return the available balance on FOOD STAMP or Electronic Voucher card. It will give the current available balance post purchase in transaction response
+example: '123654'
