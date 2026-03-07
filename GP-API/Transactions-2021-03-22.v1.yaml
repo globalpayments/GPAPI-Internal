@@ -2726,6 +2726,10 @@ components:
           $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
         batch_id:
           $ref: ../Data-Dict/Transactions/batch_id_TRANSACTIONS.batch_id.yaml
+        merchant_benefits_reference:
+          $ref: ../Data-Dict/Transactions/merchant_benefits_reference_TRANSACTIONS.merchant_benefits_reference.yaml
+          x-stoplight:
+            id: s77vpxlvj1r0l
         payer:
           type: object
           x-stoplight:
