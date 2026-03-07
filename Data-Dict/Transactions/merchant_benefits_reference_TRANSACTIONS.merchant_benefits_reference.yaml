@@ -2,3 +2,5 @@ type: string
 x-stoplight:
   id: sl38vbt0uu0x3
 description: This field is requred for EBT FoodStamp Purchase and is required by some downstreams to process Food Stamp or Electronic Voucher transactions as Food and Consumer Service (FCS) ID number.
+examples:
+  - 1234567

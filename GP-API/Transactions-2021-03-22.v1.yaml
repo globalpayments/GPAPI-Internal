@@ -799,6 +799,28 @@ paths:
                       brand_reference: string
                     consent:
                       id: CON_0ceedfde-05c4-4ee0-8656-b1ad51ec11eb
+              EBT - Food Stamp Sale:
+                value:
+                  account_name: Transaction_Processing
+                  type: SALE
+                  channel: CP
+                  amount: '2278'
+                  currency: USD
+                  country: US
+                  capture_mode: AUTO
+                  reference: TRANS-20180114123459878
+                  merchant_benefits_reference: '1234567'
+                  payment_method:
+                    first_name: Jane
+                    last_name: Doe
+                    entry_mode: MANUAL
+                    card:
+                      funding: FOOD_STAMP
+                      pin_block: 799988FC9FA44987
+                      pin_key_serial_number: 4A00310525600269
+                      number: '401777999999011'
+                      expiry_month: '12'
+                      expiry_year: '26'
         required: true
         description: ''
       responses:
@@ -928,6 +950,158 @@ paths:
                       result_code: SUCCESS
                       app_id: p2GgW0xxxxxxUh4qXhJHPoDqjxxxxxxx
                       app_name: Test_App
+                EBT - Food Stamp Sale:
+                  value:
+                    id: TRN_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                    time_created: '2026-05-03T21:23:39.718Z'
+                    type: SALE
+                    status: CAPTURED
+                    channel: CP
+                    capture_mode: AUTO
+                    authorization_mode: PARTIAL
+                    amount: '11099'
+                    currency: USD
+                    country: US
+                    merchant_id: MER_A6A1EC44522F96630ABEA17A
+                    merchant_name: ABC INDUSTRIES
+                    account_id: TRA_86920f927028745yt34d077d88beb29b
+                    account_name: transaction_processing
+                    reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                    batch_id: BAT_234234234
+                    payer:
+                      id: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                      first_name: John
+                      last_name: James
+                      reference: string
+                    payment_method:
+                      id: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+                      fingerprint_presence_indicator: EXISTS
+                      fingerprint: string
+                      result: string
+                      message: string
+                      entry_mode: ECOM
+                      qr_code: string
+                      authentication:
+                        three_ds:
+                          cavv_result: string
+                      digital_wallet:
+                        token: string
+                        token_format: CARD_NUMBER
+                        cryptogram: string
+                        provider: GOOGLE_PAY
+                        masked_number_last4: xxxxxxxxxxxx5262
+                        masked_number_first6last4: 426397xxxxxx5262
+                        masked_token_first6last4: 426397xxxxxx5262
+                        expiry_month: '12'
+                        expiry_year: '29'
+                        eci: string
+                        cvv: 852'
+                        cvv_indicator: PRESENT
+                        avs_address: string
+                        avs_postal_code: string
+                        payment_account_reference: string
+                      apm:
+                        provider:
+                          name: string
+                          brand_product_name: string
+                          result: string
+                          messsage: string
+                          status: string
+                          action: string
+                          action_reference: string
+                          time_created_reference: string
+                          redirect_url: string
+                          payer_reference: string
+                          payer_name: string
+                          payer_account_reference: string
+                          sponsor_reference: string
+                          acquirer_reference: string
+                          merchant_identifier: string
+                          brand: string
+                        redirect_url: string
+                        session_token: string
+                        fund_status: RECEIVED
+                        wait_notification: '1'
+                        optional_redirect: '1'
+                        provider_transaction_reference: string
+                        provider_time_created: '2019-08-24T14:15:22Z'
+                        provider_payer_name: string
+                        bank:
+                          name: string
+                          identifier_code: string
+                          iban: string
+                          code: string
+                          account_number: string
+                        mandate:
+                          code: string
+                        next_action: REDIRECT
+                        next_action_message: string
+                        category: E_WALLET
+                        seconds_to_expire: 0
+                      card:
+                        masked_number_last4: xxxxxxxxxxxx5262
+                        tag_response: string
+                        authcode: string
+                        brand: VISA
+                        brand_reference: string
+                        brand_time_reference: '2019-08-24T14:15:22Z'
+                        cvv_result: MATCHED
+                        issuer: string
+                        country: US
+                        currency: USD
+                        funding: CREDIT
+                        avs_address_result: MATCHED
+                        avs_postal_code_result: MATCHED
+                        avs_action: ACCEPT
+                        provider:
+                          result: string
+                          message: string
+                          cvv_result: string
+                          avs_result: string
+                          avs_address_result: string
+                          avs_postal_code_result: string
+                        masked_network_token_last4: stri
+                        network_token_expiry_month: '12'
+                        network_token_expiry_year: '30'
+                        payment_account_reference: string
+                      bank_transfer:
+                        name: string
+                        masked_number_last4: string
+                        number_type: CHECKING
+                      bnpl:
+                        provider: KLARNA
+                    user_reference: string
+                    currency_conversion:
+                      payer_amount: string
+                      payer_currency: USD
+                      conversion_rate: string
+                      margin_rate_percentage: string
+                      commission_percentage: string
+                      exchange_rate_source: string
+                      exchange_source_time: string
+                    order:
+                      reference: INV#88547
+                    installment:
+                      id: INS_hAxxDJ3C4pWKh039jkGNqQ8xF1Oa4w
+                      program: VIS
+                      mode: NO_INTEREST
+                      count: '99'
+                      grace_period_count: '30'
+                    risk_assessment:
+                      - mode: ACTIVE
+                        result: ACCEPTED
+                        rules:
+                          - reference: 5c52428c-1f73-4fdf-ae53-ff62857f89d8
+                            description: string
+                            mode: ACTIVE
+                            result: ACCEPTED
+                    action:
+                      id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type: AUTHORIZE
+                      time_created: '2026-05-03T21:23:39.718Z'
+                      result_code: SUCCESS
+                      app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name: my_lovely_app
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -2139,6 +2313,10 @@ components:
             id: 3e3wd3xskkqgq
         merchant_category_code:
           $ref: ../Data-Dict/Transactions/merchant_category_code_TRANSACTIONS.merchant_category_code.yaml
+        merchant_benefits_reference:
+          $ref: ../Data-Dict/Transactions/merchant_benefits_reference_TRANSACTIONS.merchant_benefits_reference.yaml
+          x-stoplight:
+            id: 8cfaspc5he31s
         order:
           type: object
           properties:
@@ -2510,6 +2688,7 @@ components:
                     $ref: ../Data-Dict/Transactions/time_of_arrival_TRANSACTIONS.airline.legs.time_of_arrival.yaml
                     x-stoplight:
                       id: 5g3iolpido0a6
+      title: ''
     create_response:
       type: object
       x-stoplight:
@@ -2905,6 +3084,10 @@ components:
           $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.payment_method.card.funding.yaml
           x-stoplight:
             id: xnelroq3uxqln
+        available_balance:
+          $ref: ../Data-Dict/Transactions/available_balance_TRANSACTIONS.payment_method.card.available_balance.yaml
+          x-stoplight:
+            id: 0wm3qkenuom3n
         avs_address_result:
           $ref: ../Data-Dict/Transactions/avs_address_result_TRANSACTIONS.payment_method.card.avs_address_result.yaml
         avs_postal_code_result:
