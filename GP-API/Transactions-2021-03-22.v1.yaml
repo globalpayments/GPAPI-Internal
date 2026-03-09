@@ -3026,12 +3026,14 @@ components:
           $ref: ../Data-Dict/Transactions/account_holder_type_TRANSACTIONS.payment_method.bank_transfer.account_holder_type.yaml
           x-stoplight:
             id: f1wie50wx7l56
-        number_type:
-          $ref: ../Data-Dict/Transactions/number_type_TRANSACTIONS.payment_method.bank_transfer.number_type.yaml
         check_reference:
           $ref: ../Data-Dict/Transactions/check_reference_TRANSACTIONS.payment_method.bank_transfer.check_reference.yaml
         sec_code:
           $ref: ../Data-Dict/Transactions/sec_code_TRANSACTIONS.payment_method.bank_transfer.sec_code.yaml
+        account_type:
+          $ref: ../Data-Dict/Transactions/account_type_TRANSACTIONS.payment_method.bank_transfer.account_type.yaml
+          x-stoplight:
+            id: 3d7u2ohkz851b
         bank:
           type: object
           x-stoplight:
@@ -3062,15 +3064,26 @@ components:
                   $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.payment_method.bank_transfer.bank.address.country.yaml
     bank_transfer_response:
       type: object
-      properties:
-        name:
-          $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.payment_method.bank_transfer.bank.name.yaml
-        masked_number_last4:
-          $ref: ../Data-Dict/Transactions/masked_number_last4_TRANSACTIONS.payment_method.bank_transfer.masked_number_last4.yaml
-        number_type:
-          $ref: ../Data-Dict/Transactions/number_type_TRANSACTIONS.payment_method.bank_transfer.number_type.yaml
       x-stoplight:
         id: lq116g4sihx2f
+      properties:
+        masked_account_number_last4:
+          $ref: ../Data-Dict/Transactions/masked_number_last4_TRANSACTIONS.payment_method.bank_transfer.masked_number_last4.yaml
+          x-stoplight:
+            id: 93onds2cmhowb
+        account_type:
+          $ref: ../Data-Dict/Transactions/account_type_TRANSACTIONS.payment_method.bank_transfer.account_type.yaml
+          x-stoplight:
+            id: 9ouvpurubooc8
+        bank:
+          type: object
+          x-stoplight:
+            id: ozn6kb53gkj52
+          properties:
+            name:
+              $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.payment_method.bank_transfer.bank.name.yaml
+              x-stoplight:
+                id: i0y7udp3vzoj5
     change_amount_request:
       type: object
       properties:
