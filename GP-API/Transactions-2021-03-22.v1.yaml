@@ -761,53 +761,6 @@ paths:
                     terms:
                       version: '02'
                       language: eng
-              Bank Transfer (ACH) - Sale (With Payer):
-                value:
-                  account_name: Transaction_Processing
-                  channel: CNP
-                  type: SALE
-                  amount: '965'
-                  currency: USD
-                  reference: TRANS-20250630062643991Z6be39e7ea8
-                  country: US
-                  capture_mode: AUTO
-                  payment_method:
-                    name: Jane Doe
-                    first_name: James
-                    last_name: Matin
-                    entry_mode: ECOM
-                    bank_transfer:
-                      account_number: '5833744625'
-                      account_type: CHECKING
-                      check_reference: '879987767'
-                      sec_code: PPD
-                      bank:
-                        code: '053000219'
-                        international_code: '053000219'
-                        name: Pay By First Union
-                        ' address':
-                          line_1: 123 Merchant Street
-                          line_2: Suite 2
-                          line_3: foyer
-                          city: Beverly Hills
-                          state: CA
-                          postal_code: '90210'
-                          country: US
-                  payer:
-                    first_name: James2
-                    last_name: Matin3
-                    name: ''
-                    reference: '123'
-                    date_of_birth: '1967-08-13'
-                    landline_phone: '235555'
-                    mobile_phone: '222222'
-                    billing_address:
-                      line_1: 3104 Ryan Jay Dr
-                      line_2: Apt 829
-                      city: Charlotte
-                      state: NC
-                      postal_code: '28269'
-                      country: USA
         required: true
         description: ''
       responses:
@@ -937,41 +890,6 @@ paths:
                       result_code: SUCCESS
                       app_id: p2GgW0xxxxxxUh4qXhJHPoDqjxxxxxxx
                       app_name: Test_App
-                Bank Transfer (ACH) - Sale (With Payer):
-                  value:
-                    id: TRN_MWCE9w3Uv5aYRgFpB4cbeBVfufKqgM
-                    time_created: '2026-02-13T11:40:24.386Z'
-                    time_last_updated: '2026-02-13T11:40:24.386Z'
-                    type: SALE
-                    status: CAPTURED
-                    channel: CNP
-                    capture_mode: AUTO
-                    amount: '965'
-                    currency: USD
-                    country: US
-                    merchant_id: MER_1e4049f6f33145b2a5891332e9783bd9
-                    merchant_name: UCP_Test_Automation_Merchant
-                    account_id: TRA_10e37c16040842398aaf5187cae9388d
-                    account_name: Transaction_Processing
-                    reference: TRANS-20250630062643991Z6be39e7ea8
-                    payment_method:
-                      result: A0000
-                      message: Success
-                      entry_mode: ECOM
-                      narrative: ''
-                      bank_transfer:
-                        masked_account_number_last4: XXXXXX4625
-                        account_type: CHECKING
-                        bank:
-                          name: Pay By First Union
-                    batch_id: BAT_56256
-                    action:
-                      id: ACT_MWCE9w3Uv5aYRgFpB4cbeBVfufKqgM
-                      type: AUTHORIZE
-                      time_created: '2026-02-13T11:40:24.386Z'
-                      result_code: SUCCESS
-                      app_id: jb5HXNAwX9Tyo8ck3JQZtIzZh7q8N4GU
-                      app_name: UCP_Test_Automation_Partner_App_1
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -3086,8 +3004,10 @@ components:
       x-stoplight:
         id: lq116g4sihx2f
       properties:
-        masked_number_last4:
+        masked_account_number_last4:
           $ref: ../Data-Dict/Transactions/masked_number_last4_TRANSACTIONS.payment_method.bank_transfer.masked_number_last4.yaml
+          x-stoplight:
+            id: 93onds2cmhowb
         account_type:
           $ref: ../Data-Dict/Transactions/account_type_TRANSACTIONS.payment_method.bank_transfer.account_type.yaml
           x-stoplight:
