@@ -48,7 +48,7 @@ components:
           x-stoplight:
             id: uxv7pj5odiq65
         current_page_size:
-          type: string
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
           x-stoplight:
             id: oq2lko71isasm
         merchant_id:
@@ -77,16 +77,16 @@ components:
               x-stoplight:
                 id: 1rgg006c00d2m
         paging:
-          type: object
           x-stoplight:
             id: hi2otg1bi0yyk
+          type: object
           properties:
             page_size:
-              type: string
+              $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
               x-stoplight:
                 id: uwvdo4e81sznt
             page:
-              type: string
+              $ref: ../Data-Dict/Shared/page.paging.page.yaml
               x-stoplight:
                 id: rgr4tmcqvzi1t
             order:
@@ -94,7 +94,7 @@ components:
               x-stoplight:
                 id: nx6u244erv175
             order_by:
-              type: string
+              $ref: ../Data-Dict/Shared/order_by.paging.order_by.yaml
               x-stoplight:
                 id: z1jfyoh7x1jfw
         profiles:
@@ -111,22 +111,21 @@ components:
                 x-stoplight:
                   id: iadgn15cfq2k7
               status:
-                type: string
+                $ref: ../Data-Dict/Profiles_Embeded/status_PROFILES(EMBEDDED).profiles.status.yaml
                 x-stoplight:
                   id: 6t2waiumrnn62
               default_merchant_category_code:
-                type: string
+                $ref: ../Data-Dict/Profiles_Embeded/default_merchant_category_code_PROFILES(EMBEDDED).profiles.default_merchant_category_code.yaml
                 x-stoplight:
                   id: 08slwdpgir2el
               country:
-                type: string
+                $ref: ../Data-Dict/Profiles_Embeded/country_PROFILES(EMBEDDED).profiles.country.yaml
                 x-stoplight:
                   id: fcvdaepnlgabv
               available_merchant_category_codes:
-                type: array
+                $ref: ../Data-Dict/Profiles_Embeded/available_merchant_category_codes_PROFILES(EMBEDDED).profiles.available_merchant_category_codes.yaml
                 x-stoplight:
                   id: axemlf8ekhga2
-                items: {}
               available_manufacturer_models:
                 type: array
                 x-stoplight:
@@ -137,19 +136,19 @@ components:
                   type: object
                   properties:
                     name:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/name_PROFILES(EMBEDDED).profiles.available_manufacturer_models.name.yaml
                       x-stoplight:
                         id: j6mmsv8clyypc
                     amount:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/amount_PROFILES(EMBEDDED).profiles.available_manufacturer_models.amount.yaml
                       x-stoplight:
                         id: 655hdwb4mgeic
                     monthly_amount:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/monthly_amount_PROFILES(EMBEDDED).profiles.available_manufacturer_models.monthly_amount.yaml
                       x-stoplight:
                         id: gam53qomtqjlq
                     currency_code:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/currency_code_PROFILES(EMBEDDED).profiles.available_manufacturer_models.currency_code.yaml
                       x-stoplight:
                         id: zhui38fpof78j
               fees:
@@ -162,39 +161,39 @@ components:
                   type: object
                   properties:
                     boarding_amount:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/boarding_amount_PROFILES(EMBEDDED).profiles.fees.boarding_amount.yaml
                       x-stoplight:
                         id: 4uichlxjxh9zr
                     dispute_amount:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/dispute_amount_PROFILES(EMBEDDED).profiles.fees.dispute_amount.yaml
                       x-stoplight:
                         id: cxkw4pthm8ihg
                     fund_bank_transfer_amount:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/fund_bank_transfer_amount_PROFILES(EMBEDDED).profiles.fees.fund_bank_transfer_amount.yaml
                       x-stoplight:
                         id: fk1pxe3qrdm4i
                     fund_card_debit_percentage:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/fund_card_debit_percentage_PROFILES(EMBEDDED).profiles.fees.fund_card_debit_percentage.yaml
                       x-stoplight:
                         id: b8qrczfn5o4zv
                     bank_transfer_return_amount:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/bank_transfer_return_amount_PROFILES(EMBEDDED).profiles.fees.bank_transfer_return_amount.yaml
                       x-stoplight:
                         id: sy268jjip8hfb
                     bank_transfer_change_amount:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/bank_transfer_change_amount_PROFILES(EMBEDDED).profiles.fees.bank_transfer_change_amount.yaml
                       x-stoplight:
                         id: r0h7nqaf2af4s
                     transaction_bank_transfer_amount:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/transaction_bank_transfer_amount_PROFILES(EMBEDDED).profiles.fees.transaction_bank_transfer_amount.yaml
                       x-stoplight:
                         id: 405497qarj7yq
                     transaction_bank_transfer_percentage:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/transaction_bank_transfer_percentage_PROFILES(EMBEDDED).profiles.fees.transaction_bank_transfer_percentage.yaml
                       x-stoplight:
                         id: 68ao30olw5dd7
                     monthly_usage_amount:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/monthly_usage_amount_PROFILES(EMBEDDED).profiles.fees.monthly_usage_amount.yaml
                       x-stoplight:
                         id: 05bvnuw3upqzt
                     card_brands:
@@ -207,31 +206,31 @@ components:
                         type: object
                         properties:
                           brand:
-                            type: string
+                            $ref: ../Data-Dict/Profiles_Embeded/brand_PROFILES(EMBEDDED).profiles.fees.card_brands.brand.yaml
                             x-stoplight:
                               id: dycs3p1g0wefj
                           cnp_amount:
-                            type: string
+                            $ref: ../Data-Dict/Profiles_Embeded/cnp_amount_PROFILES(EMBEDDED).profiles.fees.card_brands.cnp_amount.yaml
                             x-stoplight:
                               id: gklxw1gkg3aq5
                           cnp_percentage:
-                            type: string
+                            $ref: ../Data-Dict/Profiles_Embeded/cnp_percentage_PROFILES(EMBEDDED).profiles.fees.card_brands.cnp_percentage.yaml
                             x-stoplight:
                               id: amne2p1xf6bg0
                           cp_amount:
-                            type: string
+                            $ref: ../Data-Dict/Profiles_Embeded/cp_amount_PROFILES(EMBEDDED).profiles.fees.card_brands.cp_amount.yaml
                             x-stoplight:
                               id: 7yiyg71rjpqak
                           cp_percentage:
-                            type: string
+                            $ref: ../Data-Dict/Profiles_Embeded/cp_percentage_PROFILES(EMBEDDED).profiles.fees.card_brands.cp_percentage.yaml
                             x-stoplight:
                               id: o3g2rvnckg6zo
                           pin_debit_amount:
-                            type: string
+                            $ref: ../Data-Dict/Profiles_Embeded/pin_debit_amount_PROFILES(EMBEDDED).profiles.fees.card_brands.pin_debit_amount.yaml
                             x-stoplight:
                               id: qchxwli5o8nf5
                           pin_debit_percentage:
-                            type: string
+                            $ref: ../Data-Dict/Profiles_Embeded/pin_debit_percentage_PROFILES(EMBEDDED).profiles.fees.card_brands.pin_debit_percentage.yaml
                             x-stoplight:
                               id: 6pldaiz1qcp9d
               payment_processing_statistics:
@@ -240,30 +239,29 @@ components:
                   id: qhvf0iloz4wbq
                 properties:
                   card_transaction_limit_amount:
-                    type: string
+                    $ref: ../Data-Dict/Profiles_Embeded/card_transaction_limit_amount_PROFILES(EMBEDDED).profiles.payment_processing_statistics.card_transaction_limit_amount.yaml
                     x-stoplight:
                       id: 70x1ljbrmfvfq
                   card_monthly_limit_amount:
-                    type: string
+                    $ref: ../Data-Dict/Profiles_Embeded/card_monthly_limit_amount_PROFILES(EMBEDDED).profiles.payment_processing_statistics.card_monthly_limit_amount.yaml
                     x-stoplight:
                       id: 8udqduz0lp526
                   bank_transfer_per_transaction_limit_amount:
-                    type: string
+                    $ref: ../Data-Dict/Profiles_Embeded/bank_transfer_per_transaction_limit_amount_PROFILES(EMBEDDED).profiles.payment_processing_statistics.bank_transfer_per_transaction_limit_amount.yaml
                     x-stoplight:
                       id: zxlcc24de5acf
                   bank_transfer_monthly_limit_amount:
-                    type: string
+                    $ref: ../Data-Dict/Profiles_Embeded/bank_transfer_monthly_limit_amount_PROFILES(EMBEDDED).profiles.payment_processing_statistics.bank_transfer_monthly_limit_amount.yaml
                     x-stoplight:
                       id: aihpmwoonr2vl
                   funds_card_debit_daily_limit_amount:
-                    type: string
+                    $ref: ../Data-Dict/Profiles_Embeded/funds_card_debit_daily_limit_amount_PROFILES(EMBEDDED).profiles.payment_processing_statistics.funds_card_debit_daily_limit_amount.yaml
                     x-stoplight:
                       id: 511yf15rv0y3o
               capabilities:
-                type: array
+                $ref: ../Data-Dict/Profiles_Embeded/capabilities_PROFILES(EMBEDDED).profiles.capabilities.yaml
                 x-stoplight:
                   id: aizx6ql765g9g
-                items: {}
               action_properties:
                 type: array
                 x-stoplight:
@@ -274,18 +272,17 @@ components:
                   type: object
                   properties:
                     resource:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/resource_PROFILES(EMBEDDED).profiles.action_properties.resource.yaml
                       x-stoplight:
                         id: cy26obovupio7
                     action_type:
-                      type: string
+                      $ref: ../Data-Dict/Profiles_Embeded/action_type_PROFILES(EMBEDDED).profiles.action_properties.action_type.yaml
                       x-stoplight:
                         id: ftkctdb9eiq0d
                     required_fields:
-                      type: array
+                      $ref: ../Data-Dict/Profiles_Embeded/required_fields_PROFILES(EMBEDDED).profiles.action_properties.required_fields.yaml
                       x-stoplight:
                         id: lksaz7f3086yq
-                      items: {}
               action:
                 type: object
                 x-stoplight:
