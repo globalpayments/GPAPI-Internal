@@ -1,0 +1,310 @@
+openapi: 3.1.0
+x-stoplight:
+  id: zyuycylba840h
+info:
+  x-gp-yaml-file-version: 1.2
+  title: Access Token
+  description: 'Access Tokens are required to execute all API actions, you can use this resource to obtain one. The authority of the bearer token; the actions it can execute, is determined by the associated Merchant ID, Accounts and Permissions of the app used to create it.'
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Create Access Token
+    description: Authenticate using app credentials to use GP API.
+    externalDocs:
+      url: 'https://developer.globalpay.com/authentication'
+paths:
+  /profiles:
+    parameters: []
+    get:
+      summary: GET Profiles
+      tags: []
+      responses: {}
+      operationId: get-profiles
+      x-stoplight:
+        id: yy5gskjf6hxdf
+      description: 'As a Partner, you can dynamically retrieve information regarding pricing profiles and partner configurations. '
+components:
+  schemas:
+    get_profiles_request:
+      type: object
+      x-stoplight:
+        id: b958polj8nnai
+      x-examples: {}
+    get_profiles_response:
+      type: object
+      x-stoplight:
+        id: 8prbwiw9giptz
+      properties:
+        total_record_count:
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
+          x-stoplight:
+            id: uxv7pj5odiq65
+        current_page_size:
+          type: string
+          x-stoplight:
+            id: oq2lko71isasm
+        merchant_id:
+          type: string
+          x-stoplight:
+            id: ljwxji7t8m21k
+        merchant_name:
+          type: string
+          x-stoplight:
+            id: w64x7a60twdtk
+        account_id:
+          type: string
+          x-stoplight:
+            id: qsolqbrivfklq
+        account_name:
+          type: string
+          x-stoplight:
+            id: 0s8qy8i5o25vz
+        filter:
+          type: object
+          x-stoplight:
+            id: ibdmaixbu1g48
+          properties:
+            'name ':
+              type: string
+              x-stoplight:
+                id: 1rgg006c00d2m
+        paging:
+          type: object
+          x-stoplight:
+            id: hi2otg1bi0yyk
+          properties:
+            page_size:
+              type: string
+              x-stoplight:
+                id: uwvdo4e81sznt
+            page:
+              type: string
+              x-stoplight:
+                id: rgr4tmcqvzi1t
+            order:
+              type: string
+              x-stoplight:
+                id: nx6u244erv175
+            order_by:
+              type: string
+              x-stoplight:
+                id: z1jfyoh7x1jfw
+        profiles:
+          type: array
+          x-stoplight:
+            id: gbknms9ykplnf
+          items:
+            x-stoplight:
+              id: bsdxrp62z7exi
+            type: object
+            properties:
+              'name ':
+                $ref: ../Data-Dict/Profiles_Embeded/name_PROFILES(EMBEDDED).profiles.name.yaml
+                x-stoplight:
+                  id: iadgn15cfq2k7
+              status:
+                type: string
+                x-stoplight:
+                  id: 6t2waiumrnn62
+              default_merchant_category_code:
+                type: string
+                x-stoplight:
+                  id: 08slwdpgir2el
+              country:
+                type: string
+                x-stoplight:
+                  id: fcvdaepnlgabv
+              available_merchant_category_codes:
+                type: array
+                x-stoplight:
+                  id: axemlf8ekhga2
+                items: {}
+              available_manufacturer_models:
+                type: array
+                x-stoplight:
+                  id: rw4sw1qb8c06v
+                items:
+                  x-stoplight:
+                    id: c9dp223qnoh3o
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                      x-stoplight:
+                        id: j6mmsv8clyypc
+                    amount:
+                      type: string
+                      x-stoplight:
+                        id: 655hdwb4mgeic
+                    monthly_amount:
+                      type: string
+                      x-stoplight:
+                        id: gam53qomtqjlq
+                    currency_code:
+                      type: string
+                      x-stoplight:
+                        id: zhui38fpof78j
+              fees:
+                type: array
+                x-stoplight:
+                  id: my8jcfgcfhhsy
+                items:
+                  x-stoplight:
+                    id: 8beyo2qgeaxyn
+                  type: object
+                  properties:
+                    boarding_amount:
+                      type: string
+                      x-stoplight:
+                        id: 4uichlxjxh9zr
+                    dispute_amount:
+                      type: string
+                      x-stoplight:
+                        id: cxkw4pthm8ihg
+                    fund_bank_transfer_amount:
+                      type: string
+                      x-stoplight:
+                        id: fk1pxe3qrdm4i
+                    fund_card_debit_percentage:
+                      type: string
+                      x-stoplight:
+                        id: b8qrczfn5o4zv
+                    bank_transfer_return_amount:
+                      type: string
+                      x-stoplight:
+                        id: sy268jjip8hfb
+                    bank_transfer_change_amount:
+                      type: string
+                      x-stoplight:
+                        id: r0h7nqaf2af4s
+                    transaction_bank_transfer_amount:
+                      type: string
+                      x-stoplight:
+                        id: 405497qarj7yq
+                    transaction_bank_transfer_percentage:
+                      type: string
+                      x-stoplight:
+                        id: 68ao30olw5dd7
+                    monthly_usage_amount:
+                      type: string
+                      x-stoplight:
+                        id: 05bvnuw3upqzt
+                    card_brands:
+                      type: array
+                      x-stoplight:
+                        id: xbv3z1y6n1gsh
+                      items:
+                        x-stoplight:
+                          id: fjbv2ewcig0va
+                        type: object
+                        properties:
+                          brand:
+                            type: string
+                            x-stoplight:
+                              id: dycs3p1g0wefj
+                          cnp_amount:
+                            type: string
+                            x-stoplight:
+                              id: gklxw1gkg3aq5
+                          cnp_percentage:
+                            type: string
+                            x-stoplight:
+                              id: amne2p1xf6bg0
+                          cp_amount:
+                            type: string
+                            x-stoplight:
+                              id: 7yiyg71rjpqak
+                          cp_percentage:
+                            type: string
+                            x-stoplight:
+                              id: o3g2rvnckg6zo
+                          pin_debit_amount:
+                            type: string
+                            x-stoplight:
+                              id: qchxwli5o8nf5
+                          pin_debit_percentage:
+                            type: string
+                            x-stoplight:
+                              id: 6pldaiz1qcp9d
+              payment_processing_statistics:
+                type: object
+                x-stoplight:
+                  id: qhvf0iloz4wbq
+                properties:
+                  card_transaction_limit_amount:
+                    type: string
+                    x-stoplight:
+                      id: 70x1ljbrmfvfq
+                  card_monthly_limit_amount:
+                    type: string
+                    x-stoplight:
+                      id: 8udqduz0lp526
+                  bank_transfer_per_transaction_limit_amount:
+                    type: string
+                    x-stoplight:
+                      id: zxlcc24de5acf
+                  bank_transfer_monthly_limit_amount:
+                    type: string
+                    x-stoplight:
+                      id: aihpmwoonr2vl
+                  funds_card_debit_daily_limit_amount:
+                    type: string
+                    x-stoplight:
+                      id: 511yf15rv0y3o
+              capabilities:
+                type: array
+                x-stoplight:
+                  id: aizx6ql765g9g
+                items: {}
+              action_properties:
+                type: array
+                x-stoplight:
+                  id: aunwdq0o30trz
+                items:
+                  x-stoplight:
+                    id: hf2h0fx676x8u
+                  type: object
+                  properties:
+                    resource:
+                      type: string
+                      x-stoplight:
+                        id: cy26obovupio7
+                    action_type:
+                      type: string
+                      x-stoplight:
+                        id: ftkctdb9eiq0d
+                    required_fields:
+                      type: array
+                      x-stoplight:
+                        id: lksaz7f3086yq
+                      items: {}
+              action:
+                type: object
+                x-stoplight:
+                  id: 9smrsizsbzklh
+                properties:
+                  id:
+                    type: string
+                    x-stoplight:
+                      id: a81qcaq2325jg
+                  type:
+                    type: string
+                    x-stoplight:
+                      id: fd2sram96ieqx
+                  time_created:
+                    type: string
+                    x-stoplight:
+                      id: 95a5ifsjd0t4a
+                  result_code:
+                    type: string
+                    x-stoplight:
+                      id: wq8f6pnqq238w
+  parameters: {}
