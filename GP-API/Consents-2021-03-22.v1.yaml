@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 92lytaiaq2sel
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Consents
   version: '1.0'
   description: 'Consents enable merchants to obtain explicit authorization from payers, allowing Global Payments to collect, use, and disclose their personal information for defined purposes like fraud detection and prevention, transaction processing. '
@@ -68,7 +68,7 @@ paths:
       operationId: post-consents
       x-stoplight:
         id: g8tiveno97njj
-      description: Merchant will create consent with Global Payments to take authorisation from Payer to initiate the payment process.
+      description: 'Merchant will create a consent with Global Payments to obtain explicit authorization from payers to initiate the payment process. The payer consents to securely share minimal personal information (name, address, and contact details) between their financial institution, KONEK, and the merchant, while sensitive financial details remain tokenized and protected from merchant access. This information will be used by the merchant to complete the authorization later.'
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -256,7 +256,7 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-      description: Merchant can get consent details from Global Payments.
+      description: "This API is called by merchant to cancel a consent obtained previously. This is required when payer cancels an order with the merchant.\r\n"
       tags:
         - Get a Consent
     parameters:
@@ -375,7 +375,7 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-      description: Merchant can cancel consent obtained previously with Global Payments.
+      description: "Retrieve the details for single consent that was created by a merchant during the checkout process.\r\n"
       tags:
         - Cancel a Consent
     parameters:
