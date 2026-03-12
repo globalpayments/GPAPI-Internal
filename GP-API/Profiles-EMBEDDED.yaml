@@ -3,8 +3,8 @@ x-stoplight:
   id: zyuycylba840h
 info:
   x-gp-yaml-file-version: 1.2
-  title: Access Token
-  description: 'Access Tokens are required to execute all API actions, you can use this resource to obtain one. The authority of the bearer token; the actions it can execute, is determined by the associated Merchant ID, Accounts and Permissions of the app used to create it.'
+  title: Profiles
+  description: "As a Partner, you can dynamically retrieve configuration values for relevant fields and objects to be passed during a Create Boarding Application request. This ensures that the Merchant onboarding process is accurate, up to date and compliant with the platform standards. Using the GET call, you are able to fetch details such as the \r\n\r\nMerchant Category Codes \r\nAvailable Pricing Profiles for Card Processing\r\nLists of devices available to merchants boarded under this profile and manufacturer models \r\nFees\r\nCapabilties \r\nPayment processing statistics"
   contact:
     name: API Integrations
     url: 'https://developer.globalpay.com/?gp-api=true'
