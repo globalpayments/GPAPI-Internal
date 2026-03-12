@@ -2,7 +2,7 @@ openapi: 3.0.3
 x-stoplight:
   id: f4til8cxqcd0b
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Accounts
   description: Accounts represent the payment processing capability a merchant is set up for on the Global Payments API.
   contact:
@@ -183,7 +183,7 @@ paths:
                       card:
                         number: '4747474747474747'
                         expiry_month: '02'
-                        expiry_year: '22'
+                        expiry_year: '30'
                         cvv: '999'
                     billing_address:
                       line_1: Address 1
