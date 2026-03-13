@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: 804kgre6i84sk
+  id: m5bqvyqdza71p
 description: Indicates the percentage which will be charged to the merchant for a CP transaction with the inidcated brand
 example: 2.95'
