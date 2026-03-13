@@ -1,0 +1,8 @@
+x-stoplight:
+  id: 3gp5i291ywxle
+description: |
+  The overall status of the payer.
+    * `DELETE` - The status is DELETED. Once returned in an action response for a resource. The resource has been removed from the platform.
+example: DELETE
+enum:
+  - DELETE

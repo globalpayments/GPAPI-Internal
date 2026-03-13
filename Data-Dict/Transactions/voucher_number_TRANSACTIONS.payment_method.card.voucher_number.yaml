@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: hflg7ybch08fy
+description: The voucher number associated with the Electronic Voucher card
+example: "123456789012345"
