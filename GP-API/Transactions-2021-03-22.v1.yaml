@@ -2765,6 +2765,10 @@ components:
           $ref: ../Data-Dict/Transactions/message_TRANSACTIONS.payment_method.message.yaml
         entry_mode:
           $ref: ../Data-Dict/Transactions/entry_mode_TRANSACTIONS.payment_method.entry_mode.yaml
+        narrative:
+          $ref: ../Data-Dict/Transactions/narrative_TRANSACTIONS.payment_method.narrative.yaml
+          x-stoplight:
+            id: n6ei9hfygh6rm
         qr_code:
           $ref: ../Data-Dict/Transactions/qr_code_TRANSACTIONS.payment_method.qr_code.yaml
           x-stoplight:
