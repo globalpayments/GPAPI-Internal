@@ -26,11 +26,22 @@ paths:
     get:
       summary: GET Profiles
       tags: []
-      responses: {}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/get_profiles_response'
       operationId: get-profiles
       x-stoplight:
         id: yy5gskjf6hxdf
       description: 'As a Partner, you can dynamically retrieve information regarding pricing profiles and partner configurations. '
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/get_profiles_request'
 components:
   schemas:
     get_profiles_request:
@@ -52,19 +63,19 @@ components:
           x-stoplight:
             id: oq2lko71isasm
         merchant_id:
-          type: string
+          $ref: ../Data-Dict/Profiles_Embeded/merchant_id_PROFILES(EMBEDDED).merchant_id.yaml
           x-stoplight:
             id: ljwxji7t8m21k
         merchant_name:
-          type: string
+          $ref: ../Data-Dict/Profiles_Embeded/merchant_name_PROFILES(EMBEDDED).merchant_name.yaml
           x-stoplight:
             id: w64x7a60twdtk
         account_id:
-          type: string
+          $ref: ../Data-Dict/Profiles_Embeded/account_id_PROFILES(EMBEDDED).account_id.yaml
           x-stoplight:
             id: qsolqbrivfklq
         account_name:
-          type: string
+          $ref: ../Data-Dict/Profiles_Embeded/account_name_PROFILES(EMBEDDED).account_name.yaml
           x-stoplight:
             id: 0s8qy8i5o25vz
         filter:
@@ -73,7 +84,7 @@ components:
             id: ibdmaixbu1g48
           properties:
             'name ':
-              type: string
+              $ref: ../Data-Dict/Profiles_Embeded/name_PROFILES(EMBEDDED).profiles.name.yaml
               x-stoplight:
                 id: 1rgg006c00d2m
         paging:
@@ -90,7 +101,7 @@ components:
               x-stoplight:
                 id: rgr4tmcqvzi1t
             order:
-              type: string
+              $ref: ../Data-Dict/Shared/order.paging.order.yaml
               x-stoplight:
                 id: nx6u244erv175
             order_by:
@@ -283,25 +294,25 @@ components:
                       $ref: ../Data-Dict/Profiles_Embeded/required_fields_PROFILES(EMBEDDED).profiles.action_properties.required_fields.yaml
                       x-stoplight:
                         id: lksaz7f3086yq
-              action:
-                type: object
-                x-stoplight:
-                  id: 9smrsizsbzklh
-                properties:
-                  id:
-                    type: string
-                    x-stoplight:
-                      id: a81qcaq2325jg
-                  type:
-                    type: string
-                    x-stoplight:
-                      id: fd2sram96ieqx
-                  time_created:
-                    type: string
-                    x-stoplight:
-                      id: 95a5ifsjd0t4a
-                  result_code:
-                    type: string
-                    x-stoplight:
-                      id: wq8f6pnqq238w
+        action:
+          type: object
+          x-stoplight:
+            id: cssbncd8lyazc
+          properties:
+            id:
+              $ref: ../Data-Dict/Profiles_Embeded/id_PROFILES(EMBEDDED).profiles.action.id.yaml
+              x-stoplight:
+                id: ptuvpd7ifubn0
+            type:
+              $ref: ../Data-Dict/Profiles_Embeded/type_PROFILES(EMBEDDED).profiles.action.type.yaml
+              x-stoplight:
+                id: cnp6xzi4udmg9
+            time_created:
+              $ref: ../Data-Dict/Profiles_Embeded/time_created_PROFILES(EMBEDDED).profiles.action.time_created.yaml
+              x-stoplight:
+                id: 37h2zc5w0p9nf
+            result_code:
+              $ref: ../Data-Dict/Profiles_Embeded/result_code_PROFILES(EMBEDDED).profiles.action.result_code.yaml
+              x-stoplight:
+                id: 417eq0zthf5wx
   parameters: {}
