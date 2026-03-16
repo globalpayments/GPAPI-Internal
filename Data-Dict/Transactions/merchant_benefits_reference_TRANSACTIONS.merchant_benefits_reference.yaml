@@ -1,4 +1,5 @@
 type: string
 x-stoplight:
   id: sl38vbt0uu0x3
-description: This field is requred for EBT FoodStamp Purchase and is required by some downstreams to process Food Stamp or Electronic Voucher transactions as Food and Consumer Service (FCS) ID number.
+description: 'This is the merchants unique identifier that enables them to accept Benefit cards. In the US, this is the Food and Consumer Service (FCS) ID and it is required for EBT Food Stamp and Electronic Voucher transactions. '
+example: '1234567'

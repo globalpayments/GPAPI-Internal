@@ -799,6 +799,28 @@ paths:
                       brand_reference: string
                     consent:
                       id: CON_0ceedfde-05c4-4ee0-8656-b1ad51ec11eb
+              EBT - Food Stamp Sale:
+                value:
+                  account_name: Transaction_Processing
+                  type: SALE
+                  channel: CP
+                  amount: '2278'
+                  currency: USD
+                  country: US
+                  capture_mode: AUTO
+                  reference: TRANS-20180114123459878
+                  merchant_benefits_reference: '1234567'
+                  payment_method:
+                    first_name: Jane
+                    last_name: Doe
+                    entry_mode: MANUAL
+                    card:
+                      funding: FOOD_STAMP
+                      pin_block: 799988FC9FA44987
+                      pin_key_serial_number: 4A00310525600269
+                      number: '401777999999011'
+                      expiry_month: '12'
+                      expiry_year: '26'
         required: true
         description: ''
       responses:
@@ -928,6 +950,44 @@ paths:
                       result_code: SUCCESS
                       app_id: p2GgW0xxxxxxUh4qXhJHPoDqjxxxxxxx
                       app_name: Test_App
+                EBT - Food Stamp Sale:
+                  value:
+                    id: TRN_kJt5dxxxxxxIqSj0lRwr8GYGxxxxq7
+                    time_created: '2026-03-10T08:21:27.127Z'
+                    time_last_updated: '2026-03-10T08:21:27.127Z'
+                    type: SALE
+                    status: CAPTURED
+                    channel: CP
+                    capture_mode: AUTO
+                    amount: '2278'
+                    currency: USD
+                    country: US
+                    merchant_id: MER_7a20bd695b6c4xxxxxxedb8300xxxx66
+                    merchant_name: internet2
+                    account_id: TRA_ae0784xxxxxx46c0b676xxxxxx9c434a
+                    account_name: Transaction_Processing
+                    reference: TRANS-20180114123459878
+                    merchant_benefits_reference: '1234567'
+                    payment_method:
+                      result: A0000
+                      message: Success
+                      entry_mode: MANUAL
+                      card:
+                        funding: FOOD_STAMP
+                        available_balance: '654321'
+                        brand: EBT
+                        masked_number_last4: XXXXXXXXXXXX9011
+                        authcode: TAS681
+                        brand_reference: ''
+                        brand_time_created: '2026-03-10T01:21:26'
+                    batch_id: 'BAT_12345'
+                    action:
+                      id: ACT_kJt5d1zHo1bIqSj0lRwr8GYGXF9Oq7
+                      type: AUTHORIZE
+                      time_created: '2026-03-10T08:21:27.127Z'
+                      result_code: SUCCESS
+                      app_id: VuT4qLPs98hxxxxxxxkWz3KDIuAumlwz
+                      app_name: xxxx_transit_app
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -2139,6 +2199,10 @@ components:
             id: 3e3wd3xskkqgq
         merchant_category_code:
           $ref: ../Data-Dict/Transactions/merchant_category_code_TRANSACTIONS.merchant_category_code.yaml
+        merchant_benefits_reference:
+          $ref: ../Data-Dict/Transactions/merchant_benefits_reference_TRANSACTIONS.merchant_benefits_reference.yaml
+          x-stoplight:
+            id: 8cfaspc5he31s
         order:
           type: object
           properties:
@@ -2510,6 +2574,7 @@ components:
                     $ref: ../Data-Dict/Transactions/time_of_arrival_TRANSACTIONS.airline.legs.time_of_arrival.yaml
                     x-stoplight:
                       id: 5g3iolpido0a6
+      title: ''
     create_response:
       type: object
       x-stoplight:
@@ -2547,6 +2612,10 @@ components:
           $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
         batch_id:
           $ref: ../Data-Dict/Transactions/batch_id_TRANSACTIONS.batch_id.yaml
+        merchant_benefits_reference:
+          $ref: ../Data-Dict/Transactions/merchant_benefits_reference_TRANSACTIONS.merchant_benefits_reference.yaml
+          x-stoplight:
+            id: s77vpxlvj1r0l
         payer:
           type: object
           x-stoplight:
@@ -2909,6 +2978,10 @@ components:
           $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.payment_method.card.funding.yaml
           x-stoplight:
             id: xnelroq3uxqln
+        available_balance:
+          $ref: ../Data-Dict/Transactions/available_balance_TRANSACTIONS.payment_method.card.available_balance.yaml
+          x-stoplight:
+            id: 0wm3qkenuom3n
         avs_address_result:
           $ref: ../Data-Dict/Transactions/avs_address_result_TRANSACTIONS.payment_method.card.avs_address_result.yaml
         avs_postal_code_result:
