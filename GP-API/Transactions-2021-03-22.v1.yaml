@@ -980,7 +980,7 @@ paths:
                         authcode: TAS681
                         brand_reference: ''
                         brand_time_created: '2026-03-10T01:21:26'
-                    batch_id: 'BAT_12345'
+                    batch_id: BAT_12345
                     action:
                       id: ACT_kJt5d1zHo1bIqSj0lRwr8GYGXF9Oq7
                       type: AUTHORIZE
@@ -2913,6 +2913,14 @@ components:
           $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.payment_method.card.funding.yaml
         authcode:
           $ref: ../Data-Dict/Transactions/authcode_TRANSACTIONS.payment_method.card.authcode.yaml
+        voucher_number:
+          $ref: ../Data-Dict/Transactions/voucher_number_TRANSACTIONS.payment_method.card.voucher_number.yaml
+          x-stoplight:
+            id: dv6uwbtc6f8q2
+        voucher_code:
+          $ref: ../Data-Dict/Transactions/voucher_code_TRANSACTIONS.payment_method.card.voucher_code.yaml
+          x-stoplight:
+            id: 1jodfubn6pp83
         brand_reference:
           $ref: ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.card.brand_reference.yaml
         network_token:
