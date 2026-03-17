@@ -1032,6 +1032,28 @@ paths:
                       $ref: ../Data-Dict/Links/status_url_LINKS.notifications.status_url.yaml
                     cancel_url:
                       $ref: ../Data-Dict/Links/cancel_url_LINKS.notifications.cancel_url.yaml
+                installment:
+                  type: object
+                  x-stoplight:
+                    id: si04fxnvc4pgw
+                  properties:
+                    funding_mode:
+                      $ref: ../Data-Dict/Links/funding_mode_LINKS.installment.funding_mode.yaml
+                      x-stoplight:
+                        id: cd0h10lefzhpp
+                    terms:
+                      type: object
+                      x-stoplight:
+                        id: kgos8d10z7mhc
+                      properties:
+                        max_time_unit_number:
+                          $ref: ../Data-Dict/Links/max_time_unit_number_LINKS.installment.terms.max_time_unit_number.yaml
+                          x-stoplight:
+                            id: 3dzekgzkbwj25
+                        max_amount:
+                          $ref: ../Data-Dict/Links/max_amount_LINKS.installment.terms.max_amount.yaml
+                          x-stoplight:
+                            id: 8an5twe16xmi9
             examples:
               Create a PayLink:
                 value:
