@@ -1,5 +1,5 @@
 type: string
 description: The card number used to authorize the transaction. Also known as PAN (Primary Account Number).
 example: '4263970000005262'
-minLength: 1
-maxLength: 50
+minLength: 12
+maxLength: 19

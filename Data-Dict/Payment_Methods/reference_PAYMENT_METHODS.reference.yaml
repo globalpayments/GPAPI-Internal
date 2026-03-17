@@ -3,5 +3,5 @@ x-stoplight:
   id: anne4brnauzyr
 description: Merchant defined field to uniquely reference the stored payment method.
 example: CustABC_Card_1
-minLength: 1
+minLength: 8
 maxLength: 50
