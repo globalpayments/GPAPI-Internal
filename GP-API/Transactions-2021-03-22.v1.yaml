@@ -978,7 +978,7 @@ paths:
                         brand: EBT
                         masked_number_last4: XXXXXXXXXXXX9011
                         authcode: TAS681
-                        brand_reference: ''
+                        brand_reference: '123456'
                         brand_time_created: '2026-03-10T01:21:26'
                     batch_id: 'BAT_12345'
                     action:
@@ -1368,7 +1368,7 @@ paths:
               Interac - Reversal:
                 value:
                   amount: '103'
-                  reversal_reason: CUSTOMERCANCELLATION
+                  reversal_reason: CUSTOMER_CANCELLATION
                   payment_method:
                     first_name: Jane
                     last_name: Doe
