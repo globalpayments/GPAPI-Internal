@@ -612,6 +612,32 @@ paths:
                       result_code: SUCCESS
                       app_id: p2GgW0PntEUiUh4qXhJHPoDxxxxxxxx
                       app_name: Test_App
+                Create HPP link with installment details:
+                  value:
+                    id: LNK_skVNQW92nhzHBjlAratmy7Fcfqx9n3
+                    account_name: GPECOM_HPP_Transaction_Processing
+                    url: 'https://apis-qa.globalpay.com/ucp/hpp/redirect/2cb12b44-24c5-4e11-8426-55157fcb4ef2'
+                    status: ACTIVE
+                    type: HOSTED_PAYMENT_PAGE
+                    usage_mode: SINGLE
+                    usage_limit: '1'
+                    name: Mobile Bill Payment
+                    description: February and March Invoice
+                    expiration_date: '2026-02-28T12:34:17.509Z'
+                    order:
+                      amount: '1000'
+                      currency: EUR
+                      reference: '  REF-23'
+                      transaction_configuration:
+                        country: US
+                        channel: CNP
+                    action:
+                      id: ACT_skVNQW92nhzHBjlAratmy7Fcfqx9n3
+                      type: LINK_CREATE
+                      time_created: '2026-02-27T12:34:17.509Z'
+                      result_code: SUCCESS
+                      app_id: hlZAokTftDazLlWDPe8E6VAz5g9rSDPg
+                      app_name: UCP_Test_Automation_App
         '400':
           description: Bad Request
           content:
@@ -1032,6 +1058,28 @@ paths:
                       $ref: ../Data-Dict/Links/status_url_LINKS.notifications.status_url.yaml
                     cancel_url:
                       $ref: ../Data-Dict/Links/cancel_url_LINKS.notifications.cancel_url.yaml
+                installment:
+                  type: object
+                  x-stoplight:
+                    id: si04fxnvc4pgw
+                  properties:
+                    funding_mode:
+                      $ref: ../Data-Dict/Links/funding_mode_LINKS.installment.funding_mode.yaml
+                      x-stoplight:
+                        id: cd0h10lefzhpp
+                    terms:
+                      type: object
+                      x-stoplight:
+                        id: kgos8d10z7mhc
+                      properties:
+                        max_time_unit_number:
+                          $ref: ../Data-Dict/Links/max_time_unit_number_LINKS.installment.terms.max_time_unit_number.yaml
+                          x-stoplight:
+                            id: 3dzekgzkbwj25
+                        max_amount:
+                          $ref: ../Data-Dict/Links/max_amount_LINKS.installment.terms.max_amount.yaml
+                          x-stoplight:
+                            id: 8an5twe16xmi9
             examples:
               Create a PayLink:
                 value:
@@ -1230,6 +1278,79 @@ paths:
                     return_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
                     status_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
                     cancel_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
+              Create HPP link with installment details:
+                value:
+                  account_name: GPECOM_HPP_Transaction_Processing
+                  type: HOSTED_PAYMENT_PAGE
+                  name: Mobile Bill Payment
+                  description: February and March Invoice
+                  usage_mode: SINGLE
+                  usage_limit: '1'
+                  reference: TRANS-20231218062503340Za51b72e6ee
+                  shippable: 'NO'
+                  expiration_date: '2023-12-21T11:55:03Z'
+                  payer:
+                    status: ACTIVE
+                    reference: '1234'
+                    id: ''
+                    name: James Mason
+                    language: en
+                    email: jamesmason@example.com
+                    mobile_phone:
+                      country_code: '44'
+                      subsriber_number: '1801555888'
+                    billing_address:
+                      line_1: uprenganj
+                      line_2: gopal bag
+                      line_3: damohnaka
+                      city: jabalpur
+                      postal_code: '482002'
+                      country: IN
+                    address_match_indicator: 'NO'
+                    first_name: James
+                    last_name: Mason
+                  order:
+                    amount: '1000'
+                    currency: EUR
+                    reference: '  REF-23'
+                    transaction_configuration:
+                      channel: CNP
+                      country: US
+                      capture_mode: AUTO
+                      currency_conversion_mode: 'NO'
+                      allowed_payment_methods:
+                        - testpay
+                        - card
+                        - paypal
+                    payment_method_configuration:
+                      authentication:
+                        preference: NO_CHALLENGE_REQUESTED
+                      apm:
+                        shipping_address_enabled: 'NO'
+                        address_override: 'NO'
+                      storage_mode: PROMPT
+                    shipping_address_mode: ''
+                    shipping_amount: '100'
+                    shipping_address:
+                      line_1: Flat 123
+                      line_2: House 456
+                      line_3: Btower
+                      city: Chicago
+                      postal_code: '50001'
+                      state: IL
+                      country: US
+                    shipping_phone:
+                      country_code: '91'
+                      subsriber_number: '9576454325'
+                  installment:
+                    funding_mode: MERCHANT_FUNDED
+                    terms:
+                      max_time_unit_number: 24
+                      max_amount: 100000
+                  notifications:
+                    return_url: 'https://webhook.site/0b8b6210-4e1b-48bc-9f26-6893d990961e/'
+                    status_url: 'https://webhook.site/0b8b6210-4e1b-48bc-9f26-6893d990961e/'
+                    cancel_url: 'https://webhook.site/0b8b6210-4e1b-48bc-9f26-6893d990961e/'
       tags:
         - Create a link
       parameters:
