@@ -612,7 +612,7 @@ paths:
                       result_code: SUCCESS
                       app_id: p2GgW0PntEUiUh4qXhJHPoDxxxxxxxx
                       app_name: Test_App
-                Create HPP link with installment details:
+                Create a HPP link - VISA Installments:
                   value:
                     id: LNK_skVNQW92nhzHBjlAratmy7Fcfqx9n3
                     account_name: GPECOM_HPP_Transaction_Processing
@@ -1278,7 +1278,7 @@ paths:
                     return_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
                     status_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
                     cancel_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
-              Create HPP link with installment details:
+              Create a HPP link - VISA Installments:
                 value:
                   account_name: GPECOM_HPP_Transaction_Processing
                   type: HOSTED_PAYMENT_PAGE
