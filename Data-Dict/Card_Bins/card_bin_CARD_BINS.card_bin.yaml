@@ -2,6 +2,6 @@ type: string
 x-stoplight:
   id: gfcw3upval3nr
 description: BINs can be anything between 10 and 12 digits in length.
-example: 40247200123
+example: "40247200123"
 minLength: 10
 maxLength: 16

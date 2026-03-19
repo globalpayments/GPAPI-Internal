@@ -1,0 +1,782 @@
+openapi: 3.1.0
+x-stoplight:
+  id: 4o7dyxu8m5v8i
+info:
+  version: 2021 03 22
+  title: Decrypt
+  description: Decrypt represents the decryption of a digital wallet for a specific transaction.
+  contact:
+    name: API Integrations
+    email: api.integrations@globalpay.com
+  x-gp-yaml-file-version: 1
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+paths:
+  /decrypt:
+    post:
+      tags:
+        - Decrypt a Digital Wallet
+      summary: Decrypt Digital Wallet
+      description: "Decrypt a digital wallet which allows merchants to perfrom additional Fraud or Risk management actions and send the transaction for 3DS authentication.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
+      operationId: create-decryption
+      parameters:
+        - $ref: '#/components/parameters/X-GP-Version'
+        - $ref: '#/components/parameters/Authorization_installment'
+        - $ref: '#/components/parameters/Content-type'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/post_decrypt_request'
+            examples:
+              Decrypt Click to Pay:
+                value:
+                  account_name: Transaction_Processing
+                  type: DECRYPT
+                  channel: CNP
+                  payment_method:
+                    name: James Mason
+                    entry_mode: IN_APP
+                    digital_wallet:
+                      provider: CLICK_TO_PAY
+                      brand: VISA
+                      payment_token:
+                        data: eyJraWQiOiJ...
+                        dpa_reference: eyJraWQiOiJ...
+                        data_type_indicator: FULL
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/post_decrypt_response'
+        '404':
+          description: User Not Found
+      servers:
+        - url: 'https://apis.sandbox.globalpay.com/ucp'
+          description: Sandbox Environment
+        - url: 'https://apis.globalpay.com/ucp'
+          description: Production Environment
+      x-stoplight:
+        id: 4p6sagaw2vxgn
+components:
+  parameters:
+    X-GP-Version:
+      name: X-GP-Version
+      in: header
+      description: The version of the API to execute the request.
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 50
+        default: '2021-03-22'
+        examples:
+          - '2021-03-22'
+    Authorization_installment:
+      name: Authorization
+      in: header
+      description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+      schema:
+        type: string
+        default: Bearer REkHCEZXhqkbdQ3OzurolO3eDANL
+        examples:
+          - Bearer REkHCEZXhqkbdQ3OzurolO3eDANL
+    Content-type:
+      name: Content-type
+      in: header
+      description: Format of the message body.
+      required: true
+      schema:
+        type: string
+        default: application/json
+        examples:
+          - application/json
+  schemas:
+    post_decrypt_request:
+      type: object
+      title: post_decrypt_request
+      properties:
+        id:
+          $ref: '#/components/schemas/id_DECRYPT.id'
+        type:
+          $ref: '#/components/schemas/type_DECRYPT.type'
+        account_name:
+          $ref: '#/components/schemas/account_name_INSTALLMENTS.account_name'
+        payment_method:
+          type: object
+          properties:
+            entry_mode:
+              $ref: '#/components/schemas/entry_mode_INSTALLMENTS.payment_method.entry_mode'
+            name:
+              $ref: '#/components/schemas/name_DECRYPT.payment_method.name'
+            digital_wallet:
+              type: object
+              properties:
+                provider:
+                  $ref: '#/components/schemas/number_INSTALLMENTS.payment_method.card.number'
+                brand:
+                  $ref: '#/components/schemas/expiry_month_INSTALLMENTS.payment_method.card.expiry_month'
+                payment_token:
+                  type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/data_Decrypt.payment_method.digital_wallet.payment_token.data'
+                    dpa_reference:
+                      $ref: '#/components/schemas/dpa_reference_Decrypt.payment_method.digital_wallet.payment_token.dpa_reference'
+                    data_type_indicator:
+                      $ref: '#/components/schemas/data_type_indicator_Decrypt.payment_method.digital_wallet.payment_token.data_type_indicator'
+      examples:
+        - id: DEC_qoXEeNvhABgzRTRNbNpWtVjWMc1off
+          type: DECRYPT
+          account_name: transaction_processing
+          payment_method:
+            entry_mode: ECOM
+            name: John Doe
+            digital_wallet:
+              provider: '4263970000005262'
+              brand: '12'
+              payment_token:
+                data: string
+                dpa_reference: e4ff70d9-a345-f0cc-9e06-196ac1bb6801
+                data_type_indicator: FULL
+      x-stoplight:
+        id: cuav8p4vmzja8
+    id_DECRYPT.id:
+      type: string
+      description: A unique identifier generated by Global Payments to identify a decryption
+      minLength: 1
+      maxLength: 50
+      examples:
+        - DEC_qoXEeNvhABgzRTRNbNpWtVjWMc1off
+      x-stoplight:
+        id: 158c8xl8ma1pp
+    type_DECRYPT.type:
+      const: DECRYPT
+      description: |
+        Indications the type.
+                         * `DECRYPT`
+      minLength: 1
+      maxLength: 50
+      examples:
+        - DECRYPT
+      x-stoplight:
+        id: 0dx4uvpn0ahca
+    account_name_INSTALLMENTS.account_name:
+      type: string
+      description: A meaningful label that better identifies the account.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - transaction_processing
+      x-stoplight:
+        id: c5w08f2qgh0wk
+    entry_mode_INSTALLMENTS.payment_method.entry_mode:
+      type: string
+      enum:
+        - MOTO
+        - ECOM
+        - IN_APP
+        - CHIP
+        - SWIPE
+        - MANUAL
+        - PHONE
+        - MAIL
+        - CONTACTLESS_CHIP
+        - CONTACTLESS_SWIPE
+        - PRESENT
+        - UNKNOWN
+      description: |
+        Indicates how the payment method information was obtained by the Merchant for this transaction. 
+                                 * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail. 
+                                 * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser. 
+                                 * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only. 
+                                 * `CHIP` - A CP channel entry mode where the payment method information was obtained from a chip. E.g. card is inserted into a device to read the chip. 
+                                 * `SWIPE` - A CP channel entry mode where the payment method information was obtained from swiping a magnetic strip. E.g. card's magnetic strip is swiped through a device to read the card information. 
+                                 * `MANUAL` - A CP channel entry mode where the payment method information was obtained by manually keying the payment method information into the device. 
+                                 * `CONTACTLESS_CHIP` -  A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device. E.g. tap a card on or near a device to exchange card information. 
+                                 * `CONTACTLESS_SWIPE` -  A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device and also swiping the card. E.g. tap a card on or near a device and swipe it through device to exchange card information 
+                                 * `PHONE` - A CNP channel entry mode where the payment method was obtained over the phone. 
+                                 * `MAIL` - A CNP channel entry mode where the payment method was obtained via postal mail.
+                                 * `PRESENT`- The entry mode cannot be determined but it is a Customer Present transaction.
+                                 * `UNKNOWN` - The entry mode for this transaction cannot be determined.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - ECOM
+      x-stoplight:
+        id: fh833vkh34khe
+    name_DECRYPT.payment_method.name:
+      type: string
+      description: The name of the owner of the payment method
+      minLength: 1
+      maxLength: 50
+      examples:
+        - John Doe
+      x-stoplight:
+        id: xxij863y0lbpv
+    number_INSTALLMENTS.payment_method.card.number:
+      type: string
+      description: The the card account number used to authorize the transaction. Also known as PAN.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - '4263970000005262'
+      x-stoplight:
+        id: rbef856ofzoux
+    expiry_month_INSTALLMENTS.payment_method.card.expiry_month:
+      type: string
+      description: The 2 digit expiry date month of the card.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - '12'
+      x-stoplight:
+        id: ovedodf4wlzhm
+    data_Decrypt.payment_method.digital_wallet.payment_token.data:
+      type: string
+      description: Digital Wallet provider defined data
+      minLength: 1
+      maxLength: 50
+      x-stoplight:
+        id: 15vhcz2b6w7mt
+    dpa_reference_Decrypt.payment_method.digital_wallet.payment_token.dpa_reference:
+      type: string
+      description: Data Processing Agreement (DPA) Identifier provided during onboarding. Registered identifier for the DPA accessing the service.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - e4ff70d9-a345-f0cc-9e06-196ac1bb6801
+      x-stoplight:
+        id: 2g6ptvz7wkbp4
+    data_type_indicator_Decrypt.payment_method.digital_wallet.payment_token.data_type_indicator:
+      type: string
+      enum:
+        - FULL
+        - PAYMENT
+        - NON_PAYMENT
+        - NONE
+      description: |
+        Identifies the type of encrypted payload to be returned. Possible values are:
+
+                                    * FULL - Includes everything: all PCI & PII data (card/token, billing, shipping, consumer); supported by Mastercard, Visa, Amex
+                                    * PAYMENT - Same as FULL; supported by Mastercard, Visa, Amex
+                                    * NON_PAYMENT - Includes only PII data (billing, shipping, consumer); supported by Mastercard, Visa
+                                    * NONE - Returns empty payload; supported by Mastercard, Visa
+      minLength: 1
+      maxLength: 50
+      examples:
+        - FULL
+      x-stoplight:
+        id: yvhnk143gbqf6
+    post_decrypt_response:
+      type: object
+      title: post_decrypt_response
+      properties:
+        id:
+          $ref: '#/components/schemas/id_DECRYPT.id'
+        time_created:
+          $ref: '#/components/schemas/time_created_DECRYPT.time_created'
+        type:
+          $ref: '#/components/schemas/status_DECRYPT.status'
+        status:
+          $ref: '#/components/schemas/status_INSTALLMENTS.status'
+        channel:
+          $ref: '#/components/schemas/channel_DECRYPT.channel'
+        merchant_id:
+          $ref: '#/components/schemas/merchant_id_DECRYPT.merchant_id'
+        merchant_name:
+          $ref: '#/components/schemas/merchant_name_DECRYPT.merchant_name'
+        account_id:
+          $ref: '#/components/schemas/account_id_DECRYPT.account_id'
+        account_name:
+          $ref: '#/components/schemas/account_name_DECRYPT.account_name'
+        payment_method:
+          type: object
+          properties:
+            id:
+              $ref: '#/components/schemas/id_DECRYPT.payment_method.id'
+            entry_mode:
+              $ref: '#/components/schemas/entry_mode_DECRYPT.payment_method.entry_mode'
+            narrative:
+              $ref: '#/components/schemas/narrative_DECRYPT.payment_method.narrative'
+            digital_wallet:
+              type: object
+              properties:
+                provider:
+                  $ref: '#/components/schemas/provider_DECRYPT.payment_method.digital_wallet.provider'
+                funding:
+                  $ref: '#/components/schemas/funding_DECRYPT.payment_method.digital_wallet.funding'
+                token_format:
+                  $ref: '#/components/schemas/token_format_DECRYPT.payment_method.digital_wallet.token_format'
+                token_last4:
+                  $ref: '#/components/schemas/token_last4_DECRYPT.payment_method.digital_wallet.token_last4'
+                eci:
+                  $ref: '#/components/schemas/eci_DECRYPT.payment_method.digital_wallet.eci'
+                payment_account_reference:
+                  $ref: '#/components/schemas/payment_account_reference_DECRYPT.payment_method.digital_wallet.payment_account_reference'
+                brand:
+                  $ref: '#/components/schemas/brand_INSTALLMENTS.payment_method.card.brand'
+                authcode:
+                  $ref: '#/components/schemas/authcode_DECRYPT.payment_method.digital_wallet.authcode'
+                brand_reference:
+                  $ref: '#/components/schemas/brand_reference_DECRYPT.payment_method.digital_wallet.brand_reference'
+                image:
+                  type: object
+                  properties:
+                    width:
+                      $ref: '#/components/schemas/width_DECRYPT.payment_method.digital_wallet.image.width'
+                    height:
+                      $ref: '#/components/schemas/height_DECRYPT.payment_method.digital_wallet.image.height'
+                    url:
+                      $ref: '#/components/schemas/url_DECRYPT.payment_method.digital_wallet.image.url'
+                    status:
+                      $ref: '#/components/schemas/status_DECRYPT.payment_method.digital_wallet.image.status'
+        payer:
+          type: object
+          properties:
+            first_name:
+              $ref: '#/components/schemas/first_name_DECRYPT.payer.first_name'
+            last_name:
+              $ref: '#/components/schemas/last_name_DECRYPT.payer.last_name'
+            name:
+              $ref: '#/components/schemas/name_DECRYPT.payer.name'
+            email:
+              $ref: '#/components/schemas/email_DECRYPT.payer.email'
+            reference:
+              $ref: '#/components/schemas/reference_DECRYPT.payer.reference'
+            language:
+              $ref: '#/components/schemas/language_DECRYPT.payer.language'
+            mobile_phone:
+              type: object
+              properties:
+                country_code:
+                  $ref: '#/components/schemas/country_code_DECRYPT.payer.mobile_phone.country_code'
+                subscriber_number:
+                  $ref: '#/components/schemas/subscriber_number_DECRYPT.payer.mobile_phone.subscriber_number'
+            identity_type:
+              $ref: '#/components/schemas/identity_type_DECRYPT.payer.identity_type'
+            time_created:
+              $ref: '#/components/schemas/time_created_DECRYPT.payer.time_created'
+            addresses:
+              type: object
+              properties:
+                country:
+                  $ref: '#/components/schemas/country_DECRYPT.payer.addresses.country'
+        action:
+          type: object
+          properties:
+            id:
+              $ref: '#/components/schemas/id_INSTALLMENTS.action.id'
+            type:
+              $ref: '#/components/schemas/type_INSTALLMENTS.action.type'
+            time_created:
+              $ref: '#/components/schemas/time_created_INSTALLMENTS.action.time_created'
+            result_code:
+              $ref: '#/components/schemas/result_code_INSTALLMENTS.action.result_code'
+            app_id:
+              $ref: '#/components/schemas/app_id_INSTALLMENTS.action.app_id'
+            app_name:
+              $ref: '#/components/schemas/app_name_INSTALLMENTS.action.app_name'
+      x-stoplight:
+        id: ap8ns9fssy10a
+    time_created_DECRYPT.time_created:
+      type: string
+      description: Time indicating when the object was created in ISO-8601 format.
+      format: date-time
+      examples:
+        - '2021-05-03T21:23:39.718Z'
+      x-stoplight:
+        id: 1oohf9txg2vgt
+    status_DECRYPT.status:
+      type: string
+      enum:
+        - DECRYPTED
+        - FAILED
+      description: Indicates where a resource object is in its life-cycle.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - DECRYPTED
+      x-stoplight:
+        id: sdypjhji8v8js
+    status_INSTALLMENTS.status:
+      type: string
+      enum:
+        - AVAILABLE
+        - NOT_AVAILABLE
+      description: Indicates the status of the installment.
+      examples:
+        - AVAILABLE
+      x-stoplight:
+        id: 20a8al3yh2s2s
+    channel_DECRYPT.channel:
+      type: string
+      enum:
+        - CP
+        - CNP
+      description: |
+        Describes whether the transaction was processed in a face to face(CP) scenario or a Customer Not Present (CNP) scenario.
+
+         * `CP`  - A Customer Present transaction is when the payer and the merchant are in direct face to face contact when exchanging payment method information to fulfill a transaction. e.g. in a store and paying at the counter that is attended by a clerk
+
+         * `CNP` - A Customer NOT Present transaction is when the payer and the merchant are not together when exchanging payment method information to fulfill a transaction. e.g. a transaction executed from a merchant's website or over the phone
+      examples:
+        - CP
+      x-stoplight:
+        id: xqfuqooi8tliy
+    merchant_id_DECRYPT.merchant_id:
+      type: string
+      description: A unique identifier for the merchant set by Global Payments.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - MER_c4c0df11039c48a9b63701adeaa296c3
+      x-stoplight:
+        id: f3an458ck72ci
+    merchant_name_DECRYPT.merchant_name:
+      type: string
+      description: A meaningful label for the merchant set by Global Payments.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - Sandbox_merchant_2
+      x-stoplight:
+        id: jd5y2tc24fdiq
+    account_id_DECRYPT.account_id:
+      type: string
+      description: A unique identifier for the merchant account set by Global Payments.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - TRA_86920f927028745yt34d077d88beb29b
+      x-stoplight:
+        id: a3uirchvktb37
+    account_name_DECRYPT.account_name:
+      type: string
+      description: A meaningful label for the merchant account set by Global Payments.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - transaction_processing
+      x-stoplight:
+        id: 7h4ykvxwfsk69
+    id_DECRYPT.payment_method.id:
+      type: string
+      description: Unique platform generated id used to reference a stored payment method on the platform. Often referred to as the payment method token. This value can be used instead of payment method details such as a card number and expiry date.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+      x-stoplight:
+        id: ecp44qrsfwar9
+    entry_mode_DECRYPT.payment_method.entry_mode:
+      type: string
+      enum:
+        - ECOM
+        - IN_APP
+      description: |
+        Indicates how the payment method information was obtained by the Merchant for this transaction.
+                                 * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser. 
+                                 * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - ECOM
+      x-stoplight:
+        id: 5ulo7ccfjryht
+    narrative_DECRYPT.payment_method.narrative:
+      type: string
+      description: Contains the value a merchant wishes to appear on the payer's payment method statement for this transaction.
+      minLength: 1
+      maxLength: 50
+      x-stoplight:
+        id: 8tczamcyoocwt
+    provider_DECRYPT.payment_method.digital_wallet.provider:
+      const: CLICK_TO_PAY
+      description: Identifies the digital wallet provider to the payer.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - CLICK_TO_PAY
+      x-stoplight:
+        id: v35xoytbkfkiz
+    funding_DECRYPT.payment_method.digital_wallet.funding:
+      type: string
+      enum:
+        - DEBIT
+        - CREDIT
+        - PREPAID
+        - COMBO
+        - FLEX
+      description: |
+        Indicates how the card is funded:
+                                   * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount. 
+                                   * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
+                                   * `PREPAID` - indicates the card is a prepaid card where the funds are loaded to the card account to fulfill the transaction amount. Unlike a debit card, a prepaid is not linked to a bank account.
+                                   * `COMBO` - indicates the card is a combo card that combine both funding types - credit and debit
+                                   * `FLEX` - indicates the card is a flex card
+      minLength: 1
+      maxLength: 50
+      examples:
+        - DEBIT
+      x-stoplight:
+        id: weyniawbp86i8
+    token_format_DECRYPT.payment_method.digital_wallet.token_format:
+      type: string
+      enum:
+        - CARD_NUMBER
+        - CARD_TOKEN
+      description: |
+        Indicates if the actual card number or a token is being used to process the transaction. 
+                                    * `CARD_NUMBER` - The value in the digital wallet token field is a real card number (PAN) 
+                                    * `CARD_TOKEN` - The value in the digital wallet token field is a temporary token in the format of a card number (PAN) but is not a real card number.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - CARD_NUMBER
+      x-stoplight:
+        id: 0vzzv82sizhq9
+    token_last4_DECRYPT.payment_method.digital_wallet.token_last4:
+      type: string
+      description: The last 4 digits of the digital wallet token.
+      minLength: 1
+      maxLength: 4
+      examples:
+        - '1234'
+      x-stoplight:
+        id: onzu5pye0n7lc
+    eci_DECRYPT.payment_method.digital_wallet.eci:
+      type: string
+      description: An indication of the degree of the authentication process when using digital wallets.
+      minLength: 1
+      maxLength: 5
+      x-stoplight:
+        id: zxh8d2jrqjg4w
+    payment_account_reference_DECRYPT.payment_method.digital_wallet.payment_account_reference:
+      type: string
+      description: This is the Payment Account Reference (PAR) that is returned by the Issuer when requested and available.
+      minLength: 1
+      maxLength: 35
+      x-stoplight:
+        id: vlzob9nh2fue2
+    brand_INSTALLMENTS.payment_method.card.brand:
+      type: string
+      enum:
+        - VISA
+        - MASTERCARD
+        - AMEX
+        - DINERS
+        - DISCOVER
+        - JCB
+        - CUP
+      description: Indicates the card brand that issued the card.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - VISA
+      x-stoplight:
+        id: g16qhbxw33hlj
+    authcode_DECRYPT.payment_method.digital_wallet.authcode:
+      type: string
+      description: Code generated by the card provider when the card is successfully authorized.
+      minLength: 1
+      maxLength: 50
+      x-stoplight:
+        id: 17lkk6tj20vzd
+    brand_reference_DECRYPT.payment_method.digital_wallet.brand_reference:
+      type: string
+      description: The unique reference created by the brands/schemes to uniquely identify the transaction.
+      minLength: 1
+      maxLength: 50
+      x-stoplight:
+        id: jp11kncp4a5kr
+    width_DECRYPT.payment_method.digital_wallet.image.width:
+      type: string
+      description: Total width of the card art in pixels.
+      x-stoplight:
+        id: z5rt4dtf7qhqi
+    height_DECRYPT.payment_method.digital_wallet.image.height:
+      type: string
+      description: Total height of the card art in pixels.
+      x-stoplight:
+        id: 2nkauwhw2rze3
+    url_DECRYPT.payment_method.digital_wallet.image.url:
+      type: string
+      description: URL that houses the card art image to be used for presentation purposes
+      x-stoplight:
+        id: va1ytwnb7tj0y
+    status_DECRYPT.payment_method.digital_wallet.image.status:
+      type: string
+      enum:
+        - ACTIVE
+        - SUSPENDED
+        - EXPIRED
+        - PENDING
+        - CANCELLED
+      description: Indicates the state of the Digital Card
+      minLength: 1
+      maxLength: 50
+      examples:
+        - ACTIVE
+      x-stoplight:
+        id: pqmqp6mpn7u3t
+    first_name_DECRYPT.payer.first_name:
+      type: string
+      description: The first name of the Payer
+      minLength: 1
+      maxLength: 50
+      examples:
+        - John
+      x-stoplight:
+        id: k7sobycw80wr6
+    last_name_DECRYPT.payer.last_name:
+      type: string
+      description: The last name of the Payer
+      minLength: 1
+      maxLength: 50
+      examples:
+        - James
+      x-stoplight:
+        id: x2k87uo8wjwml
+    name_DECRYPT.payer.name:
+      type: string
+      description: The full name of the payer.
+      minLength: 1
+      maxLength: 50
+      x-stoplight:
+        id: 7ds7tzjtuij9s
+    email_DECRYPT.payer.email:
+      type: string
+      description: The email address of the payer.
+      minLength: 1
+      maxLength: 50
+      x-stoplight:
+        id: uxa071uvxltpa
+    reference_DECRYPT.payer.reference:
+      type: string
+      description: An integrator's reference to the payer.
+      minLength: 1
+      maxLength: 50
+      x-stoplight:
+        id: som0tl03qmd4m
+    language_DECRYPT.payer.language:
+      type: string
+      description: The preferred language of the payer. In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
+      minLength: 2
+      maxLength: 5
+      examples:
+        - en
+      x-stoplight:
+        id: yakc7lq206yvz
+    country_code_DECRYPT.payer.mobile_phone.country_code:
+      type: string
+      description: |
+        The country code that is used when dialling the phone number from another country.  For example  for USA or Canada  it would be +1 for England it would be +44 for Germany it would be +49
+      minLength: 1
+      maxLength: 50
+      x-stoplight:
+        id: i8koupf2ydxuw
+    subscriber_number_DECRYPT.payer.mobile_phone.subscriber_number:
+      type: string
+      description: The phone number.
+      minLength: 1
+      maxLength: 50
+      x-stoplight:
+        id: 59pqrhk6809wc
+    identity_type_DECRYPT.payer.identity_type:
+      type: string
+      enum:
+        - EMAIL_ADDRESS
+        - MOBILE_PHONE_NUMBER
+        - CUSTOM_IDENTIFIER
+      description: Identifies the type of consumer identity used to access stored cards for generating the payload per transaction.
+      examples:
+        - EMAIL_ADDRESS
+      x-stoplight:
+        id: s4ip15y3kfg64
+    time_created_DECRYPT.payer.time_created:
+      type: string
+      description: Time indicating when the consumer was created in ISO-8601 format.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - '2021-05-03T21:23:39.718Z'
+      x-stoplight:
+        id: 1uzdd6593x61e
+    country_DECRYPT.payer.addresses.country:
+      type: string
+      description: This is the country of the address represented as in ISO-3166-1(alpha-2 code) format.
+      minLength: 2
+      maxLength: 2
+      examples:
+        - US
+      x-stoplight:
+        id: ivyd1zy4ljszw
+    id_INSTALLMENTS.action.id:
+      type: string
+      description: A unique identifier generated by the platform to identify an action.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+      x-stoplight:
+        id: wxvrfepwxhyp6
+    type_INSTALLMENTS.action.type:
+      type: string
+      enum:
+        - INSTALLMENT_QUERY
+        - INSTALLMENT_SINGLE
+        - INSTALLMENT_LIST
+      description: Indicates the specific action taken.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - INSTALLMENT_QUERY
+      x-stoplight:
+        id: 21964v333sqez
+    time_created_INSTALLMENTS.action.time_created:
+      type: string
+      description: Time indicating when the object was created in ISO-8601 format.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - '2026-05-03T21:23:39.718Z'
+      x-stoplight:
+        id: vnu1c0m0cdxey
+    result_code_INSTALLMENTS.action.result_code:
+      type: string
+      enum:
+        - SUCCESS
+        - DECLINED
+        - PENDING
+        - ERROR
+      description: The result of the action executed.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - SUCCESS
+      x-stoplight:
+        id: ethvc4f4pkvoc
+    app_id_INSTALLMENTS.action.app_id:
+      type: string
+      description: The id of the app that was used to create the token.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+      x-stoplight:
+        id: e45tdvxnof4mb
+    app_name_INSTALLMENTS.action.app_name:
+      type: string
+      description: The name of the app the user gave to the application.
+      minLength: 1
+      maxLength: 50
+      examples:
+        - my_lovely_app
+      x-stoplight:
+        id: m98e1hrqf6cgm

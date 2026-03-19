@@ -67,6 +67,20 @@ components:
       x-stoplight:
         id: 7q2rti24kjnqe
       type: object
+      examples:
+        - id: DEC_qoXEeNvhABgzRTRNbNpWtVjWMc1off
+          type: DECRYPT
+          account_name: transaction_processing
+          payment_method:
+            entry_mode: ECOM
+            name: John Doe
+            digital_wallet:
+              provider: '4263970000005262'
+              brand: '12'
+              payment_token:
+                data: string
+                dpa_reference: e4ff70d9-a345-f0cc-9e06-196ac1bb6801
+                data_type_indicator: FULL
       properties:
         id:
           $ref: ../Data-Dict/Decrypt/id_DECRYPT.id.yaml
@@ -99,11 +113,11 @@ components:
                 id: aemq5lf0z6dm1
               properties:
                 provider:
-                  $ref: ../Data-Dict/Installments/number_INSTALLMENTS.payment_method.card.number.yaml
+                  $ref: ../Data-Dict/Decrypt/provider_DECRYPT.payment_method.digital_wallet.provider.yaml
                   x-stoplight:
                     id: btyy0l7bqs5as
                 brand:
-                  $ref: ../Data-Dict/Installments/expiry_month_INSTALLMENTS.payment_method.card.expiry_month.yaml
+                  $ref: ../Data-Dict/Decrypt/brand_DECRYPT.payment_method.digital_wallet.brand.yaml
                   x-stoplight:
                     id: lwpveahcbu1ul
                 payment_token:
@@ -123,20 +137,6 @@ components:
                       $ref: ../Data-Dict/Decrypt/data_type_indicator_Decrypt.payment_method.digital_wallet.payment_token.data_type_indicator.yaml
                       x-stoplight:
                         id: 4frg7y9xff7lo
-      examples:
-        - id: DEC_qoXEeNvhABgzRTRNbNpWtVjWMc1off
-          type: DECRYPT
-          account_name: transaction_processing
-          payment_method:
-            entry_mode: ECOM
-            name: John Doe
-            digital_wallet:
-              provider: '4263970000005262'
-              brand: '12'
-              payment_token:
-                data: string
-                dpa_reference: e4ff70d9-a345-f0cc-9e06-196ac1bb6801
-                data_type_indicator: FULL
     post_decrypt_response:
       title: post_decrypt_response
       x-stoplight:
@@ -179,6 +179,10 @@ components:
           $ref: ../Data-Dict/Decrypt/account_name_DECRYPT.account_name.yaml
           x-stoplight:
             id: drria0lkvjphe
+        reference:
+          $ref: ../Data-Dict/Decrypt/reference_DECRYPT.reference.yaml
+          x-stoplight:
+            id: wi1bamauomg11
         payment_method:
           type: object
           x-stoplight:
@@ -217,6 +221,10 @@ components:
                   $ref: ../Data-Dict/Decrypt/token_last4_DECRYPT.payment_method.digital_wallet.token_last4.yaml
                   x-stoplight:
                     id: l9we8cwmxtm04
+                card_bin:
+                  $ref: ../Data-Dict/Card_Bins/card_bin_CARD_BINS.card_bin.yaml
+                  x-stoplight:
+                    id: dfl70g7321yjr
                 eci:
                   $ref: ../Data-Dict/Decrypt/eci_DECRYPT.payment_method.digital_wallet.eci.yaml
                   x-stoplight:
@@ -300,7 +308,7 @@ components:
                   $ref: ../Data-Dict/Decrypt/subscriber_number_DECRYPT.payer.mobile_phone.subscriber_number.yaml
                   x-stoplight:
                     id: z516a1jvv6r5q
-            identity_type:
+            verification_type:
               $ref: ../Data-Dict/Decrypt/identity_type_DECRYPT.payer.identity_type.yaml
               x-stoplight:
                 id: 1pqsy4r8bcxt9
@@ -308,7 +316,7 @@ components:
               $ref: ../Data-Dict/Decrypt/time_created_DECRYPT.payer.time_created.yaml
               x-stoplight:
                 id: prckog0s91ixx
-            addresses:
+            billing_address:
               type: object
               x-stoplight:
                 id: ynjbk97pc2zbh
@@ -327,7 +335,7 @@ components:
               x-stoplight:
                 id: rzvy5vw6tgrcg
             type:
-              $ref: ../Data-Dict/Installments/type_INSTALLMENTS.action.type.yaml
+              $ref: ../Data-Dict/Decrypt/type_DECRYPT.action.type.yaml
               x-stoplight:
                 id: k62eu2t88lhf4
             time_created:
@@ -346,3 +354,4 @@ components:
               $ref: ../Data-Dict/Installments/app_name_INSTALLMENTS.action.app_name.yaml
               x-stoplight:
                 id: ptwqf5hvodqv4
+      description: ''
