@@ -1203,7 +1203,7 @@ paths:
                         percentage: 1
                   currency_conversion:
                     id: CCS_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
-              ' Refund with partial amount':
+              Level 2 Partial Refund:
                 value:
                   amount: '11099'
                   gratuity_amount: '11099'
@@ -1241,7 +1241,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/existing_transaction_response'
               examples:
-                ' Refund with partial amount':
+                Level 2 Partial Refund:
                   value:
                     id: TRN_PARiD8CqLufPVm6xg5B6QEyvJ40qes
                     time_created: '2026-02-13T11:30:51.221Z'
