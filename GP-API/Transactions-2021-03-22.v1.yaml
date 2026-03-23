@@ -1187,20 +1187,38 @@ paths:
               Indicate Amount to Refund:
                 value:
                   amount: '1199'
-              Refund  for  field type for order.taxes:
+              '':
                 value:
-                  amount: '1500'
-                  gratuity_amount: '20'
-                  tax_amount: '2'
-                  surcharge_amount: '0'
+                  amount: '11099'
+                  gratuity_amount: '11099'
+                  tax_amount: '100'
+                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  surcharge_amount: '11099'
                   order:
-                    reference: testreference2
-                    duty_amount: '300'
-                    shipping_amount: '250'
+                    shipping_amount: '100'
+                    duty_amount: '1000'
                     taxes:
-                      - amount: '200'
-                        type: VAT
-                        percentage: '0.18'
+                      - type: VAT
+                        amount: '1000'
+                        percentage: 1
+                  currency_conversion:
+                    id: CCS_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
+              ' Refund with partial amount':
+                value:
+                  amount: '11099'
+                  gratuity_amount: '11099'
+                  tax_amount: '100'
+                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  surcharge_amount: '11099'
+                  order:
+                    shipping_amount: '100'
+                    duty_amount: '1000'
+                    taxes:
+                      - type: VAT
+                        amount: '1000'
+                        percentage: 1
+                  currency_conversion:
+                    id: CCS_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
         description: ''
       responses:
         '200':
@@ -1223,7 +1241,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/existing_transaction_response'
               examples:
-                Refund  for  field type for order.taxes:
+                ' Refund with partial amount':
                   value:
                     id: TRN_PARiD8CqLufPVm6xg5B6QEyvJ40qes
                     time_created: '2026-02-13T11:30:51.221Z'
