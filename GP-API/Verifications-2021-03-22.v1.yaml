@@ -50,7 +50,7 @@ paths:
                     card:
                       number: '4263970000005262'
                       expiry_month: '05'
-                      expiry_year: '25'
+                      expiry_year: '30'
               Perform a Balance Inquiry - Prepaid Card:
                 value:
                   account_name: Transaction_Processing

@@ -57,7 +57,7 @@ paths:
                     card:
                       number: '4263970000005262'
                       expiry_month: '12'
-                      expiry_year: '29'
+                      expiry_year: '30'
 components:
   schemas:
     post_installments_request:
