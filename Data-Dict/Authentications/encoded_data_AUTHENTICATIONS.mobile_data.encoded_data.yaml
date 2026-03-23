@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: ea4y0gwld17xu
+description: Contains the Base 64 encoded SDK data required for authentication.
+example: eyJzZGsiOiAiZGF0YSIsICJlbmMiOiAiYmFzZTY0In0="
