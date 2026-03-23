@@ -1187,22 +1187,6 @@ paths:
               Indicate Amount to Refund:
                 value:
                   amount: '1199'
-              '':
-                value:
-                  amount: '11099'
-                  gratuity_amount: '11099'
-                  tax_amount: '100'
-                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
-                  surcharge_amount: '11099'
-                  order:
-                    shipping_amount: '100'
-                    duty_amount: '1000'
-                    taxes:
-                      - type: VAT
-                        amount: '1000'
-                        percentage: 1
-                  currency_conversion:
-                    id: CCS_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
               Level 2 Partial Refund:
                 value:
                   amount: '11099'
@@ -1216,7 +1200,7 @@ paths:
                     taxes:
                       - type: VAT
                         amount: '1000'
-                        percentage: 1
+                        percentage: "1"
                   currency_conversion:
                     id: CCS_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
         description: ''
@@ -1260,14 +1244,14 @@ paths:
                       message: 'Return requested, Void successful'
                       card:
                         authcode: TAS153
-                        brand_reference: ''
+                        brand_reference: '12234'
                     order:
                       duty_amount: '300'
                       shipping_amount: '250'
                       taxes:
                         - amount: '200'
                           type: VAT
-                          percentage: '0.18'
+                          percentage: '18'
                     batch_id: BAT_88800013479401
                     action:
                       id: ACT_PARiD8CqLufPVm6xg5B6QEyvJ40qes
