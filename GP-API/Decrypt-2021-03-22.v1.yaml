@@ -67,46 +67,32 @@ components:
       x-stoplight:
         id: 7q2rti24kjnqe
       type: object
-      examples:
-        - id: DEC_qoXEeNvhABgzRTRNbNpWtVjWMc1off
-          type: DECRYPT
-          account_name: transaction_processing
-          payment_method:
-            entry_mode: ECOM
-            name: John Doe
-            digital_wallet:
-              provider: '4263970000005262'
-              brand: '12'
-              payment_token:
-                data: string
-                dpa_reference: e4ff70d9-a345-f0cc-9e06-196ac1bb6801
-                data_type_indicator: FULL
       properties:
-        id:
-          $ref: ../Data-Dict/Decrypt/id_DECRYPT.id.yaml
-          x-stoplight:
-            id: 2tfhmk2ks7rek
-        type:
-          $ref: ../Data-Dict/Decrypt/type_DECRYPT.type.yaml
-          x-stoplight:
-            id: 0s37827zga42u
         account_name:
           $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
           x-stoplight:
             id: czjkwjhppxey8
+        type:
+          $ref: ../Data-Dict/Decrypt/type_DECRYPT.type.yaml
+          x-stoplight:
+            id: 0s37827zga42u
+        channel:
+          $ref: ../Data-Dict/Decrypt/channel_DECRYPT.channel.yaml
+          x-stoplight:
+            id: c5bwxxe8u8b0n
         payment_method:
           type: object
           x-stoplight:
             id: w3pk1k2nbfvy2
           properties:
-            entry_mode:
-              $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
-              x-stoplight:
-                id: nq3ad0xeej5pq
             name:
               $ref: ../Data-Dict/Decrypt/name_DECRYPT.payment_method.name.yaml
               x-stoplight:
                 id: 8hufnrxwve2wm
+            entry_mode:
+              $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
+              x-stoplight:
+                id: nq3ad0xeej5pq
             digital_wallet:
               type: object
               x-stoplight:
