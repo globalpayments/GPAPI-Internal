@@ -2125,6 +2125,10 @@ components:
           $ref: ../Data-Dict/Transactions/description_TRANSACTIONS.description.yaml
         language:
           $ref: ../Data-Dict/Transactions/language_TRANSACTIONS.language.yaml
+        check_for_duplicate:
+          $ref: ../Data-Dict/Transactions/check_for_duplicate_TRANSACTIONS.check_for_duplicate.yaml
+          x-stoplight:
+            id: 3eucoxlewd7gr
         ip_address:
           $ref: ../Data-Dict/Transactions/ip_address_TRANSACTIONS.ip_address.yaml
         site_reference:
