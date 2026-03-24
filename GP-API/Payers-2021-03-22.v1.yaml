@@ -334,6 +334,68 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+    delete:
+      summary: Delete a payer
+      tags:
+        - Delete a Payer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                x-examples:
+                  Example 1:
+                    id: PYR_f516bc231d734195aa3f1ef3850cb8c6
+                    status: DELETED
+                    action:
+                      id: ACT_Tr4VOPO0GxDMEEvW0ufoHdJ2vgmxpn
+                      type: PAYER_DELETE
+                      time_created: '2026-03-11T10:40:04.888Z'
+                      result_code: SUCCESS
+                      app_id: VDOedTC496CZy0Y47ODpDvjGy6CP4pSg
+                      app_name: PartnerHierarchy_MasterApp_02
+                properties:
+                  id:
+                    $ref: ../Data-Dict/Payers/id_PAYERS.id.yaml
+                  status:
+                    $ref: ../Data-Dict/Payers/status_PAYERS.status.yaml
+                  action:
+                    type: object
+                    properties:
+                      id:
+                        $ref: ../Data-Dict/Payers/id_PAYERS.action.id.yaml
+                      type:
+                        $ref: ../Data-Dict/Payers/type_PAYERS.action.type.yaml
+                      time_created:
+                        $ref: ../Data-Dict/Payers/time_created_PAYERS.time_created.yaml
+                      result_code:
+                        $ref: ../Data-Dict/Payers/result_code_PAYERS.action.result_code.yaml
+                      app_id:
+                        $ref: ../Data-Dict/Payers/app_id_PAYERS.action.app_id.yaml
+                      app_name:
+                        $ref: ../Data-Dict/Payers/app_name_PAYERS.action.app_name.yaml
+              examples:
+                Example 1:
+                  value:
+                    id: PYR_f516bc231d734195aa3f1ef3850cb8c6
+                    status: DELETED
+                    action:
+                      id: ACT_Tr4VOPO0GxDMEEvW0ufoHdJ2vgmxpn
+                      type: PAYER_DELETE
+                      time_created: '2026-03-11T10:40:04.888Z'
+                      result_code: SUCCESS
+                      app_id: VDOedTC496CZy0Y47ODpDvjGy6CP4pSg
+                      app_name: PartnerHierarchy_MasterApp_02
+      operationId: delete-payers-id
+      x-stoplight:
+        id: 9v4vonp4caljs
+      description: Delete a Payer.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
 components:
   schemas:
     CreateResponse:
