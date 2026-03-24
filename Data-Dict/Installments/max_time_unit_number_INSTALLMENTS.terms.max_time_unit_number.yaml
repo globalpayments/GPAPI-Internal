@@ -1,5 +1,5 @@
-type: string
+type: integer
 x-stoplight:
   id: qg7unkeho0eow
-description: Used to retrieve installment plans with specific tenure. Applicable to all plan types. This is to set the numerical length of the installment plan after choosing the time_unit
-example: '1'
+description: This is used to set the maximum number of months for an available installment plan
+example: 24
