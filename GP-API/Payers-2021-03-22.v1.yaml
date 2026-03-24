@@ -271,11 +271,6 @@ paths:
     parameters:
       - schema:
           type: string
-        name: id
-        in: path
-        required: true
-      - schema:
-          type: string
           example: PYR_e1f1a86a10944ae9abea5b091450b692
           maxLength: 50
         name: id
@@ -341,7 +336,8 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
     delete:
       summary: Delete a payer
-      tags: []
+      tags:
+        - Delete a Payer
       responses:
         '200':
           description: OK
@@ -395,7 +391,7 @@ paths:
       operationId: delete-payers-id
       x-stoplight:
         id: 9v4vonp4caljs
-      description: Delete a payer with its associated payment methods.
+      description: Delete a Payer.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
