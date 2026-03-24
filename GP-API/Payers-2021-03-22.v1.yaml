@@ -340,7 +340,7 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
     delete:
-      summary: Your DELETE endpoint
+      summary: Delete a payer
       tags: []
       responses:
         '200':
@@ -395,7 +395,7 @@ paths:
       operationId: delete-payers-id
       x-stoplight:
         id: 9v4vonp4caljs
-      description: Delete a payer.
+      description: Delete a payer with its associated payment methods.
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
