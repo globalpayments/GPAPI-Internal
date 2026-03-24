@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: kn41594i2z1zs
+description: The phone number.
+minLength: 1
+maxLength: 50

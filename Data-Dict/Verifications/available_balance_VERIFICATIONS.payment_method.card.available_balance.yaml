@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: jk6jc72aovuzr
+description: The available currency amount on the payment method that can be used for a purchase
+example: '10000'

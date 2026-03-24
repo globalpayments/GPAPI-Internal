@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: y53jko1pjq599
+description: A usage fee charged to the merchant monthly
+example: 500'

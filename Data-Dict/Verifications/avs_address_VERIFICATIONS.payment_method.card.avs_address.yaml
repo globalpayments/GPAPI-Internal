@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 8sn2xg9pgd3a1
+  id: o6ifjewyxqftk
 description: First line of the address associated with the card.
 example: Apt 123
 maxLength: 50

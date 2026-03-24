@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: dye1z0wv88x2u
+description: A reference for the group of items being purchased with the order.
+minLength: 1
+maxLength: 50

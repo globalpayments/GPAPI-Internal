@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: lc4emakm94bg2
+description: 'The country in ISO-3166-1(alpha-2 code) format. Example  US, CA'
+minLength: 1
+maxLength: 255

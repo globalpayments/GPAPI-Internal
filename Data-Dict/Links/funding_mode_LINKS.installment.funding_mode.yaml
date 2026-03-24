@@ -1,0 +1,19 @@
+type: string
+x-stoplight:
+  id: 0lr79jjtjm0bg
+description: |
+  Indicated the funding mode of the Installment plan. Availablity of each funding mode is based on your live configuration
+    * MERCHANT_FUNDED - This will return merchant funded plans only
+    * CONSUMER_FUNDED - This will return consumer funded plans only
+    * HYBRID_FUNDED -   This will return both merchant and consumer funded plans
+    * BILATERAL - This will return BILATERAL plans only
+    * ANY - This will return all available plans
+example: MERCHANT_FUNDED
+enum:
+  - MERCHANT_FUNDED
+  - CONSUMER_FUNDED
+  - HYBRID_FUNDED
+  - BILATERAL
+  - ANY
+minLength: 1
+maxLength: 50

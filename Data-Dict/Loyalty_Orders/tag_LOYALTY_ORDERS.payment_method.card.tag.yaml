@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: cznt0zcmv5ej0
+description: The full card tag data for an EMV/chip card transaction.
+minLength: 1
+maxLength: 500

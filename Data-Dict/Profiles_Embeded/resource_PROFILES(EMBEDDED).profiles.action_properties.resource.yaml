@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: o71b866jl8acj
+description: Inidcates the resource of an action
+example: MERCHANT
+enum:
+  - MERCHANT

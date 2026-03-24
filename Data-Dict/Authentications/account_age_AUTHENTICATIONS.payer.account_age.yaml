@@ -7,7 +7,7 @@ description: |
      * `THIS_TRANSACTION`
      * `LESS_THAN_THIRTY_DAYS`
      * `THIRTY_TO_SIXTY_DAYS`
-     * `MORE_THEN_SIXTY_DAYS`
+     * `MORE_THAN_SIXTY_DAYS`
      Note for European merchants: This field is recommended for SCA.
 example: NO_ACCOUNT
 enum:
@@ -15,6 +15,6 @@ enum:
   - THIS_TRANSACTION
   - LESS_THAN_THIRTY_DAYS
   - THIRTY_TO_SIXTY_DAYS
-  - MORE_THEN_SIXTY_DAYS
+  - MORE_THAN_SIXTY_DAYS
 minLength: 1
 maxLength: 50

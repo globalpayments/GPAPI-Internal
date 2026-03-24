@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 26wk6gkvm3us1
 info:
-  x-gp-yaml-file-version: 1.1
+  x-gp-yaml-file-version: 1.4
   title: Authentications
   description: Authentications represent the attempt to validate the payer and reduce the risk of fraud when transaction is in processing.
   contact:
@@ -53,7 +53,7 @@ paths:
                     card:
                       number: '4012001038488884'
                       expiry_month: '12'
-                      expiry_year: '25'
+                      expiry_year: '30'
                   notifications:
                     challenge_return_url: 'https://ensi808o85za.x.pipedream.net/'
                     three_ds_method_return_url: 'https://ensi808o85za.x.pipedream.net/'
@@ -69,7 +69,7 @@ paths:
                     card:
                       number: '4263970000005262'
                       expiry_month: '12'
-                      expiry_year: '25'
+                      expiry_year: '30'
                   notifications:
                     challenge_return_url: 'https://ensi808o85za.x.pipedream.net/'
                     three_ds_method_return_url: 'https://ensi808o85za.x.pipedream.net/'
@@ -275,7 +275,7 @@ paths:
                     card:
                       number: '4012001038488884'
                       expiry_month: '12'
-                      expiry_year: '25'
+                      expiry_year: '30'
                   payer:
                     reference: 6dcb24f5-74a0-4da3-98da-4f0aa0e88db3
                     account_age: LESS_THAN_THIRTY_DAYS
@@ -298,7 +298,7 @@ paths:
                     suspicious_account_activity: NO_SUSPICIOUS_ACTIVITY
                     purchases_last_6months_count: 3
                     transactions_last_24hours_count: 1
-                    transaction_last_year_count: '05'
+                    transaction_last_year_count: 5
                     provision_attempt_last_24hours_count: '01'
                     shipping_address_time_created_reference: '2019-01-28'
                     shipping_address_creation_indicator: THIS_TRANSACTION
@@ -362,7 +362,7 @@ paths:
                     card:
                       number: '4263970000005262'
                       expiry_month: '12'
-                      expiry_year: '25'
+                      expiry_year: '30'
                   payer:
                     reference: 6dcb24f5-74a0-4da3-98da-4f0aa0e88db3
                     account_age: LESS_THAN_THIRTY_DAYS
@@ -385,7 +385,7 @@ paths:
                     suspicious_account_activity: NO_SUSPICIOUS_ACTIVITY
                     purchases_last_6months_count: 3
                     transactions_last_24hours_count: 1
-                    transaction_last_year_count: '05'
+                    transaction_last_year_count: 5
                     provision_attempt_last_24hours_count: '01'
                     shipping_address_time_created_reference: '2019-01-28'
                     shipping_address_creation_indicator: THIS_TRANSACTION
@@ -589,6 +589,14 @@ components:
       type: object
       x-stoplight:
         id: fw15cucu7866u
+      required:
+        - account_name
+        - country
+        - amount
+        - currency
+        - reference
+        - payment_method
+        - notifications
       properties:
         account_name:
           $ref: ../Data-Dict/Authentications/account_name_AUTHENTICATIONS.account_name.yaml
@@ -624,6 +632,9 @@ components:
                   $ref: ../Data-Dict/Authentications/expiry_year_AUTHENTICATIONS.payment_method.card.expiry_year.yaml
         notifications:
           type: object
+          required:
+            - challenge_return_url
+            - three_ds_method_return_url
           properties:
             return_url:
               $ref: ../Data-Dict/Authentications/return_url_AUTHENTICATIONS.notifications.return_url.yaml
@@ -635,14 +646,6 @@ components:
               $ref: ../Data-Dict/Authentications/three_ds_method_return_url_AUTHENTICATIONS.notifications.three_ds_method_return_url.yaml
             decoupled_challenge_return_url:
               $ref: ../Data-Dict/Authentications/decoupled_challenge_return_url_AUTHENTICATIONS.notifications.decoupled_challenge_return_url.yaml
-      required:
-        - account_name
-        - country
-        - amount
-        - currency
-        - reference
-        - payment_method
-        - notifications
     create_response:
       type: object
       x-stoplight:
@@ -760,6 +763,10 @@ components:
               $ref: ../Data-Dict/Authentications/source_AUTHENTICATIONS.three_ds.source.yaml
             preference:
               $ref: ../Data-Dict/Authentications/preference_AUTHENTICATIONS.three_ds.preference.yaml
+            whitelist_status:
+              $ref: ../Data-Dict/Authentications/whitelist_status_AUTHENTICATIONS.three_ds.whitelist_status.yaml
+              x-stoplight:
+                id: lzfi06pj1ctu4
         merchant_contact_url:
           $ref: ../Data-Dict/Authentications/merchant_contact_url_AUTHENTICATIONS.merchant_contact_url.yaml
         payment_method:
@@ -784,6 +791,8 @@ components:
                   $ref: ../Data-Dict/Authentications/expiry_year_AUTHENTICATIONS.payment_method.card.expiry_year.yaml
         order:
           type: object
+          required:
+            - time_created_reference
           properties:
             reference:
               $ref: ../Data-Dict/Authentications/reference_AUTHENTICATIONS.order.reference.yaml
@@ -963,10 +972,10 @@ components:
                   $ref: ../Data-Dict/Authentications/shipping_address_creation_indicator_AUTHENTICATIONS.payer.shipping_address_creation_indicator.yaml
                   x-stoplight:
                     id: rkphswey2oidu
-            '':
-              type: string
+            transaction_last_year_count:
+              $ref: ../Data-Dict/Authentications/transaction_last_year_count_AUTHENTICATIONS.payer.transaction_last_year_count.yaml
               x-stoplight:
-                id: ino8g41p445r1
+                id: ll4pzvfaym0ee
         payer_login_data:
           type: object
           properties:
@@ -974,6 +983,10 @@ components:
               $ref: ../Data-Dict/Authentications/authentication_timestamp_AUTHENTICATIONS.payer_login_data.authentication_timestamp.yaml
             authentication_type:
               $ref: ../Data-Dict/Authentications/authentication_type_AUTHENTICATIONS.payer_login_data.authentication_type.yaml
+            authentication_data:
+              $ref: ../Data-Dict/Authentications/authentication_data_AUTHENTICATIONS.payer_login_data.authentication_data.yaml
+              x-stoplight:
+                id: 5t2fg6dbnvvqg
         payer_prior_three_ds_authentication_data:
           type: object
           properties:
@@ -1062,6 +1075,10 @@ components:
               $ref: ../Data-Dict/Authentications/message_type_AUTHENTICATIONS.three_ds.message_type.yaml
             challenge_value:
               $ref: ../Data-Dict/Authentications/challenge_value_AUTHENTICATIONS.three_ds.challenge_value.yaml
+            exemption_optimization_result:
+              $ref: ../Data-Dict/Authentications/exemption_optimization_result_AUTHENTICATIONS.three_ds.exemption_optimization_result.yaml
+              x-stoplight:
+                id: cbid124ua2wj6
         notifications:
           type: object
           properties:

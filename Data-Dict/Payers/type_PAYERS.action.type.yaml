@@ -8,3 +8,4 @@ enum:
   - PAYER_EDIT
   - PAYER_SINGLE
   - PAYER_LIST
+  - PAYER_DELETE

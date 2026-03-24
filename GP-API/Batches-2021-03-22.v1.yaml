@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 1hu2gl50xopc1
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1.1
   title: Batches
   version: 2021 03 22
   description: |
@@ -142,6 +142,50 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/transaction_batch_response'
+              examples:
+                List of Transactions within a Batch:
+                  value:
+                    total_record_count: 1000
+                    batch_transaction_count: 126
+                    merchant_id: MER_A6A1EC44522F96630ABEA17A
+                    merchant_name: ABC INDUSTRIES
+                    account_id: TRA_86920f927028745yt34d077d88beb29b
+                    account_name: transaction_processing
+                    site_reference: string
+                    device_reference: string
+                    filter:
+                      batch_id: BAT_855049-899
+                    transactions:
+                      - id: TRN_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        time_created: '2026-05-03T21:23:39.718Z'
+                        status: BATCHED
+                        type: SALE
+                        amount: '11099'
+                        tax_amount: string
+                        currency: USD
+                        gratuity_amount: '11099'
+                        surcharge_amount: '500'
+                        cashback_amount: '11099'
+                        reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                        payment_method:
+                          name: JANE DOE
+                          entry_mode: ECOM
+                          card:
+                            funding: CREDIT
+                            brand: VISA
+                            masked_number_first6last4: 426397xxxxxx5262
+                            authcode: string
+                            cvv_result: MATCHED
+                            avs_address: string
+                            avs_address_result: MATCHED
+                            avs_postal_code_result: MATCHED
+                    action:
+                      id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type: BATCH_LIST
+                      time_created: '2021-05-03T21:23:39.718Z'
+                      result_code: SUCCESS
+                      app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name: my_lovely_app
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -173,6 +217,139 @@ paths:
           schema:
             $ref: ../Data-Dict/Batches/id_BATCHES.id.yaml
     servers: []
+  /batches:
+    post:
+      summary: Close a Batch without using the Global Payments Batch id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CloseResponse'
+                x-examples:
+                  Example 1:
+                    id: BAT_1268247-316
+                    status: CLOSED
+                    time_created: '2026-01-16T10:26:00Z'
+                    time_last_updated: '2026-01-16T12:06:51.077Z'
+                    time_closed: '2026-01-16T12:07:00Z'
+                    open_action_id: '200119426624'
+                    close_action_id: ACT_kddxEJ0w0vSs5nPxBAnqDrHrsGpkwN
+                    merchant_id: MER_55c9b33741794b06906989eeed580933
+                    merchant_name: Test_Automation_CERT_Batch_Close
+                    account_id: TRA_caf22df171064069a54709d7b4003bc2
+                    account_name: Portico_Transaction
+                    site_reference: '151699'
+                    device_reference: '3748'
+                    transaction_count: 10
+                    amount: '3500'
+                    currency: USD
+                    gratuity_amount: '0'
+                    sales:
+                      count: 9
+                      amount: '5500'
+                    refunds:
+                      count: 1
+                      amount: '-2000'
+                    funding_debit:
+                      count: 0
+                      amount: '0'
+                    funding_credit:
+                      count: 10
+                      amount: '3500'
+                    brand_breakdown:
+                      - brand: VISA
+                        count: 10
+                        amount: '3500'
+                        gratuity_amount: '0'
+                        sales:
+                          count: 9
+                          amount: '5500'
+                        refunds:
+                          count: 1
+                          amount: '-2000'
+                        funding_debit:
+                          count: 0
+                          amount: '0'
+                        funding_credit:
+                          count: 10
+                          amount: '3500'
+                    host_breakdown:
+                      merchant_name: GP API 3CV
+                      reference: '7689'
+                      count: 9
+                      amount: '5500'
+                      funding_debit:
+                        sales:
+                          count: 0
+                          amount: '0'
+                        refunds:
+                          count: 0
+                          amount: '0'
+                      funding_credit:
+                        sales:
+                          count: 9
+                          amount: '5500'
+                        refunds:
+                          count: 0
+                          amount: '0'
+                    action:
+                      id: ACT_kddxEJ0w0vSs5nPxBAnqDrHrsGpkwN
+                      type: CLOSE
+                      time_created: '2026-01-16T12:06:51.077Z'
+                      result_code: SUCCESS
+                      app_id: h8dP17P6ZHqoxYuYQAt2uZPvsOjrJfzy
+                      app_name: Test_Automation_CERT_Batch_Close
+      operationId: post-batches
+      x-stoplight:
+        id: 20bkipmvrx2qv
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              x-examples:
+                Example 1:
+                  account_name: transaction_account
+                  channel: CNP
+                  currency: MXN
+                  country: MX
+                  payment_methods:
+                    - APM
+              properties:
+                account_id:
+                  $ref: ../Data-Dict/Batches/account_id_BATCHES.account_id.yaml
+                  x-stoplight:
+                    id: kvb0tliwb3ht6
+                account_name:
+                  $ref: ../Data-Dict/Batches/account_name_BATCHES.account_name.yaml
+                channel:
+                  $ref: ../Data-Dict/Batches/channel_BATCHES.channel.yaml
+                currency:
+                  $ref: ../Data-Dict/Batches/currency_BATCHES.currency.yaml
+                country:
+                  $ref: ../Data-Dict/Batches/country_BATCHES.country.yaml
+                payment_methods:
+                  $ref: ../Data-Dict/Batches/payment_methods_BATCHES.payment_methods.yaml
+            examples:
+              'Close a Batch ':
+                value:
+                  account_name: transaction_account
+                  channel: CNP
+                  currency: MXN
+                  country: MX
+                  payment_methods:
+                    - APM
+        description: ''
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+      description: "Closing a batch results in commencement of funding to the merchant all the transactions in that batch. Here you can close the current open batch without the unique batch id.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live.\r\n"
+      tags:
+        - Close a Batch
 components:
   schemas:
     GetResponse:
@@ -531,6 +708,10 @@ components:
                 $ref: ../Data-Dict/Batches/gratuity_amount_BATCHES.transactions.gratuity_amount.yaml
                 x-stoplight:
                   id: w4czjkkegssev
+              surcharge_amount:
+                $ref: ../Data-Dict/Batches/surcharge_amount_BATCHES.transactions.surcharge_amount.yaml
+                x-stoplight:
+                  id: 703yetac53cm0
               cashback_amount:
                 $ref: ../Data-Dict/Batches/cashback_amount_BATCHES.transactions.cashback_amount.yaml
                 x-stoplight:

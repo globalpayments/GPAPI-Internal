@@ -180,6 +180,7 @@ paths:
                     max_amount: '1000000'
       tags:
         - Get Available Installment Plans
+                      expiry_year: '30'
 components:
   schemas:
     post_installments_request:

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: qihpdna4lat04
+description: A unique identifier for the merchant account set by Global Payments.
+example: ESA_2d4ddd693ff7448b97ea420b13aecac2

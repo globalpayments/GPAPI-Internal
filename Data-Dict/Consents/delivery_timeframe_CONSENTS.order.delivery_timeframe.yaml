@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: ac7nfhk5efun3
+description: Shipping method for the product.
+enum:
+  - STANDARD
+  - EXPRESS

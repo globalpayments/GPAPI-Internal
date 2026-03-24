@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: oq5zduv8ktjnd
+description: The number of points the loyalty member has available to use
+example: '500'

@@ -1,0 +1,13 @@
+type: string
+x-stoplight:
+  id: 6zmj6w98luirv
+description: |
+  The overall status of the resource.  
+                    * `COMPLETE` - Indicates that the Loyalty transaction is complete 
+                    *`REVERSED` - Indicates that the Loyalty transaction has been reversed
+                    
+                   
+example: COMPLETE
+enum:
+  - COMPLETE
+  - REVERSE

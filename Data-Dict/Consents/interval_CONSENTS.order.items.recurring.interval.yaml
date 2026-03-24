@@ -1,0 +1,8 @@
+type: string
+x-stoplight:
+  id: v1gtimk6jz770
+description: Interval of the payments in the billing cycle for RECURRING.
+enum:
+  - DAY
+  - WEEK
+  - MONTH

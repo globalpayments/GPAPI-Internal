@@ -1,0 +1,15 @@
+type: array
+x-stoplight:
+  id: usxybm8y922pl
+description: Indicates the Payment Methods used to carry out the transactions in the batch
+items:
+  type: string
+  enum:
+    - CARD
+    - DIGITAL_WALLET
+    - APM
+    - BANK_TRANSFER
+    - BNPL
+    - NETWORK_TOKEN
+  x-stoplight:
+    id: memta4j0e8zeu

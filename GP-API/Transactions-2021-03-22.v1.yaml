@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: i6u0eaf9k9p3f
 info:
-  x-gp-yaml-file-version: 1.1
+  x-gp-yaml-file-version: 1.3
   title: Transactions
   description: 'Transactions represent the transfer, or the attempt to transfer funds between the Payer and the Merchant using a specific payment method.'
   contact:
@@ -105,7 +105,7 @@ paths:
                     card:
                       number: '4263970000005262'
                       expiry_month: '05'
-                      expiry_year: '25'
+                      expiry_year: '30'
                       cvv: '852'
                       cvv_indicator: PRESENT
                       avs_address: Flat 123
@@ -126,7 +126,7 @@ paths:
                     card:
                       number: '4263970000005262'
                       expiry_month: '05'
-                      expiry_year: '25'
+                      expiry_year: '30'
                       cvv: '852'
                       cvv_indicator: PRESENT
                       avs_address: Flat 123
@@ -146,7 +146,7 @@ paths:
                     card:
                       number: '4263970000005262'
                       expiry_month: '05'
-                      expiry_year: '25'
+                      expiry_year: '30'
               Card Present Sale - Chip:
                 value:
                   account_name: Transaction_Processing
@@ -161,7 +161,7 @@ paths:
                     name: James Mason
                     entry_mode: CHIP
                     card:
-                      track: '%B4012002000060016^VI TEST CREDIT^251210118039000000000396?;4012002000060016=25121011803939600000?'
+                      track: '%B4012002000060016^VI TEST CREDIT^301210118039000000000396?;4012002000060016=30121011803939600000?'
                       tag: 9F4005F000F0A0019F02060000000025009F03060000000000009F2608D90A06501B48564E82027C005F3401019F360200029F0702FF009F0802008C9F0902008C9F34030403029F2701809F0D05F0400088009F0E0508000000009F0F05F0400098005F280208409F390105FFC605DC4000A800FFC7050010000000FFC805DC4004F8009F3303E0B8C89F1A0208409F350122950500000080005F2A0208409A031409109B02E8009F21030811539C01009F37045EED3A8E4F07A00000000310109F0607A00000000310108407A00000000310109F100706010A03A400029F410400000001
                       funding: DEBIT
               Card Present Sale - Swipe:
@@ -177,7 +177,7 @@ paths:
                     name: James Mason
                     entry_mode: SWIPE
                     card:
-                      track: '%B4012002000060016^VI TEST CREDIT^251210118039000000000396?;4012002000060016=25121011803939600000?'
+                      track: '%B4012002000060016^VI TEST CREDIT^301210118039000000000396?;4012002000060016=30121011803939600000?'
               Card Present Refund - Chip:
                 value:
                   account_name: Transaction_Processing
@@ -192,7 +192,7 @@ paths:
                     name: James Mason
                     entry_mode: CHIP
                     card:
-                      track: '%B4012002000060016^VI TEST CREDIT^251210118039000000000396?;4012002000060016=25121011803939600000?'
+                      track: '%B4012002000060016^VI TEST CREDIT^301210118039000000000396?;4012002000060016=30121011803939600000?'
                       tag: 9F4005F000F0A0019F02060000000025009F03060000000000009F2608D90A06501B48564E82027C005F3401019F360200029F0702FF009F0802008C9F0902008C9F34030403029F2701809F0D05F0400088009F0E0508000000009F0F05F0400098005F280208409F390105FFC605DC4000A800FFC7050010000000FFC805DC4004F8009F3303E0B8C89F1A0208409F350122950500000080005F2A0208409A031409109B02E8009F21030811539C01009F37045EED3A8E4F07A00000000310109F0607A00000000310108407A00000000310109F100706010A03A400029F410400000001
               Sale - Credential On File - Payer/Customer Initiated (CIT):
                 value:
@@ -362,7 +362,7 @@ paths:
                     name: James Mason
                     entry_mode: CONTACTLESS_CHIP
                     card:
-                      track: ;4506445006931933=22122200162907400000?
+                      track: ;4506445006931933=30122200162907400000?
                       tag: 82021C008407A0000002771010950580000080009A031907319B0268009C01005F280201245F2A0201245F3401019F02060000000010009F03060000000000009F0607A00000027710109F080200019F090200019F100706010A03A4A8009F1A0201249F21031558109F2608395F21408D87BAB09F2701809F3303E0F8C89F34030100029F3501229F360200609F37048C8C7AC59F3901059F410400000025
                       funding: DEBIT
                   device:
@@ -382,7 +382,7 @@ paths:
                     name: James Mason
                     entry_mode: CONTACTLESS_CHIP
                     card:
-                      track: ;4506445006931933=22122200162907400000?
+                      track: ;4506445006931933=30122200162907400000?
                       tag: 82021C008407A0000002771010950580000080009A031907319B0268009C01005F280201245F2A0201245F3401019F02060000000010009F03060000000000009F0607A00000027710109F080200019F090200019F100706010A03A4A8009F1A0201249F21031558109F2608395F21408D87BAB09F2701809F3303E0F8C89F34030100029F3501229F360200609F37048C8C7AC59F3901059F410400000025
                       funding: DEBIT
                   device:
@@ -416,7 +416,7 @@ paths:
                   notifications:
                     return_url: 'https://www.example.com/return_url'
                     status_url: 'https://www.example.com/status_url'
-              Payer Sale:
+              Payer - Sale:
                 value:
                   account_name: Transaction_Processing
                   type: SALE
@@ -645,6 +645,182 @@ paths:
                     return_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
                     status_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
                     cancel_url: 'https://webhook.site/d76a62ef-4bd1-4a96-b8e2-ef0ea00fd2d4'
+              Network Token - Merchant Initiated(MIT):
+                value:
+                  account_name: Transaction_Processing
+                  type: SALE
+                  channel: CNP
+                  amount: '1999'
+                  currency: EUR
+                  reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
+                  country: DE
+                  initiator: MERCHANT
+                  stored_credential:
+                    model: RECURRING
+                    reason: INCREMENTAL
+                    sequence: SUBSEQUENT
+                  payment_method:
+                    name: James Mason
+                    entry_mode: ECOM
+                    authentication:
+                      id: AUT_d455464a-115c-46b7-9622-6829e0326e23
+                    card:
+                      network_token_expiry_month: '12'
+                      network_token_expiry_year: '30'
+                      network_token: '4895370019013736'
+                      avs_address: Flat 123
+                      avs_postal_code: '50001'
+              Network Token - Customer Initiated (CIT):
+                value:
+                  account_name: Transaction_Processing
+                  type: SALE
+                  channel: CNP
+                  amount: '1999'
+                  currency: EUR
+                  reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
+                  country: DE
+                  initiator: PAYER
+                  stored_credential:
+                    model: RECURRING
+                    reason: INCREMENTAL
+                    sequence: SUBSEQUENT
+                  payment_method:
+                    name: James Mason
+                    entry_mode: ECOM
+                    authentication:
+                      id: AUT_d455464a-115c-46b7-9622-6829e0326e23
+                    card:
+                      network_token_expiry_month: '12'
+                      network_token_expiry_year: '30'
+                      cryptogram: AwAAAAABpS+FG8EAAABMgz0AAAA=
+                      eci: '07'
+                      network_token: '4895370019013736'
+                      avs_address: Flat 123
+                      avs_postal_code: '50001'
+              Network Token - Customer Initiated (CIT) with stored Card:
+                value:
+                  account_name: Transaction_Processing
+                  type: SALE
+                  channel: CNP
+                  amount: '1999'
+                  currency: EUR
+                  reference: 93459c78-f3f9-427c-84df-ca0584bb55bf
+                  country: DE
+                  initiator: PAYER
+                  stored_credential:
+                    model: RECURRING
+                    reason: INCREMENTAL
+                    sequence: SUBSEQUENT
+                  payment_method:
+                    id: PMT_563277b7-277a-4795-955a-20a4af885026
+                    usage_mode: USE_NETWORK_TOKEN
+                    name: James Mason
+                    entry_mode: ECOM
+              'Installment - Sale ':
+                value:
+                  account_name: transaction_processing
+                  channel: CNP
+                  capture_mode: AUTO
+                  type: SALE
+                  amount: '1000'
+                  currency: MXN
+                  country: MX
+                  reference: TRANS-202302271030111001
+                  payment_method:
+                    name: Jane Doe
+                    entry_mode: ECOM
+                    card:
+                      number: '4512971111111113'
+                      expiry_month: '12'
+                      expiry_year: '30'
+                      cvv: '123'
+                  installment:
+                    id: INS_iiOG5yfxJQnGtopjFiOy5nVAc4vYS1
+                    reference: 7533d4f7-6a10-5557-2e92-132d06157502
+              Installment - Sale - Specify Terms:
+                value:
+                  account_name: transaction_processing
+                  channel: CNP
+                  capture_mode: AUTO
+                  type: SALE
+                  amount: '1000'
+                  currency: MXN
+                  country: MX
+                  reference: TRANS-202302271030111001
+                  payment_method:
+                    name: Jane Doe
+                    entry_mode: ECOM
+                    card:
+                      number: '4512971111111113'
+                      expiry_month: '12'
+                      expiry_year: '30'
+                      cvv: '123'
+                  installment:
+                    reference: 7533d4f7-6a10-5557-2e92-132d06157502
+                    program: VIS
+                    terms:
+                      version: '02'
+                      language: eng
+              KONEK - Sale:
+                value:
+                  account_name: transaction_processing
+                  type: SALE
+                  channel: CNP
+                  amount: '75'
+                  currency: CAD
+                  country: CA
+                  capture_mode: AUTO
+                  reference: trans-415458525563
+                  payment_method:
+                    entry_mode: ECOM
+                    digital_wallet:
+                      provider: KONEK
+                    consent:
+                      id: CON_0ceedfde-05c4-4ee0-8656-b1ad51ec11eb
+              KONEK - Recurring:
+                value:
+                  account_name: transaction_processing
+                  type: SALE
+                  channel: CNP
+                  amount: '75'
+                  currency: CAD
+                  country: CA
+                  capture_mode: AUTO
+                  reference: trans-1245745852
+                  initiator: MERCHANT
+                  stored_credential:
+                    model: RECURRING
+                    sequence: FIRST
+                  payment_method:
+                    name: James Mason
+                    entry_mode: ECOM
+                    digital_wallet:
+                      provider: KONEK
+                      brand_reference: string
+                    consent:
+                      id: CON_0ceedfde-05c4-4ee0-8656-b1ad51ec11eb
+              EBT - Food Stamp Sale:
+                value:
+                  account_name: Transaction_Processing
+                  type: SALE
+                  channel: CP
+                  amount: '2278'
+                  currency: USD
+                  country: US
+                  capture_mode: AUTO
+                  reference: TRANS-20180114123459878
+                  merchant_benefits_reference: '1234567'
+                  payment_method:
+                    first_name: Jane
+                    last_name: Doe
+                    entry_mode: MANUAL
+                    card:
+                      funding: FOOD_STAMP
+                      pin_block: 799988FC9FA44987
+                      pin_key_serial_number: 4A00310525600269
+                      number: '401777999999011'
+                      expiry_month: '12'
+                      expiry_year: '26'
         required: true
         description: ''
       responses:
@@ -774,6 +950,44 @@ paths:
                       result_code: SUCCESS
                       app_id: p2GgW0xxxxxxUh4qXhJHPoDqjxxxxxxx
                       app_name: Test_App
+                EBT - Food Stamp Sale:
+                  value:
+                    id: TRN_kJt5dxxxxxxIqSj0lRwr8GYGxxxxq7
+                    time_created: '2026-03-10T08:21:27.127Z'
+                    time_last_updated: '2026-03-10T08:21:27.127Z'
+                    type: SALE
+                    status: CAPTURED
+                    channel: CP
+                    capture_mode: AUTO
+                    amount: '2278'
+                    currency: USD
+                    country: US
+                    merchant_id: MER_7a20bd695b6c4xxxxxxedb8300xxxx66
+                    merchant_name: internet2
+                    account_id: TRA_ae0784xxxxxx46c0b676xxxxxx9c434a
+                    account_name: Transaction_Processing
+                    reference: TRANS-20180114123459878
+                    merchant_benefits_reference: '1234567'
+                    payment_method:
+                      result: A0000
+                      message: Success
+                      entry_mode: MANUAL
+                      card:
+                        funding: FOOD_STAMP
+                        available_balance: '654321'
+                        brand: EBT
+                        masked_number_last4: XXXXXXXXXXXX9011
+                        authcode: TAS681
+                        brand_reference: '123456'
+                        brand_time_created: '2026-03-10T01:21:26'
+                    batch_id: BAT_12345
+                    action:
+                      id: ACT_kJt5d1zHo1bIqSj0lRwr8GYGXF9Oq7
+                      type: AUTHORIZE
+                      time_created: '2026-03-10T08:21:27.127Z'
+                      result_code: SUCCESS
+                      app_id: VuT4qLPs98hxxxxxxxkWz3KDIuAumlwz
+                      app_name: xxxx_transit_app
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -1071,6 +1285,22 @@ paths:
               Indicate Amount to Refund:
                 value:
                   amount: '1199'
+              Level 2 Partial Refund:
+                value:
+                  amount: '11099'
+                  gratuity_amount: '11099'
+                  tax_amount: '100'
+                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  surcharge_amount: '11099'
+                  order:
+                    shipping_amount: '100'
+                    duty_amount: '1000'
+                    taxes:
+                      - type: VAT
+                        amount: '1000'
+                        percentage: "1"
+                  currency_conversion:
+                    id: CCS_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
         description: ''
       responses:
         '200':
@@ -1092,6 +1322,42 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/existing_transaction_response'
+              examples:
+                Level 2 Partial Refund:
+                  value:
+                    id: TRN_PARiD8CqLufPVm6xg5B6QEyvJ40qes
+                    time_created: '2026-02-13T11:30:51.221Z'
+                    time_last_updated: '2026-02-13T11:30:51.221Z'
+                    type: REFUND
+                    status: CAPTURED
+                    amount: '1500'
+                    gratuity_amount: '20'
+                    tax_amount: '2'
+                    surcharge_amount: '0'
+                    currency: USD
+                    country: US
+                    reference: TRANS-20210114123459948
+                    payment_method:
+                      result: A0014
+                      message: 'Return requested, Void successful'
+                      card:
+                        authcode: TAS153
+                        brand_reference: '12234'
+                    order:
+                      duty_amount: '300'
+                      shipping_amount: '250'
+                      taxes:
+                        - amount: '200'
+                          type: VAT
+                          percentage: '18'
+                    batch_id: BAT_88800013479401
+                    action:
+                      id: ACT_PARiD8CqLufPVm6xg5B6QEyvJ40qes
+                      type: REFUND
+                      time_created: '2026-02-13T11:30:51.221Z'
+                      result_code: SUCCESS
+                      app_id: VuT4qLPs98hwVMnGAPkWz3KDIuAumlwz
+                      app_name: demo_transit_app
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -1147,6 +1413,27 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/change_amount_request_reversal'
+            examples:
+              Reversal - Specify Amount:
+                value:
+                  amount: '11099'
+              Interac - Reversal:
+                value:
+                  amount: '103'
+                  reversal_reason: CUSTOMER_CANCELLATION
+                  payment_method:
+                    first_name: Jane
+                    last_name: Doe
+                    entry_mode: CONTACTLESS_CHIP
+                    card:
+                      funding: DEBIT
+                      track: ;0012030000000003=28122200897740000001?
+                      account_type: CHECKING
+                      tag: 820219008407A0000002771010950500800080009A032209089C01005F280201245F2A0201245F3401019F02060000000010009F03060000000000009F080200029F090200019F10161502850400B100000000B280000000000000000000009F1A0201249F2608354C58202583C1B29F2701809F3303E0B0C89F34030403029F3501229F3602000E9F37044B17E5039F410400000003
+                  device:
+                    time: '2025-12-03T09:40:04'
+                    sequence_number: '000010011151'
+                    serial_number: '123456'
       responses:
         '200':
           description: OK
@@ -1166,7 +1453,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/existing_transaction_response'
+                $ref: '#/components/schemas/reversal_response'
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -1964,6 +2251,10 @@ components:
             id: 3e3wd3xskkqgq
         merchant_category_code:
           $ref: ../Data-Dict/Transactions/merchant_category_code_TRANSACTIONS.merchant_category_code.yaml
+        merchant_benefits_reference:
+          $ref: ../Data-Dict/Transactions/merchant_benefits_reference_TRANSACTIONS.merchant_benefits_reference.yaml
+          x-stoplight:
+            id: 8cfaspc5he31s
         order:
           type: object
           properties:
@@ -2063,6 +2354,23 @@ components:
                   $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.order.shipping_address.country.yaml
                   x-stoplight:
                     id: e3bvsa8iq3ruh
+            supplementary_data:
+              type: array
+              x-stoplight:
+                id: rkm2h0m6prj3f
+              items:
+                x-stoplight:
+                  id: sutnbh7isnram
+                type: object
+                properties:
+                  type:
+                    $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.order.supplementary_data.type.yaml
+                    x-stoplight:
+                      id: p5kz872wpm3iu
+                  fields:
+                    $ref: ../Data-Dict/Transactions/fields_TRANSACTIONS.order.supplementary_data.fields.yaml
+                    x-stoplight:
+                      id: x430ymjanez0n
         currency_conversion:
           type: object
           properties:
@@ -2121,6 +2429,14 @@ components:
               $ref: ../Data-Dict/Transactions/storage_mode_TRANSACTIONS.payer.storage_mode.yaml
               x-stoplight:
                 id: sxheu51p3mxe6
+            email:
+              $ref: ../Data-Dict/Transactions/email_TRANSACTIONS.payer.email.yaml
+              x-stoplight:
+                id: 7gjzhilcapshe
+            language:
+              $ref: ../Data-Dict/Transactions/language_TRANSACTIONS.payer.language.yaml
+              x-stoplight:
+                id: w7ajhvq2f927c
         payment_method:
           $ref: '#/components/schemas/payment_method_request'
         device:
@@ -2150,7 +2466,7 @@ components:
               $ref: ../Data-Dict/Transactions/application_version_TRANSACTIONS.device.application_version.yaml
               x-stoplight:
                 id: z2j8vetg5r1qv
-            payer_verifcations:
+            payer_verifications:
               $ref: ../Data-Dict/Transactions/payer_verifications_TRANSACTIONS.device.payer_verifications.yaml
               x-stoplight:
                 id: kzdp768fcvmee
@@ -2239,6 +2555,19 @@ components:
               $ref: ../Data-Dict/Transactions/grace_period_count_TRANSACTIONS.installment.grace_period_count.yaml
               x-stoplight:
                 id: sjjw7xwc4qs2r
+            terms:
+              type: object
+              x-stoplight:
+                id: 2db182vo3es2h
+              properties:
+                version:
+                  $ref: ../Data-Dict/Transactions/version_TRANSACTIONS.installment.terms.version.yaml
+                  x-stoplight:
+                    id: vx2tg6303pu1z
+                language:
+                  $ref: ../Data-Dict/Transactions/language_TRANSACTIONS.installment.terms.lanuage.yaml
+                  x-stoplight:
+                    id: x4ntnrq8ruepy
         risk_assessment:
           type: array
           x-stoplight:
@@ -2297,6 +2626,7 @@ components:
                     $ref: ../Data-Dict/Transactions/time_of_arrival_TRANSACTIONS.airline.legs.time_of_arrival.yaml
                     x-stoplight:
                       id: 5g3iolpido0a6
+      title: ''
     create_response:
       type: object
       x-stoplight:
@@ -2334,6 +2664,10 @@ components:
           $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
         batch_id:
           $ref: ../Data-Dict/Transactions/batch_id_TRANSACTIONS.batch_id.yaml
+        merchant_benefits_reference:
+          $ref: ../Data-Dict/Transactions/merchant_benefits_reference_TRANSACTIONS.merchant_benefits_reference.yaml
+          x-stoplight:
+            id: s77vpxlvj1r0l
         payer:
           type: object
           x-stoplight:
@@ -2480,6 +2814,10 @@ components:
           $ref: ../Data-Dict/Transactions/usage_mode_TRANSACTIONS.payment_method.usage_mode.yaml
           x-stoplight:
             id: pexrc9pdyk5ll
+        program_type:
+          $ref: ../Data-Dict/Transactions/program_type_TRANSACTIONS.payment_method.program_type.yaml
+          x-stoplight:
+            id: y2t5pagjjpu56
         encryption:
           type: object
           properties:
@@ -2517,6 +2855,10 @@ components:
                   $ref: ../Data-Dict/Transactions/exempt_status_TRANSACTIONS.payment_method.authentication.three_ds.exempt_status.yaml
         card:
           $ref: '#/components/schemas/card_request'
+        consent:
+          $ref: '#/components/schemas/consent'
+          x-stoplight:
+            id: 3a3rbqd1ptflf
         digital_wallet:
           $ref: '#/components/schemas/digital_wallet_request'
         apm:
@@ -2561,6 +2903,10 @@ components:
           $ref: ../Data-Dict/Transactions/message_TRANSACTIONS.payment_method.message.yaml
         entry_mode:
           $ref: ../Data-Dict/Transactions/entry_mode_TRANSACTIONS.payment_method.entry_mode.yaml
+        narrative:
+          $ref: ../Data-Dict/Transactions/narrative_TRANSACTIONS.payment_method.narrative.yaml
+          x-stoplight:
+            id: n6ei9hfygh6rm
         qr_code:
           $ref: ../Data-Dict/Transactions/qr_code_TRANSACTIONS.payment_method.qr_code.yaml
           x-stoplight:
@@ -2619,6 +2965,14 @@ components:
           $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.payment_method.card.funding.yaml
         authcode:
           $ref: ../Data-Dict/Transactions/authcode_TRANSACTIONS.payment_method.card.authcode.yaml
+        voucher_number:
+          $ref: ../Data-Dict/Transactions/voucher_number_TRANSACTIONS.payment_method.card.voucher_number.yaml
+          x-stoplight:
+            id: dv6uwbtc6f8q2
+        voucher_code:
+          $ref: ../Data-Dict/Transactions/voucher_code_TRANSACTIONS.payment_method.card.voucher_code.yaml
+          x-stoplight:
+            id: 1jodfubn6pp83
         brand_reference:
           $ref: ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.card.brand_reference.yaml
         network_token:
@@ -2641,6 +2995,14 @@ components:
           $ref: ../Data-Dict/Transactions/payment_account_reference_mode_TRANSACTIONS.payment_method.card.payment_account_reference_mode.yaml
           x-stoplight:
             id: sc0k30x37d3u5
+        cryptogram:
+          $ref: ../Data-Dict/Transactions/cryptogram_TRANSACTIONS.payment_method.card.cryptogram.yaml
+          x-stoplight:
+            id: zghbt2a9ci72s
+        eci:
+          $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.card.eci.yaml
+          x-stoplight:
+            id: l6zm5wn1pnx6j
     card_response:
       type: object
       x-stoplight:
@@ -2676,6 +3038,10 @@ components:
           $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.payment_method.card.funding.yaml
           x-stoplight:
             id: xnelroq3uxqln
+        available_balance:
+          $ref: ../Data-Dict/Transactions/available_balance_TRANSACTIONS.payment_method.card.available_balance.yaml
+          x-stoplight:
+            id: 0wm3qkenuom3n
         avs_address_result:
           $ref: ../Data-Dict/Transactions/avs_address_result_TRANSACTIONS.payment_method.card.avs_address_result.yaml
         avs_postal_code_result:
@@ -2719,6 +3085,10 @@ components:
           $ref: ../Data-Dict/Transactions/expiry_year_TRANSACTIONS.payment_method.digital_wallet.expiry_year.yaml
         eci:
           $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.digital_wallet.eci.yaml
+        brand:
+          $ref: ../Data-Dict/Transactions/brand_TRANSACTIONS.payment_method.digital_wallet.brand.yaml
+          x-stoplight:
+            id: 3om8fs4h79ibo
         cvv:
           $ref: ../Data-Dict/Transactions/cvv_TRANSACTIONS.payment_method.digital_wallet.cvv.yaml
         cvv_indicator:
@@ -2727,10 +3097,18 @@ components:
           $ref: ../Data-Dict/Transactions/avs_address_TRANSACTIONS.payment_method.digital_wallet.avs_address.yaml
         avs_postal_code:
           $ref: ../Data-Dict/Transactions/avs_postal_code_TRANSACTIONS.payment_method.digital_wallet.avs_postal_code.yaml
+        payment_token:
+          $ref: '#/components/schemas/payment_method.digital_wallet.payment_token_req'
+          x-stoplight:
+            id: nkrad1rrsoqk6
         payment_account_reference_mode:
           $ref: ../Data-Dict/Transactions/payment_account_reference_mode_TRANSACTIONS.payment_method.digital_wallet.payment_account_reference_mode.yaml
           x-stoplight:
             id: 36okdy1ldh1bx
+        brand_reference:
+          $ref: ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.digital_wallet.brand_reference.yaml
+          x-stoplight:
+            id: akcg3ummrijnq
     digital_wallet:
       type: object
       x-stoplight:
@@ -2776,15 +3154,23 @@ components:
             id: 0m6htyuegns1y
     bank_transfer_request:
       type: object
+      x-stoplight:
+        id: 8pnttf967vrhn
       properties:
         account_number:
           $ref: ../Data-Dict/Transactions/account_number_TRANSACTIONS.payment_method.bank_transfer.account_number.yaml
-        number_type:
-          $ref: ../Data-Dict/Transactions/number_type_TRANSACTIONS.payment_method.bank_transfer.number_type.yaml
+        account_holder_type:
+          $ref: ../Data-Dict/Transactions/account_holder_type_TRANSACTIONS.payment_method.bank_transfer.account_holder_type.yaml
+          x-stoplight:
+            id: f1wie50wx7l56
         check_reference:
           $ref: ../Data-Dict/Transactions/check_reference_TRANSACTIONS.payment_method.bank_transfer.check_reference.yaml
         sec_code:
           $ref: ../Data-Dict/Transactions/sec_code_TRANSACTIONS.payment_method.bank_transfer.sec_code.yaml
+        account_type:
+          $ref: ../Data-Dict/Transactions/account_type_TRANSACTIONS.payment_method.bank_transfer.account_type.yaml
+          x-stoplight:
+            id: 3d7u2ohkz851b
         bank:
           type: object
           x-stoplight:
@@ -2813,21 +3199,31 @@ components:
                   $ref: ../Data-Dict/Transactions/postal_code_TRANSACTIONS.payment_method.bank_transfer.bank.address.postal_code.yaml
                 country:
                   $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.payment_method.bank_transfer.bank.address.country.yaml
-      x-stoplight:
-        id: 8pnttf967vrhn
     bank_transfer_response:
       type: object
-      properties:
-        name:
-          $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.payment_method.bank_transfer.bank.name.yaml
-        masked_number_last4:
-          $ref: ../Data-Dict/Transactions/masked_number_last4_TRANSACTIONS.payment_method.bank_transfer.masked_number_last4.yaml
-        number_type:
-          $ref: ../Data-Dict/Transactions/number_type_TRANSACTIONS.payment_method.bank_transfer.number_type.yaml
       x-stoplight:
         id: lq116g4sihx2f
+      properties:
+        masked_account_number_last4:
+          $ref: ../Data-Dict/Transactions/masked_number_last4_TRANSACTIONS.payment_method.bank_transfer.masked_number_last4.yaml
+          x-stoplight:
+            id: 93onds2cmhowb
+        account_type:
+          $ref: ../Data-Dict/Transactions/account_type_TRANSACTIONS.payment_method.bank_transfer.account_type.yaml
+          x-stoplight:
+            id: 9ouvpurubooc8
+        bank:
+          type: object
+          x-stoplight:
+            id: ozn6kb53gkj52
+          properties:
+            name:
+              $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.payment_method.bank_transfer.bank.name.yaml
+              x-stoplight:
+                id: i0y7udp3vzoj5
     change_amount_request:
       type: object
+      title: refund_request
       properties:
         amount:
           $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.amount.yaml
@@ -2835,10 +3231,6 @@ components:
           $ref: ../Data-Dict/Transactions/gratuity_amount_TRANSACTIONS.gratuity_amount.yaml
           x-stoplight:
             id: 4o3wnbimgwulh
-        surcharge_amount:
-          $ref: ../Data-Dict/Transactions/surcharge_amount_TRANSACTIONS.surcharge_amount.yaml
-          x-stoplight:
-            id: jelsmrl9oq7oo
         tax_amount:
           $ref: ../Data-Dict/Transactions/tax_amount_TRANSACTIONS.tax_amount.yaml
           x-stoplight:
@@ -2847,6 +3239,10 @@ components:
           $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
           x-stoplight:
             id: i4olglmi35ifu
+        surcharge_amount:
+          $ref: ../Data-Dict/Transactions/surcharge_amount_TRANSACTIONS.surcharge_amount.yaml
+          x-stoplight:
+            id: jelsmrl9oq7oo
         order:
           type: object
           x-stoplight:
@@ -2861,22 +3257,26 @@ components:
               x-stoplight:
                 id: cddpqarii1m8f
             taxes:
-              type: object
+              type: array
               x-stoplight:
                 id: jei1zkigx6lkg
-              properties:
-                type:
-                  $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.order.taxes.type.yaml
-                  x-stoplight:
-                    id: de52j37d08agk
-                amount:
-                  $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.order.taxes.amount.yaml
-                  x-stoplight:
-                    id: 5ppskjlgwvw27
-                percentage:
-                  $ref: ../Data-Dict/Transactions/percentage_TRANSACTIONS.order.taxes.percentage.yaml
-                  x-stoplight:
-                    id: 4aa1gfhylskcy
+              items:
+                x-stoplight:
+                  id: 0po92hu14q1ho
+                type: object
+                properties:
+                  type:
+                    $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.order.taxes.type.yaml
+                    x-stoplight:
+                      id: 7m37x9dwwh1z6
+                  amount:
+                    $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.order.taxes.amount.yaml
+                    x-stoplight:
+                      id: bvnjmhrzy53ty
+                  percentage:
+                    $ref: ../Data-Dict/Transactions/percentage_TRANSACTIONS.order.taxes.percentage.yaml
+                    x-stoplight:
+                      id: m8vk2fwohtv7s
         currency_conversion:
           type: object
           x-stoplight:
@@ -2884,14 +3284,17 @@ components:
           properties:
             id:
               $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.currency_conversion.id.yaml
-      title: refund_request
     change_amount_request_reversal:
       type: object
       x-stoplight:
         id: 9e53ff61119c7
       properties:
+        account_name:
+          $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.account_name.yaml
         amount:
           $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.reversal.amount.yaml
+        reversal_reason:
+          $ref: ../Data-Dict/Transactions/reversal_reason_TRANSACTIONS.reversal_reason.yaml
         currency_conversion:
           type: object
           x-stoplight:
@@ -2899,6 +3302,41 @@ components:
           properties:
             id:
               $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.currency_conversion.id.yaml
+        payment_method:
+          type: object
+          x-stoplight:
+            id: 52uclbd14em66
+          properties:
+            first_name:
+              $ref: ../Data-Dict/Transactions/first_name_TRANSACTIONS.payment_method.first_name.yaml
+            last_name:
+              $ref: ../Data-Dict/Transactions/last_name_TRANSACTIONS.payment_method.last_name.yaml
+            entry_mode:
+              $ref: ../Data-Dict/Transactions/entry_mode_TRANSACTIONS.payment_method.entry_mode.yaml
+            card:
+              type: object
+              x-stoplight:
+                id: gkvzwc9ncllif
+              properties:
+                funding:
+                  $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.payment_method.card.funding.yaml
+                track:
+                  $ref: ../Data-Dict/Transactions/track_TRANSACTIONS.payment_method.card.track.yaml
+                account_type:
+                  $ref: ../Data-Dict/Transactions/account_type_TRANSACTIONS.payment_method.card.account_type.yaml
+                tag:
+                  $ref: ../Data-Dict/Transactions/tag_TRANSACTIONS.payment_method.card.tag.yaml
+        device:
+          type: object
+          x-stoplight:
+            id: fkvm9zipzr214
+          properties:
+            sequence_number:
+              $ref: ../Data-Dict/Transactions/sequence_number_TRANSACTIONS.device.sequence_number.yaml
+            time:
+              $ref: ../Data-Dict/Transactions/time_TRANSACTIONS.device.time.yaml
+            serial_number:
+              $ref: ../Data-Dict/Transactions/serial_number_TRANSACTIONS.device.serial_number.yaml
     change_amount_and_lodging_request:
       type: object
       properties:
@@ -2971,6 +3409,8 @@ components:
         id: 9re3shop5fimt
     existing_transaction_response:
       type: object
+      x-stoplight:
+        id: gb9k1wbtcumar
       properties:
         id:
           $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
@@ -2988,14 +3428,85 @@ components:
           $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.country.yaml
         reference:
           $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
+        payment_method:
+          $ref: '#/components/schemas/existing_transaction_payment_method_response'
+        order:
+          type: object
+          x-stoplight:
+            id: tsnjjm89xsc3y
+          properties:
+            taxes:
+              type: array
+              x-stoplight:
+                id: m3swgj2ahbqh5
+              items:
+                x-stoplight:
+                  id: ai3r5jblya56p
+                type: object
+                properties:
+                  type:
+                    $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.order.taxes.type.yaml
+                    x-stoplight:
+                      id: 7vvmfl108b76v
+                  amount:
+                    $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.order.taxes.amount.yaml
+                    x-stoplight:
+                      id: r1pk1l5a0gxfv
+                  percentage:
+                    $ref: ../Data-Dict/Transactions/percentage_TRANSACTIONS.order.taxes.percentage.yaml
+                    x-stoplight:
+                      id: cjda88k3kpr3h
+            duty_amount:
+              $ref: ../Data-Dict/Transactions/duty_amount_TRANSACTIONS.order.duty_amount.yaml
+              x-stoplight:
+                id: 28n7womopk4ct
+            shipping_amount:
+              $ref: ../Data-Dict/Transactions/shipping_amount_TRANSACTIONS.order.shipping_amount.yaml
+              x-stoplight:
+                id: j9hx66kt3trgj
+        batch_id:
+          $ref: ../Data-Dict/Transactions/batch_id_TRANSACTIONS.batch_id.yaml
+        action:
+          $ref: '#/components/schemas/action'
+    reversal_response:
+      type: object
+      x-stoplight:
+        id: fac5jpajgfa9q
+      title: reversal_response
+      properties:
+        id:
+          $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
+        time_created:
+          $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.time_created.yaml
+        time_last_updated:
+          $ref: ../Data-Dict/Transactions/time_last_updated_TRANSACTIONS.time_last_updated.yaml
+        type:
+          $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.type.yaml
+        status:
+          $ref: ../Data-Dict/Transactions/status_TRANSACTIONS.status.yaml
+        amount:
+          $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.amount.yaml
+        currency:
+          $ref: ../Data-Dict/Transactions/currency_TRANSACTIONS.currency.yaml
+        country:
+          $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.country.yaml
+        reference:
+          $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.reference.yaml
         batch_id:
           $ref: ../Data-Dict/Transactions/batch_id_TRANSACTIONS.batch_id.yaml
         payment_method:
           $ref: '#/components/schemas/existing_transaction_payment_method_response'
+        device:
+          type: object
+          x-stoplight:
+            id: b9mko91g1ry79
+          properties:
+            host_response_code:
+              $ref: ../Data-Dict/Transactions/host_response_code_TRANSACTIONS.device.host_response_code.yaml
+            brand_sequence_number:
+              $ref: ../Data-Dict/Transactions/brand_sequence_number_TRANSACTIONS.device.brand_sequence_number.yaml
         action:
           $ref: '#/components/schemas/action'
-      x-stoplight:
-        id: gb9k1wbtcumar
     existing_transaction_payment_method_response:
       type: object
       x-stoplight:
@@ -3515,6 +4026,44 @@ components:
           $ref: ../Data-Dict/Transactions/parent_resource_id_TRANSACTIONS.parent_resource_id.yaml
         create_action_id:
           $ref: ../Data-Dict/Transactions/create_action_id_TRANSACTIONS.create_action_id.yaml
+        order:
+          type: object
+          x-stoplight:
+            id: isk7lsi08w86r
+          properties:
+            reference:
+              $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.order.reference.yaml
+              x-stoplight:
+                id: 9n6lt0xoytkqv
+            shipping_amount:
+              $ref: ../Data-Dict/Transactions/shipping_amount_TRANSACTIONS.order.shipping_amount.yaml
+              x-stoplight:
+                id: 0whxcqjeugnkz
+            duty_amount:
+              $ref: ../Data-Dict/Transactions/duty_amount_TRANSACTIONS.order.duty_amount.yaml
+              x-stoplight:
+                id: 4w7995zheaqtp
+            taxes:
+              type: array
+              x-stoplight:
+                id: nj17pfzd93eea
+              items:
+                x-stoplight:
+                  id: qh50dgrpkor4p
+                type: object
+                properties:
+                  type:
+                    $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.order.taxes.type.yaml
+                    x-stoplight:
+                      id: snhtv3yxqk9s6
+                  amount:
+                    $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.order.items.amount.yaml
+                    x-stoplight:
+                      id: a0109s4mouxqq
+                  percentage:
+                    $ref: ../Data-Dict/Transactions/percentage_TRANSACTIONS.order.taxes.percentage.yaml
+                    x-stoplight:
+                      id: bxyn7hhx6maa9
         payer:
           type: object
           x-stoplight:
@@ -4191,3 +4740,29 @@ components:
               $ref: ../Data-Dict/Transactions/exempt_status_TRANSACTIONS.payment_method.authentication.three_ds.exempt_status.yaml
               x-stoplight:
                 id: gz6mvda6hk9r9
+    consent:
+      title: consent
+      x-stoplight:
+        id: iqz1g3znrm04f
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payment_method.consent.id.yaml
+    payment_method.digital_wallet.payment_token_req:
+      title: payment_method.digital_wallet.payment_token_req
+      x-stoplight:
+        id: 27c9c7ms7eoqj
+      type: object
+      properties:
+        data:
+          $ref: ../Data-Dict/Transactions/data_TRANSACTIONS.payment_method.digital_wallet.payment_token.data.yaml
+          x-stoplight:
+            id: isgl6z1wdehuf
+        dpa_reference:
+          $ref: ../Data-Dict/Transactions/dpa_reference_TRANSACTIONS.payment_method.digital_wallet.payment_token.dpa_reference.yaml
+          x-stoplight:
+            id: 2pa07ugguon86
+        data_type_indicator:
+          $ref: ../Data-Dict/Transactions/data_type_indicator_TRANSACTIONS.payment_method.digital_wallet.payment_token.data_type_indicator.yaml
+          x-stoplight:
+            id: cxvc29ypix072

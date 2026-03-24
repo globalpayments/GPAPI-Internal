@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: jxlp2lwjwiv0o
+description: Indicates the specific action taken.
+example: DECRYPT_TOKEN
+enum:
+  - DECRYPT_TOKEN

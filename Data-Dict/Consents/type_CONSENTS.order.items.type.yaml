@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: 073yg3fzyiift
+description: Type of item
+enum:
+  - GIFT_CARD
+  - CRYPTO_CURRENCY
+  - TOP_UP
+  - OTHER

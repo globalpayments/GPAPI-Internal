@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: i6jils4pfbyri
+description: Indicates the amount which will be charged to the merchant for a Pin Debit transaction with the inidcated brand
+example: 35'

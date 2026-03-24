@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 0ld5x4psh64y0
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Settlement Reporting
   description: 'Settlement Reports provide data from our settlement systems that helps merchants access reports on funds transferred to and from their bank account. This includes Transactions, Disputes, Deposits and Fees'
   contact:
@@ -553,6 +553,10 @@ paths:
           in: query
           schema:
             $ref: ../Data-Dict/Settlement_Transactions/merchant_amount_SETTLEMENT_TRANSACTIONS.merchant_amount.yaml
+        - name: charge_type_region
+          in: query
+          schema:
+            $ref: ../Data-Dict/Settlement_Transactions/charge_type_region_SETTLEMENT_TRANSACTIONS.fees.charge_type_region.yaml
       responses:
         '200':
           description: OK
@@ -1561,6 +1565,10 @@ components:
           $ref: ../Data-Dict/Settlement_Transactions/charge_type_SETTLEMENT_TRANSACTIONS.fees.charge_type.yaml
         charge_type_description:
           $ref: ../Data-Dict/Settlement_Transactions/charge_type_description_SETTLEMENT_TRANSACTIONS.fees.charge_type_description.yaml
+        charge_type_region:
+          $ref: ../Data-Dict/Settlement_Transactions/charge_type_region_SETTLEMENT_TRANSACTIONS.fees.charge_type_region.yaml
+          x-stoplight:
+            id: 4kruwpp7szk9m
         exchange_rate:
           $ref: ../Data-Dict/Settlement_Transactions/exchange_rate_SETTLEMENT_TRANSACTIONS.fees.exchange_rate.yaml
         interchange:

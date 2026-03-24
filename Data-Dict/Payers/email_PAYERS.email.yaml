@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 0v2zyzlbt18z6
+description: The email address of the payer.
+example: payer@email.com
+

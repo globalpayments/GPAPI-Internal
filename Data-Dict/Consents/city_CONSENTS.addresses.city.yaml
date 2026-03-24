@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: jmvb6ji1fi0ih
+description: The city associated with the address.
+minLength: 1
+maxLength: 255

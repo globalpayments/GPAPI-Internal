@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: p9lfgcyfgh04z
+description: The card number used to authorize the transaction. Also known as PAN (Primary Account Number).
+example: '4263970000005262'
+minLength: 1
+maxLength: 50

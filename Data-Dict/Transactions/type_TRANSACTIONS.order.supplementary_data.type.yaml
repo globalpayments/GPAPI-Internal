@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: skqkk843bdp2c
+description: The type of supplementary data to be submitted
+example: PRM
+enum:
+  - PRM
+minLength: 1
+maxLength: 50

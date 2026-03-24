@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: zi794k5mexh52
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Payers
   version: 2021 03 22
   description: 'Payers represents entities on the Global Payments system that pay for a Merchants goods and services. Merchants can store data against a Payer and their associated Stored Payment Methods which can be used to make a sale. '
@@ -10,6 +10,7 @@ info:
     name: API Integrations
     url: 'https://developer.globalpay.com/?gp-api=true'
     email: api.integrations@globalpay.com
+  summary: ''
 servers:
   - url: 'https://apis.sandbox.globalpay.com/ucp'
     description: Sandbox Environment
@@ -27,7 +28,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateResponse'
-              examples: {}
+              examples:
+                Create a Payer:
+                  value:
+                    id: PYR_2ee5480308664428bef46d1094f22adc
+                    time_created: '2025-08-11T11:39:03.000Z'
+                    time_last_updated: '2025-08-11T11:39:03.000Z'
+                    first_name: JXXXXXX
+                    last_name: MXXXXXXX
+                    reference: Testing_Payer_Encrypted
+                    merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
+                    merchant_name: Sandbox_Merchant_4
+                    account_id: TKA_c1de85a8a5844c56abd9ca07bbd792c8
+                    account_name: tokenization
+                    action:
+                      id: ACT_YiMFP1AyT8984XMkfKdVvEv1IxbkSp
+                      type: PAYER_CREATE
+                      time_created: '2025-08-11T11:39:03.194Z'
+                      result_code: SUCCESS
+                      app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
+                      app_name: Postman_Collection_Test
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -92,7 +112,46 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListResponse'
-              examples: {}
+              examples:
+                Get Payers List:
+                  value:
+                    total_record_count: 2
+                    current_page_size: 2
+                    merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
+                    merchant_name: Sandbox_Merchant_4
+                    account_id: TKA_c1de85a8a5844c56abd9ca07bbd792c8
+                    account_name: tokenization
+                    filter:
+                      from_time_created: '2025-08-08T00:00:00.000Z'
+                      to_time_created: '2025-08-11T23:59:59.999Z'
+                    paging:
+                      page_size: 5
+                      page: 1
+                      order: ASC
+                      order_by: TIME_CREATED
+                    payers:
+                      - id: PYR_7919a41f45e74ea4b8eada36ec1e1777
+                        time_created: '2025-08-08T09:24:59.000Z'
+                        time_last_updated: '2025-08-08T09:24:59.000Z'
+                        first_name: JXXXXXX
+                        last_name: MXXXXXXX
+                        reference: Testing_Payer_Encrypted
+                      - id: PYR_2ee5480308664428bef46d1094f22adc
+                        time_created: '2025-08-11T11:39:03.000Z'
+                        time_last_updated: '2025-08-11T11:46:42.000Z'
+                        first_name: JXXX
+                        last_name: JXXXX
+                        reference: Testing_Payer_Encrypted
+                        payment_methods:
+                          - id: PMT_ffc2fc7e-7292-4f3b-9798-5c231414158a
+                            default: 'YES'
+                    action:
+                      id: ACT_uFfh1AV7y6m0RJyu7HaJnwBvYhowkU
+                      type: PAYER_LIST
+                      time_created: '2025-08-11T11:49:37.525Z'
+                      result_code: SUCCESS
+                      app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
+                      app_name: Postman_Collection_Test
         '400':
           description: Bad Request
         '404':
@@ -132,7 +191,29 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateResponse'
-              examples: {}
+              examples:
+                Edit a Payer Name:
+                  value:
+                    id: PYR_2ee5480308664428bef46d1094f22adc
+                    time_created: '2025-08-11T11:39:03.000Z'
+                    time_last_updated: '2025-08-11T11:46:43.000Z'
+                    first_name: JXXX
+                    last_name: JXXXX
+                    reference: Testing_Payer_Encrypted
+                    merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
+                    merchant_name: Sandbox_Merchant_4
+                    account_id: TKA_c1de85a8a5844c56abd9ca07bbd792c8
+                    account_name: tokenization
+                    payment_methods:
+                      - id: PMT_ffc2fc7e-7292-4f3b-9798-5c231414158a
+                        default: 'YES'
+                    action:
+                      id: ACT_KXSqpFbwbZTyH8XHeN5Z6Bw6aaXarP
+                      type: PAYER_EDIT
+                      time_created: '2025-08-11T11:46:43.089Z'
+                      result_code: SUCCESS
+                      app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
+                      app_name: Postman_Collection_Test
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -207,6 +288,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateResponse'
+              examples:
+                Get a Payer:
+                  value:
+                    id: PYR_2ee5480308664428bef46d1094f22adc
+                    time_created: '2025-08-11T11:39:03.000Z'
+                    time_last_updated: '2025-08-11T11:39:03.000Z'
+                    merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
+                    merchant_name: Sandbox_Merchant_4
+                    account_id: TKA_c1de85a8a5844c56abd9ca07bbd792c8
+                    account_name: tokenization
+                    first_name: JXXXXXX
+                    last_name: MXXXXXXX
+                    reference: Testing_Payer_Encrypted
+                    action:
+                      id: ACT_tMbpPICyMawrwPFiaZ89O4bD9GvG79
+                      type: PAYER_SINGLE
+                      time_created: '2025-08-11T11:43:44.185Z'
+                      result_code: SUCCESS
+                      app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
+                      app_name: Postman_Collection_Test
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -233,6 +334,68 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+    delete:
+      summary: Delete a payer
+      tags:
+        - Delete a Payer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                x-examples:
+                  Example 1:
+                    id: PYR_f516bc231d734195aa3f1ef3850cb8c6
+                    status: DELETED
+                    action:
+                      id: ACT_Tr4VOPO0GxDMEEvW0ufoHdJ2vgmxpn
+                      type: PAYER_DELETE
+                      time_created: '2026-03-11T10:40:04.888Z'
+                      result_code: SUCCESS
+                      app_id: VDOedTC496CZy0Y47ODpDvjGy6CP4pSg
+                      app_name: PartnerHierarchy_MasterApp_02
+                properties:
+                  id:
+                    $ref: ../Data-Dict/Payers/id_PAYERS.id.yaml
+                  status:
+                    $ref: ../Data-Dict/Payers/status_PAYERS.status.yaml
+                  action:
+                    type: object
+                    properties:
+                      id:
+                        $ref: ../Data-Dict/Payers/id_PAYERS.action.id.yaml
+                      type:
+                        $ref: ../Data-Dict/Payers/type_PAYERS.action.type.yaml
+                      time_created:
+                        $ref: ../Data-Dict/Payers/time_created_PAYERS.time_created.yaml
+                      result_code:
+                        $ref: ../Data-Dict/Payers/result_code_PAYERS.action.result_code.yaml
+                      app_id:
+                        $ref: ../Data-Dict/Payers/app_id_PAYERS.action.app_id.yaml
+                      app_name:
+                        $ref: ../Data-Dict/Payers/app_name_PAYERS.action.app_name.yaml
+              examples:
+                Example 1:
+                  value:
+                    id: PYR_f516bc231d734195aa3f1ef3850cb8c6
+                    status: DELETED
+                    action:
+                      id: ACT_Tr4VOPO0GxDMEEvW0ufoHdJ2vgmxpn
+                      type: PAYER_DELETE
+                      time_created: '2026-03-11T10:40:04.888Z'
+                      result_code: SUCCESS
+                      app_id: VDOedTC496CZy0Y47ODpDvjGy6CP4pSg
+                      app_name: PartnerHierarchy_MasterApp_02
+      operationId: delete-payers-id
+      x-stoplight:
+        id: 9v4vonp4caljs
+      description: Delete a Payer.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
 components:
   schemas:
     CreateResponse:
@@ -262,6 +425,14 @@ components:
           $ref: ../Data-Dict/Payers/last_name_PAYERS.last_name.yaml
         reference:
           $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
+        email:
+          $ref: ../Data-Dict/Payers/email_PAYERS.email.yaml
+          x-stoplight:
+            id: hapspomc3m3v6
+        language:
+          $ref: ../Data-Dict/Payers/language_PAYERS.language.yaml
+          x-stoplight:
+            id: i3vv7ismowqoq
         payment_methods:
           x-stoplight:
             id: mpd5vrsr64prs
@@ -451,6 +622,9 @@ components:
       x-stoplight:
         id: hcb2to3g8xcyl
       type: object
+      required:
+        - first_name
+        - last_name
       properties:
         first_name:
           $ref: ../Data-Dict/Payers/first_name_PAYERS.first_name.yaml
@@ -458,6 +632,14 @@ components:
           $ref: ../Data-Dict/Payers/last_name_PAYERS.last_name.yaml
         reference:
           $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
+        email:
+          $ref: ../Data-Dict/Payers/email_PAYERS.email.yaml
+          x-stoplight:
+            id: bmq75d8yscr4p
+        language:
+          $ref: ../Data-Dict/Payers/language_PAYERS.language.yaml
+          x-stoplight:
+            id: r9e5bd0jqdxyh
         payment_methods:
           x-stoplight:
             id: s2f25i0wwkk5v
@@ -471,9 +653,6 @@ components:
                 $ref: ../Data-Dict/Payers/id_PAYERS.payment_methods.id.yaml
               default:
                 $ref: ../Data-Dict/Payers/default_PAYERS.payment_methods.default.yaml
-      required:
-        - first_name
-        - last_name
     EditRequest:
       title: CreateRequest
       x-stoplight:
@@ -640,6 +819,14 @@ components:
                 $ref: ../Data-Dict/Payers/last_name_PAYERS.last_name.yaml
               reference:
                 $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
+              email:
+                $ref: ../Data-Dict/Payers/email_PAYERS.email.yaml
+                x-stoplight:
+                  id: mqka3z9o8no7w
+              language:
+                $ref: ../Data-Dict/Payers/language_PAYERS.language.yaml
+                x-stoplight:
+                  id: n116bnz15m1rv
               payment_methods:
                 type: object
                 x-stoplight:

@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: jubt3u9u0xmlv
+description: The response code from the target system to indicate whether a device action was successful or not. For example synching the device.
+minLength: 1
+maxLength: 50

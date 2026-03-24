@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 12jyvg3m8howv
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Orders
   description: 'Orders allow an embedded partner to order devices for merchants, check the price of a potential order, and track device shipments.'
   contact:
@@ -77,7 +77,7 @@ paths:
                       number: '4111111111111111'
                       cvv: '852'
                       expiry_month: '11'
-                      expiry_year: '25'
+                      expiry_year: '30'
                       avs_postal_code: '90210'
                   notifications:
                     status_url: 'https://www.example.com/notifications/status'
@@ -112,7 +112,7 @@ paths:
                       number: '4111111111111111'
                       cvv: '852'
                       expiry_month: '11'
-                      expiry_year: '25'
+                      expiry_year: '30'
                       avs_postal_code: '90210'
                   notifications:
                     status_url: 'https://www.example.com/notifications/status'

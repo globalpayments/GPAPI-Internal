@@ -1,5 +1,5 @@
 type: string
 description: The numeric value printed on the physical card.
 example: 852'
-minLength: 1
-maxLength: 50
+minLength: 3
+maxLength: 4

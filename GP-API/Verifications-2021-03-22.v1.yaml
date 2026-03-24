@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 839tlfg54mxd3
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Verifications
   description: Verifications represent the validation of a payment method to ensure it can be used in the creation of a Transaction.
   contact:
@@ -50,7 +50,25 @@ paths:
                     card:
                       number: '4263970000005262'
                       expiry_month: '05'
-                      expiry_year: '25'
+                      expiry_year: '30'
+              Perform a Balance Inquiry - Prepaid Card:
+                value:
+                  account_name: Transaction_Processing
+                  type: SALE
+                  channel: CP
+                  amount: '156'
+                  currency: CAD
+                  country: CA
+                  capture_mode: AUTO
+                  reference: testreference
+                  payment_method:
+                    name: Jane Doe
+                    entry_mode: MANUAL
+                    card:
+                      funding: PREPAID
+                      number: '4003000123456781'
+                      expiry_month: '12'
+                      expiry_year: '30'
         required: true
       responses:
         '200':
@@ -72,7 +90,39 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/create_response'
-              examples: {}
+              examples:
+                Perform a Balance Inquiry - Prepaid Card:
+                  value:
+                    id: VER_NBTL2Kihd8Z878oaF764RQECrizXMK
+                    time_created: '2026-03-03T20:22:32.503Z'
+                    type: VERIFICATION
+                    status: VERIFIED
+                    channel: CP
+                    country: CA
+                    merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
+                    merchant_name: Sandbox_Merchant_4
+                    account_id: TRA_27c901760029495f813afbb0dab197ef
+                    account_name: transaction_processing
+                    reference: '99439631'
+                    payment_method:
+                      result: '00'
+                      message: APPROVAL
+                      entry_mode: MANUAL
+                      card:
+                        funding: PREPAID
+                        brand: VISA
+                        masked_number_last4: XXXXXXXXXXXX6781
+                        authcode: VI0000
+                        brand_reference: '006062400006552'
+                        available_balance: '-123456789011'
+                    batch_id: ''
+                    action:
+                      id: ACT_NBTL2Kihd8Z878oaF764RQECrizXMK
+                      type: VERIFY
+                      time_created: '2026-03-03T20:22:32.503Z'
+                      result_code: SUCCESS
+                      app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
+                      app_name: Postman_Collection_Test
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -179,6 +229,10 @@ components:
               x-stoplight:
                 id: joxqc4s2a2yn2
               properties:
+                funding:
+                  $ref: ../Data-Dict/Verifications/funding_VERIFICATIONS.payment_method.card.funding.yaml
+                  x-stoplight:
+                    id: a43g3aptjpfep
                 number:
                   $ref: ../Data-Dict/Verifications/number_VERIFICATIONS.payment_method.card.number.yaml
                 expiry_month:
@@ -187,6 +241,10 @@ components:
                   $ref: ../Data-Dict/Verifications/expiry_year_VERIFICATIONS.payment_method.card.expiry_year.yaml
                 track:
                   $ref: ../Data-Dict/Verifications/track_VERIFICATIONS.payment_method.card.track.yaml
+                pin_block:
+                  $ref: ../Data-Dict/Verifications/pin_block_VERIFICATIONS.payment_method.card.pin_block.yaml
+                  x-stoplight:
+                    id: v9hplpuq4x05i
                 cvv:
                   $ref: ../Data-Dict/Verifications/cvv_VERIFICATIONS.payment_method.card.cvv.yaml
                 cvv_indicator:
@@ -197,6 +255,8 @@ components:
                   $ref: ../Data-Dict/Verifications/avs_postal_code_VERIFICATIONS.payment_method.card.avs_postal_code.yaml
     create_response:
       type: object
+      x-stoplight:
+        id: 2ejczafkfp0s5
       properties:
         id:
           $ref: ../Data-Dict/Verifications/id_VERIFICATIONS.id.yaml
@@ -240,6 +300,8 @@ components:
               x-stoplight:
                 id: 3e8qjnhpg38rv
               properties:
+                funding:
+                  $ref: ../Data-Dict/Verifications/funding_VERIFICATIONS.payment_method.card.funding.yaml
                 masked_number_last4:
                   $ref: ../Data-Dict/Verifications/masked_number_last4_VERIFICATIONS.payment_method.card.masked_number_last4.yaml
                 brand:
@@ -252,8 +314,14 @@ components:
                   $ref: ../Data-Dict/Verifications/avs_address_result_VERIFICATIONS.payment_method.card.avs_address_result.yaml
                 avs_postal_code_result:
                   $ref: ../Data-Dict/Verifications/avs_postal_code_result_VERIFICATIONS.payment_method.card.avs_postal_code_result.yaml
+                authcode:
+                  $ref: ../Data-Dict/Verifications/authcode_VERIFICATIONS.payment_method.card.authcode.yaml
                 avs_action:
                   $ref: ../Data-Dict/Verifications/avs_action_VERIFICATIONS.payment_method.card.avs_action.yaml
+                available_balance:
+                  $ref: ../Data-Dict/Verifications/available_balance_VERIFICATIONS.payment_method.card.available_balance.yaml
+        batch_id:
+          $ref: ../Data-Dict/Verifications/batch_id_VERIFICATIONS.batch_id.yaml
         action:
           type: object
           properties:
@@ -269,8 +337,6 @@ components:
               $ref: ../Data-Dict/Verifications/app_id_VERIFICATIONS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Verifications/app_name_VERIFICATIONS.action.app_name.yaml
-      x-stoplight:
-        id: 2ejczafkfp0s5
   securitySchemes:
     bearerAuth:
       type: http

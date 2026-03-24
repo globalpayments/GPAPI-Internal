@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: ueu5ijye78lpb
+description: 'The state or region of the address. ISO 3166-2 minus the country code itself. For example, CA Ontario ON,  CA Queec QC, etc'
+minLength: 1
+maxLength: 255

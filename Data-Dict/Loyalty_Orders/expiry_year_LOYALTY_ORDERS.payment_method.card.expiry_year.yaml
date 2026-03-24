@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 1v8riun6alyq1
+description: The 2 digit expiry date year of the card.
+example: '29'
+minLength: 1
+maxLength: 50
