@@ -617,8 +617,6 @@ components:
               $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.payment_method.id.yaml
             name:
               $ref: ../Data-Dict/Authentications/name_AUTHENTICATIONS.payment_method.name.yaml
-            entry_mode:
-              $ref: ../Data-Dict/Authentications/entry_mode_AUTHENTICATIONS.payment_method.entry_mode.yaml
             card:
               type: object
               x-stoplight:
@@ -630,6 +628,8 @@ components:
                   $ref: ../Data-Dict/Authentications/expiry_month_AUTHENTICATIONS.payment_method.card.expiry_month.yaml
                 expiry_year:
                   $ref: ../Data-Dict/Authentications/expiry_year_AUTHENTICATIONS.payment_method.card.expiry_year.yaml
+            entry_mode:
+              $ref: ../Data-Dict/Authentications/entry_mode_AUTHENTICATIONS.payment_method.entry_mode.yaml
         notifications:
           type: object
           required:
@@ -646,6 +646,56 @@ components:
               $ref: ../Data-Dict/Authentications/three_ds_method_return_url_AUTHENTICATIONS.notifications.three_ds_method_return_url.yaml
             decoupled_challenge_return_url:
               $ref: ../Data-Dict/Authentications/decoupled_challenge_return_url_AUTHENTICATIONS.notifications.decoupled_challenge_return_url.yaml
+        mobile_data:
+          type: object
+          x-stoplight:
+            id: atkovyb2ebxwi
+          properties:
+            sdk_interface:
+              $ref: ../Data-Dict/Authentications/sdk_interface_AUTHENTICATIONS.mobile_data.sdk_interface.yaml
+              x-stoplight:
+                id: qrcgosszxvbsx
+            sdk_ui_type:
+              $ref: ../Data-Dict/Authentications/sdk_ui_type_AUTHENTICATIONS.mobile_data.sdk_ui_type.yaml
+              x-stoplight:
+                id: vwpqfsiwtszwt
+            ephemeral_public_key:
+              type: object
+              x-stoplight:
+                id: zh8we5g948gi8
+              properties:
+                kty:
+                  $ref: ../Data-Dict/Authentications/kty_AUTHENTICATIONS.mobile_data.ephemeral_public_key.kty.yaml
+                  x-stoplight:
+                    id: uvyl92y21qs1q
+                crv:
+                  $ref: ../Data-Dict/Authentications/crv_AUTHENTICATIONS.mobile_data.ephemeral_public_key.crv.yaml
+                  x-stoplight:
+                    id: d7iquf1afcyf6
+                x:
+                  $ref: ../Data-Dict/Authentications/x_AUTHENTICATIONS.mobile_data.ephemeral_public_key.x.yaml
+                  x-stoplight:
+                    id: 1oqvbx9ezwqer
+                'y':
+                  $ref: ../Data-Dict/Authentications/y_AUTHENTICATIONS.mobile_data.ephemeral_public_key.y.yaml
+                  x-stoplight:
+                    id: 9rn7ic4hxega9
+            maximum_timeout:
+              $ref: ../Data-Dict/Authentications/maximum_timeout_AUTHENTICATIONS.mobile_data.maximum_timeout.yaml
+              x-stoplight:
+                id: y1jd7vpj8f707
+            reference_number:
+              $ref: ../Data-Dict/Authentications/reference_number_AUTHENTICATIONS.mobile_data.reference_number.yaml
+              x-stoplight:
+                id: zfmjcv2g247nz
+            sdk_trans_reference:
+              $ref: ../Data-Dict/Authentications/sdk_trans_reference_AUTHENTICATIONS.mobile_data.sdk_trans_reference.yaml
+              x-stoplight:
+                id: 0obgr26iadfve
+            encoded_data:
+              $ref: ../Data-Dict/Authentications/encoded_data_AUTHENTICATIONS.mobile_data.encoded_data.yaml
+              x-stoplight:
+                id: n9qhf0e1vz6a0
     create_response:
       type: object
       x-stoplight:
