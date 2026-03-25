@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: q4gz1n3p0wmsr
+description: 'This is a unique identifier that ensures all merchants processing the same card can reference a single, shared fingerprint. This shared value allows merchants or partners to consistently recognize the same cardholder across different merchants or partners. It enables cross merchant cardholder identification for reporting, matching, and any use case where multiple merchants need to identify and match the same cardholder using a single fingerprint value.'
+example: FPG-ace41bbd-3561-4b46-a8c9-497f3cf36868
+minLength: 1
+maxLength: 40
