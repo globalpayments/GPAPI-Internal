@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: hlm4vagqptzjl
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Merchants
   description: Merchants represent a business entity on the Global Payments system. This is the entity that is selling goods and services and has a direct contractual relationship with Global Payments or with one of Global Payments partners.
   contact:
@@ -1477,6 +1477,10 @@ components:
           properties:
             status_url:
               $ref: ../Data-Dict/Merchants/status_url_MERCHANTS.notifications.status_url.yaml
+        batch_close_time:
+          $ref: ../Data-Dict/Merchants/batch_close_time_MERCHANTS.batch_close_time.yaml
+          x-stoplight:
+            id: 55k5q2e9qlvv5
     get_merchant_single_response:
       type: object
       x-stoplight:
