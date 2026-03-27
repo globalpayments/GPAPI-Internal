@@ -25,7 +25,8 @@ paths:
     parameters: []
     get:
       summary: GET Profiles
-      tags: []
+      tags:
+        - GET Profiles (Embedded)
       responses:
         '200':
           description: OK
@@ -42,6 +43,22 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/get_profiles_request'
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: Authorization
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+        - schema:
+            type: string
+          in: header
+          name: Content-type
+          description: Format of the message body.
+        - schema:
+            type: string
+          in: header
+          name: X-GP-Version
+          description: The version of the API to execute the request.
 components:
   schemas:
     get_profiles_request:
