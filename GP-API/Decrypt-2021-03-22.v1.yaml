@@ -67,6 +67,8 @@ components:
       x-stoplight:
         id: 7q2rti24kjnqe
       type: object
+      required:
+        - account_name
       properties:
         account_name:
           $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
@@ -97,6 +99,8 @@ components:
               type: object
               x-stoplight:
                 id: aemq5lf0z6dm1
+              required:
+                - provider
               properties:
                 provider:
                   $ref: ../Data-Dict/Decrypt/provider_DECRYPT.payment_method.digital_wallet.provider.yaml
@@ -110,6 +114,9 @@ components:
                   type: object
                   x-stoplight:
                     id: k2ca51fq1sx4f
+                  required:
+                    - data
+                    - dpa_reference
                   properties:
                     data:
                       $ref: ../Data-Dict/Decrypt/data_Decrypt.payment_method.digital_wallet.payment_token.data.yaml
@@ -203,10 +210,14 @@ components:
                   $ref: ../Data-Dict/Decrypt/token_format_DECRYPT.payment_method.digital_wallet.token_format.yaml
                   x-stoplight:
                     id: 3hd52563nznh2
-                token_last4:
+                number_last4:
                   $ref: ../Data-Dict/Decrypt/token_last4_DECRYPT.payment_method.digital_wallet.token_last4.yaml
                   x-stoplight:
                     id: l9we8cwmxtm04
+                card_time_last_used:
+                  $ref: ../Data-Dict/Decrypt/card_time_last_used_DECRYPT.payment_method.digital_wallet.card_time_last_used.yaml
+                  x-stoplight:
+                    id: hi7ygo6n3yp8w
                 card_bin:
                   $ref: ../Data-Dict/Card_Bins/card_bin_CARD_BINS.card_bin.yaml
                   x-stoplight:
@@ -302,6 +313,10 @@ components:
               $ref: ../Data-Dict/Decrypt/time_created_DECRYPT.payer.time_created.yaml
               x-stoplight:
                 id: prckog0s91ixx
+            time_last_updated:
+              $ref: ../Data-Dict/Decrypt/time_last_updated_DECRYPT.payer.time_last_updated.yaml
+              x-stoplight:
+                id: fpve21q5f2qbh
             billing_address:
               type: object
               x-stoplight:
@@ -340,4 +355,3 @@ components:
               $ref: ../Data-Dict/Installments/app_name_INSTALLMENTS.action.app_name.yaml
               x-stoplight:
                 id: ptwqf5hvodqv4
-      description: ''
