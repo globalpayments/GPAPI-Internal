@@ -617,6 +617,8 @@ components:
               $ref: ../Data-Dict/Authentications/id_AUTHENTICATIONS.payment_method.id.yaml
             name:
               $ref: ../Data-Dict/Authentications/name_AUTHENTICATIONS.payment_method.name.yaml
+            entry_mode:
+              $ref: ../Data-Dict/Authentications/entry_mode_AUTHENTICATIONS.payment_method.entry_mode.yaml
             card:
               type: object
               x-stoplight:
@@ -628,8 +630,6 @@ components:
                   $ref: ../Data-Dict/Authentications/expiry_month_AUTHENTICATIONS.payment_method.card.expiry_month.yaml
                 expiry_year:
                   $ref: ../Data-Dict/Authentications/expiry_year_AUTHENTICATIONS.payment_method.card.expiry_year.yaml
-            entry_mode:
-              $ref: ../Data-Dict/Authentications/entry_mode_AUTHENTICATIONS.payment_method.entry_mode.yaml
         notifications:
           type: object
           required:
