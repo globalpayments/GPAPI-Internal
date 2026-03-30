@@ -11,8 +11,8 @@ description: |-
     * `HST` -  Harmonized sales tax. 
     * `GST` -  Goods and services tax.
     * `QST` -  Quebec Sales tax.
-    * `SHIPPING` -  Shippig tax.
-    * `ALTERNATE` - Use if tax does not apply to other types listed.
+    * `SHIPPING` -  Shipping tax.
+    * `ALTERNATE` - Use this option if none of the other tax types apply.
     
 enum:
   - VAT
