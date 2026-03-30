@@ -2,7 +2,8 @@ type: array
 x-stoplight:
   id: d0uf1tqea3j9a
 description: Specifies which UI types the SDK supports for challenge screens
-example: TEXT
+example: 
+  - TEXT
 items:
   type: string
   enum:
