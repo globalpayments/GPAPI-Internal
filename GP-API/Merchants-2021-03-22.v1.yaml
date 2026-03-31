@@ -544,9 +544,9 @@ paths:
                     status_url: 'https://www.webhooknotificationurl.com/'
               Merchant Boarding with fingerprint_id:
                 value:
-                  name: 'Test_74854{{randomNumber}}'
+                  name: Test_74854
                   type: MERCHANT
-                  email: nanda.kalasappnavar@globalpay.com
+                  email: kajal.test@globalpay.com
                   address:
                     line_1: 1 Business Address
                     city: Atlanta
@@ -560,7 +560,7 @@ paths:
                     country_code: '01'
                     subscriber_number: '8008675309'
                   configurations:
-                    fingerprint_id: '{{fpg_id}}'
+                    fingerprint_id: FPG-0055b14c-9b9d-450b-a32f-cdc8aa1a98e1
         description: ''
       responses:
         '200':
