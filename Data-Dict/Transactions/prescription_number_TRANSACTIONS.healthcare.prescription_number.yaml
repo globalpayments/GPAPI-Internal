@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 8d4q3pjhbss3i
+description: The unique number or customer ID assigned by the healthcare provider.
+minLength: 1
+maxLength: 50

@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: zmkvtg9a0ar73
+description: The business name of the third-party merchant (sub-merchant) submitting the transaction. A facilitator acts as an aggregator for multiple third-party merchants; merchants processing under a facilitator�s account are considered third-party merchants.
+minLength: 1
+maxLength: 50

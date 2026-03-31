@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: i3jflmyc1lwjj
+description: The amount of the health care transaction attributed to clinical expenses. Available for Visa transactions.
+minLength: 1
+maxLength: 50

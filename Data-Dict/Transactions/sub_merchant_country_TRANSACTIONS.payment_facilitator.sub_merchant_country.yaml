@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: hvg9wfpuuv4zi
+description: The ISO country code for the third-party merchant�s address.
+example: US
+minLength: 1
+maxLength: 50

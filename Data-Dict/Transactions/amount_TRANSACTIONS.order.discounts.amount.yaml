@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: m76znxn5lqyzd
+description: The dollar amount of discount applied to a transaction. Corresponds with total_amount.
+minLength: 1
+maxLength: 50

@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: 8lfueb6h2ickz
+description: Identifies the type of health care account being used.
+enum:
+  - FSA
+  - HSA
+minLength: 1
+maxLength: 50

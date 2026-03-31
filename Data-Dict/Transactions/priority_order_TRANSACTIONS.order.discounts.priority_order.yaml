@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: dmao3thh7gr0p
+description: Indicates the priority order in which discounts are applied at both the order and product levels.
+minLength: 1
+maxLength: 50

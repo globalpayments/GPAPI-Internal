@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: ynb6cshrca6nw
+description: 'The state or region where the cardholder received the services, only applicable if it is different from the merchants business location. ISO 3166-2 minus the country code itself. For example, US Illinois = IL, or in the case of GB counties Wiltshire = WI or Aberdeenshire = ABD'
+example: GA
+minLength: 1
+maxLength: 50

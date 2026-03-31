@@ -1,0 +1,5 @@
+type: string
+description: The identifier of the third-party merchant (sub-merchant) submitting the transaction.
+  Note- This field is not supported for Discover cards.
+minLength: 1
+maxLength: 50
