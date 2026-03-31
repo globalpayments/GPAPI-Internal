@@ -546,7 +546,7 @@ paths:
                 value:
                   name: Test_74854
                   type: MERCHANT
-                  email: kajal.test@globalpay.com
+                  email: merchantsupport@example.com
                   address:
                     line_1: 1 Business Address
                     city: Atlanta
