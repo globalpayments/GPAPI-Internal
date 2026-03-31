@@ -61,13 +61,6 @@ paths:
           description: The version of the API to execute the request.
 components:
   schemas:
-    get_profiles_request:
-      type: object
-      x-stoplight:
-        id: b958polj8nnai
-      x-examples: {}
-      x-tags:
-        - GET Profiles (Embedded) Request
     get_profiles_response:
       type: object
       x-stoplight:
