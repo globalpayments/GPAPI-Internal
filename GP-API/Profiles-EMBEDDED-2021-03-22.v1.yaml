@@ -66,6 +66,8 @@ components:
       x-stoplight:
         id: b958polj8nnai
       x-examples: {}
+      x-tags:
+        - GET Profiles (Embedded) Request
     get_profiles_response:
       type: object
       x-stoplight:
@@ -332,4 +334,6 @@ components:
               $ref: ../Data-Dict/Profiles_Embeded/result_code_PROFILES(EMBEDDED).profiles.action.result_code.yaml
               x-stoplight:
                 id: 417eq0zthf5wx
+      x-tags:
+        - GET Profiles (Embedded) Response
   parameters: {}
