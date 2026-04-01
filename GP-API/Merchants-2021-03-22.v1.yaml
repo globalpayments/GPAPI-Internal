@@ -1493,6 +1493,11 @@ components:
                 $ref: ../Data-Dict/Merchants/id_MERCHANTS.products.id.yaml
         notifications:
           type: object
+          properties:
+            status_url:
+              $ref: ../Data-Dict/Merchants/status_url_MERCHANTS.notifications.status_url.yaml
+              x-stoplight:
+                id: byphmjkpglcj7
         batch_close_time:
           $ref: ../Data-Dict/Merchants/batch_close_time_MERCHANTS.batch_close_time.yaml
           x-stoplight:
