@@ -2738,6 +2738,55 @@ components:
               $ref: ../Data-Dict/Transactions/prescription_number_TRANSACTIONS.healthcare.prescription_number.yaml
               x-stoplight:
                 id: sutlcw76b7m0k
+        payment_facilitator:
+          type: object
+          x-stoplight:
+            id: 2la6oi3vcyi91
+          properties:
+            reference:
+              $ref: ../Data-Dict/Transactions/reference_TRANSACTIONS.payment_facilitator.reference.yaml
+              x-stoplight:
+                id: 46bd9y0vgx39e
+            name:
+              $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.payment_facilitator.name.yaml
+              x-stoplight:
+                id: 7cruzfebjgenz
+            sub_merchant_reference:
+              $ref: ../Data-Dict/Transactions/sub_merchant_reference_TRANSACTIONS.payment_facilitator.sub_merchant_reference.yaml
+              x-stoplight:
+                id: 7tkklpaouut5b
+            sub_merchant_name:
+              $ref: ../Data-Dict/Transactions/sub_merchant_name_TRANSACTIONS.payment_facilitator.sub_merchant_name.yaml
+              x-stoplight:
+                id: 5jcihv8wi36c7
+            sub_merchant_country:
+              $ref: ../Data-Dict/Transactions/sub_merchant_country_TRANSACTIONS.payment_facilitator.sub_merchant_country.yaml
+              x-stoplight:
+                id: 558hkok02z9wv
+            sub_merchant_state:
+              $ref: ../Data-Dict/Transactions/sub_merchant_state_TRANSACTIONS.payment_facilitator.sub_merchant_state.yaml
+              x-stoplight:
+                id: 4xhrj7099kzrw
+            sub_merchant_city:
+              $ref: ../Data-Dict/Transactions/sub_merchant_city_TRANSACTIONS.payment_facilitator.sub_merchant_city.yaml
+              x-stoplight:
+                id: 24csg7qkpi3xm
+            sub_merchant_postal_code:
+              $ref: ../Data-Dict/Transactions/sub_merchant_postal_code_TRANSACTIONS.payment_facilitator.sub_merchant_postal_code.yaml
+              x-stoplight:
+                id: 4h3e1phy88mz0
+            sub_merchant_business_phone:
+              $ref: ../Data-Dict/Transactions/sub_merchant_business_phone _TRANSACTIONS.payment_facilitator.sub_merchant_business_phone .yaml
+              x-stoplight:
+                id: bj9ajw8bej2q9
+            iso_reference:
+              $ref: ../Data-Dict/Transactions/iso_reference_TRANSACTIONS.payment_facilitator.iso_reference.yaml
+              x-stoplight:
+                id: bst0k3256kk81
+            merchant_email:
+              $ref: ../Data-Dict/Transactions/merchant_email_TRANSACTIONS.payment_facilitator.merchant_email.yaml
+              x-stoplight:
+                id: dyejzfvxqelxf
     create_response:
       type: object
       x-stoplight:
@@ -3114,6 +3163,14 @@ components:
           $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.card.eci.yaml
           x-stoplight:
             id: l6zm5wn1pnx6j
+        number_reference_identifier:
+          $ref: ../Data-Dict/Transactions/number_reference_identifier_TRANSACTIONS.payment_method.card.number_reference_identifier.yaml
+          x-stoplight:
+            id: 76wwj860m6vi1
+        track_emulated:
+          $ref: ../Data-Dict/Transactions/track_emulated_TRANSACTIONS.payment_method.card.track_emulated.yaml
+          x-stoplight:
+            id: ee20p7ty1wchi
     card_response:
       type: object
       x-stoplight:
@@ -3220,6 +3277,11 @@ components:
           $ref: ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.digital_wallet.brand_reference.yaml
           x-stoplight:
             id: akcg3ummrijnq
+        brand_payer_status:
+          $ref: ../Data-Dict/Transactions/brand_payer_status_TRANSACTIONS.payment_method.digital_wallet.brand_payer_status.yaml
+          x-stoplight:
+            id: 6oqvepjenyjh9
+      description: ''
     digital_wallet:
       type: object
       x-stoplight:
@@ -3707,6 +3769,8 @@ components:
         id: louivyutayv4p
     device:
       type: object
+      x-stoplight:
+        id: t6jtf0iv8lknq
       properties:
         time:
           type: string
@@ -3723,8 +3787,11 @@ components:
           $ref: ../Data-Dict/Transactions/entry_modes_TRANSACTIONS.device.entry_modes.yaml
         capabilities:
           $ref: '#/components/schemas/device.capabilities'
-      x-stoplight:
-        id: t6jtf0iv8lknq
+        lane_reference:
+          $ref: ../Data-Dict/Transactions/lane_reference_TRANSACTIONS.device.lane_reference.yaml
+          x-stoplight:
+            id: 354j8yg38wq04
+      title: ''
     device_capabilities:
       type: object
       properties:
