@@ -1,4 +1,5 @@
 type: string
-x-stoplight:
-  id: tcao2vyalclfu
-description: null
+description: A unique identifier assigned to the original transaction used to track and reconcile the transactions consistently across multiple systems.
+example: rrt-6037ed91-07b9-4964-95e9-3c650601e6earpz4n
+minLength: 1
+maxLength: 50
