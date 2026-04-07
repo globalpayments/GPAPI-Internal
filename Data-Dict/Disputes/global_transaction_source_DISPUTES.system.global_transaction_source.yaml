@@ -1,4 +1,5 @@
 type: string
-x-stoplight:
-  id: r7fskabitfmo2
-description: null
+description: Identifies the originating system or channel from which the transaction was initiated.
+example: gp-apigee
+minLength: 1
+maxLength: 50
