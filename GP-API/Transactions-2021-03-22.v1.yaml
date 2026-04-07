@@ -2325,6 +2325,14 @@ components:
                     $ref: ../Data-Dict/Transactions/shipping_discount_TRANSACTIONS.order.items.shipping_discount.yaml
                   url:
                     $ref: ../Data-Dict/Transactions/url_TRANSACTIONS.order.items.url.yaml
+                  'tax_id_reference ':
+                    $ref: ../Data-Dict/Transactions/tax_id_reference _TRANSACTIONS.order.items.tax_id_reference .yaml
+                    x-stoplight:
+                      id: 14vcja5ek6qcv
+                  funding:
+                    $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.order.items.funding.yaml
+                    x-stoplight:
+                      id: oc4tbmcmzs2vz
             shipping_address:
               type: object
               x-stoplight:
@@ -2375,6 +2383,73 @@ components:
                     $ref: ../Data-Dict/Transactions/fields_TRANSACTIONS.order.supplementary_data.fields.yaml
                     x-stoplight:
                       id: x430ymjanez0n
+            service_address:
+              type: object
+              x-stoplight:
+                id: 2n7bss52d5vl3
+              properties:
+                city:
+                  $ref: ../Data-Dict/Transactions/city_TRANSACTIONS.order.service_address.city.yaml
+                  x-stoplight:
+                    id: ijzasqv9tbc3g
+                state:
+                  $ref: ../Data-Dict/Transactions/state_TRANSACTIONS.order.service_address.state.yaml
+                  x-stoplight:
+                    id: tk659f8degd1y
+                country:
+                  $ref: ../Data-Dict/Transactions/country_TRANSACTIONS.order.service_address.country.yaml
+                  x-stoplight:
+                    id: y0sibmv26b6of
+                postal_code:
+                  $ref: ../Data-Dict/Transactions/postal_code_TRANSACTIONS.order.service_address.postal_code.yaml
+                  x-stoplight:
+                    id: 584yxgjbgtmqy
+            alternate_charge:
+              type: object
+              x-stoplight:
+                id: bn722qanxq2kc
+              properties:
+                type:
+                  $ref: ../Data-Dict/Transactions/type_TRANSACTIONS.order.alternate_charge.type.yaml
+                  x-stoplight:
+                    id: gnzq38bex6b9t
+                amount:
+                  $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.order.alternate_charge.amount.yaml
+                  x-stoplight:
+                    id: tdsxnmtjf8wrw
+                funding:
+                  $ref: ../Data-Dict/Transactions/funding_TRANSACTIONS.order.alternate_charge.funding.yaml
+                  x-stoplight:
+                    id: 9ch9efhie5ylu
+            discounts:
+              x-stoplight:
+                id: bycx88rufg31z
+              type: object
+              properties:
+                total_amount:
+                  $ref: ../Data-Dict/Transactions/total_amount_TRANSACTIONS.order.discounts.total_amount.yaml
+                  x-stoplight:
+                    id: nyacophe6ls23
+                name:
+                  $ref: ../Data-Dict/Transactions/name_TRANSACTIONS.order.discounts.name.yaml
+                  x-stoplight:
+                    id: d6kz5wufj10f9
+                amount:
+                  $ref: ../Data-Dict/Transactions/amount_TRANSACTIONS.order.discounts.amount.yaml
+                  x-stoplight:
+                    id: mvyz1nwupefri
+                percentage:
+                  $ref: ../Data-Dict/Transactions/percentage_TRANSACTIONS.order.discounts.percentage.yaml
+                  x-stoplight:
+                    id: bahkykzhrziqv
+                priority_order:
+                  $ref: ../Data-Dict/Transactions/priority_order_TRANSACTIONS.order.discounts.priority_order.yaml
+                  x-stoplight:
+                    id: uk6gk5ruda030
+                usage_mode:
+                  $ref: ../Data-Dict/Transactions/usage_mode_TRANSACTIONS.order.discounts.usage_mode.yaml
+                  x-stoplight:
+                    id: 75wgwc5r94p1q
         currency_conversion:
           type: object
           properties:
@@ -2630,6 +2705,39 @@ components:
                     $ref: ../Data-Dict/Transactions/time_of_arrival_TRANSACTIONS.airline.legs.time_of_arrival.yaml
                     x-stoplight:
                       id: 5g3iolpido0a6
+        healthcare:
+          type: object
+          x-stoplight:
+            id: ql1n4xy4zn6n4
+          properties:
+            account_type:
+              $ref: ../Data-Dict/Transactions/account_type_TRANSACTIONS.healthcare.account_type.yaml
+              x-stoplight:
+                id: q2jfpzpkvhsrg
+            prescription_amount:
+              $ref: ../Data-Dict/Transactions/prescription_amount_TRANSACTIONS.healthcare.prescription_amount.yaml
+              x-stoplight:
+                id: xntk2eyykoqv5
+            vision_amount:
+              $ref: ../Data-Dict/Transactions/vision_amount_TRANSACTIONS.healthcare.vision_amount.yaml
+              x-stoplight:
+                id: gqd7b712yrm5b
+            dental_amount:
+              $ref: ../Data-Dict/Transactions/dental_amount_TRANSACTIONS.healthcare.dental_amount.yaml
+              x-stoplight:
+                id: rzu6mnrutdtz1
+            clinic_amount:
+              $ref: ../Data-Dict/Transactions/clinic_amount_TRANSACTIONS.healthcare.clinic_amount.yaml
+              x-stoplight:
+                id: wr7edefpps8ez
+            iias_qualified:
+              $ref: ../Data-Dict/Transactions/iias_qualified_TRANSACTIONS.healthcare.iias_qualified.yaml
+              x-stoplight:
+                id: ixofdw4lid07d
+            prescription_number:
+              $ref: ../Data-Dict/Transactions/prescription_number_TRANSACTIONS.healthcare.prescription_number.yaml
+              x-stoplight:
+                id: sutlcw76b7m0k
         payment_facilitator:
           type: object
           x-stoplight:
