@@ -2630,10 +2630,6 @@ components:
                     $ref: ../Data-Dict/Transactions/time_of_arrival_TRANSACTIONS.airline.legs.time_of_arrival.yaml
                     x-stoplight:
                       id: 5g3iolpido0a6
-        '':
-          type: string
-          x-stoplight:
-            id: j2ov4cpdeb018
     create_response:
       type: object
       x-stoplight:
