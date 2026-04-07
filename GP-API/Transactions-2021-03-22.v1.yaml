@@ -1298,7 +1298,7 @@ paths:
                     taxes:
                       - type: VAT
                         amount: '1000'
-                        percentage: "1"
+                        percentage: '1'
                   currency_conversion:
                     id: CCS_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
         description: ''
@@ -2630,7 +2630,6 @@ components:
                     $ref: ../Data-Dict/Transactions/time_of_arrival_TRANSACTIONS.airline.legs.time_of_arrival.yaml
                     x-stoplight:
                       id: 5g3iolpido0a6
-      title: ''
     create_response:
       type: object
       x-stoplight:
@@ -3007,6 +3006,14 @@ components:
           $ref: ../Data-Dict/Transactions/eci_TRANSACTIONS.payment_method.card.eci.yaml
           x-stoplight:
             id: l6zm5wn1pnx6j
+        number_reference_identifier:
+          $ref: ../Data-Dict/Transactions/number_reference_identifier_TRANSACTIONS.payment_method.card.number_reference_identifier.yaml
+          x-stoplight:
+            id: 76wwj860m6vi1
+        track_emulated:
+          $ref: ../Data-Dict/Transactions/track_emulated_TRANSACTIONS.payment_method.card.track_emulated.yaml
+          x-stoplight:
+            id: ee20p7ty1wchi
     card_response:
       type: object
       x-stoplight:
@@ -3113,6 +3120,11 @@ components:
           $ref: ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.digital_wallet.brand_reference.yaml
           x-stoplight:
             id: akcg3ummrijnq
+        brand_payer_status:
+          $ref: ../Data-Dict/Transactions/brand_payer_status_TRANSACTIONS.payment_method.digital_wallet.brand_payer_status.yaml
+          x-stoplight:
+            id: 6oqvepjenyjh9
+      description: ''
     digital_wallet:
       type: object
       x-stoplight:
@@ -3600,6 +3612,8 @@ components:
         id: louivyutayv4p
     device:
       type: object
+      x-stoplight:
+        id: t6jtf0iv8lknq
       properties:
         time:
           type: string
@@ -3616,8 +3630,11 @@ components:
           $ref: ../Data-Dict/Transactions/entry_modes_TRANSACTIONS.device.entry_modes.yaml
         capabilities:
           $ref: '#/components/schemas/device.capabilities'
-      x-stoplight:
-        id: t6jtf0iv8lknq
+        lane_reference:
+          $ref: ../Data-Dict/Transactions/lane_reference_TRANSACTIONS.device.lane_reference.yaml
+          x-stoplight:
+            id: 354j8yg38wq04
+      title: ''
     device_capabilities:
       type: object
       properties:
