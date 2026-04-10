@@ -4035,6 +4035,14 @@ components:
       properties:
         id:
           $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
+        account_id:
+          $ref: ../Data-Dict/Transactions/account_id_TRANSACTIONS.account_id.yaml
+          x-stoplight:
+            id: 167x58x31t5ui
+        account_name:
+          $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.account_name.yaml
+          x-stoplight:
+            id: il5byyqm6p6tw
         time_created:
           $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.time_created.yaml
         status:
