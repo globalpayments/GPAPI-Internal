@@ -542,6 +542,25 @@ paths:
                       id: PRO_TRA_CNP-US-SPLIT-TRN_PP
                   notifications:
                     status_url: 'https://www.webhooknotificationurl.com/'
+              Merchant Boarding with fingerprint_id:
+                value:
+                  name: Test_74854
+                  type: MERCHANT
+                  email: merchantsupport@example.com
+                  address:
+                    line_1: 1 Business Address
+                    city: Atlanta
+                    state: GA
+                    postal_code: '30346'
+                    country: US
+                  contact_phone:
+                    country_code: '01'
+                    subscriber_number: '8008675309'
+                  work_phone:
+                    country_code: '01'
+                    subscriber_number: '8008675309'
+                  configurations:
+                    fingerprint_id: FPG-0055b14c-9b9d-450b-a32f-cdc8aa1a98e1
         description: ''
       responses:
         '200':
@@ -1477,10 +1496,21 @@ components:
           properties:
             status_url:
               $ref: ../Data-Dict/Merchants/status_url_MERCHANTS.notifications.status_url.yaml
+              x-stoplight:
+                id: byphmjkpglcj7
         batch_close_time:
           $ref: ../Data-Dict/Merchants/batch_close_time_MERCHANTS.batch_close_time.yaml
           x-stoplight:
             id: 55k5q2e9qlvv5
+        configurations:
+          type: object
+          x-stoplight:
+            id: uqjghty2ombei
+          properties:
+            fingerprint_id:
+              $ref: ../Data-Dict/Merchants/fingerprint_id_MERCHANTS.configurations.fingerprint_id.yaml
+              x-stoplight:
+                id: 8aehdljlq6ji2
     get_merchant_single_response:
       type: object
       x-stoplight:
