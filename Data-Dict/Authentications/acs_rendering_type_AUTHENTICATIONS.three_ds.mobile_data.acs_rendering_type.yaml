@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: fwu7553rwqmuu
+description: Identifies the ACS UI Template that the ACS will first present to the consumer.
