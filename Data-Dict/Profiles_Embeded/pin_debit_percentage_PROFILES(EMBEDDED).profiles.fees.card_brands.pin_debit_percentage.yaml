@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: 88j3y3exvh5dy
+  id: x7dcp9u9manvd
 description: Indicates the percentage which will be charged to the merchant for a Pin Debit transaction with the inidcated brand
 example: 2.95'

@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
-  id: 6lyb82bnjh8p3
+  id: mzbthaj8vi0ut
 description: Indicates the amount which will be charged to the merchant for a CP transaction with the inidcated brand
 example: 35'

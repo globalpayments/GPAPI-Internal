@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: o71b866jl8acj
+  id: hhf38k69t697d
 description: Inidcates the resource of an action
 example: MERCHANT
 enum:
