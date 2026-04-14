@@ -1179,6 +1179,179 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/transactions_list_real_time'
+              examples:
+                Get List of Transactions:
+                  value:
+                    total_record_count: 1985438
+                    current_page_size: 2
+                    merchant_id: MER_1e4049f6f33145b2a5891332e9783bd9
+                    merchant_name: UCP_Test_Automation_Merchant
+                    account_id: TRA_ed508386da5b4c81b629ed10434d941d
+                    account_name: GPECOM_HPP_Processing
+                    filter:
+                      from_time_created: '2026-03-01T00:00:00.000Z'
+                      to_time_created: '2026-03-31T23:59:59.999Z'
+                    paging:
+                      page_size: 2
+                      page: 1
+                      order: ASC
+                      order_by: TIME_CREATED
+                    transactions:
+                      - id: TRN_M2lwGiHmpKsrWAtF8sHX3ouWlbqU0Y
+                        time_created: '2026-03-01T05:12:10.808Z'
+                        account_id: TRA_1e0a2fdfd79d4013b87d47c4c43882f6
+                        account_name: Portico_Transaction_Processing
+                        status: PREAUTHORIZED
+                        type: SALE
+                        channel: CNP
+                        amount: '2000'
+                        partner_amount: ''
+                        merchant_amount: ''
+                        gratuity_amount: '0'
+                        currency: USD
+                        reference: TRANS-b6467ddc-0e27-4f64-b0b1-ecfaf51946df
+                        description: ''
+                        order_reference: ''
+                        order:
+                          reference: ''
+                        time_created_reference: ''
+                        batch_id: ''
+                        country: US
+                        site_reference: ''
+                        payment_method:
+                          result: '00'
+                          message: APPROVAL
+                          entry_mode: ECOM
+                          fingerprint: f47e81cee4da44c99d422592ec1e908af47e81cee4da44c99d422592ec1e908af47e81cee4da44c99d422592ec1e908af47e81cee4da44c99d422592ec1e908a
+                          fingerprint_presence_indicator: EXISTS
+                          name: Jone Doe
+                          card:
+                            brand: VISA
+                            authcode: VI2000
+                            brand_reference: '006060440009130'
+                            masked_number_first6last4: 426397XXXXXX5262
+                        currency_conversion:
+                          payer_amount: ''
+                          payer_currency: ''
+                          margin_rate_percentage: ''
+                          exchange_rate: ''
+                          commission_percentage: ''
+                          exchange_rate_source: ''
+                          exchange_source_time: ''
+                        installment:
+                          id: ''
+                          program: ''
+                          terms:
+                            id: ''
+                            time_unit: ''
+                            time_unit_number: ''
+                            interest_rate: ''
+                            first_amount: ''
+                            subsequent_amount: ''
+                            last_amount: ''
+                            total_amount: ''
+                            reference: ''
+                            mode: ''
+                            total_time_unit_count: ''
+                            time_unit_amount: ''
+                            currency: ''
+                            description: ''
+                            expiration_date: ''
+                            expiration_interest_rate: ''
+                            terms_and_conditions_url: ''
+                          mode: ''
+                          count: ''
+                          grace_period_count: ''
+                        action_create_id: ACT_M2lwGiHmpKsrWAtF8sHX3ouWlbqU0Y
+                        parent_resource_id: TRN_M2lwGiHmpKsrWAtF8sHX3ouWlbqU0Y
+                        platforms:
+                          - type: PORTICO
+                            transaction_id: '200123038489'
+                        system:
+                          mid: '4888888123457'
+                          tid: '6561'
+                          name: Portico Testing platform
+                      - id: TRN_FJFkBzaV0F2DOq3tBueWE0x4WTaCf1
+                        time_created: '2026-03-01T06:46:32.407Z'
+                        account_id: TRA_1e0a2fdfd79d4013b87d47c4c43882f6
+                        account_name: Portico_Transaction_Processing
+                        status: PREAUTHORIZED
+                        type: SALE
+                        channel: CNP
+                        amount: '2000'
+                        partner_amount: ''
+                        merchant_amount: ''
+                        gratuity_amount: '0'
+                        currency: USD
+                        reference: TRANS-631e7cca-b92c-4dd2-b163-b18b457901ee
+                        description: ''
+                        order_reference: ''
+                        order:
+                          reference: ''
+                        time_created_reference: ''
+                        batch_id: ''
+                        country: US
+                        site_reference: ''
+                        payment_method:
+                          result: '00'
+                          message: APPROVAL
+                          entry_mode: ECOM
+                          fingerprint: f47e81cee4da44c99d422592ec1e908af47e81cee4da44c99d422592ec1e908af47e81cee4da44c99d422592ec1e908af47e81cee4da44c99d422592ec1e908a
+                          fingerprint_presence_indicator: EXISTS
+                          name: Jone Doe
+                          card:
+                            brand: VISA
+                            authcode: VI2000
+                            brand_reference: '006060440004792'
+                            masked_number_first6last4: 426397XXXXXX5262
+                        currency_conversion:
+                          payer_amount: ''
+                          payer_currency: ''
+                          margin_rate_percentage: ''
+                          exchange_rate: ''
+                          commission_percentage: ''
+                          exchange_rate_source: ''
+                          exchange_source_time: ''
+                        installment:
+                          id: ''
+                          program: ''
+                          terms:
+                            id: ''
+                            time_unit: ''
+                            time_unit_number: ''
+                            interest_rate: ''
+                            first_amount: ''
+                            subsequent_amount: ''
+                            last_amount: ''
+                            total_amount: ''
+                            reference: ''
+                            mode: ''
+                            total_time_unit_count: ''
+                            time_unit_amount: ''
+                            currency: ''
+                            description: ''
+                            expiration_date: ''
+                            expiration_interest_rate: ''
+                            terms_and_conditions_url: ''
+                          mode: ''
+                          count: ''
+                          grace_period_count: ''
+                        action_create_id: ACT_FJFkBzaV0F2DOq3tBueWE0x4WTaCf1
+                        parent_resource_id: TRN_FJFkBzaV0F2DOq3tBueWE0x4WTaCf1
+                        platforms:
+                          - type: PORTICO
+                            transaction_id: '200123039454'
+                        system:
+                          mid: '4888888123457'
+                          tid: '6561'
+                          name: Portico Testing platform
+                    action:
+                      id: ACT_2UWJhx5WONTiWrkohwQ9ou9DHh9O2E
+                      type: TRANSACTION_LIST
+                      time_created: '2026-03-31T10:33:34.749Z'
+                      result_code: SUCCESS
+                      app_id: jb5HXNAwX9Tyo8ck3JQZtIzZh7q8N4GU
+                      app_name: UCP_Test_Automation_Partner_App_1
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -4036,6 +4209,14 @@ components:
       properties:
         id:
           $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
+        account_id:
+          $ref: ../Data-Dict/Transactions/account_id_TRANSACTIONS.account_id.yaml
+          x-stoplight:
+            id: 167x58x31t5ui
+        account_name:
+          $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.account_name.yaml
+          x-stoplight:
+            id: il5byyqm6p6tw
         time_created:
           $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.time_created.yaml
         status:
