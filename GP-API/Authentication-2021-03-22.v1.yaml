@@ -1129,6 +1129,27 @@ components:
               $ref: ../Data-Dict/Authentications/exemption_optimization_result_AUTHENTICATIONS.three_ds.exemption_optimization_result.yaml
               x-stoplight:
                 id: cbid124ua2wj6
+            mobile_data:
+              type: object
+              x-stoplight:
+                id: 8ov5s2vyndy2c
+              properties:
+                acs_signed_content:
+                  $ref: ../Data-Dict/Authentications/acs_signed_content_AUTHENTICATIONS.three_ds.mobile_data.acs_signed_content.yaml
+                  x-stoplight:
+                    id: xjr7kd9dzz7ol
+                acs_rendering_type:
+                  $ref: ../Data-Dict/Authentications/acs_rendering_type_AUTHENTICATIONS.three_ds.mobile_data.acs_rendering_type.yaml
+                  x-stoplight:
+                    id: uysgi6bggjg06
+                acs_interface:
+                  $ref: ../Data-Dict/Authentications/acs_interface_AUTHENTICATIONS.three_ds.mobile_data.acs_interface.yaml
+                  x-stoplight:
+                    id: bnh37afdu1k8e
+                acs_ui_template:
+                  $ref: ../Data-Dict/Authentications/acs_ui_template_AUTHENTICATIONS.three_ds.mobile_data.acs_ui_template.yaml
+                  x-stoplight:
+                    id: tp7e4jwvkjpz8
         notifications:
           type: object
           properties:
