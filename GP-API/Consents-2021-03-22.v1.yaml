@@ -68,7 +68,7 @@ paths:
       operationId: post-consents
       x-stoplight:
         id: g8tiveno97njj
-      description: 'Merchant will create a consent with Global Payments to obtain explicit authorization from payers to initiate the payment process. The payer consents to securely share minimal personal information (name, address, and contact details) between their financial institution, KONEK, and the merchant, while sensitive financial details remain tokenized and protected from merchant access. This information will be used by the merchant to complete the authorization later.'
+      description: 'Merchant will create consent with Global Payments to obtain explicit authorization from payers, allowing Global Payments to collect, use, and disclose their personal information to initiate the payment process.'
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -256,7 +256,7 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-      description: "This API is called by merchant to cancel a consent obtained previously. This is required when payer cancels an order with the merchant.\r\n"
+      description: "Retrieve the details for single consent that was created by a merchant during the checkout process.\r\n"
       tags:
         - Get a Consent
     parameters:
@@ -375,7 +375,7 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-      description: "Retrieve the details for single consent that was created by a merchant during the checkout process.\r\n"
+      description: This API is called by merchant to cancel a consent obtained previously. This is required when payer cancels an order with the merchant.
       tags:
         - Cancel a Consent
     parameters:
