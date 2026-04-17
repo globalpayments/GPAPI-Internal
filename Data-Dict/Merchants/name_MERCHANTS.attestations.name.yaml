@@ -1,14 +1,25 @@
 type: string
-x-stoplight:
-  id: 2gtr395x3lz57
-description: |-
-  The name of the agreements/consent which the boarding merchant has agreed to. These may be conditionally required by the downstream system. 
-    * `propay_sub_merchant_terms_and_conditions` - US Propay sub-merchant T&Cs.
-    * `heartland_sub-merchant_terms_and_conditions` - Heartland sub-merchant T&Cs.
-    * `prepaid_card_terms_and _conditions` - US pre-paid debit card T&Cs.
-    * `propay_sub_merchant_terms_and_conditions_ca`- Canada Propay sub-merchant T&Cs.
-    * `propay_sub_merchant_terms_and_conditions_uk` - UK Propay sub-merchant T&Cs.
-    * `propay_sub_merchant_terms_and_conditions_au` - Australia Propay sub-merchant T&Cs.
-    * `BOAttestation` -The boarding merchant is attesting that all individuals that have
-  25% ownership or a controlling interest in the entity have been disclosed in the application process. The partner is also attesting that a pop up or other message has been displayed to the merchant to explain these requirements.
+description: |
+  The name of the agreements/consent which the boarding merchant has agreed to. These may be conditionally required by the downstream system.
+    * `PROPAY_SUB_MERCHANT_TERMS_AND_CONDITIONS` - US Propay sub-merchant T&Cs.
+    * `HEARTLAND_SUB-MERCHANT_TERMS_AND_CONDITIONS` - Heartland sub-merchant T&Cs.
+    * `PREPAID_CARD_TERMS_AND_CONDITIONS` - US pre-paid debit card T&Cs.
+    * `PROPAY_SUB_MERCHANT_TERMS_AND_CONDITIONS_CA` - Canada Propay sub-merchant T&Cs.
+    * `PROPAY_SUB_MERCHANT_TERMS_AND_CONDITIONS_UK` - UK Propay sub-merchant T&Cs.
+    * `PROPAY_SUB_MERCHANT_TERMS_AND_CONDITIONS_AU` - Australia Propay sub-merchant T&Cs.
+    * `BOATTESTATION` - The boarding merchant is attesting that all individuals that have
+      25% ownership or a controlling interest in the entity have been disclosed in the application process.
+      The partner is also attesting that a pop up or other message has been displayed to the merchant to explain these requirements.
+    * `BENEFICIAL_OWNER` - It is provided to add any new or missing Beneficial Owner (BO) details using persons object.
+    * `CREDIT_CHECK_CONSENT` - Indicates whether the applicant has granted consent for a credit check. When included, consentToPullCredit=true is sent to ProPay; when omitted, it defaults to false.
 example: beneficial_owner
+enum:
+  - PROPAY_SUB_MERCHANT_TERMS_AND_CONDITIONS
+  - HEARTLAND_SUB-MERCHANT_TERMS_AND_CONDITIONS
+  - PREPAID_CARD_TERMS_AND_CONDITIONS
+  - PROPAY_SUB_MERCHANT_TERMS_AND_CONDITIONS_CA
+  - PROPAY_SUB_MERCHANT_TERMS_AND_CONDITIONS_UK
+  - PROPAY_SUB_MERCHANT_TERMS_AND_CONDITIONS_AU
+  - BOATTESTATION
+  - BENEFICIAL_OWNER
+  - CREDIT_CHECK_CONSENT
