@@ -400,10 +400,6 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-        - name: masked
-          in: query
-          schema:
-            $ref: ../Data-Dict/Payers/masked_PAYERS.masked.yaml
 components:
   schemas:
     CreateResponse:
