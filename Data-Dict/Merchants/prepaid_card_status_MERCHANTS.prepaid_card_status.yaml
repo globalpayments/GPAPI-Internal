@@ -1,4 +1,6 @@
 type: string
+x-stoplight:
+  id: fc9f007ea2862
 enum:
   - ACTIVE
   - MANUFACTURING
