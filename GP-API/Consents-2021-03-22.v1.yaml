@@ -223,10 +223,50 @@ paths:
           name: Content-type
           description: Format of the message body.
           required: true
-        - schema:
-            type: string
+        - name: from_time_created
           in: query
-          name: id
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
+        - name: id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/id_CONSENTS.id.yaml
+        - name: dba
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/dba_CONSENTS.dba.yaml
+        - name: token_format
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/token_format_CONSENTS.payment_method.digital_wallet.token_format.yaml
+        - name: provider_reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/provider_reference_CONSENTS.payment_method.digital_wallet.provider_reference.yaml
+        - name: status
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/status_CONSENTS.status.yaml
+        - name: amount
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/amount_CONSENTS.order.amount.yaml
+        - name: tax_amount
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/tax_amount_CONSENTS.order.tax_amount.yaml
+        - name: first_amount
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/first_amount_CONSENTS.order.first_amount.yaml
+        - name: payment_method.digital_wallet.reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/reference_CONSENTS.payment_method.digital_wallet.reference.yaml
       description: "Get a list of Consents obtained previously with Global Payments using criteria passed in the query string. Page through the result set to access all records.\r\n\r\n"
   '/consents/{id}':
     get:
