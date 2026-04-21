@@ -821,6 +821,34 @@ paths:
                       number: '401777999999011'
                       expiry_month: '12'
                       expiry_year: '26'
+              Visa AFT:
+                value:
+                  account_name: Transaction_Processing
+                  channel: CNP
+                  amount: '1999'
+                  type: SALE
+                  currency: EUR
+                  reference: APM-20200417
+                  country: IE
+                  payment_method:
+                    name: James Mason
+                    entry_mode: ECOM
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '05'
+                      expiry_year: '30'
+                      cvv: '852'
+                  order:
+                    ...: ...
+                    supplementary_data:
+                      type: VISA_DIRECT_AFT
+                      fields:
+                        - John Doe
+                        - 10 High Street
+                        - NOTTINGHAM
+                        - GBR
+                        - '03'
+                        - '12345678'
         required: true
         description: ''
       responses:
