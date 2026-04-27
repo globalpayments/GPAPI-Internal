@@ -821,6 +821,41 @@ paths:
                       number: '401777999999011'
                       expiry_month: '12'
                       expiry_year: '26'
+              CNP Sale with Encryption - ECOM:
+                value:
+                  type: SALE
+                  channel: CNP
+                  country: CA
+                  amount: '1000'
+                  currency: CAD
+                  reference: myuniquereference
+                  account_name: transaction-processing
+                  capture_mode: LATER
+                  site_reference: '123_456'
+                  payment_method:
+                    first_name: John
+                    last_name: Doe
+                    entry_mode: ECOM
+                    card:
+                      number: GhytbvxNsh+thrgsBhgfTYU2ccD+Wsh/UihtfRT1oPC/BHTRbj6Da7/RBkiuyGFFHgOp1/mw1A==
+                      cvv: '123'
+                      funding: CREDIT
+                      expiry_month: '12'
+                      expiry_year: '26'
+                      avs_address: string
+                      avs_postal_code: string
+                      decryption_required: 'YES'
+                    encryption:
+                      version: '05'
+                      method: KSN
+                      info: ZWFlNTM4MmYUIBVFDkkjs2UwNjJiYmUzXzE=
+                    authentication:
+                      three_ds:
+                        value: XdgrTyhUtrasbD/hqB
+                        eci: '02'
+                        server_trans_ref: mOT4xySGW22OBHNeOJK1
+                        ds_trans_ref: 74f64ec6-772e-4fe5-862c-3c1086629019
+                        message_version: 2.2.0
         required: true
         description: ''
       responses:
@@ -3344,6 +3379,10 @@ components:
           $ref: ../Data-Dict/Transactions/track_emulated_TRANSACTIONS.payment_method.card.track_emulated.yaml
           x-stoplight:
             id: ee20p7ty1wchi
+        decryption_required:
+          $ref: ../Data-Dict/Transactions/decryption_required_TRANSACTIONS.payment_method.card.decryption_required.yaml
+          x-stoplight:
+            id: y7yx06441lnbs
     card_response:
       type: object
       x-stoplight:

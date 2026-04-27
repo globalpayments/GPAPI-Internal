@@ -69,6 +69,31 @@ paths:
                       number: '4003000123456781'
                       expiry_month: '12'
                       expiry_year: '30'
+              Verify a Card with Encrypted card details:
+                value:
+                  channel: CNP
+                  country: CA
+                  currency: CAD
+                  reference: myuniquereference
+                  account_name: transaction_processing
+                  payment_method:
+                    first_name: John
+                    last_name: Doe
+                    entry_mode: ECOM
+                    card:
+                      number: DGYTNKBU67JHACYA==
+                      cvv: '123'
+                      expiry_month: '12'
+                      expiry_year: '26'
+                      cvv_indicator: PRESENT
+                      avs_address: string
+                      avs_postal_code: string
+                      decryption_required: 'YES'
+                    encryption:
+                      version: '05'
+                      method: KSN
+                      info: RVNRGvbAEkHI=
+                      type: ASCII
         required: true
       responses:
         '200':
@@ -253,6 +278,10 @@ components:
                   $ref: ../Data-Dict/Verifications/avs_address_VERIFICATIONS.payment_method.card.avs_address.yaml
                 avs_postal_code:
                   $ref: ../Data-Dict/Verifications/avs_postal_code_VERIFICATIONS.payment_method.card.avs_postal_code.yaml
+                decryption_required:
+                  $ref: ../Data-Dict/Verifications/decryption_required_VERIFICATIONS.payment_method.card.decryption_required.yaml
+                  x-stoplight:
+                    id: 4p9o51wy8jv3l
     create_response:
       type: object
       x-stoplight:
