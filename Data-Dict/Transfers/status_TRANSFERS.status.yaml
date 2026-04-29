@@ -10,3 +10,4 @@ example: SUCCESS
 enum:
   - SUCCESS
   - FAILED
+  - FUNDED
