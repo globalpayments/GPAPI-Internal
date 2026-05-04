@@ -68,7 +68,7 @@ paths:
       operationId: post-consents
       x-stoplight:
         id: g8tiveno97njj
-      description: 'Create a consent on GLobal Payments system to obtain explicit authorization from payer, allowing Global Payments to collect, use, and disclose their personal information to initiate the payment process.'
+      description: 'Create a consent on the Global Payments system to obtain authorization from the payer, allowing Global Payments to collect, use, and disclose their personal information to initiate the payment process.'
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -256,7 +256,7 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-      description: "Retrieve the details for single consent that was created on Global payments system during the checkout process.\r\n"
+      description: "Retrieve the details for a single consent that was created on the Global payments system during the checkout process.\r\n"
       tags:
         - Get a Consent
     parameters:
@@ -375,7 +375,7 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-      description: This API is called by merchant to cancel a consent obtained previously. This is required when payer cancels an order with the merchant.
+      description: Cancel a consent obtained previously between the Merchant and the Payer. This is required when the Payer cancels an order with the Merchant.
       tags:
         - Cancel a Consent
     parameters:
