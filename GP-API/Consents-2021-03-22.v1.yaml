@@ -68,7 +68,7 @@ paths:
       operationId: post-consents
       x-stoplight:
         id: g8tiveno97njj
-      description: 'Merchant will create consent with Global Payments to obtain explicit authorization from payers, allowing Global Payments to collect, use, and disclose their personal information to initiate the payment process.'
+      description: 'Create a consent on GLobal Payments system to obtain explicit authorization from payer, allowing Global Payments to collect, use, and disclose their personal information to initiate the payment process.'
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -256,7 +256,7 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-      description: "Retrieve the details for single consent that was created by a merchant during the checkout process.\r\n"
+      description: "Retrieve the details for single consent that was created on Global payments system during the checkout process.\r\n"
       tags:
         - Get a Consent
     parameters:
