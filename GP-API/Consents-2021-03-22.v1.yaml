@@ -68,7 +68,7 @@ paths:
       operationId: post-consents
       x-stoplight:
         id: g8tiveno97njj
-      description: Merchant will create consent with Global Payments to take authorisation from Payer to initiate the payment process.
+      description: 'Create a consent on the Global Payments system to obtain authorization from the payer, allowing Global Payments to collect, use, and disclose their personal information to initiate the payment process.'
       parameters:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
@@ -256,7 +256,7 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
-      description: Merchant can get consent details from Global Payments.
+      description: "Retrieve the details for a single consent that was created on the Global payments system during the checkout process.\r\n"
       tags:
         - Get a Consent
     parameters:
@@ -375,7 +375,7 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
-      description: Merchant can cancel consent obtained previously with Global Payments.
+      description: Cancel a consent obtained previously between the Merchant and the Payer. This is required when the Payer cancels an order with the Merchant.
       tags:
         - Cancel a Consent
     parameters:
