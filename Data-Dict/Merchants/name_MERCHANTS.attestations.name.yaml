@@ -12,7 +12,7 @@ description: |
       The partner is also attesting that a pop up or other message has been displayed to the merchant to explain these requirements.
     * `BENEFICIAL_OWNER` - It is provided to add any new or missing Beneficial Owner (BO) details using persons object.
     * `CREDIT_CHECK_CONSENT` - Indicates whether the applicant has granted consent for a credit check. When included, consentToPullCredit=true is sent to ProPay; when omitted, it defaults to false.
-example: beneficial_owner
+example: BENEFICIAL_OWNER
 enum:
   - PROPAY_SUB_MERCHANT_TERMS_AND_CONDITIONS
   - HEARTLAND_SUB-MERCHANT_TERMS_AND_CONDITIONS

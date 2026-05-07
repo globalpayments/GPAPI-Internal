@@ -57,7 +57,7 @@ paths:
                   laguage: en
                   pricing_profile: Canada Test
                   attestations:
-                    - name: propay_sub_merchant_terms_and_conditions
+                    - name: PROPAY_SUB_MERCHANT_TERMS_AND_CONDITIONS
                       ip_address: 165.225.11.46
                       time_of_attestation: '2021-05-03T21:23:39.718Z'
                     - Name: beneficial_owner
@@ -174,10 +174,10 @@ paths:
                   language: en
                   pricing_profile: test
                   attestations:
-                    - name: propay_sub_merchant_terms_and_conditions
+                    - name: PROPAY_SUB_MERCHANT_TERMS_AND_CONDITIONS
                       ip_address: 165.225.11.46
                       time_of_attestation: '2021-05-03T21:23:39.718Z'
-                    - name: beneficial_owner
+                    - name: BENEFICIAL_OWNER
                       ip_address: 165.225.11.46
                       time_of_attestation: '2021-05-03T21:23:39.718Z'
                   addresses:
@@ -296,7 +296,7 @@ paths:
                   reference: '{{$randomFirstName}}'
                   language: en
                   attestations:
-                    - name: propay_sub_merchant_terms_and_conditions_uk
+                    - name: PROPAY_SUB_MERCHANT_TERMS_AND_CONDITIONS_UK
                       ip_address: 165.225.11.46
                       time_of_attestation: '2021-05-03T21:23:39.718Z'
                   addresses:
@@ -542,25 +542,122 @@ paths:
                       id: PRO_TRA_CNP-US-SPLIT-TRN_PP
                   notifications:
                     status_url: 'https://www.webhooknotificationurl.com/'
-              Merchant Boarding with fingerprint_id:
+              Merchant Boarding - Assign an existing Fingerprint ID:
                 value:
-                  name: Test_74854
+                  name: Unique Username
                   type: MERCHANT
-                  email: merchantsupport@example.com
-                  address:
-                    line_1: 1 Business Address
-                    city: Atlanta
-                    state: GA
-                    postal_code: '30346'
-                    country: US
-                  contact_phone:
-                    country_code: '01'
-                    subscriber_number: '8008675309'
-                  work_phone:
-                    country_code: '01'
-                    subscriber_number: '8008675309'
+                  legal_name: Merchant XYZ Inc
+                  dba: MERCHANT XYZ
+                  merchant_category_code: '5999'
+                  website: 'https://example.com/'
+                  description: Retail
+                  registration_number: '153759456'
+                  currency: USD
+                  ip_address: 165.225.11.46
+                  notification_email: merchant@example.com
+                  legal_entity: LIMITED_COMPANY
+                  tax_id_reference: '123456789'
+                  reference: Merchant1234
+                  language: en
+                  attestations:
+                    - name: BENEFICIAL_OWNER
+                      ip_address: 162.72.72.18
+                      time_of_attestation: '2021-05-03T21:23:39.718Z'
+                  addresses:
+                    - functions:
+                        - BUSINESS
+                      building_name: Rose Cottage
+                      line_1: 123 Merchant Street
+                      line_2: Suite 2
+                      line_3: foyer
+                      months_at_address: '48'
+                      city: Beverly Hills
+                      post_town: London
+                      state: CA
+                      postal_code: '90210'
+                      country: US
+                      phone:
+                        country_code: US
+                        subscriber_number: string
+                  payment_processing_statistics:
+                    total_monthly_sales_amount: '2000000'
+                    average_ticket_sales_amount: '1000'
+                    highest_ticket_sales_amount: '5000'
+                  pricing_profile: test
+                  payment_methods:
+                    - functions:
+                        - ACCOUNT_ACTIVATION_FEE
+                      name: Johns Payment Method
+                      reference: '1536547895'
+                      card:
+                        number: '4263970000005262'
+                        expiry_month: '07'
+                        expiry_year: '23'
+                        cvv: '213'
+                        address:
+                          line_1: 123 Merchant Street
+                          line_2: Suite 2
+                          line_3: foyer
+                          city: Beverly Hills
+                          state: CA
+                          postal_code: '90210'
+                          country: US
+                      bank_transfer:
+                        account_holder_type: PERSONAL
+                        account_type: CHECKING
+                        account_number: string
+                        bank:
+                          name: High Street
+                          cin: '819844'
+                          code: '124002971'
+                          international_code: PNBPIE2D
+                          address:
+                            line_1: 123 Merchant Street
+                            line_2: Suite 2
+                            line_3: foyer
+                            city: Beverly Hills
+                            state: CA
+                            postal_code: '90210'
+                            country: US
+                  persons:
+                    - functions:
+                        - APPLICANT
+                      first_name: James
+                      middle_name: A
+                      last_name: Mason
+                      email: example@email.com
+                      date_of_birth: '1980-01-01'
+                      job_title: CEO
+                      equity_percentage: '50'
+                      national_id_reference: '123456789'
+                      birth_country: US
+                      citizenship_country: US
+                      addresses:
+                        - building_number: '1001'
+                          building_name: Rose Cottage
+                          line_1: 123 Merchant Street
+                          line_2: Suite 2
+                          line_3: foyer
+                          months_at_address: '48'
+                          city: Beverly Hills
+                          post_town: London
+                          state: CA
+                          postal_code: '90210'
+                          country: US
+                          contact_phone:
+                            country_code: US
+                            subscriber_number: string
+                          work_phone:
+                            country_code: US
+                            subsriber_number: string
+                  products:
+                    - quantity: 1
+                      id: PRO_31087d9c-e68c-4389-9f13-39378e166ea5
+                  notifications:
+                    status_url: 'https://www.example.com/notifications/status'
+                  batch_close_time: '20:00'
                   configurations:
-                    fingerprint_id: FPG-0055b14c-9b9d-450b-a32f-cdc8aa1a98e1
+                    fingerprint_id: FPG-ace41bbd-3561-4b46-a8c9-497f3cf36868
         description: ''
       responses:
         '200':
