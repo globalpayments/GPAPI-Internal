@@ -2830,6 +2830,10 @@ components:
           $ref: ../Data-Dict/Transactions/chip_condition_TRANSACTIONS.payment_method.card.chip_condition.yaml
         pin_block:
           $ref: ../Data-Dict/Transactions/pin_block_TRANSACTIONS.payment_method.card.pin_block.yaml
+        pin_key_serial_number:
+          $ref: ../Data-Dict/Transactions/pin_key_serial_number_TRANSACTIONS.payment_method.card.pin_key_serial_number.yaml
+          x-stoplight:
+            id: qklamie93znk8
         account_type:
           $ref: ../Data-Dict/Transactions/account_type_TRANSACTIONS.payment_method.card.account_type.yaml
         cvv:
