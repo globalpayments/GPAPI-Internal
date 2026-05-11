@@ -146,6 +146,128 @@ paths:
                     - BANK_TRANSFER_LINE_OF_CREDIT
       tags:
         - Create a Consent
+    get:
+      summary: Get Consents List
+      tags: []
+      responses:
+        2XX:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getListResponse'
+              examples:
+                Example 1:
+                  value:
+                    total_record_count: 0
+                    current_page_size: 0
+                    merchant_id: MER_bab9fc0cf5ff4a3c9b454405cab8a5fe
+                    merchant_name: Nikita_Partner_Test_01
+                    account_id: TRA_f6539c0a6a3c4016853e2a3010e7bfd3
+                    account_name: Nikita_TRA_01
+                    filter:
+                      from_time_created: '2025-12-30T00:00:00.000Z'
+                      to_time_created: '2026-01-29T23:59:59.999Z'
+                    paging:
+                      page_size: 5
+                      page: 1
+                      order: DESC
+                      order_by: TIME_CREATED
+                    consents:
+                      - id: CON_c0cde1839bec40e289319c11b77e70c4
+                        reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                        status: ACTIVE
+                        status_description: Cancelled by - FI
+                        dba: ABC Ltd
+                        device:
+                          session_reference: device_profile_session_id
+                        order:
+                          amount: '10000'
+                          currency: CAD
+                          tax_amount: '600'
+                          first_amount: '6000'
+                        payment_method:
+                          digital_wallet:
+                            provider: KONEK
+                            reference: 2ee5480308664428bef46d1094f22adc
+                            provider_reference: 2ee5480308664428uytryuijh2adc
+                            token_format: CARD_TOKEN
+                            masked_token_last4: xxxxxxxxxxxx5560
+                            masked_number_last4: xxxxxxxxxxxx5262
+                    action:
+                      id: ACT_p7DmPzhhVP2IkEl5rujGSsxztzVSae
+                      type: CONSENT_LIST
+                      time_created: '2026-01-29T19:46:42.910Z'
+                      result_code: SUCCESS
+                      app_id: DAua5WpU5jjES2ZPjwdjqKDF75xUknQY
+                      app_name: Nikita Application 01
+      operationId: get-consents
+      x-stoplight:
+        id: cua12m78vse8n
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: Authorization
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - schema:
+            type: string
+          in: header
+          name: X-GP-Version
+          description: The version of the API to execute the request.
+          required: true
+        - schema:
+            type: string
+          in: header
+          name: Content-type
+          description: Format of the message body.
+          required: true
+        - name: from_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/from_time_created.yaml
+        - name: to_time_created
+          in: query
+          schema:
+            $ref: ../Data-Dict/Shared/to_time_created.yaml
+        - name: id
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/id_CONSENTS.id.yaml
+        - name: dba
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/dba_CONSENTS.dba.yaml
+        - name: token_format
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/token_format_CONSENTS.payment_method.digital_wallet.token_format.yaml
+        - name: provider_reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/provider_reference_CONSENTS.payment_method.digital_wallet.provider_reference.yaml
+        - name: status
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/status_CONSENTS.status.yaml
+        - name: amount
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/amount_CONSENTS.order.amount.yaml
+        - name: tax_amount
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/tax_amount_CONSENTS.order.tax_amount.yaml
+        - name: first_amount
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/first_amount_CONSENTS.order.first_amount.yaml
+        - name: payment_method.digital_wallet.reference
+          in: query
+          schema:
+            $ref: ../Data-Dict/Consents/reference_CONSENTS.payment_method.digital_wallet.reference.yaml
+      description: "Get a list of Consents obtained previously with Global Payments using criteria passed in the query string. Page through the result set to access all records.\r\n\r\n"
   '/consents/{id}':
     get:
       summary: Get a Consent
@@ -998,6 +1120,175 @@ components:
               $ref: ../Data-Dict/Consents/app_id_CONSENTS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Consents/app_name_CONSENTS.action.app_name.yaml
+    getListResponse:
+      title: getListResponse
+      x-stoplight:
+        id: ur09mgkqwvr2c
+      type: object
+      properties:
+        total_record_count:
+          $ref: ../Data-Dict/Shared/total_record_count.yaml
+          x-stoplight:
+            id: ct3lfm2i3vchz
+        current_page_size:
+          $ref: ../Data-Dict/Shared/current_page_size.yaml
+          x-stoplight:
+            id: t64a8k0d9frjr
+        merchant_id:
+          $ref: ../Data-Dict/Consents/merchant_id_CONSENTS.merchant_id.yaml
+          x-stoplight:
+            id: duru02uuv6ugo
+        merchant_name:
+          $ref: ../Data-Dict/Consents/merchant_name_CONSENTS.merchant_name.yaml
+          x-stoplight:
+            id: 5wfnypgjalpq1
+        account_id:
+          $ref: ../Data-Dict/Consents/account_id_CONSENTS.account_id.yaml
+          x-stoplight:
+            id: rmwphtxg537mt
+        account_name:
+          $ref: ../Data-Dict/Consents/account_name_CONSENTS.account_name.yaml
+          x-stoplight:
+            id: ds9c4kob6nu7a
+        filter:
+          type: object
+          x-stoplight:
+            id: q239xbmd1ypsf
+          properties:
+            from_time_created:
+              $ref: ../Data-Dict/Shared/from_time_created.yaml
+              x-stoplight:
+                id: id7g5rob58nvw
+            to_time_created:
+              $ref: ../Data-Dict/Shared/to_time_created.yaml
+              x-stoplight:
+                id: dvom08770aa84
+        paging:
+          $ref: ../Data-Dict/Shared/Paging.yaml
+          x-stoplight:
+            id: ha1v8xglse15f
+        consents:
+          type: array
+          x-stoplight:
+            id: hs4xrq16wms6h
+          items:
+            x-stoplight:
+              id: 5x7fmltdrpr0p
+            type: object
+            properties:
+              id:
+                $ref: ../Data-Dict/Consents/id_CONSENTS.id.yaml
+                x-stoplight:
+                  id: gzzc41z85viyq
+              reference:
+                $ref: ../Data-Dict/Consents/reference_CONSENTS.reference.yaml
+                x-stoplight:
+                  id: l0p8fu2orz7xx
+              status:
+                $ref: ../Data-Dict/Consents/status_CONSENTS.status.yaml
+                x-stoplight:
+                  id: u2rx3ov1c2tlj
+              status_description:
+                $ref: ../Data-Dict/Consents/status_description_CONSENTS.status_description.yaml
+                x-stoplight:
+                  id: uiibr2nzdzmlv
+              dba:
+                $ref: ../Data-Dict/Consents/dba_CONSENTS.dba.yaml
+                x-stoplight:
+                  id: qrjwq04rb0675
+              device:
+                type: object
+                x-stoplight:
+                  id: tuhlnr0q4u7zt
+                properties:
+                  session_reference:
+                    $ref: ../Data-Dict/Consents/session_reference_CONSENTS.device.session_reference.yaml
+                    x-stoplight:
+                      id: 6jxup88su8d3f
+              order:
+                type: object
+                x-stoplight:
+                  id: 7w9vd5i1oartm
+                properties:
+                  amount:
+                    $ref: ../Data-Dict/Consents/amount_CONSENTS.order.amount.yaml
+                    x-stoplight:
+                      id: 4zdhhd76aehem
+                  currency:
+                    $ref: ../Data-Dict/Consents/currency_CONSENTS.order.currency.yaml
+                    x-stoplight:
+                      id: j4csoe5cj1rgs
+                  tax_amount:
+                    $ref: ../Data-Dict/Consents/tax_amount_CONSENTS.order.tax_amount.yaml
+                    x-stoplight:
+                      id: dbdxr0aiuikkg
+                  item_amount:
+                    $ref: ../Data-Dict/Consents/item_amount_CONSENTS.order.item_amount.yaml
+                    x-stoplight:
+                      id: rvktc1zujt5w1
+              payment_method:
+                type: object
+                x-stoplight:
+                  id: diuwt1gietnpo
+                properties:
+                  digital_wallet:
+                    type: object
+                    x-stoplight:
+                      id: rv7pjrz9mh62x
+                    properties:
+                      provider:
+                        $ref: ../Data-Dict/Consents/provider_CONSENTS.payment_method.digital_wallet.provider.yaml
+                        x-stoplight:
+                          id: jqx66hxviq191
+                      reference:
+                        $ref: ../Data-Dict/Consents/reference_CONSENTS.payment_method.digital_wallet.reference.yaml
+                        x-stoplight:
+                          id: a1ivp9bpgx3on
+                      provider_reference:
+                        $ref: ../Data-Dict/Consents/provider_reference_CONSENTS.payment_method.digital_wallet.provider_reference.yaml
+                        x-stoplight:
+                          id: tlb1fs8qahmri
+                      token_format:
+                        $ref: ../Data-Dict/Consents/token_format_CONSENTS.payment_method.digital_wallet.token_format.yaml
+                        x-stoplight:
+                          id: a2q6u9zjudbfe
+                      masked_token_last4:
+                        $ref: ../Data-Dict/Consents/masked_token_last4_CONSENTS.payment_method.digital_wallet.masked_token_last4.yaml
+                        x-stoplight:
+                          id: 5i0kxhxfuff12
+                      masked_number_last4:
+                        $ref: ../Data-Dict/Consents/masked_number_last4_CONSENTS.payment_method.digital_wallet.masked_number_last4.yaml
+                        x-stoplight:
+                          id: gv2245l19j1up
+        action:
+          type: object
+          x-stoplight:
+            id: i1fk39wvioufx
+          properties:
+            id:
+              $ref: ../Data-Dict/Consents/id_CONSENTS.action.id.yaml
+              x-stoplight:
+                id: ny625rlcxt3zd
+            type:
+              $ref: ../Data-Dict/Consents/type_CONSENTS.action.type.yaml
+              x-stoplight:
+                id: yi09qlh13stat
+            time_created:
+              $ref: ../Data-Dict/Consents/time_created_CONSENTS.action.time_created.yaml
+              x-stoplight:
+                id: k6e64wk2oz2qw
+            result_code:
+              $ref: ../Data-Dict/Consents/result_code_CONSENTS.action.result_code.yaml
+              x-stoplight:
+                id: hxfdhe0vgi8kq
+            app_id:
+              $ref: ../Data-Dict/Consents/app_id_CONSENTS.action.app_id.yaml
+              x-stoplight:
+                id: fhoi518vr0d0l
+            app_name:
+              $ref: ../Data-Dict/Consents/app_name_CONSENTS.action.app_name.yaml
+              x-stoplight:
+                id: bylh3ljacfqyt
   securitySchemes:
     bearerAuth:
       type: http
