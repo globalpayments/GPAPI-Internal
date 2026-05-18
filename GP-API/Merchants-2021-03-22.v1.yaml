@@ -1133,6 +1133,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/get_merchant_single_response'
+              examples: {}
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -1652,6 +1653,10 @@ components:
           $ref: ../Data-Dict/Merchants/notification_email_MERCHANTS.notification_email.yaml
         pricing_profile:
           $ref: ../Data-Dict/Merchants/pricing_profile_MERCHANTS.pricing_profile.yaml
+        prepaid_card_status:
+          $ref: ../Data-Dict/Merchants/prepaid_card_status_MERCHANTS.prepaid_card_status.yaml
+          x-stoplight:
+            id: p08s9nbiv2ijl
         notifications:
           type: object
           x-stoplight:
