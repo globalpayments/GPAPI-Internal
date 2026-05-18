@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: 2ef1njer0rin1
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Disputes
   description: 'Disputes are an act, initiated by a Payer or Payer’s bank to query or challenge the previous transfer of funds between that Payer and the Merchant.'
   contact:
@@ -670,6 +670,14 @@ components:
               $ref: ../Data-Dict/Disputes/name_DISPUTES.system.name.yaml
             dba:
               $ref: ../Data-Dict/Disputes/dba_DISPUTES.system.dba.yaml
+            ' global_transaction_reference':
+              $ref: ../Data-Dict/Disputes/global_transaction_reference_DISPUTES.system.global_transaction_reference.yaml
+              x-stoplight:
+                id: 0u8mo7u8a7db1
+            global_transaction_source:
+              $ref: ../Data-Dict/Disputes/global_transaction_source_DISPUTES.system.global_transaction_source.yaml
+              x-stoplight:
+                id: an0xuiqwhjt0y
         last_adjustment_amount:
           $ref: ../Data-Dict/Disputes/last_adjustment_amount_DISPUTES.last_adjustment_amount.yaml
         last_adjustment_currency:
