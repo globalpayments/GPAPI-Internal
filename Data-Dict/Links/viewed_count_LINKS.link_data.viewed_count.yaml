@@ -1,0 +1,5 @@
+type: number
+x-stoplight:
+  id: zwdf1qwg03jjb
+description: The number of times a link has been viewed.
+example: 10

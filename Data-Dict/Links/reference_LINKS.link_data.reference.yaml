@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 4dabby2sozc80
+description: Merchant defined field to reference the transaction.
+example: ABC123
+minLength: 1
+maxLength: 50

@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 8bg1xtbyj782e
+description: A detailed description of your link that will be visible to the customer on the payment page.
+example: February and March Invoice
+minLength: 1
+maxLength: 250
