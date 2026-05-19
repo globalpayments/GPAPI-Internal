@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: wr4tzkdjle5u1
+description: The mobile phone number.
+example: 1234567890
