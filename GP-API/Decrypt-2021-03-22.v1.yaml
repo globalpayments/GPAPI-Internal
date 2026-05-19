@@ -130,6 +130,14 @@ components:
                       $ref: ../Data-Dict/Decrypt/data_type_indicator_Decrypt.payment_method.digital_wallet.payment_token.data_type_indicator.yaml
                       x-stoplight:
                         id: 4frg7y9xff7lo
+        country:
+          type: string
+          x-stoplight:
+            id: f73k80u7f7e85
+        currency:
+          $ref: ../Data-Dict/Decrypt/currency_DECRYPT.currency.yaml
+          x-stoplight:
+            id: xql4cd3qw3zjn
     post_decrypt_response:
       title: post_decrypt_response
       x-stoplight:
