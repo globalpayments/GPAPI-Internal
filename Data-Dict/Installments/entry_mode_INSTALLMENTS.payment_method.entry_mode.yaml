@@ -1,0 +1,13 @@
+type: string
+x-stoplight:
+  id: b3ts3w4n51cff
+description: |
+  Indicates how the payment method information was obtained by the Merchant for this transaction.
+                           * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser. 
+                           * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only.
+example: ECOM
+enum:
+  - ECOM
+  - IN_APP
+minLength: 1
+maxLength: 50
