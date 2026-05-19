@@ -1557,6 +1557,129 @@ paths:
           required: true
           schema:
             $ref: ../Data-Dict/Links/id_LINKS.id.yaml
+  /callback:
+    post:
+      summary: Your POST endpoint
+      tags: []
+      responses: {}
+      operationId: post-callback
+      x-stoplight:
+        id: u4084g1yruy0a
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  $ref: ../Data-Dict/Links/id_LINKS.transactions.id.yaml
+                time_created:
+                  $ref: ../Data-Dict/Links/time_created_LINKS.time_created.yaml
+                type:
+                  $ref: ../Data-Dict/Links/type_LINKS.type.yaml
+                status:
+                  $ref: ../Data-Dict/Links/status_LINKS.status.yaml
+                channel:
+                  $ref: ../Data-Dict/Links/channel_LINKS.channel.yaml
+                capture_mode:
+                  $ref: ../Data-Dict/Links/capture_mode_LINKS.order.transaction_configuration.capture_mode.yaml
+                amount:
+                  $ref: ../Data-Dict/Links/amount_LINKS.order.amount.yaml
+                currency:
+                  $ref: ../Data-Dict/Links/currency_LINKS.currency.yaml
+                country:
+                  $ref: ../Data-Dict/Links/country_LINKS.country.yaml
+                merchant_id:
+                  $ref: ../Data-Dict/Links/merchant_id_LINKS.merchant_id.yaml
+                merchant_name:
+                  $ref: ../Data-Dict/Links/merchant_name_LINKS.merchant_name.yaml
+                account_id:
+                  $ref: ../Data-Dict/Actions/account_id_ACTIONS.account_id.yaml
+                account_name:
+                  $ref: ../Data-Dict/Links/account_name_LINKS.account_name.yaml
+                reference:
+                  $ref: ../Data-Dict/Links/reference_LINKS.reference.yaml
+                payment_method:
+                  type: object
+                  properties:
+                    id:
+                      $ref: ../Data-Dict/Links/id_LINKS.payment_method.id.yaml
+                    result:
+                      $ref: ../Data-Dict/Links/result_LINKS.payment_method.result.yaml
+                    message:
+                      $ref: ../Data-Dict/Links/message_LINKS.payment_method.message.yaml
+                    entry_mode:
+                      $ref: ../Data-Dict/Links/entry_mode_LINKS.payment_method.entry_mode.yaml
+                    authentication:
+                      type: object
+                      properties:
+                        three_ds:
+                          type: object
+                          properties:
+                            value_result:
+                              $ref: ../Data-Dict/Links/value_result_LINKS.payment_method.authentication.three_ds.value_result.yaml
+                              x-stoplight:
+                                id: vq8qq2j3tph4g
+                link_data:
+                  type: object
+                  properties:
+                    id:
+                      $ref: ../Data-Dict/Links/id_LINKS.link_data.id.yaml
+                    url:
+                      $ref: ../Data-Dict/Links/url_LINKS.link_data.url.yaml
+                    status:
+                      $ref: ../Data-Dict/Links/status_LINKS.link_data.status.yaml
+                    type:
+                      $ref: ../Data-Dict/Links/type_LINKS.type.yaml
+                    usage_mode:
+                      $ref: ../Data-Dict/Links/usage_mode_LINKS.link_data.usage_mode.yaml
+                    usage_limit:
+                      $ref: ../Data-Dict/Links/usage_limit_LINKS.link_data.usage_limit.yaml
+                    reference:
+                      $ref: ../Data-Dict/Links/reference_LINKS.link_data.reference.yaml
+                    name:
+                      $ref: ../Data-Dict/Links/name_LINKS.link_data.name.yaml
+                    description:
+                      $ref: ../Data-Dict/Links/description_LINKS.link_data.description.yaml
+                    shippable:
+                      $ref: ../Data-Dict/Links/shippable_LINKS.link_data.shippable.yaml
+                    shipping_amount:
+                      $ref: ../Data-Dict/Links/shipping_amount_LINKS.link_data.shipping_amount.yaml
+                    usage_count:
+                      $ref: ../Data-Dict/Links/usage_count_LINKS.link_data.usage_count.yaml
+                    viewed_count:
+                      $ref: ../Data-Dict/Links/viewed_count_LINKS.link_data.viewed_count.yaml
+                    expiration_date:
+                      $ref: ../Data-Dict/Links/expiration_date_LINKS.link_data.expiration_date.yaml
+                    images:
+                      type: array
+                      items:
+                        $ref: ../Data-Dict/Links/b64_content_LINKS.images.b64_content.yaml
+                    notifications:
+                      type: object
+                      properties:
+                        return_url:
+                          $ref: ../Data-Dict/Links/status_url_LINKS.notifications.status_url.yaml
+                        status_url:
+                          $ref: ../Data-Dict/Links/status_url_LINKS.notifications.status_url.yaml
+                        cancel_url:
+                          $ref: ../Data-Dict/Links/cancel_url_LINKS.notifications.cancel_url.yaml
+                action:
+                  type: object
+                  properties:
+                    id:
+                      $ref: ../Data-Dict/Actions/id_ACTIONS.id.yaml
+                    type:
+                      $ref: ../Data-Dict/Actions/type_ACTIONS.action.type.yaml
+                    time_created:
+                      $ref: ../Data-Dict/Actions/time_created_ACTIONS.action.time_created.yaml
+                    result_code:
+                      $ref: ../Data-Dict/Actions/result_code_ACTIONS.action.result_code.yaml
+                    app_id:
+                      $ref: ../Data-Dict/Actions/app_id_ACTIONS.action.app_id.yaml
+                    app_name:
+                      $ref: ../Data-Dict/Actions/app_name_ACTIONS.action.app_name.yaml
 components:
   schemas: {}
   securitySchemes:
