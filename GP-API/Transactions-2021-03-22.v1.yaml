@@ -3517,6 +3517,15 @@ components:
           $ref: ../Data-Dict/Transactions/payment_account_reference_mode_TRANSACTIONS.payment_method.digital_wallet.payment_account_reference_mode.yaml
           x-stoplight:
             id: 36okdy1ldh1bx
+        decrypt:
+          type: object
+          x-stoplight:
+            id: yu1y9tqjuny4d
+          properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payment_method.digital_wallet.decrypt.id.yaml
+              x-stoplight:
+                id: vutur49zmo74t
         brand_reference:
           $ref: ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.digital_wallet.brand_reference.yaml
           x-stoplight:

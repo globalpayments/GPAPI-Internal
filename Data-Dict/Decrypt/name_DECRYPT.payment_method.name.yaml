@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: ixs9vl2r33lhm
+description: The name of the owner of the payment method
+example: John Doe
+minLength: 1
+maxLength: 50

@@ -1,7 +1,7 @@
 type: string
 x-stoplight:
   id: eq48nxoi9b5jd
-description: Identifies the type of consumer identity transmitted or collected
+description: Identifies the type of consumer identity used to access stored cards for generating the payload per transaction.
 example: EMAIL_ADDRESS
 enum:
   - EMAIL_ADDRESS

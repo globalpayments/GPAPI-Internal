@@ -1,0 +1,18 @@
+type: string
+x-stoplight:
+  id: vs09ore61rn2z
+description: |
+  Identifies the type of encrypted payload to be returned. Possible values are:
+
+                              * FULL - Includes everything: all PCI & PII data (card/token, billing, shipping, consumer); supported by Mastercard, Visa, Amex
+                              * PAYMENT - Same as FULL; supported by Mastercard, Visa, Amex
+                              * NON_PAYMENT - Includes only PII data (billing, shipping, consumer); supported by Mastercard, Visa
+                              * NONE - Returns empty payload; supported by Mastercard, Visa
+example: FULL
+enum:
+  - FULL
+  - PAYMENT
+  - NON_PAYMENT
+  - NONE
+minLength: 1
+maxLength: 50
