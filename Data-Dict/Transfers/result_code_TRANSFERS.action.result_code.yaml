@@ -6,3 +6,4 @@ example: SUCCESS
 enum:
   - SUCCESS
   - DECLINED
+  - FAILED

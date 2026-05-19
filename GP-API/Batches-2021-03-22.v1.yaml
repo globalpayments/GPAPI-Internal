@@ -217,6 +217,139 @@ paths:
           schema:
             $ref: ../Data-Dict/Batches/id_BATCHES.id.yaml
     servers: []
+  /batches:
+    post:
+      summary: Close a Batch without using the Global Payments Batch id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CloseResponse'
+                x-examples:
+                  Example 1:
+                    id: BAT_1268247-316
+                    status: CLOSED
+                    time_created: '2026-01-16T10:26:00Z'
+                    time_last_updated: '2026-01-16T12:06:51.077Z'
+                    time_closed: '2026-01-16T12:07:00Z'
+                    open_action_id: '200119426624'
+                    close_action_id: ACT_kddxEJ0w0vSs5nPxBAnqDrHrsGpkwN
+                    merchant_id: MER_55c9b33741794b06906989eeed580933
+                    merchant_name: Test_Automation_CERT_Batch_Close
+                    account_id: TRA_caf22df171064069a54709d7b4003bc2
+                    account_name: Portico_Transaction
+                    site_reference: '151699'
+                    device_reference: '3748'
+                    transaction_count: 10
+                    amount: '3500'
+                    currency: USD
+                    gratuity_amount: '0'
+                    sales:
+                      count: 9
+                      amount: '5500'
+                    refunds:
+                      count: 1
+                      amount: '-2000'
+                    funding_debit:
+                      count: 0
+                      amount: '0'
+                    funding_credit:
+                      count: 10
+                      amount: '3500'
+                    brand_breakdown:
+                      - brand: VISA
+                        count: 10
+                        amount: '3500'
+                        gratuity_amount: '0'
+                        sales:
+                          count: 9
+                          amount: '5500'
+                        refunds:
+                          count: 1
+                          amount: '-2000'
+                        funding_debit:
+                          count: 0
+                          amount: '0'
+                        funding_credit:
+                          count: 10
+                          amount: '3500'
+                    host_breakdown:
+                      merchant_name: GP API 3CV
+                      reference: '7689'
+                      count: 9
+                      amount: '5500'
+                      funding_debit:
+                        sales:
+                          count: 0
+                          amount: '0'
+                        refunds:
+                          count: 0
+                          amount: '0'
+                      funding_credit:
+                        sales:
+                          count: 9
+                          amount: '5500'
+                        refunds:
+                          count: 0
+                          amount: '0'
+                    action:
+                      id: ACT_kddxEJ0w0vSs5nPxBAnqDrHrsGpkwN
+                      type: CLOSE
+                      time_created: '2026-01-16T12:06:51.077Z'
+                      result_code: SUCCESS
+                      app_id: h8dP17P6ZHqoxYuYQAt2uZPvsOjrJfzy
+                      app_name: Test_Automation_CERT_Batch_Close
+      operationId: post-batches
+      x-stoplight:
+        id: 20bkipmvrx2qv
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              x-examples:
+                Example 1:
+                  account_name: transaction_account
+                  channel: CNP
+                  currency: MXN
+                  country: MX
+                  payment_methods:
+                    - APM
+              properties:
+                account_id:
+                  $ref: ../Data-Dict/Batches/account_id_BATCHES.account_id.yaml
+                  x-stoplight:
+                    id: kvb0tliwb3ht6
+                account_name:
+                  $ref: ../Data-Dict/Batches/account_name_BATCHES.account_name.yaml
+                channel:
+                  $ref: ../Data-Dict/Batches/channel_BATCHES.channel.yaml
+                currency:
+                  $ref: ../Data-Dict/Batches/currency_BATCHES.currency.yaml
+                country:
+                  $ref: ../Data-Dict/Batches/country_BATCHES.country.yaml
+                payment_methods:
+                  $ref: ../Data-Dict/Batches/payment_methods_BATCHES.payment_methods.yaml
+            examples:
+              'Close a Batch ':
+                value:
+                  account_name: transaction_account
+                  channel: CNP
+                  currency: MXN
+                  country: MX
+                  payment_methods:
+                    - APM
+        description: ''
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Accept
+      description: "Closing a batch results in commencement of funding to the merchant all the transactions in that batch. Here you can close the current open batch without the unique batch id.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live.\r\n"
+      tags:
+        - Close a Batch
 components:
   schemas:
     GetResponse:

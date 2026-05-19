@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: c4dib1dfxfh2g
+  id: 1wbq82o40lrtk
 description: Indicates the version of 3D Secure used.
 minLength: 1
 maxLength: 50

@@ -1,0 +1,8 @@
+x-stoplight:
+  id: a1ad86b3zpsyu
+description: 'Indicates the category of the bank account '
+example: 'PERSONAL'
+enum:
+  - PERSONAL
+  - BUSINESS
+  - PAYROLL

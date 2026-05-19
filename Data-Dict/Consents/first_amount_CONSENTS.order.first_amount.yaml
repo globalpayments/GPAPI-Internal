@@ -1,6 +1,0 @@
-type: string
-x-stoplight:
-  id: otighk539yp36
-description: First payment amount of the order. The amount can be 0 if order item contains RECURRING to support a scenario where other payment methods such as Gift Cards may be used for the initial payment Otherwise it must be a value greater than 0.
-minLength: 1
-maxLength: 50

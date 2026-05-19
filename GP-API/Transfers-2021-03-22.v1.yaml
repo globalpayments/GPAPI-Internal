@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: qtf53s11zgr8d
 info:
-  x-gp-yaml-file-version: 1.0
+  x-gp-yaml-file-version: 1
   title: Transfers
   description: Transfers represent the movement of funds from one Global Merchant Account to another.
   contact:
@@ -270,16 +270,20 @@ components:
           $ref: ../Data-Dict/Transfers/id_TRANSFERS.id.yaml
         time_created:
           $ref: ../Data-Dict/Transfers/time_created_TRANSFERS.time_created.yaml
-        time_last_updated:
-          $ref: ../Data-Dict/Transfers/time_last_updated_TRANSFERS.time_last_updated.yaml
-          x-stoplight:
-            id: sj70w01pvj1de
+        status:
+          $ref: ../Data-Dict/Transfers/status_TRANSFERS.status.yaml
         type:
           $ref: ../Data-Dict/Transfers/type_TRANSFERS.type.yaml
           x-stoplight:
             id: a6c3ej96hwkhv
-        status:
-          $ref: ../Data-Dict/Transfers/status_TRANSFERS.status.yaml
+        country:
+          $ref: ../Data-Dict/Transfers/country_TRANSFERS.country.yaml
+          x-stoplight:
+            id: m4xdzlm3ota2x
+        currency:
+          $ref: ../Data-Dict/Transfers/currency_TRANSFERS.currency.yaml
+          x-stoplight:
+            id: by122xpvtpjam
         amount:
           $ref: ../Data-Dict/Transfers/amount_TRANSFERS.amount.yaml
         usable_balance_mode:
@@ -314,8 +318,10 @@ components:
           $ref: ../Data-Dict/Transfers/reference_TRANSFERS.reference.yaml
           x-stoplight:
             id: a7yet3pq5cl34
-        payment_method:
+        provider:
           type: object
+          x-stoplight:
+            id: 95brqms0jb1mg
           properties:
             result:
               $ref: ../Data-Dict/Transfers/result_TRANSFERS.payment_method.result.yaml

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: o4le276x3qqf5
+description: The available currency amount on the payment method that can be used for a purchase
+example: '123654'

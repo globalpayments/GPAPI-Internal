@@ -1,0 +1,8 @@
+type: string
+description: >
+  This field identifies the specific third-party merchant (i.e., the sub-merchant) that is submitting the transaction. A facilitator/payment facilitator acts as an aggregator on behalf of multiple third-party merchants. Merchants that process transactions under another merchant�s (facilitator�s) account are considered third-party merchants.
+  Length limits
+  Visa / Mastercard / Discover - maximum 11 characters
+  American Express - maximum 20 characters
+minLength: 1
+maxLength: 50

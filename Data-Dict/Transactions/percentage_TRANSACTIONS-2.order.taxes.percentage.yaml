@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 4uyhqnqvq7kry
+description: Tax percentage rate.
+example: '1'
+minLength: 1
+maxLength: 50

@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: kpzuf5hg9qcif
+description: The subject of the email notification.

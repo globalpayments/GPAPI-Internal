@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 7fpony4mvx0ju
+description: Global Payments time indicating when the object was last updated in ISO-8601 format.
+example: '2026-04-09T06:22:18.431Z'
+format: date-time

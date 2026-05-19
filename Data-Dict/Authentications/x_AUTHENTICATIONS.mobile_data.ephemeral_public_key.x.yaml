@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: 7tkjvf3xfwktt
+description: The Base64 URL encoded X coordinate

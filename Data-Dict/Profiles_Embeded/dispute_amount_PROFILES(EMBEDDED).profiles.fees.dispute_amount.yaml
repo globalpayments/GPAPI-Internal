@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: zul05gsvy5imq
+description: The fee charged to the merchant when a chargeback occurs.
+example: 2500'

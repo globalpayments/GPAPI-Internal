@@ -1,5 +1,5 @@
 type: string
 x-stoplight:
   id: rjlr2cevcmtkx
-description: It is calculated as totalFees + (numberOfInstallments x installmentAmount).
+description: This is the total cost of the installment plan inclusive of fees
 example: '383883'

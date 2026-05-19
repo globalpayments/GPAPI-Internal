@@ -58,7 +58,7 @@ paths:
                   card:
                     number: '4263970000005262'
                     expiry_month: '05'
-                    expiry_year: '25'
+                    expiry_year: '30'
                     cvv: '233'
               Create Single Use Token:
                 value:
@@ -67,7 +67,7 @@ paths:
                   card:
                     number: '4263970000005262'
                     expiry_month: '05'
-                    expiry_year: '25'
+                    expiry_year: '30'
                     cvv: '233'
               Create a Network Token:
                 value:
@@ -78,7 +78,7 @@ paths:
                   card:
                     number: '4622943123052988'
                     expiry_month: '12'
-                    expiry_year: '25'
+                    expiry_year: '30'
                     cvv: '291'
               Create a Token Associated With a Payer:
                 value:
@@ -91,7 +91,7 @@ paths:
                   card:
                     number: '4263970000005262'
                     expiry_month: '05'
-                    expiry_year: '25'
+                    expiry_year: '30'
                     cvv: '852'
         description: ''
       description: Create a stored payment method on the Global Payments system and return a unique Global Payments ID  that can be used to create future Sale or Refund Transactions.
@@ -332,7 +332,7 @@ paths:
                   card:
                     number: '4263970000005262'
                     expiry_month: '05'
-                    expiry_year: '25'
+                    expiry_year: '30'
       tags:
         - Edit a Payment Method
       x-stoplight:
@@ -483,7 +483,7 @@ paths:
                   card:
                     number: '4263970000005262'
                     expiry_month: '05'
-                    expiry_year: '25'
+                    expiry_year: '30'
       tags:
         - Search for a Payment Method
       x-stoplight:

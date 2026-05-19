@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: iwzizver22hfu
+description: Merchants boarded with this profile should relate to one of these avaialble merchant category codes.
+example: 5999'

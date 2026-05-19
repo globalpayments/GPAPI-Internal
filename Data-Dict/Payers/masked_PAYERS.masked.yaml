@@ -1,0 +1,11 @@
+type: string
+x-stoplight:
+  id: hulnjaa4x5p36
+description: 'Specifies the masking behavior for personally identifiable fields in the response. When set to YES or omitted, all identifying fields are returned in a masked format. Set to NO to retrieve the unmasked values.'
+example: 'YES'
+default: 'YES'
+enum:
+  - 'YES'
+  - 'NO'
+minLength: 1
+maxLength: 50

@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: 5zv184g8gr555
+  id: 6zphxbvmhsser
 description: Masked token number with the last 4 digits visible.
 example: xxxxxxxxxxxx5560
 minLength: 1

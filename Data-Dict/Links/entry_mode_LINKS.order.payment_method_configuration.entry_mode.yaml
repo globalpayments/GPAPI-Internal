@@ -1,0 +1,11 @@
+type: string
+x-stoplight:
+  id: 22vs4yv4gbowd
+description: |
+  Indicates how the payment method information was obtained by the Merchant for this transaction.
+
+  MOTO - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail.
+  ECOM - A CNP channel entry mode where the payment method was obtained via a browser
+enum:
+  - ECOM
+  - MOTO

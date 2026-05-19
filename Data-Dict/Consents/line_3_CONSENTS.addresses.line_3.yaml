@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: r5m7n8e7lg68f
+  id: 3cr6p891klbwu
 description: Third line of address. Specifies street name.
 minLength: 1
 maxLength: 255

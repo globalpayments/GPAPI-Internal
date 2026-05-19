@@ -1,0 +1,13 @@
+x-stoplight:
+  id: 43goym2qrb6wv
+description: Used to record the reason for a reversal.
+example: CUSTOMER_CANCELLATION
+enum:
+  - CUSTOMER_CANCELLATION
+  - TERMINAL_ERROR
+  - TIMEOUT
+  - CHIP_CARD_DECLINE
+  - MACFAILURE
+  - RESPONSE_RECEIVED_LATE
+  - SUSPECTED_FRAUD
+  - ARPC_CRYPTOGRAM_FAILURE

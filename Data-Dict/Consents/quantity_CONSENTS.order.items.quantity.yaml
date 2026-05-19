@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: o6dsau3t8uv4w
+  id: 0mnlcttnykaxl
 description: The quantity of a specific item being purchased
 minLength: 1
 maxLength: 50

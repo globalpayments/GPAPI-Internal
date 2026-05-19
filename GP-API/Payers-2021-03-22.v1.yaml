@@ -10,6 +10,7 @@ info:
     name: API Integrations
     url: 'https://developer.globalpay.com/?gp-api=true'
     email: api.integrations@globalpay.com
+  summary: ''
 servers:
   - url: 'https://apis.sandbox.globalpay.com/ucp'
     description: Sandbox Environment
@@ -333,6 +334,72 @@ paths:
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
         - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+        - name: masked
+          in: query
+          schema:
+            $ref: ../Data-Dict/Payers/masked_PAYERS.masked.yaml    
+    delete:
+      summary: Delete a payer
+      tags:
+        - Delete a Payer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                x-examples:
+                  Example 1:
+                    id: PYR_f516bc231d734195aa3f1ef3850cb8c6
+                    status: DELETED
+                    action:
+                      id: ACT_Tr4VOPO0GxDMEEvW0ufoHdJ2vgmxpn
+                      type: PAYER_DELETE
+                      time_created: '2026-03-11T10:40:04.888Z'
+                      result_code: SUCCESS
+                      app_id: VDOedTC496CZy0Y47ODpDvjGy6CP4pSg
+                      app_name: PartnerHierarchy_MasterApp_02
+                properties:
+                  id:
+                    $ref: ../Data-Dict/Payers/id_PAYERS.id.yaml
+                  status:
+                    $ref: ../Data-Dict/Payers/status_PAYERS.status.yaml
+                  action:
+                    type: object
+                    properties:
+                      id:
+                        $ref: ../Data-Dict/Payers/id_PAYERS.action.id.yaml
+                      type:
+                        $ref: ../Data-Dict/Payers/type_PAYERS.action.type.yaml
+                      time_created:
+                        $ref: ../Data-Dict/Payers/time_created_PAYERS.time_created.yaml
+                      result_code:
+                        $ref: ../Data-Dict/Payers/result_code_PAYERS.action.result_code.yaml
+                      app_id:
+                        $ref: ../Data-Dict/Payers/app_id_PAYERS.action.app_id.yaml
+                      app_name:
+                        $ref: ../Data-Dict/Payers/app_name_PAYERS.action.app_name.yaml
+              examples:
+                Example 1:
+                  value:
+                    id: PYR_f516bc231d734195aa3f1ef3850cb8c6
+                    status: DELETED
+                    action:
+                      id: ACT_Tr4VOPO0GxDMEEvW0ufoHdJ2vgmxpn
+                      type: PAYER_DELETE
+                      time_created: '2026-03-11T10:40:04.888Z'
+                      result_code: SUCCESS
+                      app_id: VDOedTC496CZy0Y47ODpDvjGy6CP4pSg
+                      app_name: PartnerHierarchy_MasterApp_02
+      operationId: delete-payers-id
+      x-stoplight:
+        id: 9v4vonp4caljs
+      description: Delete a Payer.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
 components:
   schemas:
     CreateResponse:
@@ -362,6 +429,14 @@ components:
           $ref: ../Data-Dict/Payers/last_name_PAYERS.last_name.yaml
         reference:
           $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
+        email:
+          $ref: ../Data-Dict/Payers/email_PAYERS.email.yaml
+          x-stoplight:
+            id: hapspomc3m3v6
+        language:
+          $ref: ../Data-Dict/Payers/language_PAYERS.language.yaml
+          x-stoplight:
+            id: i3vv7ismowqoq
         payment_methods:
           x-stoplight:
             id: mpd5vrsr64prs
@@ -551,6 +626,9 @@ components:
       x-stoplight:
         id: hcb2to3g8xcyl
       type: object
+      required:
+        - first_name
+        - last_name
       properties:
         first_name:
           $ref: ../Data-Dict/Payers/first_name_PAYERS.first_name.yaml
@@ -558,6 +636,14 @@ components:
           $ref: ../Data-Dict/Payers/last_name_PAYERS.last_name.yaml
         reference:
           $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
+        email:
+          $ref: ../Data-Dict/Payers/email_PAYERS.email.yaml
+          x-stoplight:
+            id: bmq75d8yscr4p
+        language:
+          $ref: ../Data-Dict/Payers/language_PAYERS.language.yaml
+          x-stoplight:
+            id: r9e5bd0jqdxyh
         payment_methods:
           x-stoplight:
             id: s2f25i0wwkk5v
@@ -571,9 +657,6 @@ components:
                 $ref: ../Data-Dict/Payers/id_PAYERS.payment_methods.id.yaml
               default:
                 $ref: ../Data-Dict/Payers/default_PAYERS.payment_methods.default.yaml
-      required:
-        - first_name
-        - last_name
     EditRequest:
       title: CreateRequest
       x-stoplight:
@@ -740,6 +823,14 @@ components:
                 $ref: ../Data-Dict/Payers/last_name_PAYERS.last_name.yaml
               reference:
                 $ref: ../Data-Dict/Payers/reference_PAYERS.reference.yaml
+              email:
+                $ref: ../Data-Dict/Payers/email_PAYERS.email.yaml
+                x-stoplight:
+                  id: mqka3z9o8no7w
+              language:
+                $ref: ../Data-Dict/Payers/language_PAYERS.language.yaml
+                x-stoplight:
+                  id: n116bnz15m1rv
               payment_methods:
                 type: object
                 x-stoplight:

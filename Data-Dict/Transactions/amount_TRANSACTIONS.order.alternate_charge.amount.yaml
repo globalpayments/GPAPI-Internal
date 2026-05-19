@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: x78350y0m4lwc
+description: The value of any additional amount applied for a specific amount type. Applied for AMEX only.
+minLength: 1
+maxLength: 50

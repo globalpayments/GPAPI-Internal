@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 70wfjzdgix617
+description: A unique identifier for the merchant set by Global Payments.
+example: MMA_2db5db9643f44fe6b1daf8ec647221fd
+minLength: 1
+maxLength: 50

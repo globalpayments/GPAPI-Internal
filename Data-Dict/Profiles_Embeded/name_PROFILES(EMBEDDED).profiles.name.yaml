@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: k4qr9xnyb4f1q
+description: Partner defined name associated with the profile
+example: test

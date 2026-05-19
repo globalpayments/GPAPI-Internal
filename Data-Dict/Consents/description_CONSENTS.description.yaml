@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: peew78yvb0ze7
+description: The reason specified by the merchant for the cancellation of consent.
+minLength: 1
+maxLength: 50

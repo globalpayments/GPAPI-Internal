@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: gueh67e6y2t9r
+description: The fee (percentage) charged when for a transactional bank transfer
+example: 2'

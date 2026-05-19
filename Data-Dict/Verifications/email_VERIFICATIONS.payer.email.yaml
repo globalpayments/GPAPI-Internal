@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 998jibgf2vay5
+description: The email address of the payer.
+example: abc@globalpayments.com
+minLength: 1
+maxLength: 50

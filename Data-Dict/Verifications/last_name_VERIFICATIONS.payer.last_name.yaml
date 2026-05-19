@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: ienlb5d57lu2r
+description: The last name of the Payer
+example: James
+minLength: 1
+maxLength: 50

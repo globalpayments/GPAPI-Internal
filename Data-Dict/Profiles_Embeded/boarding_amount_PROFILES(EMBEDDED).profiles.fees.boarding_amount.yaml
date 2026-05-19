@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 3yv7jhoduu100
+description: 'The fee for boarding a merchant to this profile, which can be charged to the merchant or partner.'
+example: 1000'

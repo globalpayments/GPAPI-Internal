@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: h59hhejkksiyz
+description: The amount of the health care transaction attributed to dental expenses. Available for Visa transactions.
+minLength: 1
+maxLength: 50

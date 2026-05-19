@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: rr7nf7xve0jp0
+description: Tax amount.
+example: '10'
+minLength: 1
+maxLength: 50

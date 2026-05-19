@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: mrx4m6mtqtejh
+description: The fee (percentage) charged when perfomring a fund to their card on file.
+example: 1'

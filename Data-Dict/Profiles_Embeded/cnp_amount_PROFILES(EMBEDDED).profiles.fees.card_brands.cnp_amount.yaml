@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: we8bl8xxrq5ld
+description: Indicates the amount which will be charged to the merchant for a CNP transaction with the inidcated brand
+example: 35'

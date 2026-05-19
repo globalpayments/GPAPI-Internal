@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: hn5o6904hu7lr
+description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.'
+example: PAR_c0c8edd3002a4a1eb3c911700f1cb8e7
+minLength: 1
+maxLength: 50

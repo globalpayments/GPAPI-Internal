@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: e46b1tgp8qqfy
+description: The third-party merchant�s phone number.
+minLength: 1
+maxLength: 50

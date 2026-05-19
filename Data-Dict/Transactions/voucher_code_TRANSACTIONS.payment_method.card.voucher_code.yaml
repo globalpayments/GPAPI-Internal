@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 6iioz183c9jkp
+description: The voucher code associated with the Electronic Voucher card
+example: '1234'

@@ -53,7 +53,7 @@ paths:
                     card:
                       number: '4012001038488884'
                       expiry_month: '12'
-                      expiry_year: '25'
+                      expiry_year: '30'
                   notifications:
                     challenge_return_url: 'https://ensi808o85za.x.pipedream.net/'
                     three_ds_method_return_url: 'https://ensi808o85za.x.pipedream.net/'
@@ -69,7 +69,7 @@ paths:
                     card:
                       number: '4263970000005262'
                       expiry_month: '12'
-                      expiry_year: '25'
+                      expiry_year: '30'
                   notifications:
                     challenge_return_url: 'https://ensi808o85za.x.pipedream.net/'
                     three_ds_method_return_url: 'https://ensi808o85za.x.pipedream.net/'
@@ -275,7 +275,7 @@ paths:
                     card:
                       number: '4012001038488884'
                       expiry_month: '12'
-                      expiry_year: '25'
+                      expiry_year: '30'
                   payer:
                     reference: 6dcb24f5-74a0-4da3-98da-4f0aa0e88db3
                     account_age: LESS_THAN_THIRTY_DAYS
@@ -298,7 +298,7 @@ paths:
                     suspicious_account_activity: NO_SUSPICIOUS_ACTIVITY
                     purchases_last_6months_count: 3
                     transactions_last_24hours_count: 1
-                    transaction_last_year_count: '05'
+                    transaction_last_year_count: 5
                     provision_attempt_last_24hours_count: '01'
                     shipping_address_time_created_reference: '2019-01-28'
                     shipping_address_creation_indicator: THIS_TRANSACTION
@@ -362,7 +362,7 @@ paths:
                     card:
                       number: '4263970000005262'
                       expiry_month: '12'
-                      expiry_year: '25'
+                      expiry_year: '30'
                   payer:
                     reference: 6dcb24f5-74a0-4da3-98da-4f0aa0e88db3
                     account_age: LESS_THAN_THIRTY_DAYS
@@ -385,7 +385,7 @@ paths:
                     suspicious_account_activity: NO_SUSPICIOUS_ACTIVITY
                     purchases_last_6months_count: 3
                     transactions_last_24hours_count: 1
-                    transaction_last_year_count: '05'
+                    transaction_last_year_count: 5
                     provision_attempt_last_24hours_count: '01'
                     shipping_address_time_created_reference: '2019-01-28'
                     shipping_address_creation_indicator: THIS_TRANSACTION
@@ -646,6 +646,56 @@ components:
               $ref: ../Data-Dict/Authentications/three_ds_method_return_url_AUTHENTICATIONS.notifications.three_ds_method_return_url.yaml
             decoupled_challenge_return_url:
               $ref: ../Data-Dict/Authentications/decoupled_challenge_return_url_AUTHENTICATIONS.notifications.decoupled_challenge_return_url.yaml
+        mobile_data:
+          type: object
+          x-stoplight:
+            id: atkovyb2ebxwi
+          properties:
+            sdk_interface:
+              $ref: ../Data-Dict/Authentications/sdk_interface_AUTHENTICATIONS.mobile_data.sdk_interface.yaml
+              x-stoplight:
+                id: qrcgosszxvbsx
+            sdk_ui_type:
+              $ref: ../Data-Dict/Authentications/sdk_ui_type_AUTHENTICATIONS.mobile_data.sdk_ui_type.yaml
+              x-stoplight:
+                id: vwpqfsiwtszwt
+            ephemeral_public_key:
+              type: object
+              x-stoplight:
+                id: zh8we5g948gi8
+              properties:
+                kty:
+                  $ref: ../Data-Dict/Authentications/kty_AUTHENTICATIONS.mobile_data.ephemeral_public_key.kty.yaml
+                  x-stoplight:
+                    id: uvyl92y21qs1q
+                crv:
+                  $ref: ../Data-Dict/Authentications/crv_AUTHENTICATIONS.mobile_data.ephemeral_public_key.crv.yaml
+                  x-stoplight:
+                    id: d7iquf1afcyf6
+                x:
+                  $ref: ../Data-Dict/Authentications/x_AUTHENTICATIONS.mobile_data.ephemeral_public_key.x.yaml
+                  x-stoplight:
+                    id: 1oqvbx9ezwqer
+                'y':
+                  $ref: ../Data-Dict/Authentications/y_AUTHENTICATIONS.mobile_data.ephemeral_public_key.y.yaml
+                  x-stoplight:
+                    id: 9rn7ic4hxega9
+            maximum_timeout:
+              $ref: ../Data-Dict/Authentications/maximum_timeout_AUTHENTICATIONS.mobile_data.maximum_timeout.yaml
+              x-stoplight:
+                id: y1jd7vpj8f707
+            reference_number:
+              $ref: ../Data-Dict/Authentications/reference_number_AUTHENTICATIONS.mobile_data.reference_number.yaml
+              x-stoplight:
+                id: zfmjcv2g247nz
+            sdk_trans_reference:
+              $ref: ../Data-Dict/Authentications/sdk_trans_reference_AUTHENTICATIONS.mobile_data.sdk_trans_reference.yaml
+              x-stoplight:
+                id: 0obgr26iadfve
+            encoded_data:
+              $ref: ../Data-Dict/Authentications/encoded_data_AUTHENTICATIONS.mobile_data.encoded_data.yaml
+              x-stoplight:
+                id: n9qhf0e1vz6a0
     create_response:
       type: object
       x-stoplight:
@@ -983,6 +1033,10 @@ components:
               $ref: ../Data-Dict/Authentications/authentication_timestamp_AUTHENTICATIONS.payer_login_data.authentication_timestamp.yaml
             authentication_type:
               $ref: ../Data-Dict/Authentications/authentication_type_AUTHENTICATIONS.payer_login_data.authentication_type.yaml
+            authentication_data:
+              $ref: ../Data-Dict/Authentications/authentication_data_AUTHENTICATIONS.payer_login_data.authentication_data.yaml
+              x-stoplight:
+                id: 5t2fg6dbnvvqg
         payer_prior_three_ds_authentication_data:
           type: object
           properties:
@@ -1071,6 +1125,31 @@ components:
               $ref: ../Data-Dict/Authentications/message_type_AUTHENTICATIONS.three_ds.message_type.yaml
             challenge_value:
               $ref: ../Data-Dict/Authentications/challenge_value_AUTHENTICATIONS.three_ds.challenge_value.yaml
+            exemption_optimization_result:
+              $ref: ../Data-Dict/Authentications/exemption_optimization_result_AUTHENTICATIONS.three_ds.exemption_optimization_result.yaml
+              x-stoplight:
+                id: cbid124ua2wj6
+            mobile_data:
+              type: object
+              x-stoplight:
+                id: 8ov5s2vyndy2c
+              properties:
+                acs_signed_content:
+                  $ref: ../Data-Dict/Authentications/acs_signed_content_AUTHENTICATIONS.three_ds.mobile_data.acs_signed_content.yaml
+                  x-stoplight:
+                    id: xjr7kd9dzz7ol
+                acs_rendering_type:
+                  $ref: ../Data-Dict/Authentications/acs_rendering_type_AUTHENTICATIONS.three_ds.mobile_data.acs_rendering_type.yaml
+                  x-stoplight:
+                    id: uysgi6bggjg06
+                acs_interface:
+                  $ref: ../Data-Dict/Authentications/acs_interface_AUTHENTICATIONS.three_ds.mobile_data.acs_interface.yaml
+                  x-stoplight:
+                    id: bnh37afdu1k8e
+                acs_ui_template:
+                  $ref: ../Data-Dict/Authentications/acs_ui_template_AUTHENTICATIONS.three_ds.mobile_data.acs_ui_template.yaml
+                  x-stoplight:
+                    id: tp7e4jwvkjpz8
         notifications:
           type: object
           properties:

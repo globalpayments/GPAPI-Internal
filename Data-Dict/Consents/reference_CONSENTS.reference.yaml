@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ln3nwjee5x9jr
+  id: na2vyh1rueix2
 description: Merchant defined field to reference this consent request.
 minLength: 8
 maxLength: 50

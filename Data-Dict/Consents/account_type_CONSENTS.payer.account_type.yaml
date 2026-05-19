@@ -1,6 +1,10 @@
 type: string
+x-stoplight:
+  id: agp293ydv8bh3
 description: |
-  The type of user within provider system. 
-    *  `GUEST` - Payer chose to proceed as guest without creating profile. 
-    *  `REGISTERED` - Payer is a registered user within provider system.
-title: ''
+  The type of user within provider system.  
+   * `GUEST`' - Payer chose to proceed as guest without creating profile.  
+   * `REGISTERED` - Payer is a registered user within provider system.
+enum:
+  - GUEST
+  - REGISTERED

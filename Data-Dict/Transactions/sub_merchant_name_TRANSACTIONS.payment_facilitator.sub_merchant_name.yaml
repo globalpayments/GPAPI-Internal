@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: hx2nxju56o6ju
+description: The name of the third-party merchant (sub-merchant) submitting the transaction.
+minLength: 1
+maxLength: 50

@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: ve3q7qwyk0whw
+description: The fee charged to the merchant when a bank transfer fails.
+example: 1000'

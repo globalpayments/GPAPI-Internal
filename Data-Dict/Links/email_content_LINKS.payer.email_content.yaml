@@ -1,0 +1,4 @@
+type: string
+x-stoplight:
+  id: gpc669nslfcgt
+description: The content of the email notification

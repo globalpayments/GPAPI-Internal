@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: f8qo6a4pojv5b
+description: 'Indicates if the user is registered. For use with Discover, CUP, JCB and Diners only. Mandatory to be sent if the user is registered with the merchant'
+enum:
+  - REGISTERED

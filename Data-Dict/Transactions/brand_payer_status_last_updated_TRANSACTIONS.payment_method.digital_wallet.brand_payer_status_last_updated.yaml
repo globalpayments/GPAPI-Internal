@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: 97h1x6ziy2irx
+description: 'Indicates the date of the last change. For use with Discover, CUP, JCB and Diners only. Mandatory to be sent if the user is registered with the merchant'
+example: '2024-01-02'
+minLength: 1
+maxLength: 50

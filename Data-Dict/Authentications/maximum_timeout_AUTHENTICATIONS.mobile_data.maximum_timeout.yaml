@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: p4fxvcrubcjgq
+description: Defines the maximum time (in minutes) the SDK allows for a challenge interaction.
+example: '5'

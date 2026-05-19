@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: gczkg00n0xjae
+description: Inidicates the card brand
+enum:
+  - VISA
+  - MASTERCARD
+  - DISCOVER
+  - AMERICAN_EXPRESS
+  - INTERAC

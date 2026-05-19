@@ -5,7 +5,7 @@ info:
   x-gp-yaml-file-version: 1.1
   title: Installments
   version: 2021 03 22
-  description: 'Installments represent the installment payment programs that are available to your customers for a specific transaction. We support installment payment programs in Mexico. These programs allow the cardholder to select the terms and the number of payments.  The merchant''s transaction settles for the full amount, but the cardholder gets billed a flat amount for a set number of months.'
+  description: 'Installments represent the installment payment programs that are available to your customers for a specific transaction. We support installment payment programs in multiple regions. These programs allow the cardholder to select the terms and the number of payments.  The merchant''s transaction settles for the full amount, but the cardholder gets billed a flat amount for a set number of months.'
   contact:
     name: API Integrations
     email: api.integrations@globalpay.com
@@ -19,8 +19,6 @@ paths:
     parameters: []
     post:
       summary: Confirm installment plans available
-      tags:
-        - Create an Installment
       responses:
         '200':
           description: ''
@@ -28,6 +26,108 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/post_installments_response'
+              examples:
+                Visa Installments - Confirm Available Plans:
+                  value:
+                    id: INS_vBg8whrcUs4XdaGm8mtTFCbUHo899M
+                    time_created: '2026-01-22T21:22:32.090Z'
+                    type: INSTALLMENT_QUERY
+                    status: AVAILABLE
+                    channel: CNP
+                    amount: '50000'
+                    currency: CAD
+                    country: CA
+                    merchant_id: MER_20c2b3fcfedd484e9c3723347db56b71
+                    merchant_name: UCP_Test_Automation_Merchant
+                    account_id: TRA_1ba8c2df7e8f47439dd851b4a66e8e8f
+                    account_name: Portico_VISA_IPP_CNP_CERT
+                    reference: TRANS-20251009090941938Z60065ea
+                    program: VIS
+                    terms:
+                      - name: plan6CwithAPR
+                        reference: 109bbbf5-c027-de5e-50c1-153dafa9ac01
+                        mode: ISSUER_DEFAULT
+                        time_unit: MONTH
+                        terms_and_conditions:
+                          - url: 'https://www.visa.ca/en_CA/partner-with-us/payment-technology/installments.html'
+                            version: '1'
+                            description: 'Vous sélectionnez un plan de versement de 6 mois. Le montant total de l''achat sera déduit de votre limite de crédit disponible. Comme indiqué dans vos conditions, vos frais de versement seront APR calculés pour 6 mois. Si vous manquez un paiement échelonné, le taux standard des achats s''appliquera au solde restant du versement.'
+                            language: fr
+                          - url: 'https://www.visa.ca/en_CA/partner-with-us/payment-technology/installments.html'
+                            version: '1'
+                            description: 'You are selecting a 6-month installment plan. The total purchase amount will be deducted from your available credit limit. As set forth in your terms, your installment fee will be APR calculated for 6 months. If you miss an installment payment, the standard rate of purchases will apply to the remaining installment balance.'
+                            language: en
+                        count: 6
+                        cost_percentage: '10.96'
+                        total_plan_cost: '53000'
+                        plan_amount: '8330'
+                        fees:
+                          fee_info:
+                            - type: CONSUMER
+                              interest_rate: '3.00'
+                              flat_amount: '500'
+                            - type: MERCHANT_FUNDING
+                              interest_rate: '0.00'
+                              flat_amount: '0'
+                            - type: CONSUMER_UPFRONT
+                              interest_rate: '0.00'
+                              flat_amount: '0'
+                          total_amount: '3000'
+                          total_subsequent_amount: '3000'
+                          subsequent_amount: '500'
+                          total_upfront_amount: '0'
+                          upfront_amount: '0'
+                        currency: CAD
+                      - name: plan12CPwithAPR
+                        reference: 109bbbf5-c027-de5e-50c1-153dafa9ac03
+                        mode: ISSUER_PROMOTION
+                        time_unit: MONTH
+                        terms_and_conditions:
+                          - url: 'https://www.visa.ca/en_CA/partner-with-us/payment-technology/installments.html'
+                            version: '2'
+                            description: 'You are selecting a 12-month installment plan. The total purchase amount will be deducted from your available credit limit. As set forth in your terms, your installment fee will be APR calculated for 12 months. If you miss an installment payment, the standard rate of purchases will apply to the remaining installment balance.'
+                            language: en
+                          - url: 'https://www.visa.ca/en_CA/partner-with-us/payment-technology/installments.html'
+                            version: '2'
+                            description: 'Vous sélectionnez un plan de versement de 12 mois. Le montant total de l''achat sera déduit de votre limite de crédit disponible. Comme indiqué dans vos conditions, vos frais de versement seront APR calculés pour 12 mois. Si vous manquez un paiement échelonné, le taux standard des achats s''appliquera au solde restant du versement.'
+                            language: fr
+                        count: 12
+                        cost_percentage: '2.00'
+                        total_plan_cost: '51500'
+                        plan_amount: '4163'
+                        fees:
+                          fee_info:
+                            - type: CONSUMER
+                              interest_rate: '3.00'
+                              flat_amount: '0'
+                            - type: MERCHANT_FUNDING
+                              interest_rate: '0.00'
+                              flat_amount: '0'
+                            - type: CONSUMER_UPFRONT
+                              interest_rate: '0.00'
+                              flat_amount: '0'
+                          total_amount: '1500'
+                          total_subsequent_amount: '1500'
+                          subsequent_amount: '125'
+                          total_upfront_amount: '0'
+                          upfront_amount: '0'
+                        currency: CAD
+                    payment_method:
+                      result: '00'
+                      message: APPROVAL
+                      entry_mode: ECOM
+                      card:
+                        brand: VISA
+                        masked_number_last4: XXXXXXXXXXXX5262
+                        authcode: ''
+                        brand_reference: ''
+                    action:
+                      id: ACT_vBg8whrcUs4XdaGm8mtTFCbUHo899M
+                      type: INSTALLMENT_QUERY
+                      time_created: '2026-01-22T21:22:32.090Z'
+                      result_code: SUCCESS
+                      app_id: PJoqXXSANSbA8292ASpE0ChpAPrmOwqO
+                      app_name: UCP_Test_Automation_Partner_App_01
         '404':
           description: User Not Found
       operationId: create-installment
@@ -57,7 +157,30 @@ paths:
                     card:
                       number: '4263970000005262'
                       expiry_month: '12'
-                      expiry_year: '29'
+                      expiry_year: '30'
+              Visa Installments - Confirm Available Plans:
+                value:
+                  account_name: Portico_VISA_IPP_CNP_CERT
+                  channel: CNP
+                  amount: '50000'
+                  currency: CAD
+                  country: CA
+                  reference: TRANS-20251009090941938Z60065ea
+                  payment_method:
+                    entry_mode: ECOM
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '11'
+                      expiry_year: '28'
+                  program: VIS
+                  funding_mode: CONSUMER_FUNDED
+                  eligible_plans: LIMITED
+                  terms:
+                    max_time_unit_number: 24
+                    max_amount: '1000000'
+      tags:
+        - Get Available Installment Plans
+   
 components:
   schemas:
     post_installments_request:
@@ -90,15 +213,27 @@ components:
           $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.reference.yaml
           x-stoplight:
             id: cotjl6hk55yht
+        program:
+          $ref: ../Data-Dict/Installments/program_INSTALLMENTS.program.yaml
+          x-stoplight:
+            id: 4q7s5uj62g44o
         payment_method:
           type: object
           x-stoplight:
             id: fap4li5bgp4yb
           properties:
+            id:
+              $ref: ../Data-Dict/Installments/id_INSTALLMENTS.payment_method.id.yaml
+              x-stoplight:
+                id: kbbq6540c3ewe
             entry_mode:
               $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
               x-stoplight:
                 id: es40mq69uadmr
+            usage_mode:
+              $ref: ../Data-Dict/Installments/usage_mode_INSTALLMENTS.payment_method.usage_mode.yaml
+              x-stoplight:
+                id: j2cu3wpxk08kj
             card:
               type: object
               x-stoplight:
@@ -124,6 +259,10 @@ components:
                   $ref: ../Data-Dict/Installments/tag_INSTALLMENTS.payment_method.card.tag.yaml
                   x-stoplight:
                     id: gzu7plwg2vzlm
+                network_token:
+                  $ref: ../Data-Dict/Installments/network_token_INSTALLMENTS.payment_method.card.network_token.yaml
+                  x-stoplight:
+                    id: ee0oh24hl5pkt
             encryption:
               type: object
               x-stoplight:
@@ -145,6 +284,27 @@ components:
                   $ref: ../Data-Dict/Installments/type_INSTALLMENTS.payment_method.encryption.type.yaml
                   x-stoplight:
                     id: 6zurtkhs0d4jh
+        funding_mode:
+          $ref: ../Data-Dict/Installments/funding_mode_INSTALLMENTS.funding_mode.yaml
+          x-stoplight:
+            id: w2ya3dpjhixr7
+        eligible_plans:
+          $ref: ../Data-Dict/Installments/eligible_plans_INSTALLMENTS.eligible_plans.yaml
+          x-stoplight:
+            id: nrws840msrc0i
+        terms:
+          type: object
+          x-stoplight:
+            id: 43ufqep26zzq7
+          properties:
+            max_time_unit_number:
+              $ref: ../Data-Dict/Installments/max_time_unit_number_INSTALLMENTS.terms.max_time_unit_number.yaml
+              x-stoplight:
+                id: mhm0zyr94uhil
+            max_amount:
+              $ref: ../Data-Dict/Installments/max_amount_INSTALLMENTS.terms.max_amount.yaml
+              x-stoplight:
+                id: 6ve2t2cl9s7d3
     post_installments_response:
       title: post_installments_response
       x-stoplight:
@@ -199,6 +359,10 @@ components:
           $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
           x-stoplight:
             id: q8qfar7ur6s3v
+        program:
+          $ref: ../Data-Dict/Installments/program_INSTALLMENTS.program.yaml
+          x-stoplight:
+            id: eorycql9gyice
         terms:
           type: array
           x-stoplight:
@@ -208,14 +372,14 @@ components:
               id: q2i1z24cdkuxn
             type: object
             properties:
-              reference:
-                $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.terms.reference.yaml
-                x-stoplight:
-                  id: ljnklhmigmotf
               name:
                 $ref: ../Data-Dict/Installments/name_INSTALLMENTS.terms.name.yaml
                 x-stoplight:
                   id: 83ncgodunnc8n
+              reference:
+                $ref: ../Data-Dict/Installments/reference_INSTALLMENTS.terms.reference.yaml
+                x-stoplight:
+                  id: ljnklhmigmotf
               mode:
                 $ref: ../Data-Dict/Installments/mode_INSTALLMENTS.terms.mode.yaml
                 x-stoplight:
@@ -228,6 +392,97 @@ components:
                 $ref: ../Data-Dict/Installments/grace_period_count_INSTALLMENTS.terms.grace_period_count.yaml
                 x-stoplight:
                   id: 5qz2ezy5ndfwd
+              currency:
+                $ref: ../Data-Dict/Installments/currency_INSTALLMENTS.terms.fees.currency.yaml
+                x-stoplight:
+                  id: yq5w0xfitnnqa
+              time_unit:
+                $ref: ../Data-Dict/Installments/time_unit_INSTALLMENTS.terms.time_unit.yaml
+                x-stoplight:
+                  id: 3q66x9pl7ssfk
+              terms_and_conditions:
+                type: array
+                x-stoplight:
+                  id: 8ic5n0h1bo4k7
+                items:
+                  x-stoplight:
+                    id: ezv0d19l9uf3j
+                  type: object
+                  properties:
+                    url:
+                      $ref: ../Data-Dict/Installments/url_INSTALLMENTS.terms.terms_and_conditions.url.yaml
+                      x-stoplight:
+                        id: 4xfuw61zj8zx9
+                    version:
+                      $ref: ../Data-Dict/Installments/version_INSTALLMENTS.terms.terms_and_conditions.version.yaml
+                      x-stoplight:
+                        id: tophg74om7gya
+                    description:
+                      $ref: ../Data-Dict/Installments/description_INSTALLMENTS.terms.terms_and_conditions.description.yaml
+                      x-stoplight:
+                        id: um3g13klejzd0
+                    language:
+                      $ref: ../Data-Dict/Installments/language_INSTALLMENTS.terms.terms_and_conditions.language.yaml
+                      x-stoplight:
+                        id: utveq4pbrqlmw
+              cost_percentage:
+                $ref: ../Data-Dict/Installments/cost_percentage_INSTALLMENTS.terms.cost_percentage.yaml
+                x-stoplight:
+                  id: 5y8qx2iddu83p
+              total_plan_cost:
+                $ref: ../Data-Dict/Installments/total_plan_cost_INSTALLMENTS.terms.total_plan_cost.yaml
+                x-stoplight:
+                  id: ezco0d3ik5pk5
+              plan_amount:
+                $ref: ../Data-Dict/Installments/plan_amount_INSTALLMENTS.terms.plan_amount.yaml
+                x-stoplight:
+                  id: oe4iwdo0v87n2
+              fees:
+                type: object
+                x-stoplight:
+                  id: rcc6whujwoawk
+                properties:
+                  fee_info:
+                    type: array
+                    x-stoplight:
+                      id: f54ilw5o2kbf0
+                    items:
+                      x-stoplight:
+                        id: 8btvphn5dsg1k
+                      type: object
+                      properties:
+                        type:
+                          $ref: ../Data-Dict/Installments/type_INSTALLMENTS.terms.fees.fee_info.type.yaml
+                          x-stoplight:
+                            id: kl9ztxyf5caub
+                        interest_rate:
+                          $ref: ../Data-Dict/Installments/interest_rate_INSTALLMENTS.terms.fees.fee_info.interest_rate.yaml
+                          x-stoplight:
+                            id: wqji1a329b4kb
+                        flat_amount:
+                          $ref: ../Data-Dict/Installments/flat_amount_INSTALLMENTS.terms.fees.fee_info.flat_amount.yaml
+                          x-stoplight:
+                            id: 60ai3amn0j9pf
+                  total_amount:
+                    $ref: ../Data-Dict/Installments/total_amount_INSTALLMENTS.terms.fees.total_amount.yaml
+                    x-stoplight:
+                      id: piljxfv4ncxhv
+                  total_subsequent_amount:
+                    $ref: ../Data-Dict/Installments/total_subsequent_amount_INSTALLMENTS.terms.fees.total_subsequent_amount.yaml
+                    x-stoplight:
+                      id: pal6bi79wc958
+                  subsequent_amount:
+                    $ref: ../Data-Dict/Installments/subsequent_amount_INSTALLMENTS.terms.fees.subsequent_amount.yaml
+                    x-stoplight:
+                      id: 0z9g5qxerusuj
+                  total_upfront_amount:
+                    $ref: ../Data-Dict/Installments/total_upfront_amount_INSTALLMENTS.terms.fees.total_upfront_amount.yaml
+                    x-stoplight:
+                      id: 93qfgt1cwax6m
+                  upfront_amount:
+                    $ref: ../Data-Dict/Installments/upfront_amount_INSTALLMENTS.terms.fees.upfront_amount.yaml
+                    x-stoplight:
+                      id: 8babuque5bzmy
         payment_method:
           type: object
           x-stoplight:
@@ -237,6 +492,14 @@ components:
               $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
               x-stoplight:
                 id: 3kuxk95aonbfy
+            result:
+              $ref: ../Data-Dict/Installments/result_INSTALLMENTS.payment_method.result.yaml
+              x-stoplight:
+                id: wahb4gwj40e2z
+            message:
+              $ref: ../Data-Dict/Installments/message_INSTALLMENTS.payment_method.message.yaml
+              x-stoplight:
+                id: 82c4a6tz8kmtm
             card:
               type: object
               x-stoplight:
@@ -246,14 +509,6 @@ components:
                   $ref: ../Data-Dict/Installments/masked_number_last4_INSTALLMENTS.payment_method.card.masked_number_last4.yaml
                   x-stoplight:
                     id: s3q4h57ta97yz
-                expiry_month:
-                  $ref: ../Data-Dict/Installments/expiry_month_INSTALLMENTS.payment_method.card.expiry_month.yaml
-                  x-stoplight:
-                    id: w78d6ndcgui33
-                expiry_year:
-                  $ref: ../Data-Dict/Installments/expiry_year_INSTALLMENTS.payment_method.card.expiry_year.yaml
-                  x-stoplight:
-                    id: yqo28hcnx6jdv
                 funding:
                   $ref: ../Data-Dict/Installments/funding_INSTALLMENTS.payment_method.card.funding.yaml
                   x-stoplight:
@@ -270,6 +525,18 @@ components:
                   $ref: ../Data-Dict/Installments/country_INSTALLMENTS.payment_method.card.country.yaml
                   x-stoplight:
                     id: phbki3cgrkfya
+                masked_network_token_last4:
+                  $ref: ../Data-Dict/Installments/masked_network_token_last4_INSTALLMENTS.payment_method.card.masked_network_token_last4.yaml
+                  x-stoplight:
+                    id: ycddy7icajz4w
+                network_token_expiry_month:
+                  $ref: ../Data-Dict/Installments/network_token_expiry_month_INSTALLMENTS.payment_method.card.network_token_expiry_month.yaml
+                  x-stoplight:
+                    id: 23qvolk55zj0m
+                network_token_expiry_year:
+                  $ref: ../Data-Dict/Installments/network_token_expiry_year_INSTALLMENTS.payment_method.card.network_token_expiry_year.yaml
+                  x-stoplight:
+                    id: p5suxsg8fzbnt
         action:
           type: object
           x-stoplight:

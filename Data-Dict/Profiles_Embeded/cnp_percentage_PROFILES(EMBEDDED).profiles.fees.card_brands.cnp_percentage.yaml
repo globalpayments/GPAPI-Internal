@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 86wn2j9m8wvsi
+description: Indicates the percentage which will be charged to the merchant for a CNP transaction with the inidcated brand
+example: 2.95'

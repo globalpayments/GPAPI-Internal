@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: kmto53dzmcil4
+description: The landline phone number.
+example: 1234567890
