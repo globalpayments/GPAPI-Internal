@@ -156,6 +156,10 @@ components:
       properties:
         account_name:
           $ref: ../Data-Dict/Verifications/account_name_VERIFICATIONS.account_name.yaml
+        account_id:
+          $ref: ../Data-Dict/Verifications/account_id_VERIFICATIONS.account_id.yaml
+          x-stoplight:
+            id: m941ci8dap2rm
         channel:
           $ref: ../Data-Dict/Verifications/channel_VERIFICATIONS.channel.yaml
         currency:
@@ -253,6 +257,7 @@ components:
                   $ref: ../Data-Dict/Verifications/avs_address_VERIFICATIONS.payment_method.card.avs_address.yaml
                 avs_postal_code:
                   $ref: ../Data-Dict/Verifications/avs_postal_code_VERIFICATIONS.payment_method.card.avs_postal_code.yaml
+      description: ''
     create_response:
       type: object
       x-stoplight:
@@ -320,6 +325,10 @@ components:
                   $ref: ../Data-Dict/Verifications/avs_action_VERIFICATIONS.payment_method.card.avs_action.yaml
                 available_balance:
                   $ref: ../Data-Dict/Verifications/available_balance_VERIFICATIONS.payment_method.card.available_balance.yaml
+                tag_response:
+                  $ref: ../Data-Dict/Verifications/tag_response_VERIFICATIONS.payment_method.card.tag_response.yaml
+                  x-stoplight:
+                    id: krlhnqz7vixer
         batch_id:
           $ref: ../Data-Dict/Verifications/batch_id_VERIFICATIONS.batch_id.yaml
         action:
