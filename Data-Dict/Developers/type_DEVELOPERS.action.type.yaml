@@ -1,0 +1,12 @@
+type: string
+x-stoplight:
+  id: ll27tezeil0o4
+description: Indicates the specific action taken.
+example: DEVELOPER_CREATE
+enum:
+  - DEVELOPER_CREATE
+  - DEVELOPER_EDIT
+  - DEVELOPER_SINGLE
+  - DEVELOPER_LIST
+  - DEVELOPER_REMOVE
+  - DEVELOPER_ADD

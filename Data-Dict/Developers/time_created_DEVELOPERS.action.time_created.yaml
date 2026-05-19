@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: fbaaewbhp0n0j
+description: Time indicating when the object was created in ISO-8601 format.
+example: '2026-04-09T06:22:18.545Z'

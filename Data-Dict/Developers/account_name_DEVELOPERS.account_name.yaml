@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: o72nojzprion1
+description: A meaningful label for the merchant  account set by Global Payments.
+example: Merchant_Management_Account
+minLength: 1
+maxLength: 50
