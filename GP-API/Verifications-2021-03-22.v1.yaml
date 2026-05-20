@@ -374,7 +374,6 @@ components:
               $ref: ../Data-Dict/Verifications/app_id_VERIFICATIONS.action.app_id.yaml
             app_name:
               $ref: ../Data-Dict/Verifications/app_name_VERIFICATIONS.action.app_name.yaml
-      description: ''
   securitySchemes:
     bearerAuth:
       type: http
