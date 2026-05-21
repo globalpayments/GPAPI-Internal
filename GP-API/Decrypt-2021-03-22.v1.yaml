@@ -87,7 +87,7 @@ components:
           x-stoplight:
             id: 0s37827zga42u
         capture_mode:
-          type: string
+          $ref: ../Data-Dict/Decrypt/capture_mode_DECRYPT.capture_mode.yaml
           x-stoplight:
             id: lflpi9wn8ooj3
         channel:
@@ -95,7 +95,7 @@ components:
           x-stoplight:
             id: c5bwxxe8u8b0n
         amount:
-          type: string
+          $ref: ../Data-Dict/Decrypt/amount_DECRYPT.amount.yaml
           x-stoplight:
             id: snneetj7hg1cr
         country:
