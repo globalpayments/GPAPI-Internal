@@ -47,9 +47,13 @@ paths:
             examples:
               Decrypt Click to Pay:
                 value:
-                  account_name: Transaction_Processing
+                  account_name: transaction_processing
                   type: DECRYPT
+                  capture_mode: AUTO
                   channel: CNP
+                  amount: '212'
+                  currency: EUR
+                  country: US
                   payment_method:
                     name: James Mason
                     entry_mode: IN_APP
@@ -57,8 +61,8 @@ paths:
                       provider: CLICK_TO_PAY
                       brand: VISA
                       payment_token:
-                        data: eyJraWQiOiJ...
-                        dpa_reference: eyJraWQiOiJ...
+                        data: eyJraWQiOiJKN00zRTE0V1pVUDhHRkxUQkUzODEzcm1ydC0tRGRFTTZGZEZORVdQakpjNVJfTHZrIiwiYWxnIjoiUlMyNTYiLCJqdGkiOiJaRFkzWXpSa09ETXROell4TVMwME9ERTFMV0ZtWXpNdE1qUXdZVGN6WVdKbE4yUTUiLCJpYXQiOjE3NzcyODEyMzd9.eyJzcmNDb3JyZWxhdGlvbklkIjoiNDMxMTdmZjQtNDY5Zi03ZWVkLWI4YTAtMWI1MDIyYjFkMTAyIiwic3JjaVRyYW5zYWN0aW9uSWQiOiI4MTllYmQ0Ny0yMzBhLTRkMTEtYjU2MS1kMzUxNTExNjZjMDAiLCJtYXNrZWRDYXJkIjp7InNyY0RpZ2l0YWxDYXJkSWQiOiI3MWVhYWExMjM2OWRkZjcxNTg1YTE1YWE5N2Y4NTUwMiIsInBhbkJpbiI6IjQzOTU4NCIsInBhbkxhc3RGb3VyIjoiMDAxMSIsInRva2VuQmluUmFuZ2UiOiI0OTA2MjQ2ODkiLCJwYXltZW50QWNjb3VudFJlZmVyZW5jZSI6IlYwMDEwMDEzMDI1MjA4MzY4NjkyNTI0NTgyOTMyIiwidG9rZW5MYXN0Rm91ciI6IjAwODIiLCJwYW5FeHBpcmF0aW9uTW9udGgiOiIxMiIsInBhbkV4cGlyYXRpb25ZZWFyIjoiMjAyOSIsImRpZ2l0YWxDYXJkRGF0YSI6eyJzdGF0dXMiOiJBQ1RJVkUiLCJkZXNjcmlwdG9yTmFtZSI6Ik9CTiIsImFydFVyaSI6Imh0dHBzOi8vc2FuZGJveC5hc3NldHMudmltcy52aXNhLmNvbS92aW1zL2NhcmRhcnQvNWFmMzczNGNjYTRlNDM5ZTk3ZjAwZTQ0NzRkODI0NDdfaW1hZ2VBQDJ4LnBuZyIsImFydEhlaWdodCI6MjEwLCJhcnRXaWR0aCI6MzM0fSwiZGF0ZW9mQ2FyZENyZWF0ZWQiOjE3NzI3MTAwMDczOTEsImRhdGVvZkNhcmRMYXN0VXNlZCI6MTc3NjkzMDI2MTUyMywibWFza2VkQmlsbGluZ0FkZHJlc3MiOnsiYWRkcmVzc0lkIjoiZWQ2ZTI3MGUtN2E5Yi03Zjk0LWY5NmMtMTM3NmY4ODljOTAxIiwiY291bnRyeUNvZGUiOiJHQiJ9LCJlbGlnaWJsZSI6ZmFsc2UsInBheW1lbnRDYXJkVHlwZSI6IkRFQklUIiwidG9rZW5JZCI6ImIxMmNkZDkwMWQwOGFhZWNkYTllMWE0M2JjODFkOTAyIn0sIm1hc2tlZENvbnN1bWVyIjp7InNyY0NvbnN1bWVySWQiOiJDRkpHcXdxNDZEaDZZaEVRdXA2YzM4d2ZQVENGSmlXYXhHS3NUNmpTZWJNPSIsImZpcnN0TmFtZSI6IlQqKioqKiIsImxhc3ROYW1lIjoiVioqKioqIiwiZnVsbE5hbWUiOiJUKioqKiogVioqKioqIiwiZW1haWxBZGRyZXNzIjoidmxhKipAZ2xvYmFscGF5LmNvbSIsIm1vYmlsZU51bWJlciI6eyJjb3VudHJ5Q29kZSI6IjQwIiwicGhvbmVOdW1iZXIiOiIqKioqKioqKjU2NTQifSwiY291bnRyeUNvZGUiOiJHQiIsImxhbmd1YWdlQ29kZSI6ImVuLUdCIiwic3RhdHVzIjoiQUNUSVZFIn0sImFzc3VyYW5jZURhdGEiOnsiZWNpIjoiMDcifSwiaXNHdWVzdENoZWNrb3V0IjpmYWxzZSwiaXNOZXdVc2VyIjpmYWxzZX0.SVO_SIwHHsFQHA1EYI7vxizRUpAEdGAL3Ke2PRkq7Hnjd52Ht2RZzxGFs_8WN7_aM536ZwKIbxtyQwjljgFwCTcwBaKSLkbcl5IKd6-GPnrY5o6aws1RsJ4kezdOI5_2IrJhSjjw8_vxDql_SnZl6ywvoqmDCLyL4t0vbpLA9ZS75UMojHAtx6_c7Ac8EIqQRqU0U3a6hLbfaSFH5axLUk5YtyFiRT1X6mGbOn_94OGCucIHh4jG-HQNWOVJCOPEYFMEIUoWHYpsMC3aaJR4yXEXklVbABGNzloVIF-hCXoVrAaAmn2Eay1I76FCLke6mcG5SpPqFHKIV7AUe5O6AQ
+                        dpa_reference: 08f56394-4599-af88-ff38-1a64db7c6502
                         data_type_indicator: FULL
 components:
   schemas:
@@ -69,6 +73,10 @@ components:
       type: object
       required:
         - account_name
+        - type
+        - channel
+        - country
+        - currency
       properties:
         account_name:
           $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
@@ -78,10 +86,18 @@ components:
           $ref: ../Data-Dict/Decrypt/type_DECRYPT.type.yaml
           x-stoplight:
             id: 0s37827zga42u
+        capture_mode:
+          type: string
+          x-stoplight:
+            id: lflpi9wn8ooj3
         channel:
           $ref: ../Data-Dict/Decrypt/channel_DECRYPT.channel.yaml
           x-stoplight:
             id: c5bwxxe8u8b0n
+        amount:
+          type: string
+          x-stoplight:
+            id: snneetj7hg1cr
         country:
           $ref: ../Data-Dict/Decrypt/country_DECRYPT.country.yaml
           x-stoplight:
@@ -94,6 +110,8 @@ components:
           type: object
           x-stoplight:
             id: w3pk1k2nbfvy2
+          required:
+            - entry_mode
           properties:
             name:
               $ref: ../Data-Dict/Decrypt/name_DECRYPT.payment_method.name.yaml
@@ -109,6 +127,7 @@ components:
                 id: aemq5lf0z6dm1
               required:
                 - provider
+                - brand
               properties:
                 provider:
                   $ref: ../Data-Dict/Decrypt/provider_DECRYPT.payment_method.digital_wallet.provider.yaml
