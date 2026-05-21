@@ -879,112 +879,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/create_response'
               examples:
-                BLIK:
-                  value:
-                    id: TRN_Nbvdyqxxxx8p5CMr67me2MwEq7xxxx_412191210000
-                    time_created: '2025-07-09T12:28:42.704Z'
-                    type: SALE
-                    status: INITIATED
-                    channel: CNP
-                    capture_mode: AUTO
-                    amount: '1000'
-                    currency: PLN
-                    country: PL
-                    merchant_id: MER_28c5fcexxxxxx95bb1a5125xxxxxxxxx
-                    merchant_name: Test_Merchant
-                    account_id: TRA_a5d4xxxxxxx24195b1efe85xxxxxxxxx
-                    account_name: APM_Transaction_Processing
-                    reference: Test BLIK 202412191212769
-                    payment_method:
-                      result: '01'
-                      message: PENDING
-                      entry_mode: ECOM
-                      provider_narrative: ''
-                      apm:
-                        redirect_url: url
-                        provider: blik
-                        provider_payer_name: NAME NOT PROVIDED
-                        wait_notification: ''
-                        fund_status: ''
-                        optional_redirect: ''
-                        bank:
-                          account_number: ''
-                          iban: ''
-                          identifier_code: ''
-                          name: ''
-                          code: ''
-                        mandate:
-                          reference: ''
-                    platforms:
-                      - type: ECOM
-                        transaction_id: ''
-                        order_id: TRN_Nbvdyqxxxx8p5CMr67me2MwEq7xxxx_412191210000
-                        authcode: ''
-                        pasref: '17520641213700000'
-                    payer:
-                      country: PL
-                      email: ''
-                    batch_id: BATCH_ID
-                    action:
-                      id: ACT_NbvdyqZ1GE8p5CMr67me2MwEq7qNhp
-                      type: INITIATE
-                      time_created: '2025-07-09T12:28:42.704Z'
-                      result_code: SUCCESS
-                      app_id: p2GgW0PntEUiUh4qXhJHPoDqj3xxxxxx
-                      app_name: Test_Automation_App
-                PayU:
-                  value:
-                    id: TRN_JrTB4BDYxxxxxxxHr1iMvxxxxxxrIF_59010000
-                    time_created: '2025-07-09T17:21:11.636Z'
-                    type: SALE
-                    status: INITIATED
-                    channel: CNP
-                    capture_mode: AUTO
-                    amount: '1000'
-                    currency: CZK
-                    country: CZ
-                    merchant_id: MER_28c5fcexxxxxx95bb1a5125xxxxxxxxx
-                    merchant_name: Test_Merchant
-                    account_id: TRA_a5d4xxxxxxx24195b1efe85xxxxxxxxx
-                    account_name: APM_CZ_Transaction_Processing
-                    reference: Test PayU 59010000
-                    payment_method:
-                      result: '01'
-                      message: PENDING
-                      entry_mode: ECOM
-                      provider_narrative: ''
-                      apm:
-                        redirect_url: <<url>>
-                        provider: BANK_PAYMENT
-                        provider_payer_name: Jane
-                        wait_notification: ''
-                        fund_status: ''
-                        optional_redirect: ''
-                        bank:
-                          account_number: ''
-                          iban: ''
-                          identifier_code: ''
-                          name: ''
-                          code: ''
-                        mandate:
-                          reference: ''
-                    platforms:
-                      - type: ECOM
-                        transaction_id: ''
-                        order_id: TRN_JrTB4BDYxxxxxxxHr1iMvxxxxxxrIF_59010000
-                        authcode: ''
-                        pasref: '17520816701800000'
-                    payer:
-                      country: CZ
-                      email: ''
-                    batch_id: BATCH_ID
-                    action:
-                      id: ACT_JrTB4BDY7pB481xHr1iMv8Fo4uNrIF
-                      type: INITIATE
-                      time_created: '2025-07-09T17:21:11.636Z'
-                      result_code: SUCCESS
-                      app_id: p2GgW0xxxxxxUh4qXhJHPoDqjxxxxxxx
-                      app_name: Test_App
                 EBT - Food Stamp Sale:
                   value:
                     id: TRN_kJt5dxxxxxxIqSj0lRwr8GYGxxxxq7
@@ -1250,7 +1144,7 @@ paths:
                         order:
                           reference: ''
                         time_created_reference: ''
-                        batch_id: ''
+                        batch_id: 'BAT_1234'
                         country: US
                         site_reference: ''
                         payment_method:
