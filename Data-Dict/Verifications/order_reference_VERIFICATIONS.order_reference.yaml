@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: 5tu0z2xdkdm3j
+description: The merchant's reference for the order the transaction is associated with.
+minLength: 1
+maxLength: 50
