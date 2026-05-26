@@ -1,0 +1,12 @@
+type: string
+x-stoplight:
+  id: c8h8ffoggvx1o
+description: |
+  The overall status of the instance of the resource.The overall status of the instance of the resource. *`ACTIVE` - When a link is initially created it is in an ACTIVE status waiting to be paid. Links can only be paid when they are in a ACTIVE status. *`CLOSED` - When a multi use link is paid it max number of time it is updated to be CLOSED automatically. A CLOSED link cannot be paid again. *`PAID` - When a single use link is paid once then its status is updated to PAID automatically. A PAID link cannot be paid again. *`INACTIVE` - An INACTIVE link is a link that you have marked as INACTIVE. Links can be manually updated / toggled between ACTIVE and INACTIVE using the PATCH request. A link cannot be paid while it is in an INACTIVE state. *`EXPIRED` - An EXPIRED link is a link the expiration_date set in the request is in the past.
+example: ACTIVE
+enum:
+  - ACTIVE
+  - INACTIVE
+  - CLOSED
+  - EXPIRED
+  - PAID

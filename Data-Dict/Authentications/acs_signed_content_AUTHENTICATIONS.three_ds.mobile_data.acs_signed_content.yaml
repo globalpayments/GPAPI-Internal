@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: ig9ebihyn8g8k
+description: |
+  Contains the following data necessary to present the challenge to the customer: ACS URL ACS Ephemeral Public Key (QT) SDK Ephemeral Public Key (QC)
+example: eyJhbGciOiJQUzI1NiIsIng1YyI6Ik1JSURlVENDQW1HZ0F3SUJBZ0lRYlM0QzRCU

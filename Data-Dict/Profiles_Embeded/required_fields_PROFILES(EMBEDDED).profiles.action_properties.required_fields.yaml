@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ss0mrx2q9szcf
+  id: rdduhlhfvbl4q
 description: Indicates additional required fields when performing an action
 enum:
   - BENEFICIAL_OWNER_INFORMATION

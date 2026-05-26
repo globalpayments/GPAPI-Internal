@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: wf110v7trq70s
+description: The postal code of the address.
+example: 90210
+minLength: 1
+maxLength: 255

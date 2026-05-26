@@ -69,6 +69,31 @@ paths:
                       number: '4003000123456781'
                       expiry_month: '12'
                       expiry_year: '30'
+              Verify a Card with Encrypted card details:
+                value:
+                  channel: CNP
+                  country: CA
+                  currency: CAD
+                  reference: myuniquereference
+                  account_name: transaction_processing
+                  payment_method:
+                    first_name: John
+                    last_name: Doe
+                    entry_mode: ECOM
+                    card:
+                      number: DGYTNKBU67JHACYA==
+                      cvv: '123'
+                      expiry_month: '12'
+                      expiry_year: '26'
+                      cvv_indicator: PRESENT
+                      avs_address: string
+                      avs_postal_code: string
+                      decryption_required: 'YES'
+                    encryption:
+                      version: '05'
+                      method: KSN
+                      info: RVNRGvbAEkHI=
+                      type: ASCII
         required: true
       responses:
         '200':
@@ -258,6 +283,98 @@ components:
                 avs_postal_code:
                   $ref: ../Data-Dict/Verifications/avs_postal_code_VERIFICATIONS.payment_method.card.avs_postal_code.yaml
       description: ''
+                decryption_required:
+                  $ref: ../Data-Dict/Verifications/decryption_required_VERIFICATIONS.payment_method.card.decryption_required.yaml
+                  x-stoplight:
+                    id: 4p9o51wy8jv3l
+        payer:
+          type: object
+          x-stoplight:
+            id: nt7k95w6nmh56
+          properties:
+            first_name:
+              $ref: ../Data-Dict/Verifications/first_name_VERIFICATIONS.payer.first_name.yaml
+              x-stoplight:
+                id: m9kbkjd0xoqqh
+            last_name:
+              $ref: ../Data-Dict/Verifications/last_name_VERIFICATIONS.payer.last_name.yaml
+              x-stoplight:
+                id: cnol5fft0vt9b
+            email:
+              $ref: ../Data-Dict/Verifications/email_VERIFICATIONS.payer.email.yaml
+              x-stoplight:
+                id: eg4pzzheorf6w
+            'landline_phone ':
+              $ref: ../Data-Dict/Verifications/landline_phone _VERIFICATIONS.payer.landline_phone .yaml
+              x-stoplight:
+                id: cuwoegqh71tb8
+            mobile_phone:
+              $ref: ../Data-Dict/Verifications/mobile_phone_VERIFICATIONS.payer.mobile_phone.yaml
+              x-stoplight:
+                id: i5bys7hz6fswk
+            home_phone:
+              type: object
+              x-stoplight:
+                id: w7n0dramijd1n
+              properties:
+                country_code:
+                  $ref: ../Data-Dict/Verifications/country_code_VERIFICATIONS.payer.home_phone.country_code.yaml
+                  x-stoplight:
+                    id: j2kkdhhgpwaxw
+                subscriber_number:
+                  $ref: ../Data-Dict/Verifications/subscriber_number_VERIFICATIONS.payer.home_phone.subscriber_number.yaml
+                  x-stoplight:
+                    id: hggfiy7c1q25e
+            work_phone:
+              type: object
+              x-stoplight:
+                id: a4p73kwzagls0
+              properties:
+                country_code:
+                  $ref: ../Data-Dict/Verifications/country_code_VERIFICATIONS.payer.work_phone.country_code.yaml
+                  x-stoplight:
+                    id: 1gvxjpv29uxpo
+                subscriber_number:
+                  $ref: ../Data-Dict/Verifications/subscriber_number_VERIFICATIONS.payer.work_phone.subscriber_number.yaml
+                  x-stoplight:
+                    id: rw76y36oukdw3
+            date_of_birth:
+              $ref: ../Data-Dict/Verifications/date_of_birth_VERIFICATIONS.payer.date_of_birth.yaml
+              x-stoplight:
+                id: 4tfkkv33q29ev
+            billing_address:
+              type: object
+              x-stoplight:
+                id: ya9ktk3vt9ddn
+              properties:
+                line_1:
+                  $ref: ../Data-Dict/Verifications/line_1_VERIFICATIONS.payer.billing_address.line_1.yaml
+                  x-stoplight:
+                    id: 5akdfdlz6h5pi
+                line_2:
+                  $ref: ../Data-Dict/Verifications/line_2_VERIFICATIONS.payer.billing_address.line_2.yaml
+                  x-stoplight:
+                    id: fszhtmz92f9oy
+                line_3:
+                  $ref: ../Data-Dict/Verifications/line_3_VERIFICATIONS.payer.billing_address.line_3.yaml
+                  x-stoplight:
+                    id: q1gzywb4wuyqk
+                city:
+                  $ref: ../Data-Dict/Verifications/city_VERIFICATIONS.payer.billing_address.city.yaml
+                  x-stoplight:
+                    id: vuzvi0ynkp2z2
+                state:
+                  $ref: ../Data-Dict/Verifications/state_VERIFICATIONS.payer.billing_address.state.yaml
+                  x-stoplight:
+                    id: 9e4abjbcnfhew
+                postal_code:
+                  $ref: ../Data-Dict/Verifications/postal_code_VERIFICATIONS.payer.billing_address.postal_code.yaml
+                  x-stoplight:
+                    id: b6bp48qapbw6n
+                country:
+                  $ref: ../Data-Dict/Verifications/country_VERIFICATIONS.payer.billing_address.country.yaml
+                  x-stoplight:
+                    id: pziuurhq3a5nb
     create_response:
       type: object
       x-stoplight:

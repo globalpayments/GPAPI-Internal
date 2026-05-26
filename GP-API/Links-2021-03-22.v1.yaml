@@ -939,7 +939,7 @@ paths:
                       x-stoplight:
                         id: nj01chmfs4b14
                       properties:
-                        authentications:
+                        authentication:
                           type: object
                           x-stoplight:
                             id: 1q8jpy8lrshyh

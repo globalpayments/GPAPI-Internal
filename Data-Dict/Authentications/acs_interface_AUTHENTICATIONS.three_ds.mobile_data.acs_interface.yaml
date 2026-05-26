@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: od1a5pvk5324c
+description: |
+  The ACS interface that the challenge will present to the cardholder. Possible values: NATIVE HTML
+example: NATIVE

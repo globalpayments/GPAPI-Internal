@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: ctl8pg81vk2rd
+description: This is a label set by the integrator to identify the Developer
+example: developer-123
+minLength: 1
+maxLength: 50

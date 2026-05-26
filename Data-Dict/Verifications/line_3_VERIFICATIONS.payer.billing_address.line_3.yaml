@@ -1,0 +1,6 @@
+type: string
+x-stoplight:
+  id: pr8os4kvej4ma
+description: Third line of the address.
+example: foyer
+maxLength: 255

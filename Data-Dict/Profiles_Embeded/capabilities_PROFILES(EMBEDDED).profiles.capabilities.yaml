@@ -1,6 +1,6 @@
 type: string
 x-stoplight:
-  id: ybfohqjkk2boa
+  id: l73g0qgsvmf7c
 description: The capabilites which a merchant will be boarded with for this profile.
 example: CARD_PROCESSING_OVER_LIMIT_ENABLE
 enum:

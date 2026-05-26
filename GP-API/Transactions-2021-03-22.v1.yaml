@@ -821,6 +821,41 @@ paths:
                       number: '401777999999011'
                       expiry_month: '12'
                       expiry_year: '26'
+              CNP Sale with Encryption - ECOM:
+                value:
+                  type: SALE
+                  channel: CNP
+                  country: CA
+                  amount: '1000'
+                  currency: CAD
+                  reference: myuniquereference
+                  account_name: transaction-processing
+                  capture_mode: LATER
+                  site_reference: '123_456'
+                  payment_method:
+                    first_name: John
+                    last_name: Doe
+                    entry_mode: ECOM
+                    card:
+                      number: GhytbvxNsh+thrgsBhgfTYU2ccD+Wsh/UihtfRT1oPC/BHTRbj6Da7/RBkiuyGFFHgOp1/mw1A==
+                      cvv: '123'
+                      funding: CREDIT
+                      expiry_month: '12'
+                      expiry_year: '26'
+                      avs_address: string
+                      avs_postal_code: string
+                      decryption_required: 'YES'
+                    encryption:
+                      version: '05'
+                      method: KSN
+                      info: ZWFlNTM4MmYUIBVFDkkjs2UwNjJiYmUzXzE=
+                    authentication:
+                      three_ds:
+                        value: XdgrTyhUtrasbD/hqB
+                        eci: '02'
+                        server_trans_ref: mOT4xySGW22OBHNeOJK1
+                        ds_trans_ref: 74f64ec6-772e-4fe5-862c-3c1086629019
+                        message_version: 2.2.0
         required: true
         description: ''
       responses:
@@ -844,112 +879,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/create_response'
               examples:
-                BLIK:
-                  value:
-                    id: TRN_Nbvdyqxxxx8p5CMr67me2MwEq7xxxx_412191210000
-                    time_created: '2025-07-09T12:28:42.704Z'
-                    type: SALE
-                    status: INITIATED
-                    channel: CNP
-                    capture_mode: AUTO
-                    amount: '1000'
-                    currency: PLN
-                    country: PL
-                    merchant_id: MER_28c5fcexxxxxx95bb1a5125xxxxxxxxx
-                    merchant_name: Test_Merchant
-                    account_id: TRA_a5d4xxxxxxx24195b1efe85xxxxxxxxx
-                    account_name: APM_Transaction_Processing
-                    reference: Test BLIK 202412191212769
-                    payment_method:
-                      result: '01'
-                      message: PENDING
-                      entry_mode: ECOM
-                      provider_narrative: ''
-                      apm:
-                        redirect_url: url
-                        provider: blik
-                        provider_payer_name: NAME NOT PROVIDED
-                        wait_notification: ''
-                        fund_status: ''
-                        optional_redirect: ''
-                        bank:
-                          account_number: ''
-                          iban: ''
-                          identifier_code: ''
-                          name: ''
-                          code: ''
-                        mandate:
-                          reference: ''
-                    platforms:
-                      - type: ECOM
-                        transaction_id: ''
-                        order_id: TRN_Nbvdyqxxxx8p5CMr67me2MwEq7xxxx_412191210000
-                        authcode: ''
-                        pasref: '17520641213700000'
-                    payer:
-                      country: PL
-                      email: ''
-                    batch_id: BATCH_ID
-                    action:
-                      id: ACT_NbvdyqZ1GE8p5CMr67me2MwEq7qNhp
-                      type: INITIATE
-                      time_created: '2025-07-09T12:28:42.704Z'
-                      result_code: SUCCESS
-                      app_id: p2GgW0PntEUiUh4qXhJHPoDqj3xxxxxx
-                      app_name: Test_Automation_App
-                PayU:
-                  value:
-                    id: TRN_JrTB4BDYxxxxxxxHr1iMvxxxxxxrIF_59010000
-                    time_created: '2025-07-09T17:21:11.636Z'
-                    type: SALE
-                    status: INITIATED
-                    channel: CNP
-                    capture_mode: AUTO
-                    amount: '1000'
-                    currency: CZK
-                    country: CZ
-                    merchant_id: MER_28c5fcexxxxxx95bb1a5125xxxxxxxxx
-                    merchant_name: Test_Merchant
-                    account_id: TRA_a5d4xxxxxxx24195b1efe85xxxxxxxxx
-                    account_name: APM_CZ_Transaction_Processing
-                    reference: Test PayU 59010000
-                    payment_method:
-                      result: '01'
-                      message: PENDING
-                      entry_mode: ECOM
-                      provider_narrative: ''
-                      apm:
-                        redirect_url: <<url>>
-                        provider: BANK_PAYMENT
-                        provider_payer_name: Jane
-                        wait_notification: ''
-                        fund_status: ''
-                        optional_redirect: ''
-                        bank:
-                          account_number: ''
-                          iban: ''
-                          identifier_code: ''
-                          name: ''
-                          code: ''
-                        mandate:
-                          reference: ''
-                    platforms:
-                      - type: ECOM
-                        transaction_id: ''
-                        order_id: TRN_JrTB4BDYxxxxxxxHr1iMvxxxxxxrIF_59010000
-                        authcode: ''
-                        pasref: '17520816701800000'
-                    payer:
-                      country: CZ
-                      email: ''
-                    batch_id: BATCH_ID
-                    action:
-                      id: ACT_JrTB4BDY7pB481xHr1iMv8Fo4uNrIF
-                      type: INITIATE
-                      time_created: '2025-07-09T17:21:11.636Z'
-                      result_code: SUCCESS
-                      app_id: p2GgW0xxxxxxUh4qXhJHPoDqjxxxxxxx
-                      app_name: Test_App
                 EBT - Food Stamp Sale:
                   value:
                     id: TRN_kJt5dxxxxxxIqSj0lRwr8GYGxxxxq7
@@ -1179,6 +1108,179 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/transactions_list_real_time'
+              examples:
+                Get List of Transactions:
+                  value:
+                    total_record_count: 1985438
+                    current_page_size: 2
+                    merchant_id: MER_1e4049f6f33145b2a5891332e9783bd9
+                    merchant_name: UCP_Test_Automation_Merchant
+                    account_id: TRA_ed508386da5b4c81b629ed10434d941d
+                    account_name: GPECOM_HPP_Processing
+                    filter:
+                      from_time_created: '2026-03-01T00:00:00.000Z'
+                      to_time_created: '2026-03-31T23:59:59.999Z'
+                    paging:
+                      page_size: 2
+                      page: 1
+                      order: ASC
+                      order_by: TIME_CREATED
+                    transactions:
+                      - id: TRN_M2lwGiHmpKsrWAtF8sHX3ouWlbqU0Y
+                        time_created: '2026-03-01T05:12:10.808Z'
+                        account_id: TRA_1e0a2fdfd79d4013b87d47c4c43882f6
+                        account_name: Portico_Transaction_Processing
+                        status: PREAUTHORIZED
+                        type: SALE
+                        channel: CNP
+                        amount: '2000'
+                        partner_amount: ''
+                        merchant_amount: ''
+                        gratuity_amount: '0'
+                        currency: USD
+                        reference: TRANS-b6467ddc-0e27-4f64-b0b1-ecfaf51946df
+                        description: ''
+                        order_reference: ''
+                        order:
+                          reference: ''
+                        time_created_reference: ''
+                        batch_id: 'BAT_1234'
+                        country: US
+                        site_reference: ''
+                        payment_method:
+                          result: '00'
+                          message: APPROVAL
+                          entry_mode: ECOM
+                          fingerprint: f47e81cee4da44c99d422592ec1e908af47e81cee4da44c99d422592ec1e908af47e81cee4da44c99d422592ec1e908af47e81cee4da44c99d422592ec1e908a
+                          fingerprint_presence_indicator: EXISTS
+                          name: Jone Doe
+                          card:
+                            brand: VISA
+                            authcode: VI2000
+                            brand_reference: '006060440009130'
+                            masked_number_first6last4: 426397XXXXXX5262
+                        currency_conversion:
+                          payer_amount: ''
+                          payer_currency: ''
+                          margin_rate_percentage: ''
+                          exchange_rate: ''
+                          commission_percentage: ''
+                          exchange_rate_source: ''
+                          exchange_source_time: ''
+                        installment:
+                          id: ''
+                          program: ''
+                          terms:
+                            id: ''
+                            time_unit: ''
+                            time_unit_number: ''
+                            interest_rate: ''
+                            first_amount: ''
+                            subsequent_amount: ''
+                            last_amount: ''
+                            total_amount: ''
+                            reference: ''
+                            mode: ''
+                            total_time_unit_count: ''
+                            time_unit_amount: ''
+                            currency: ''
+                            description: ''
+                            expiration_date: ''
+                            expiration_interest_rate: ''
+                            terms_and_conditions_url: ''
+                          mode: ''
+                          count: ''
+                          grace_period_count: ''
+                        action_create_id: ACT_M2lwGiHmpKsrWAtF8sHX3ouWlbqU0Y
+                        parent_resource_id: TRN_M2lwGiHmpKsrWAtF8sHX3ouWlbqU0Y
+                        platforms:
+                          - type: PORTICO
+                            transaction_id: '200123038489'
+                        system:
+                          mid: '4888888123457'
+                          tid: '6561'
+                          name: Portico Testing platform
+                      - id: TRN_FJFkBzaV0F2DOq3tBueWE0x4WTaCf1
+                        time_created: '2026-03-01T06:46:32.407Z'
+                        account_id: TRA_1e0a2fdfd79d4013b87d47c4c43882f6
+                        account_name: Portico_Transaction_Processing
+                        status: PREAUTHORIZED
+                        type: SALE
+                        channel: CNP
+                        amount: '2000'
+                        partner_amount: ''
+                        merchant_amount: ''
+                        gratuity_amount: '0'
+                        currency: USD
+                        reference: TRANS-631e7cca-b92c-4dd2-b163-b18b457901ee
+                        description: ''
+                        order_reference: ''
+                        order:
+                          reference: ''
+                        time_created_reference: ''
+                        batch_id: ''
+                        country: US
+                        site_reference: ''
+                        payment_method:
+                          result: '00'
+                          message: APPROVAL
+                          entry_mode: ECOM
+                          fingerprint: f47e81cee4da44c99d422592ec1e908af47e81cee4da44c99d422592ec1e908af47e81cee4da44c99d422592ec1e908af47e81cee4da44c99d422592ec1e908a
+                          fingerprint_presence_indicator: EXISTS
+                          name: Jone Doe
+                          card:
+                            brand: VISA
+                            authcode: VI2000
+                            brand_reference: '006060440004792'
+                            masked_number_first6last4: 426397XXXXXX5262
+                        currency_conversion:
+                          payer_amount: ''
+                          payer_currency: ''
+                          margin_rate_percentage: ''
+                          exchange_rate: ''
+                          commission_percentage: ''
+                          exchange_rate_source: ''
+                          exchange_source_time: ''
+                        installment:
+                          id: ''
+                          program: ''
+                          terms:
+                            id: ''
+                            time_unit: ''
+                            time_unit_number: ''
+                            interest_rate: ''
+                            first_amount: ''
+                            subsequent_amount: ''
+                            last_amount: ''
+                            total_amount: ''
+                            reference: ''
+                            mode: ''
+                            total_time_unit_count: ''
+                            time_unit_amount: ''
+                            currency: ''
+                            description: ''
+                            expiration_date: ''
+                            expiration_interest_rate: ''
+                            terms_and_conditions_url: ''
+                          mode: ''
+                          count: ''
+                          grace_period_count: ''
+                        action_create_id: ACT_FJFkBzaV0F2DOq3tBueWE0x4WTaCf1
+                        parent_resource_id: TRN_FJFkBzaV0F2DOq3tBueWE0x4WTaCf1
+                        platforms:
+                          - type: PORTICO
+                            transaction_id: '200123039454'
+                        system:
+                          mid: '4888888123457'
+                          tid: '6561'
+                          name: Portico Testing platform
+                    action:
+                      id: ACT_2UWJhx5WONTiWrkohwQ9ou9DHh9O2E
+                      type: TRANSACTION_LIST
+                      time_created: '2026-03-31T10:33:34.749Z'
+                      result_code: SUCCESS
+                      app_id: jb5HXNAwX9Tyo8ck3JQZtIzZh7q8N4GU
+                      app_name: UCP_Test_Automation_Partner_App_1
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -3111,6 +3213,10 @@ components:
           $ref: ../Data-Dict/Transactions/chip_condition_TRANSACTIONS.payment_method.card.chip_condition.yaml
         pin_block:
           $ref: ../Data-Dict/Transactions/pin_block_TRANSACTIONS.payment_method.card.pin_block.yaml
+        pin_key_serial_number:
+          $ref: ../Data-Dict/Transactions/pin_key_serial_number_TRANSACTIONS.payment_method.card.pin_key_serial_number.yaml
+          x-stoplight:
+            id: qklamie93znk8
         account_type:
           $ref: ../Data-Dict/Transactions/account_type_TRANSACTIONS.payment_method.card.account_type.yaml
         cvv:
@@ -3171,6 +3277,10 @@ components:
           $ref: ../Data-Dict/Transactions/track_emulated_TRANSACTIONS.payment_method.card.track_emulated.yaml
           x-stoplight:
             id: ee20p7ty1wchi
+        decryption_required:
+          $ref: ../Data-Dict/Transactions/decryption_required_TRANSACTIONS.payment_method.card.decryption_required.yaml
+          x-stoplight:
+            id: y7yx06441lnbs
     card_response:
       type: object
       x-stoplight:
@@ -3273,6 +3383,15 @@ components:
           $ref: ../Data-Dict/Transactions/payment_account_reference_mode_TRANSACTIONS.payment_method.digital_wallet.payment_account_reference_mode.yaml
           x-stoplight:
             id: 36okdy1ldh1bx
+        decrypt:
+          type: object
+          x-stoplight:
+            id: yu1y9tqjuny4d
+          properties:
+            id:
+              $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.payment_method.digital_wallet.decrypt.id.yaml
+              x-stoplight:
+                id: vutur49zmo74t
         brand_reference:
           $ref: ../Data-Dict/Transactions/brand_reference_TRANSACTIONS.payment_method.digital_wallet.brand_reference.yaml
           x-stoplight:
@@ -4036,6 +4155,14 @@ components:
       properties:
         id:
           $ref: ../Data-Dict/Transactions/id_TRANSACTIONS.id.yaml
+        account_id:
+          $ref: ../Data-Dict/Transactions/account_id_TRANSACTIONS.account_id.yaml
+          x-stoplight:
+            id: 167x58x31t5ui
+        account_name:
+          $ref: ../Data-Dict/Transactions/account_name_TRANSACTIONS.account_name.yaml
+          x-stoplight:
+            id: il5byyqm6p6tw
         time_created:
           $ref: ../Data-Dict/Transactions/time_created_TRANSACTIONS.time_created.yaml
         status:

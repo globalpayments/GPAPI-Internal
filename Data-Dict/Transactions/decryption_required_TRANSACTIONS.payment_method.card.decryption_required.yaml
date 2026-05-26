@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: x89sgcccju31l
+enum:
+  - 'YES'
+  - 'NO'
+description: Indicates whether Global Payments must decrypt the merchant’s encrypted data to process the transaction.
+examples:
+  - 'YES'

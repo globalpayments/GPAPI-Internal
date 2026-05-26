@@ -1,0 +1,365 @@
+openapi: 3.1.0
+x-stoplight:
+  id: o97542k1mbbsa
+info:
+  x-gp-yaml-file-version: 1
+  title: Decrypt
+  version: 2021 03 22
+  description: Decrypt represents the decryption of a digital wallet for a specific transaction.
+  contact:
+    name: API Integrations
+    email: api.integrations@globalpay.com
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+paths:
+  /decrypt:
+    parameters: []
+    post:
+      summary: Decrypt Digital Wallet
+      tags:
+        - Decrypt a Digital Wallet
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/post_decrypt_response'
+              examples: {}
+        '404':
+          description: User Not Found
+      operationId: create-decryption
+      description: "Decrypt a digital wallet which allows merchants to perfrom additional Fraud or Risk management actions and send the transaction for 3DS authentication.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
+      x-stoplight:
+        id: b26d41l6dt9ec
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization_installment
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/post_decrypt_request'
+            examples:
+              Decrypt Click to Pay:
+                value:
+                  account_name: Transaction_Processing
+                  type: DECRYPT
+                  channel: CNP
+                  payment_method:
+                    name: James Mason
+                    entry_mode: IN_APP
+                    digital_wallet:
+                      provider: CLICK_TO_PAY
+                      brand: VISA
+                      payment_token:
+                        data: eyJraWQiOiJ...
+                        dpa_reference: eyJraWQiOiJ...
+                        data_type_indicator: FULL
+components:
+  schemas:
+    post_decrypt_request:
+      title: post_decrypt_request
+      x-stoplight:
+        id: 7q2rti24kjnqe
+      type: object
+      required:
+        - account_name
+      properties:
+        account_name:
+          $ref: ../Data-Dict/Installments/account_name_INSTALLMENTS.account_name.yaml
+          x-stoplight:
+            id: czjkwjhppxey8
+        type:
+          $ref: ../Data-Dict/Decrypt/type_DECRYPT.type.yaml
+          x-stoplight:
+            id: 0s37827zga42u
+        channel:
+          $ref: ../Data-Dict/Decrypt/channel_DECRYPT.channel.yaml
+          x-stoplight:
+            id: c5bwxxe8u8b0n
+        country:
+          $ref: ../Data-Dict/Decrypt/country_DECRYPT.country.yaml
+          x-stoplight:
+            id: f73k80u7f7e85
+        currency:
+          $ref: ../Data-Dict/Decrypt/currency_DECRYPT.currency.yaml
+          x-stoplight:
+            id: xql4cd3qw3zjn
+        payment_method:
+          type: object
+          x-stoplight:
+            id: w3pk1k2nbfvy2
+          properties:
+            name:
+              $ref: ../Data-Dict/Decrypt/name_DECRYPT.payment_method.name.yaml
+              x-stoplight:
+                id: 8hufnrxwve2wm
+            entry_mode:
+              $ref: ../Data-Dict/Installments/entry_mode_INSTALLMENTS.payment_method.entry_mode.yaml
+              x-stoplight:
+                id: nq3ad0xeej5pq
+            digital_wallet:
+              type: object
+              x-stoplight:
+                id: aemq5lf0z6dm1
+              required:
+                - provider
+              properties:
+                provider:
+                  $ref: ../Data-Dict/Decrypt/provider_DECRYPT.payment_method.digital_wallet.provider.yaml
+                  x-stoplight:
+                    id: btyy0l7bqs5as
+                brand:
+                  $ref: ../Data-Dict/Decrypt/brand_DECRYPT.payment_method.digital_wallet.brand.yaml
+                  x-stoplight:
+                    id: lwpveahcbu1ul
+                payment_token:
+                  type: object
+                  x-stoplight:
+                    id: k2ca51fq1sx4f
+                  required:
+                    - data
+                    - dpa_reference
+                  properties:
+                    data:
+                      $ref: ../Data-Dict/Decrypt/data_Decrypt.payment_method.digital_wallet.payment_token.data.yaml
+                      x-stoplight:
+                        id: yah5x7oytsr6n
+                    dpa_reference:
+                      $ref: ../Data-Dict/Decrypt/dpa_reference_Decrypt.payment_method.digital_wallet.payment_token.dpa_reference.yaml
+                      x-stoplight:
+                        id: pe0ibh65rsxca
+                    data_type_indicator:
+                      $ref: ../Data-Dict/Decrypt/data_type_indicator_Decrypt.payment_method.digital_wallet.payment_token.data_type_indicator.yaml
+                      x-stoplight:
+                        id: 4frg7y9xff7lo
+    post_decrypt_response:
+      title: post_decrypt_response
+      x-stoplight:
+        id: ftwx37thi48oh
+      type: object
+      properties:
+        id:
+          $ref: ../Data-Dict/Decrypt/id_DECRYPT.id.yaml
+          x-stoplight:
+            id: hfg8q2re515fa
+        time_created:
+          $ref: ../Data-Dict/Decrypt/time_created_DECRYPT.time_created.yaml
+          x-stoplight:
+            id: 3v1en90edkc72
+        type:
+          $ref: ../Data-Dict/Decrypt/status_DECRYPT.status.yaml
+          x-stoplight:
+            id: 8knpyay5kdxaa
+        status:
+          $ref: ../Data-Dict/Installments/status_INSTALLMENTS.status.yaml
+          x-stoplight:
+            id: wpfprn83rdvuo
+        channel:
+          $ref: ../Data-Dict/Decrypt/channel_DECRYPT.channel.yaml
+          x-stoplight:
+            id: buz0m7l43op9y
+        merchant_id:
+          $ref: ../Data-Dict/Decrypt/merchant_id_DECRYPT.merchant_id.yaml
+          x-stoplight:
+            id: bmlj78flm044j
+        merchant_name:
+          $ref: ../Data-Dict/Decrypt/merchant_name_DECRYPT.merchant_name.yaml
+          x-stoplight:
+            id: jvou3djcwzevs
+        account_id:
+          $ref: ../Data-Dict/Decrypt/account_id_DECRYPT.account_id.yaml
+          x-stoplight:
+            id: 7hxrjb26v1591
+        account_name:
+          $ref: ../Data-Dict/Decrypt/account_name_DECRYPT.account_name.yaml
+          x-stoplight:
+            id: drria0lkvjphe
+        reference:
+          $ref: ../Data-Dict/Decrypt/reference_DECRYPT.reference.yaml
+          x-stoplight:
+            id: wi1bamauomg11
+        payment_method:
+          type: object
+          x-stoplight:
+            id: 97izyctj9qqmc
+          properties:
+            id:
+              $ref: ../Data-Dict/Decrypt/id_DECRYPT.payment_method.id.yaml
+              x-stoplight:
+                id: z695newkjelg1
+            entry_mode:
+              $ref: ../Data-Dict/Decrypt/entry_mode_DECRYPT.payment_method.entry_mode.yaml
+              x-stoplight:
+                id: 426ndk81tp5jn
+            narrative:
+              $ref: ../Data-Dict/Decrypt/narrative_DECRYPT.payment_method.narrative.yaml
+              x-stoplight:
+                id: 3u6d1xyvdol66
+            digital_wallet:
+              type: object
+              x-stoplight:
+                id: ywqybdmk9727m
+              properties:
+                provider:
+                  $ref: ../Data-Dict/Decrypt/provider_DECRYPT.payment_method.digital_wallet.provider.yaml
+                  x-stoplight:
+                    id: 15txen3zgs08x
+                funding:
+                  $ref: ../Data-Dict/Decrypt/funding_DECRYPT.payment_method.digital_wallet.funding.yaml
+                  x-stoplight:
+                    id: rc34fgijokcqi
+                token_format:
+                  $ref: ../Data-Dict/Decrypt/token_format_DECRYPT.payment_method.digital_wallet.token_format.yaml
+                  x-stoplight:
+                    id: 3hd52563nznh2
+                number_last4:
+                  $ref: ../Data-Dict/Decrypt/token_last4_DECRYPT.payment_method.digital_wallet.token_last4.yaml
+                  x-stoplight:
+                    id: l9we8cwmxtm04
+                card_time_last_used:
+                  $ref: ../Data-Dict/Decrypt/card_time_last_used_DECRYPT.payment_method.digital_wallet.card_time_last_used.yaml
+                  x-stoplight:
+                    id: hi7ygo6n3yp8w
+                card_bin:
+                  $ref: ../Data-Dict/Card_Bins/card_bin_CARD_BINS.card_bin.yaml
+                  x-stoplight:
+                    id: dfl70g7321yjr
+                eci:
+                  $ref: ../Data-Dict/Decrypt/eci_DECRYPT.payment_method.digital_wallet.eci.yaml
+                  x-stoplight:
+                    id: dmy9cuykyifyr
+                payment_account_reference:
+                  $ref: ../Data-Dict/Decrypt/payment_account_reference_DECRYPT.payment_method.digital_wallet.payment_account_reference.yaml
+                  x-stoplight:
+                    id: e9pac2jybkxz3
+                brand:
+                  $ref: ../Data-Dict/Installments/brand_INSTALLMENTS.payment_method.card.brand.yaml
+                  x-stoplight:
+                    id: hj14v7aw9k0ie
+                authcode:
+                  $ref: ../Data-Dict/Decrypt/authcode_DECRYPT.payment_method.digital_wallet.authcode.yaml
+                  x-stoplight:
+                    id: ibef18nt92dtz
+                brand_reference:
+                  $ref: ../Data-Dict/Decrypt/brand_reference_DECRYPT.payment_method.digital_wallet.brand_reference.yaml
+                  x-stoplight:
+                    id: 584801lzpkm8f
+                image:
+                  type: object
+                  x-stoplight:
+                    id: 1kq5rc1lxxx8h
+                  properties:
+                    width:
+                      $ref: ../Data-Dict/Decrypt/width_DECRYPT.payment_method.digital_wallet.image.width.yaml
+                      x-stoplight:
+                        id: 41yjhfryrgq29
+                    height:
+                      $ref: ../Data-Dict/Decrypt/height_DECRYPT.payment_method.digital_wallet.image.height.yaml
+                      x-stoplight:
+                        id: pt5m4sl6g90iq
+                    url:
+                      $ref: ../Data-Dict/Decrypt/url_DECRYPT.payment_method.digital_wallet.image.url.yaml
+                      x-stoplight:
+                        id: t092qyk3938m6
+                    status:
+                      $ref: ../Data-Dict/Decrypt/status_DECRYPT.payment_method.digital_wallet.image.status.yaml
+                      x-stoplight:
+                        id: gn5r7u0n2tm16
+        payer:
+          type: object
+          x-stoplight:
+            id: 3rjokoydsp0m9
+          properties:
+            first_name:
+              $ref: ../Data-Dict/Decrypt/first_name_DECRYPT.payer.first_name.yaml
+              x-stoplight:
+                id: iwetkcmtlvi87
+            last_name:
+              $ref: ../Data-Dict/Decrypt/last_name_DECRYPT.payer.last_name.yaml
+              x-stoplight:
+                id: gw7rjy1xe6gxr
+            name:
+              $ref: ../Data-Dict/Decrypt/name_DECRYPT.payer.name.yaml
+              x-stoplight:
+                id: qo9zik6f2fjkf
+            email:
+              $ref: ../Data-Dict/Decrypt/email_DECRYPT.payer.email.yaml
+              x-stoplight:
+                id: jhmwx9nycq5we
+            reference:
+              $ref: ../Data-Dict/Decrypt/reference_DECRYPT.payer.reference.yaml
+              x-stoplight:
+                id: q31yl6fnync1t
+            language:
+              $ref: ../Data-Dict/Decrypt/language_DECRYPT.payer.language.yaml
+              x-stoplight:
+                id: 9lxhoizyt97nc
+            mobile_phone:
+              type: object
+              x-stoplight:
+                id: n5j3v4nf5qff0
+              properties:
+                country_code:
+                  $ref: ../Data-Dict/Decrypt/country_code_DECRYPT.payer.mobile_phone.country_code.yaml
+                  x-stoplight:
+                    id: xwm23q7kmal6q
+                subscriber_number:
+                  $ref: ../Data-Dict/Decrypt/subscriber_number_DECRYPT.payer.mobile_phone.subscriber_number.yaml
+                  x-stoplight:
+                    id: z516a1jvv6r5q
+            verification_type:
+              $ref: ../Data-Dict/Decrypt/identity_type_DECRYPT.payer.identity_type.yaml
+              x-stoplight:
+                id: 1pqsy4r8bcxt9
+            time_created:
+              $ref: ../Data-Dict/Decrypt/time_created_DECRYPT.payer.time_created.yaml
+              x-stoplight:
+                id: prckog0s91ixx
+            time_last_updated:
+              $ref: ../Data-Dict/Decrypt/time_last_updated_DECRYPT.payer.time_last_updated.yaml
+              x-stoplight:
+                id: fpve21q5f2qbh
+            billing_address:
+              type: object
+              x-stoplight:
+                id: ynjbk97pc2zbh
+              properties:
+                country:
+                  $ref: ../Data-Dict/Decrypt/country_DECRYPT.payer.addresses.country.yaml
+                  x-stoplight:
+                    id: 5i3lp8xh6z1kr
+        action:
+          type: object
+          x-stoplight:
+            id: v7d7fd053qwa5
+          properties:
+            id:
+              $ref: ../Data-Dict/Installments/id_INSTALLMENTS.action.id.yaml
+              x-stoplight:
+                id: rzvy5vw6tgrcg
+            type:
+              $ref: ../Data-Dict/Decrypt/type_DECRYPT.action.type.yaml
+              x-stoplight:
+                id: k62eu2t88lhf4
+            time_created:
+              $ref: ../Data-Dict/Installments/time_created_INSTALLMENTS.action.time_created.yaml
+              x-stoplight:
+                id: 5epp7a7o6vyie
+            result_code:
+              $ref: ../Data-Dict/Installments/result_code_INSTALLMENTS.action.result_code.yaml
+              x-stoplight:
+                id: 8v3gyo9x9c0qg
+            app_id:
+              $ref: ../Data-Dict/Installments/app_id_INSTALLMENTS.action.app_id.yaml
+              x-stoplight:
+                id: 84asfpyp63qwr
+            app_name:
+              $ref: ../Data-Dict/Installments/app_name_INSTALLMENTS.action.app_name.yaml
+              x-stoplight:
+                id: ptwqf5hvodqv4

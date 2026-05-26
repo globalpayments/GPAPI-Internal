@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: gmlbxax4sd8nf
+description: Indicates the date and time after which the link can no longer be used or paid. Please note that the timezone is in UTC+0
+example: '2025-12-20T23:59:59Z'

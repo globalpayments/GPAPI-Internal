@@ -1,0 +1,7 @@
+type: string
+x-stoplight:
+  id: x0zxtg4rkik1h
+description: Indicates the specific action taken.
+example: PROFILE_LIST
+enum:
+  - PROFILE_LIST
