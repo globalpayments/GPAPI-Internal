@@ -676,6 +676,9 @@ paths:
               type: object
               required:
                 - type
+                - usage_mode
+                - name
+                - description
               properties:
                 merchant_id:
                   $ref: ../Data-Dict/Links/merchant_id_LINKS.merchant_id.yaml
