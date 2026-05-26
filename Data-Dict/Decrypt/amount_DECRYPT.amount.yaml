@@ -1,0 +1,5 @@
+type: string
+x-stoplight:
+  id: 72iskv73kt9c0
+description: The amount to transfer between Payer and Merchant for a SALE or a REFUND. It is always represented in the lowest denomination of the related currency.
+example: 11099
