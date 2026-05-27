@@ -94,6 +94,40 @@ paths:
                       method: KSN
                       info: RVNRGvbAEkHI=
                       type: ASCII
+              Perform verification request with payer and bank transfer details:
+                value:
+                  merchant_id: MER_7a20bd695b6c4ca8b5cedb8300b40e66
+                  account_id: TRA_ae0784fab6f246c0b676f66f7c9c434a
+                  channel: CNP
+                  currency: USD
+                  country: US
+                  capture_mode: AUTO
+                  reference: TRANS-20180114123459878
+                  lane_id: '2272338'
+                  payment_method:
+                    first_name: Jane
+                    last_name: Doe
+                    entry_mode: ECOM
+                    narrative: '123'
+                    bank_transfer:
+                      account_number: '123456678'
+                      account_type: SAVING
+                      bank:
+                        code: '083908420'
+                        name: First Union
+                  payer:
+                    name: ANGELA SMITH
+                    reference: '123'
+                    date_of_birth: '1967-08-13'
+                    landline_phone: '235555'
+                    mobile_phone: '222222'
+                    billing_address:
+                      line_1: line_1
+                      line_2: line_2
+                      city: test
+                      state: AZ
+                      postal_code: '22114'
+                      country: USA
         required: true
       responses:
         '200':
@@ -148,6 +182,34 @@ paths:
                       result_code: SUCCESS
                       app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
                       app_name: Postman_Collection_Test
+                Perform verification request with payer and bank transfer details:
+                  value:
+                    id: VER_PSvsqKiH3UVpBqS1FUusWFZokZn6xv
+                    time_created: '2026-05-27T10:37:02.895Z'
+                    type: VERIFICATION
+                    status: VERIFIED
+                    channel: CNP
+                    country: US
+                    merchant_id: MER_7a20bd695b6c4ca8b5cedb8300b40e66
+                    merchant_name: internet2
+                    account_id: TRA_ae0784fab6f246c0b676f66f7c9c434a
+                    account_name: Mindbody_Processing
+                    reference: TRANS-20180114123459878
+                    payment_method:
+                      result: A0000
+                      message: Success
+                      bank_transfer:
+                        account_number: XXXXX6678
+                        account_type: SAVING
+                        bank:
+                          name: First Union
+                    action:
+                      id: ACT_PSvsqKiH3UVpBqS1FUusWFZokZn6xv
+                      type: VERIFY
+                      time_created: '2026-05-27T10:37:02.895Z'
+                      result_code: SUCCESS
+                      app_id: VuT4qLPs98hwVMnGAPkWz3KDIuAumlwz
+                      app_name: ecom_transit_app
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
