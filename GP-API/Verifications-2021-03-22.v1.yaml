@@ -121,6 +121,12 @@ paths:
                     date_of_birth: '1967-08-13'
                     landline_phone: '235555'
                     mobile_phone: '222222'
+                    home_phone:
+                      country_code: '44'
+                      subscriber_number: '1234512346'
+                    work_phone:
+                      country_code: '44'
+                      subscriber_number: '1234512346'
                     billing_address:
                       line_1: line_1
                       line_2: line_2
@@ -184,8 +190,8 @@ paths:
                       app_name: Postman_Collection_Test
                 Perform verification request with payer and bank transfer details:
                   value:
-                    id: VER_PSvsqKiH3UVpBqS1FUusWFZokZn6xv
-                    time_created: '2026-05-27T10:37:02.895Z'
+                    id: VER_2GjnPZynN2bciMlcApl0GSkme7U5xj
+                    time_created: '2026-05-27T10:53:55.134Z'
                     type: VERIFICATION
                     status: VERIFIED
                     channel: CNP
@@ -204,9 +210,9 @@ paths:
                         bank:
                           name: First Union
                     action:
-                      id: ACT_PSvsqKiH3UVpBqS1FUusWFZokZn6xv
+                      id: ACT_2GjnPZynN2bciMlcApl0GSkme7U5xj
                       type: VERIFY
-                      time_created: '2026-05-27T10:37:02.895Z'
+                      time_created: '2026-05-27T10:53:55.134Z'
                       result_code: SUCCESS
                       app_id: VuT4qLPs98hwVMnGAPkWz3KDIuAumlwz
                       app_name: ecom_transit_app
