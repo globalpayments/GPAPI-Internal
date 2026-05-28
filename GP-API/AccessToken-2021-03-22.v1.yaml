@@ -129,6 +129,7 @@ paths:
         - MER_HLD
         - MER_REL
         - MER_DOC
+        - MER_DEC
 components:
   schemas:
     request:
