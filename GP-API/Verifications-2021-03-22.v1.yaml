@@ -94,7 +94,7 @@ paths:
                       method: KSN
                       info: RVNRGvbAEkHI=
                       type: ASCII
-              Perform verification request with payer and bank transfer details:
+              Perform ACH verification to validate bank account details:
                 value:
                   merchant_id: MER_7a20bd695b6c4ca8b5cedb8300b40e66
                   account_id: TRA_ae0784fab6f246c0b676f66f7c9c434a
@@ -188,7 +188,7 @@ paths:
                       result_code: SUCCESS
                       app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
                       app_name: Postman_Collection_Test
-                Perform verification request with payer and bank transfer details:
+                Perform ACH verification to validate bank account details:
                   value:
                     id: VER_2GjnPZynN2bciMlcApl0GSkme7U5xj
                     time_created: '2026-05-27T10:53:55.134Z'
