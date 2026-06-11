@@ -94,6 +94,46 @@ paths:
                       method: KSN
                       info: RVNRGvbAEkHI=
                       type: ASCII
+              Perform ACH verification to validate bank account details:
+                value:
+                  merchant_id: MER_7a20bd695b6c4ca8b5cedb8300b40e66
+                  account_id: TRA_ae0784fab6f246c0b676f66f7c9c434a
+                  channel: CNP
+                  currency: USD
+                  country: US
+                  capture_mode: AUTO
+                  reference: TRANS-20180114123459878
+                  lane_id: '2272338'
+                  payment_method:
+                    first_name: Jane
+                    last_name: Doe
+                    entry_mode: ECOM
+                    narrative: '123'
+                    bank_transfer:
+                      account_number: '123456678'
+                      account_type: SAVING
+                      bank:
+                        code: '083908420'
+                        name: First Union
+                  payer:
+                    name: ANGELA SMITH
+                    reference: '123'
+                    date_of_birth: '1967-08-13'
+                    landline_phone: '235555'
+                    mobile_phone: '222222'
+                    home_phone:
+                      country_code: '44'
+                      subscriber_number: '1234512346'
+                    work_phone:
+                      country_code: '44'
+                      subscriber_number: '1234512346'
+                    billing_address:
+                      line_1: line_1
+                      line_2: line_2
+                      city: test
+                      state: AZ
+                      postal_code: '22114'
+                      country: USA
         required: true
       responses:
         '200':
@@ -148,6 +188,34 @@ paths:
                       result_code: SUCCESS
                       app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
                       app_name: Postman_Collection_Test
+                Perform ACH verification to validate bank account details:
+                  value:
+                    id: VER_2GjnPZynN2bciMlcApl0GSkme7U5xj
+                    time_created: '2026-05-27T10:53:55.134Z'
+                    type: VERIFICATION
+                    status: VERIFIED
+                    channel: CNP
+                    country: US
+                    merchant_id: MER_7a20bd695b6c4ca8b5cedb8300b40e66
+                    merchant_name: internet2
+                    account_id: TRA_ae0784fab6f246c0b676f66f7c9c434a
+                    account_name: Mindbody_Processing
+                    reference: TRANS-20180114123459878
+                    payment_method:
+                      result: A0000
+                      message: Success
+                      bank_transfer:
+                        account_number: XXXXX6678
+                        account_type: SAVING
+                        bank:
+                          name: First Union
+                    action:
+                      id: ACT_2GjnPZynN2bciMlcApl0GSkme7U5xj
+                      type: VERIFY
+                      time_created: '2026-05-27T10:53:55.134Z'
+                      result_code: SUCCESS
+                      app_id: VuT4qLPs98hwVMnGAPkWz3KDIuAumlwz
+                      app_name: ecom_transit_app
         '400':
           $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
         '401':
@@ -184,7 +252,7 @@ components:
         account_id:
           $ref: ../Data-Dict/Verifications/account_id_VERIFICATIONS.account_id.yaml
           x-stoplight:
-            id: m941ci8dap2rm
+            id: mhuorah2695as
         channel:
           $ref: ../Data-Dict/Verifications/channel_VERIFICATIONS.channel.yaml
         currency:
@@ -282,11 +350,36 @@ components:
                   $ref: ../Data-Dict/Verifications/avs_address_VERIFICATIONS.payment_method.card.avs_address.yaml
                 avs_postal_code:
                   $ref: ../Data-Dict/Verifications/avs_postal_code_VERIFICATIONS.payment_method.card.avs_postal_code.yaml
-      description: ''
                 decryption_required:
                   $ref: ../Data-Dict/Verifications/decryption_required_VERIFICATIONS.payment_method.card.decryption_required.yaml
                   x-stoplight:
                     id: 4p9o51wy8jv3l
+            bank_transfer:
+              type: object
+              x-stoplight:
+                id: ihchh3m2o6vxn
+              properties:
+                account_number:
+                  $ref: ../Data-Dict/Verifications/account_number_VERIFICATIONS.payment_method.bank_transfer.account_number.yaml
+                  x-stoplight:
+                    id: 5cdshdpwp64f3
+                account_type:
+                  $ref: ../Data-Dict/Verifications/account_type_VERIFICATIONS.payment_method.bank_transfer.account_type.yaml
+                  x-stoplight:
+                    id: udavy6yxdh5z6
+                bank:
+                  type: object
+                  x-stoplight:
+                    id: ahgrba9yno2ww
+                  properties:
+                    code:
+                      $ref: ../Data-Dict/Verifications/code_VERIFICATIONS.payment_method.bank_transfer.bank.code.yaml
+                      x-stoplight:
+                        id: hsajsafy8009x
+                    name:
+                      $ref: ../Data-Dict/Verifications/name_VERIFICATIONS.payment_method.bank_transfer.bank.name.yaml
+                      x-stoplight:
+                        id: 3359vruuqfs8v
         payer:
           type: object
           x-stoplight:
@@ -445,7 +538,29 @@ components:
                 tag_response:
                   $ref: ../Data-Dict/Verifications/tag_response_VERIFICATIONS.payment_method.card.tag_response.yaml
                   x-stoplight:
-                    id: krlhnqz7vixer
+                    id: zt6h1pd9b185x
+            bank_transfer:
+              type: object
+              x-stoplight:
+                id: e3lmo5mxjejr2
+              properties:
+                account_number:
+                  $ref: ../Data-Dict/Verifications/account_number_VERIFICATIONS.payment_method.bank_transfer.account_number.yaml
+                  x-stoplight:
+                    id: u2nqwi39gdzvo
+                account_type:
+                  $ref: ../Data-Dict/Verifications/account_type_VERIFICATIONS.payment_method.bank_transfer.account_type.yaml
+                  x-stoplight:
+                    id: zc0m3zf9h7afq
+                bank:
+                  type: object
+                  x-stoplight:
+                    id: xo3z87zl0jpaq
+                  properties:
+                    name:
+                      $ref: ../Data-Dict/Verifications/name_VERIFICATIONS.payment_method.bank_transfer.bank.name.yaml
+                      x-stoplight:
+                        id: oz13yjo8jdqaa
         batch_id:
           $ref: ../Data-Dict/Verifications/batch_id_VERIFICATIONS.batch_id.yaml
         action:
