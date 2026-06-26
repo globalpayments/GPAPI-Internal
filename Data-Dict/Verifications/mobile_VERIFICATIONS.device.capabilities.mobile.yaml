@@ -1,0 +1,17 @@
+type: array
+x-stoplight:
+  id: ddrwzsi9tc6zh
+description: Describes the mobile features a device has.
+example:
+  - INTEGRATED_CARD_READER
+items:
+  type: string
+  enum:
+    - INTEGRATED_CARD_READER
+    - SEPARATE_CARD_READER
+    - OFF_THE_SHELF
+    - SOFTWARE_BASED_PIN_ENTRY
+  x-stoplight:
+    id: kmk2m3kx9wavp
+minLength: 1
+maxLength: 50

@@ -1,0 +1,10 @@
+type: string
+x-stoplight:
+  id: lkdw34kcmm0xh
+description: This field indicates the ability of the device and software to update or change the card information
+example: 'NO'
+enum:
+  - 'YES'
+  - 'NO'
+minLength: 1
+maxLength: 50

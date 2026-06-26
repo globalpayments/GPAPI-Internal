@@ -1,0 +1,6 @@
+type: number
+x-stoplight:
+  id: n2scz0s6jbipr
+description: The number of lines that can be used to display information on the device.
+minLength: 1
+maxLength: 50
