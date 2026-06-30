@@ -10,6 +10,7 @@ info:
     url: 'https://developer.globalpay.com/?gp-api=true'
     email: api.integrations@globalpay.com
   version: 2021 03 22
+  summary: ''
 servers:
   - url: 'https://apis.sandbox.globalpay.com/ucp'
     description: Sandbox Environment
@@ -468,6 +469,80 @@ components:
                   $ref: ../Data-Dict/Verifications/country_VERIFICATIONS.payer.billing_address.country.yaml
                   x-stoplight:
                     id: pziuurhq3a5nb
+        device:
+          type: object
+          x-stoplight:
+            id: pxnuwlz9w2t9v
+          properties:
+            type:
+              $ref: ../Data-Dict/Verifications/type_VERIFICATIONS.device.type.yaml
+              x-stoplight:
+                id: jj91znmtcrrpc
+            reference:
+              $ref: ../Data-Dict/Verifications/reference_VERIFICATIONS.device.reference.yaml
+              x-stoplight:
+                id: ew1vz6tf7x1d0
+            capabilities:
+              x-stoplight:
+                id: dqat1pjol5xoc
+              type: object
+              properties:
+                entry_modes:
+                  $ref: ../Data-Dict/Verifications/entry_modes_VERIFICATIONS.device.capabilities.entry_modes.yaml
+                  x-stoplight:
+                    id: 3jh40kjzv5xno
+                payer_verifications:
+                  $ref: ../Data-Dict/Verifications/payer_verifications_VERIFICATIONS.device.capabilities.payer_verifications.yaml
+                  x-stoplight:
+                    id: eg002inywnp9w
+                mobile:
+                  $ref: ../Data-Dict/Verifications/mobile_VERIFICATIONS.device.capabilities.mobile.yaml
+                  x-stoplight:
+                    id: 8jnggzlc427bb
+                enabled_response:
+                  $ref: ../Data-Dict/Verifications/enabled_response_VERIFICATIONS.device.capabilities.enabled_response.yaml
+                  x-stoplight:
+                    id: lg25tp7qwkc10
+                authorization_modes:
+                  $ref: ../Data-Dict/Verifications/authorization_modes_VERIFICATIONS.device.capabilities.authorization_modes.yaml
+                  x-stoplight:
+                    id: bb2crontioh8x
+                attendance_modes:
+                  $ref: ../Data-Dict/Verifications/attendance_modes_VERIFICATIONS.device.capabilities.attendance_modes.yaml
+                  x-stoplight:
+                    id: 4vjw3haqwzou0
+                fraud:
+                  $ref: ../Data-Dict/Verifications/fraud_VERIFICATIONS.device.capabilities.fraud.yaml
+                  x-stoplight:
+                    id: 35hbzpeert885
+                display_line_count:
+                  $ref: ../Data-Dict/Verifications/display_line_count_VERIFICATIONS.device.capabilities.display_line_count.yaml
+                  x-stoplight:
+                    id: 5gsja3qtv6iem
+                location:
+                  $ref: ../Data-Dict/Verifications/location_VERIFICATIONS.device.capabilities.location.yaml
+                  x-stoplight:
+                    id: p9zvlenckqxju
+                output:
+                  $ref: ../Data-Dict/Verifications/output_VERIFICATIONS.device.capabilities.output.yaml
+                  x-stoplight:
+                    id: knc3v78ae136e
+                card_capture:
+                  $ref: ../Data-Dict/Verifications/card_capture_VERIFICATIONS.device.capabilities.card_capture.yaml
+                  x-stoplight:
+                    id: 7yozhrt4yvvzi
+                max_pin_count:
+                  $ref: ../Data-Dict/Verifications/max_pin_count_VERIFICATIONS.device.capabilities.max_pin_count.yaml
+                  x-stoplight:
+                    id: gj752w33kue33
+                card_update:
+                  $ref: ../Data-Dict/Verifications/card_update_VERIFICATIONS.device.capabilities.card_update.yaml
+                  x-stoplight:
+                    id: dhzo5k68ddv52
+        initiator:
+          $ref: ../Data-Dict/Verifications/initiator_VERIFICATIONS.initiator.yaml
+          x-stoplight:
+            id: qrs8d73epihfw
     create_response:
       type: object
       x-stoplight:
