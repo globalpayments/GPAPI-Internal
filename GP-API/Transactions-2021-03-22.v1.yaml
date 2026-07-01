@@ -1144,7 +1144,7 @@ paths:
                         order:
                           reference: ''
                         time_created_reference: ''
-                        batch_id: 'BAT_1234'
+                        batch_id: BAT_1234
                         country: US
                         site_reference: ''
                         payment_method:
@@ -2427,8 +2427,8 @@ components:
                     $ref: ../Data-Dict/Transactions/shipping_discount_TRANSACTIONS.order.items.shipping_discount.yaml
                   url:
                     $ref: ../Data-Dict/Transactions/url_TRANSACTIONS.order.items.url.yaml
-                  'tax_id_reference ':
-                    $ref: ../Data-Dict/Transactions/tax_id_reference _TRANSACTIONS.order.items.tax_id_reference .yaml
+                  tax_id_reference:
+                    $ref: ../Data-Dict/Transactions/tax_id_reference_TRANSACTIONS.order.items.tax_id_reference.yaml
                     x-stoplight:
                       id: 14vcja5ek6qcv
                   funding:
