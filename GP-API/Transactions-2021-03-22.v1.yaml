@@ -2878,7 +2878,7 @@ components:
               x-stoplight:
                 id: 4h3e1phy88mz0
             sub_merchant_business_phone:
-              $ref: ../Data-Dict/Transactions/sub_merchant_business_phone _TRANSACTIONS.payment_facilitator.sub_merchant_business_phone .yaml
+              $ref: ../Data-Dict/Transactions/sub_merchant_business_phone_TRANSACTIONS.payment_facilitator.sub_merchant_business_phone.yaml
               x-stoplight:
                 id: bj9ajw8bej2q9
             iso_reference:
