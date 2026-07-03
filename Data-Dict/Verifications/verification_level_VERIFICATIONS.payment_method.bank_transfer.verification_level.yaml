@@ -1,0 +1,9 @@
+type: string
+x-stoplight:
+  id: bx6n7oltmwu2i
+description: Determines the level at which the ACH account is verified by the host system.
+example: LEVEL_1
+enum:
+  - LEVEL_1
+  - LEVEL_2
+  - LEVEL_3
