@@ -1,0 +1,77 @@
+name: Regenerate API components from data model
+
+# For the demo: trigger it manually from the GitHub UI (Actions tab -> Run workflow).
+# Later, Power Automate will call this same workflow via the GitHub API instead
+# of a human clicking the button - just add:
+#   repository_dispatch:
+#     types: [datamodel-updated]
+# as a second trigger below once that piece is ready.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pandas openpyxl
+
+      - name: Create a new branch
+        id: branch
+        run: |
+          BRANCH_NAME="data-model-update-$(date +'%Y-%m-%d-%H%M')"
+          git checkout -b "$BRANCH_NAME"
+          echo "branch_name=$BRANCH_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Run the data model script
+        run: python datamodelimport2.py
+
+      - name: Commit generated YAML
+        run: |
+          git config user.name "data-model-bot"
+          git config user.email "data-model-bot@users.noreply.github.com"
+          git add output/
+          # Only commit if something actually changed, so empty runs don't
+          # create pointless PRs.
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate API components from latest data model"
+            git push origin "${{ steps.branch.outputs.branch_name }}"
+            echo "changes_found=true" >> "$GITHUB_ENV"
+          else
+            echo "No changes detected - nothing to commit."
+            echo "changes_found=false" >> "$GITHUB_ENV"
+          fi
+
+      - name: Open pull request
+        if: env.changes_found == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr create \
+            --title "Data model update: ${{ steps.branch.outputs.branch_name }}" \
+            --body "Auto-generated from the latest datamodel.xlsx. Review the diff before merging - Copilot code review will also leave comments here once configured." \
+            --base main \
+            --head "${{ steps.branch.outputs.branch_name }}"
+
+      # Optional: notify a Teams channel directly from the workflow, as a
+      # fallback/alternative to doing it from Power Automate.
+      # Uncomment once you have a Teams "Incoming Webhook" URL saved as a
+      # repo secret called TEAMS_WEBHOOK_URL.
+      #
+      # - name: Notify Teams
+      #   if: env.changes_found == 'true'
+      #   run: |
+      #     curl -H "Content-Type: application/json" -d '{"text": "New data model PR is up for review."}' "${{ secrets.TEAMS_WEBHOOK_URL }}"
