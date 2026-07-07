@@ -65,13 +65,27 @@ jobs:
             --body "Auto-generated from the latest datamodel.xlsx. Review the diff before merging - Copilot code review will also leave comments here once configured." \
             --base main \
             --head "${{ steps.branch.outputs.branch_name }}"
-
+            
       - name: Notify Teams
         run: |
           curl -X POST "${{ secrets.TEAMS_WEBHOOK_URL }}" \
             -H "Content-Type: application/json" \
             -d '{
-              "message":"✅ API Data Model Pull Request created successfully."
+              "type":"AdaptiveCard",
+              "$schema":"http://adaptivecards.io/schemas/adaptive-card.json",
+              "version":"1.4",
+              "body":[
+                {
+                  "type":"TextBlock",
+                  "size":"Large",
+                  "weight":"Bolder",
+                  "text":"✅ API Data Model PR Created"
+                },
+                {
+                  "type":"TextBlock",
+                  "text":"A new pull request has been generated automatically from the data model update."
+                }
+              ]
             }'
       
             # Optional: notify a Teams channel directly from the workflow, as a
