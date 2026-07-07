@@ -66,12 +66,20 @@ jobs:
             --base main \
             --head "${{ steps.branch.outputs.branch_name }}"
 
-      # Optional: notify a Teams channel directly from the workflow, as a
-      # fallback/alternative to doing it from Power Automate.
-      # Uncomment once you have a Teams "Incoming Webhook" URL saved as a
-      # repo secret called TEAMS_WEBHOOK_URL.
-      #
-      # - name: Notify Teams
-      #   if: env.changes_found == 'true'
-      #   run: |
-      #     curl -H "Content-Type: application/json" -d '{"text": "New data model PR is up for review."}' "${{ secrets.TEAMS_WEBHOOK_URL }}"
+      - name: Notify Teams
+        run: |
+          curl -X POST "${{ secrets.TEAMS_WEBHOOK_URL }}" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "message":"✅ API Data Model Pull Request created successfully."
+            }'
+      
+            # Optional: notify a Teams channel directly from the workflow, as a
+            # fallback/alternative to doing it from Power Automate.
+            # Uncomment once you have a Teams "Incoming Webhook" URL saved as a
+            # repo secret called TEAMS_WEBHOOK_URL.
+            #
+            # - name: Notify Teams
+            #   if: env.changes_found == 'true'
+            #   run: |
+            #     curl -H "Content-Type: application/json" -d '{"text": "New data model PR is up for review."}' "${{ secrets.TEAMS_WEBHOOK_URL }}"
