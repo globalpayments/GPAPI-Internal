@@ -1,13 +1,12 @@
 name: Regenerate API components from data model
 
-# For the demo: trigger it manually from the GitHub UI (Actions tab -> Run workflow).
-# Later, Power Automate will call this same workflow via the GitHub API instead
-# of a human clicking the button - just add:
-#   repository_dispatch:
-#     types: [datamodel-updated]
-# as a second trigger below once that piece is ready.
 on:
   workflow_dispatch:
+    inputs:
+      modifiedBy:
+        description: "Person who modified the Excel file"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -20,6 +19,10 @@ jobs:
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
+
+      - name: Show modified by
+        run: |
+          echo "Modified By: ${{ github.event.inputs.modifiedBy }}"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -43,9 +46,9 @@ jobs:
         run: |
           git config user.name "data-model-bot"
           git config user.email "data-model-bot@users.noreply.github.com"
+
           git add output/
-          # Only commit if something actually changed, so empty runs don't
-          # create pointless PRs.
+
           if ! git diff --cached --quiet; then
             git commit -m "Regenerate API components from latest data model"
             git push origin "${{ steps.branch.outputs.branch_name }}"
@@ -57,16 +60,20 @@ jobs:
 
       - name: Open pull request
         if: env.changes_found == 'true'
+        id: create_pr
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh pr create \
+          PR_URL=$(gh pr create \
             --title "Data model update: ${{ steps.branch.outputs.branch_name }}" \
-            --body "Auto-generated from the latest datamodel.xlsx. Review the diff before merging - Copilot code review will also leave comments here once configured." \
+            --body "Auto-generated from the latest datamodel.xlsx. Review the diff before merging." \
             --base main \
-            --head "${{ steps.branch.outputs.branch_name }}"
-            
+            --head "${{ steps.branch.outputs.branch_name }}")
+
+          echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
+
       - name: Notify Teams
+        if: env.changes_found == 'true'
         run: |
           curl -X POST "${{ secrets.TEAMS_WEBHOOK_URL }}" \
             -H "Content-Type: application/json" \
@@ -79,21 +86,31 @@ jobs:
                   "type":"TextBlock",
                   "size":"Large",
                   "weight":"Bolder",
-                  "text":"✅ API Data Model PR Created"
+                  "text":"✅ API Data Model Pull Request Created"
                 },
                 {
                   "type":"TextBlock",
-                  "text":"A new pull request has been generated automatically from the data model update."
+                  "text":"Modified By: ${{ github.event.inputs.modifiedBy }}"
+                },
+                {
+                  "type":"TextBlock",
+                  "text":"Branch: ${{ steps.branch.outputs.branch_name }}"
+                },
+                {
+                  "type":"TextBlock",
+                  "text":"PR URL:"
+                },
+                {
+                  "type":"TextBlock",
+                  "wrap": true,
+                  "text":"${{ steps.create_pr.outputs.pr_url }}"
+                }
+              ],
+              "actions":[
+                {
+                  "type":"Action.OpenUrl",
+                  "title":"Open Pull Request",
+                  "url":"${{ steps.create_pr.outputs.pr_url }}"
                 }
               ]
             }'
-      
-            # Optional: notify a Teams channel directly from the workflow, as a
-            # fallback/alternative to doing it from Power Automate.
-            # Uncomment once you have a Teams "Incoming Webhook" URL saved as a
-            # repo secret called TEAMS_WEBHOOK_URL.
-            #
-            # - name: Notify Teams
-            #   if: env.changes_found == 'true'
-            #   run: |
-            #     curl -H "Content-Type: application/json" -d '{"text": "New data model PR is up for review."}' "${{ secrets.TEAMS_WEBHOOK_URL }}"
