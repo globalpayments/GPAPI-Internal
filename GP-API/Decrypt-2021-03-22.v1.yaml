@@ -10,8 +10,6 @@ info:
     name: API Integrations
     email: api.integrations@globalpay.com
     url: https://developer.globalpay.com
-  license:
-    name: Global Payments API License
 servers:
   - url: 'https://apis.sandbox.globalpay.com/ucp'
     description: Sandbox Environment
