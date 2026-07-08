@@ -12,7 +12,6 @@ info:
     url: https://developer.globalpay.com
   license:
     name: Global Payments API License
-    url: 'https://developer.globalpay.com/terms-conditions'
 servers:
   - url: 'https://apis.sandbox.globalpay.com/ucp'
     description: Sandbox Environment
