@@ -85,6 +85,35 @@ def format_example(type_, example):
     return example
 
 
+# A single-line plain (unquoted) YAML scalar is INVALID/ambiguous when it
+# contains a ": " or trailing ":" (read as a mapping), a " #" (read as a
+# comment), or starts with a YAML indicator character. The sheet's prose
+# descriptions routinely contain ": " (e.g. "...Note for European
+# merchants: This field is mandatory for SCA."), which made the emitted
+# file unparseable. Detect these and emit the value double-quoted instead.
+_YAML_PLAIN_UNSAFE = re.compile(r":(\s|$)|(^|\s)#|^[!&*\[\]{}>|@`%\"'?,]|^[-?:](\s|$)")
+
+
+def plain_unsafe(value):
+    return bool(value) and bool(_YAML_PLAIN_UNSAFE.search(value))
+
+
+def dquote(value):
+    # Minimal valid YAML double-quoted scalar: only backslash and double
+    # quote need escaping; ": ", "#", apostrophes etc. are all safe inside.
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def render_scalar(value):
+    # Render a single-line scalar safely: leave it bare when it is a valid
+    # plain scalar (so already-correct output is byte-for-byte unchanged),
+    # otherwise double-quote it. Assumes numeric/date/bool quoting has NOT
+    # already been applied (call on raw text).
+    if value == "":
+        return value
+    return dquote(value) if plain_unsafe(value) else value
+
+
 # Converts:
 # ACCESS_TOKEN -> Access_Token
 # RISK_ASSESSMENTS -> Risk_Assessments
@@ -108,7 +137,7 @@ def writecomponent(type_, description, example, enums, format_, minimum=None, ma
             for line in description:
                 lines.append(f"  {line}\n")
         else:
-            lines.append(f"description: {description}\n")
+            lines.append(f"description: {render_scalar(description)}\n")
 
     if example:
         if type_ == "array":
@@ -132,6 +161,10 @@ def writecomponent(type_, description, example, enums, format_, minimum=None, ma
                 lines.append(f"  - {quote_value(p)}\n")
         else:
             example = format_example(type_, example)
+            # format_example only quotes numeric/date/bool-like string
+            # examples; also guard structurally-unsafe text (": ", "#", ...).
+            if type_ == "string" and not example.startswith('"') and plain_unsafe(example):
+                example = dquote(example)
             lines.append(f"example: {example}\n")
 
     if format_:
@@ -193,7 +226,9 @@ for sheet_name in excel_file.sheet_names:
 
     print(f"\nProcessing sheet: {sheet_name}")
 
-    df = excel_file.parse(sheet_name, header=None)
+    # keep_default_na=False: do NOT let pandas coerce literal cell values like
+    # "NA"/"NULL"/"N/A" into NaN (they are real values, e.g. region_code example "NA").
+    df = excel_file.parse(sheet_name, header=None, keep_default_na=False)
 
     level = 0
     currentobjs = []
@@ -201,7 +236,7 @@ for sheet_name in excel_file.sheet_names:
     current_filename = None
 
     folder_name = format_folder_name(sheet_name)
-    folder = os.path.join("output", folder_name)
+    folder = os.path.join("Data-Dict", folder_name)
 
     for _, row in df.iterrows():
 
