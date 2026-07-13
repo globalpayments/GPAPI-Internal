@@ -2,184 +2,162 @@ type: string
 description: The currency of the amount in ISO-4217(alpha-3).
 example: USD
 enum:
-  - AED
+  - USD
+  - EUR
+  - CAD
   - AFN
-  - ALL
-  - AMD
-  - AOA
+  - DZD
   - ARS
-  - AUD
+  - AMD
   - AWG
+  - AUD
   - AZN
-  - BAM
-  - BBD
-  - BDT
-  - BHD
-  - BIF
-  - BMD
-  - BND
-  - BOB
-  - BOV
-  - BRL
   - BSD
-  - BTN
-  - BWP
+  - BHD
+  - THB
+  - PAB
+  - BBD
   - BYN
   - BZD
-  - CAD
-  - CDF
-  - CHE
-  - CHF
-  - CHW
-  - CLF
+  - BMD
+  - VEF
+  - BOB
+  - BRL
+  - BND
+  - BGN
+  - BIF
+  - CVE
   - CLP
-  - CNY
   - COP
-  - COU
+  - KMF
+  - CDF
+  - NIO
   - CRC
   - CUP
-  - CVE
   - CZK
-  - DJF
+  - GMD
   - DKK
+  - MKD
+  - DJF
+  - STD
   - DOP
-  - DZD
+  - VND
+  - XCD
   - EGP
-  - ERN
+  - SVC
   - ETB
-  - EUR
-  - FJD
   - FKP
-  - GBP
-  - GEL
+  - FJD
+  - HUF
   - GHS
   - GIP
-  - GMD
+  - HTG
+  - PYG
   - GNF
-  - GTQ
   - GYD
   - HKD
-  - HNL
-  - HTG
-  - HUF
-  - IDR
-  - ILS
-  - INR
-  - IQD
-  - IRR
+  - UAH
   - ISK
+  - INR
+  - IRR
+  - IQD
   - JMD
   - JOD
-  - JPY
   - KES
-  - KGS
-  - KHR
-  - KMF
-  - KPW
-  - KRW
-  - KWD
-  - KYD
-  - KZT
-  - LAK
-  - LBP
-  - LKR
-  - LRD
-  - LSL
-  - LYD
-  - MAD
-  - MDL
-  - MGA
-  - MKD
-  - MMK
-  - MNT
-  - MOP
-  - MRU
-  - MUR
-  - MVR
-  - MWK
-  - MXN
-  - MXV
-  - MYR
-  - MZN
-  - NAD
-  - NGN
-  - NIO
-  - NOK
-  - NPR
-  - NZD
-  - OMR
-  - PAB
-  - PEN
   - PGK
-  - PHP
+  - HRK
+  - KWD
+  - AOA
+  - MMK
+  - LAK
+  - GEL
+  - LBP
+  - ALL
+  - HNL
+  - SLL
+  - LRD
+  - LYD
+  - SZL
+  - LSL
+  - MGA
+  - MWK
+  - MYR
+  - MUR
+  - MXN
+  - MDL
+  - MAD
+  - MZN
+  - BOV
+  - NGN
+  - ERN
+  - NAD
+  - NPR
+  - ANG
+  - ILS
+  - TWD
+  - NZD
+  - BTN
+  - KPW
+  - NOK
+  - MRO
+  - TOP
   - PKR
-  - PLN
-  - PYG
+  - MOP
+  - CUC
+  - UYU
+  - PHP
+  - GBP
+  - BWP
   - QAR
+  - GTQ
+  - ZAR
+  - OMR
+  - KHR
   - RON
-  - RSD
+  - MVR
+  - IDR
   - RUB
   - RWF
-  - SAR
-  - SBD
-  - SCR
-  - SDG
-  - SEK
-  - SGD
   - SHP
-  - SLE
+  - SAR
+  - RSD
+  - SCR
+  - SGD
+  - PEN
+  - SBD
+  - KGS
   - SOS
-  - SRD
-  - SSP
-  - STN
-  - SVC
-  - SYP
-  - SZL
-  - THB
   - TJS
-  - TMT
-  - TND
-  - TOP
-  - TRY
-  - TTD
-  - TWD
-  - TZS
-  - UAH
-  - UGX
-  - USD
-  - USN
-  - UYI
-  - UYU
-  - UYW
-  - UZS
-  - VED
-  - VES
-  - VND
-  - VUV
-  - WST
-  - XAD
-  - XAF
-  - XAG
-  - XAU
-  - XBA
-  - XBB
-  - XBC
-  - XBD
-  - XCD
-  - XCG
-  - XDR
-  - XOF
-  - XPD
-  - XPF
-  - XPT
+  - SSP
+  - LKR
   - XSU
-  - XTS
-  - XUA
-  - XXX
+  - SDG
+  - SRD
+  - SEK
+  - CHF
+  - SYP
+  - BDT
+  - WST
+  - TZS
+  - KZT
+  - TTD
+  - MNT
+  - TND
+  - TRY
+  - TMT
+  - AED
+  - UGX
+  - CLF
+  - COU
+  - UZS
+  - VUV
+  - KRW
   - YER
-  - ZAR
+  - JPY
+  - CNY
   - ZMW
-  - ZWG
+  - ZWL
+  - PLN
 minLength: 3
 maxLength: 3
 
