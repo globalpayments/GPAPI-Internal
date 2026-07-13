@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: n9ux0mq2bk5re
 description: Indicates whether a challenge is requested for this transaction. The Issuer may override whatever preference is specified in this field. Allowed values please refer to authentication specification
 example: NO_PREFERENCE
 enum:
@@ -15,3 +13,4 @@ enum:
   - CHALLENGE_REQUESTED_PROMPT_FOR_WHITELIST
 minLength: 1
 maxLength: 50
+

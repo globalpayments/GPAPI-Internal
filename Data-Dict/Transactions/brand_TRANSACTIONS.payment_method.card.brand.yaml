@@ -12,3 +12,4 @@ enum:
   - EBT
 minLength: 1
 maxLength: 50
+

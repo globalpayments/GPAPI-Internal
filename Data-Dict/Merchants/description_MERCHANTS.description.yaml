@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 5m95y8r8pdjl9
 description: A description of the merchant's business.
 example: Retail
 minLength: 1
 maxLength: 255
+

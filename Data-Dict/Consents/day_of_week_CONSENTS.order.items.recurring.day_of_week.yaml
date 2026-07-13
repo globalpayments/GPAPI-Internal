@@ -1,13 +1,14 @@
 type: string
-description: >
- Day of week that the RECURRING payment occurs on. Required if both
+description: |
+  Day of week that the RECURRING payment occurs on. Required if both
   frequency_type is WEEK
   frequency_type is MONTH and day_of_month is not specified
 enum:
- - SUN
- - MON
- - TUE
- - WED
- - THU
- - FRI
- - SAT
+  - SUN
+  - MON
+  - TUE
+  - WED
+  - THU
+  - FRI
+  - SAT
+

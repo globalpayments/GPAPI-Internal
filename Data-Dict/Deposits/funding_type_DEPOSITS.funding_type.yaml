@@ -1,5 +1,7 @@
 type: string
-x-stoplight:
-  id: g67hpy82yk5ki
 description: Indicates if the amount relates to a Debit or Credit to the merchant's bank account.
 example: DEBIT
+enum:
+  - DEBIT
+  - CREDIT
+

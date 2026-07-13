@@ -1,5 +1,4 @@
-x-stoplight:
-  id: gpyi5n6xkf8ts
 type: string
 description: The amount of the transfer in the merchant's currency that is funded to the merchant.
-example: "11099"
+example: "1099"
+

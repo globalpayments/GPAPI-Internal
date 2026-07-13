@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: mj770zg6vbw99
-description: The percentage at which funding will be disabled on an acocunt. The percentage is calulated by dividing the ach_month_to_date_amount by the  ach_monthly_limit_amount.
+description: The percentage at which funding will be disabled on an account. The percentage is calculated by dividing the bank_transfer_month_to_date_amount by the bank_transfer_monthly_limit_amount.
 example: "100"
+

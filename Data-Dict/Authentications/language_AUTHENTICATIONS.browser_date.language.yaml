@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: ae91qzrgam6zx
 description: The language the browser is set to.
 minLength: 1
 maxLength: 50
+

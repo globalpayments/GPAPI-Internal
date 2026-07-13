@@ -1,10 +1,9 @@
 type: string
-x-stoplight:
-  id: 9ig0sjklrjgsf
 description: Indicates if the purchased items were verified against IIAS (Inventory Information Approval System) as qualified for healthcare.
 enum:
-  - 'YES'
-  - 'NO'
+  - "YES"
+  - "NO"
   - EXEMPTED
 minLength: 1
 maxLength: 50
+

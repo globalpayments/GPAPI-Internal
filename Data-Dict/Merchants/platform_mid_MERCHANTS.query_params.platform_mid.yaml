@@ -1,0 +1,4 @@
+type: string
+description: The MID associated with any processing the merchant may do
+example: "85214574"
+

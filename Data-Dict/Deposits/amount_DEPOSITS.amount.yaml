@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: q18i0fn4fbsbh
-description: 'The amount that should be credited or debited to a bank account, for a deposit. It is always represented in the lowest denomination of the related currency.'
-example: '500'
+description: The amount that should be credited or debited to a bank account, for a deposit. It is always represented in the lowest denomination of the related currency.
+example: "500"
+

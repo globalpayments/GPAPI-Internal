@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: g0b63fgko4i6r
 description: The reference used for the address. It can also be a Store ID.
-example: 52478961
+example: "52478961"
 minLength: 1
 maxLength: 50
+

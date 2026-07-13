@@ -1,0 +1,4 @@
+type: string
+description: The full name of the payer.
+example: James Mason
+

@@ -1,0 +1,10 @@
+type: string
+description: |
+  The type of token created. minLength:
+  * `Bearer` - Indicates that the holder or bearer of this access token can access the API.
+example: Bearer
+enum:
+  - Bearer
+minLength: 1
+maxLength: 50
+

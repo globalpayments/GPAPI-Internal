@@ -1,0 +1,4 @@
+type: string
+description: The start time to search for in a range, using the resource time_last_updated value.
+example: "2026-05-03"
+

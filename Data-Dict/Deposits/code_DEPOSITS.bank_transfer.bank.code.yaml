@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: yskrw9pbtdiet
 description: The local identifier code for the bank.
-example: '124002971'
+example: "124002971"
 maxLength: 50
+

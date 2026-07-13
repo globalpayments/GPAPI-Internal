@@ -1,4 +1,5 @@
 type: string
-description: The merchant name that exists on the Global Payments system.
+description: The merchant name that exists on the platform.
 minLength: 1
 maxLength: 50
+

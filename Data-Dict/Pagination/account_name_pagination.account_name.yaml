@@ -1,0 +1,4 @@
+type: string
+description: A meaningful label that better identifies the account.
+example: transaction_processing
+

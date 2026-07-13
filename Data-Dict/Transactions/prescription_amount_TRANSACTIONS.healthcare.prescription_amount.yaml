@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: sc43n4lw8459a
 description: The amount of the health care transaction attributed to prescription expenses. Available for MasterCard and Visa transactions.
 minLength: 1
 maxLength: 50
+

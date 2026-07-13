@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: yoi4tyu725ou0
 description: The name of merchant associated with the merchant management account.
 example: test_QA452
 minLength: 1
 maxLength: 50
+

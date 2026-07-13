@@ -1,8 +1,7 @@
 type: array
-x-stoplight:
-  id: 0lo0ot6l3uv35
-description: An array of payment methods  configured for this routing logic.
-example: CARDS
+description: An array of payment methods configured for this routing logic.
+example:
+  - CARDS
 items:
   type: string
   enum:
@@ -12,5 +11,4 @@ items:
     - BNPL
     - DIGITAL_WALLET
     - UNKNOWN
-  x-stoplight:
-    id: r8v8yzc0p290j
+

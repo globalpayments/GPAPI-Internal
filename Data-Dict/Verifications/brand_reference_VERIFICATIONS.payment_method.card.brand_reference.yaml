@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: pf1rea1g5b2e7
 description: The unique reference created by the brands/schemes to uniquely identify the transaction.
-example: '000000321000010'
+example: "000000321000010"
 maxLength: 50
+

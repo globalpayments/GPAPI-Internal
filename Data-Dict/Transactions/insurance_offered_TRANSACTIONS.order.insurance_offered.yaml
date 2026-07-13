@@ -1,8 +1,9 @@
 type: string
 description: Indicates where insurance was offered with the order.
-example: 'NO'
+example: "NO"
 enum:
-  - 'YES'
-  - 'NO'
+  - "YES"
+  - "NO"
 minLength: 1
 maxLength: 50
+

@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: 06lg606w6g7l2
 description: The result message from the risk assessment service that describes the result given.
+

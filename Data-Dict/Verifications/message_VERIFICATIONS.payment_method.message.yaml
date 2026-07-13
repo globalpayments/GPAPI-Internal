@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: iokkebtgqzd6w
 description: Result message from the payment method provider corresponding to the result code.
+

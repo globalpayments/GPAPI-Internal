@@ -1,13 +1,12 @@
 type: string
-x-stoplight:
-  id: e6ye1aoxbohc4
 description: |
-  Indicates where a transaction is in its lifecycle. 
-    * `BATCHED `- A Transaction has been successfully Batched 
-    * `CAPTURED` - A Transaction has been successfully authorized and captured. The funding process will commence once the transaction remains in this status. 
+  Indicates where a transaction is in its lifecycle.
+  * `BATCHED `- A Transaction has been successfully Batched
+  * `CAPTURED` - A Transaction has been successfully authorized and captured. The funding process will commence once the transaction remains in this status.
 example: BATCHED
 enum:
   - BATCHED
   - CAPTURED
 minLength: 1
 maxLength: 50
+

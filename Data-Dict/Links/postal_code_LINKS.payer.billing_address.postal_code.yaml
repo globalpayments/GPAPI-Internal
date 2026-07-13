@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: ijj0imbdp89sl
 description: Postal code of the billing address.
-example: 90210
+example: "90210"
 minLength: 1
 maxLength: 50
+

@@ -1,11 +1,12 @@
 type: string
 description: |
   Indicates who initiated the payment method code to execute the transaction.
-         * `PAYER` - The consumer who is paying the merchant.
-         * `MERCHANT` - The business who is providing goods or services to the payer.
+  * `PAYER` - The consumer who is paying the merchant.
+  * `MERCHANT` - The business who is providing goods or services to the payer.
 example: PAYER
 enum:
   - PAYER
   - MERCHANT
 minLength: 1
 maxLength: 50
+

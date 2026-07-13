@@ -1,16 +1,18 @@
-title: output_TRANSACTIONS.device.capabilities.output
-x-stoplight:
-  id: i1w5efaslplvp
-description: |-
+type: string
+description: |
   Indicates the output capabilities of the device.
-       * `NONE` - The device has no output capability. 
-       * `PRINT` - The device has the ability to print. 
-       * `DISPLAY` - The device has display capability. 
-       * `PRINT_AND_DISPLAY` - The device has print and display capability. 
-       * `UNKNOWN` - The device's output capability is unknown. 
+  * `NONE` - The device has no output capability.
+  * `PRINT` - The device has the ability to print.
+  * `DISPLAY` - The device has display capability.
+  * `PRINT_AND_DISPLAY` - The device has print and display capability.
+  * `UNKNOWN` - The device's output capability is unknown.
+example: PRINT
 enum:
   - NONE
   - PRINT
   - DISPLAY
   - PRINT_AND_DISPLAY
   - UNKNOWN
+minLength: 1
+maxLength: 50
+

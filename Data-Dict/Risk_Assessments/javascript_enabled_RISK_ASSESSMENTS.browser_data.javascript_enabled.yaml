@@ -1,8 +1,7 @@
 type: string
-x-stoplight:
-  id: k3wcgdipdjnji
 description: Whether the browser can execute Javascript.
-example: 'YES'
+example: "YES"
 enum:
-  - 'YES'
-  - 'NO'
+  - "YES"
+  - "NO"
+

@@ -1,12 +1,13 @@
 type: array
-description: >
-  The type of address being provided 
-    * PERSONAL - The personal address of the person. 
-    * PREVIOUS_PERSONAL - The previous personal address of the person (if time at PERSONAL address is less than 24 months). 
+description: |
+  The type of address being provided
+  "*PERSONAL - The personal address of the person.
+  *PREVIOUS_PERSONAL - The previous personal address of the person (if time at PERSONAL address is less than 24 months). "
 example:
   - PERSONAL
 items:
   type: string
   enum:
-   - PERSONAL
-   - PREVIOUS_PERSONAL
+    - PERSONAL
+    - PREVIOUS_PERSONAL
+

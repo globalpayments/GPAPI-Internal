@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: pw0kix11g3mei
-description: Unique identifier for the Payer on the Global Payments system.
-example: PYR_e1f1a86a10944ae9abea5b091450b692
+description: Unique identifier for the Payer on the platform.
+example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
 minLength: 1
 maxLength: 50
+

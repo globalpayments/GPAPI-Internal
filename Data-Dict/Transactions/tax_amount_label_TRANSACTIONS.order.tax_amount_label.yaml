@@ -2,3 +2,4 @@ type: string
 description: A label to associate with the tax amount. This is typically a currency code or symbol.
 minLength: 1
 maxLength: 50
+

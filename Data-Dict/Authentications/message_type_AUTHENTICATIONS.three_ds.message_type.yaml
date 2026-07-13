@@ -1,11 +1,10 @@
 type: string
-x-stoplight:
-  id: 2jbnrzi0izmoj
 description: |
   Indicates what is the authentication value format used.
-      * `PAREQ`
-      * `CREQ`
+  * `PAREQ`
+  * `CREQ`
 example: CREQ
 enum:
   - PAREQ
   - CREQ
+

@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: ud5wfpivtabhg
 description: Indicates the specific action taken.
 example: CHECK_AVAILABILITY
 enum:
@@ -9,3 +7,4 @@ enum:
   - CHECK_AVAILABILITY
 minLength: 1
 maxLength: 50
+

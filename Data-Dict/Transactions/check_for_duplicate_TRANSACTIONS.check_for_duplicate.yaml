@@ -1,9 +1,10 @@
 type: string
 description: This flag is set by the merchant to indicate if duplicate checking on this transaction can be skipped
-example: 'NO'
-default: 'NO'
+example: "NO"
+default: "NO"
 enum:
-  - 'YES'
-  - 'NO'
+  - "YES"
+  - "NO"
 minLength: 1
 maxLength: 50
+

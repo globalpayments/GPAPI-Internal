@@ -1,5 +1,4 @@
-type: string
-x-stoplight:
-  id: kcc2cs3q9kc8y
+type: number
 description: The number of times a link has been viewed.
 example: 10
+

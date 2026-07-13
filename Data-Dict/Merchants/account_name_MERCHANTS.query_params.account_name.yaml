@@ -1,0 +1,6 @@
+type: string
+description: A meaningful label that better identifies the account.
+example: my_merchants
+minLength: 1
+maxLength: 50
+

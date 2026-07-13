@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: m5k6n9p34kdbu
 description: Indicates the specific action taken.
 example: ADDRESS_LIST
 enum:
   - ADDRESS_LIST
+

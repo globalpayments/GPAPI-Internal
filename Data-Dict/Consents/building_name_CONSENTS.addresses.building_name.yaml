@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: cn27po6tk3j9p
-description: 'The name associated with the address home/building, Example The name of the store/merchant making the request.'
+description: The name associated with the address home/building, Example The name of the store/merchant making the request.
 minLength: 1
 maxLength: 50
+

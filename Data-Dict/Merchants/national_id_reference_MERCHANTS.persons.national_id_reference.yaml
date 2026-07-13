@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 1675zzflo35ia
-description: 'The national id number or reference for the person for their nationality. For example for Americans this would be SSN, for Canadians it would be the SIN, for Britains it would be the NIN.'
+description: The national id number or reference for the person for their nationality. For example for Americans this would be SSN, for Canadians it would be the SIN, for Britains it would be the NIN.
 example: "123456789"
 minLength: 1
 maxLength: 50
+

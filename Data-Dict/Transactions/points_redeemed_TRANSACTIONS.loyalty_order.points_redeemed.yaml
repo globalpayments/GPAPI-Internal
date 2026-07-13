@@ -1,0 +1,4 @@
+type: string
+description: This is the count of points that have been redeemed.
+example: "500"
+

@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: p2078367tzb6c
 description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to.
 example: DEP_128932Y328Y92
+

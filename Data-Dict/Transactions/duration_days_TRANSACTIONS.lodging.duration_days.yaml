@@ -1,12 +1,10 @@
 type: number
-description: >
+description: |
   The total number of days of the lodging stay. For authorization requests this value indicates the number of days covered by the advance payment. For incremental authorization requests this value indicates the number of additional days added to the auto rental or hotel stay. Please note the following conditions for this field:
-
-  * `This is mandatory for all US Visa CPS Hotel or Auto Rental transactions`
-
-  * `This is optional for all US Visa CPS Hotel or Auto Rental incremental authorizations.`
-  
-  * `If checkin / checkout is the same day send value as 1`
-minimum: 01
-maximum: 99
+  *This is mandatory for all US Visa CPS Hotel or Auto Rental transactions
+  *This is optional for all US Visa CPS Hotel or Auto Rental incremental authorizations.
+  *If checkin / checkout is the same day send value as 1
 example: 5
+minimum: 1
+maximum: 99
+

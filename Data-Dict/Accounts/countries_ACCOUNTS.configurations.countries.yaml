@@ -1,10 +1,5 @@
 type: array
-x-stoplight:
-  id: az466jzezb2o4
-description: An array of countries  configured for this routing logic.
+description: An array of countries configured for this routing logic.
 items:
   type: string
-  enum:
-    - null
-  x-stoplight:
-    id: 9lewvnjeac9tb
+

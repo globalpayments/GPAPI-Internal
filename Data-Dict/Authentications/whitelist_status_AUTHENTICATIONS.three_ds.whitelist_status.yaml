@@ -1,14 +1,12 @@
 type: string
-x-stoplight:
-  id: c8bc01sj01twd
 description: |
   Enables the communication of trusted beneficiary/whitelist status between the ACS, the DS and the 3DS Requestor (Merchant).
-      * `WHITELISTED_BY_CARDHOLDER`
-      * `NOT_WHITELISTED_BY_CARDHOLDER`
-      * `NOT_ELIGIBLE`
-      * `PENDING_CARDHOLDER_CONFIRMATION`
-      * `REJECTED_BY_CARDHOLDER`
-      * `WHITELIST_STATUS_UNKNOWN`
+  * `WHITELISTED_BY_CARDHOLDER`
+  * `NOT_WHITELISTED_BY_CARDHOLDER`
+  * `NOT_ELIGIBLE`
+  * `PENDING_CARDHOLDER_CONFIRMATION`
+  * `REJECTED_BY_CARDHOLDER`
+  * `WHITELIST_STATUS_UNKNOWN`
 example: WHITELISTED_BY_CARDHOLDER
 enum:
   - WHITELISTED_BY_CARDHOLDER
@@ -19,3 +17,4 @@ enum:
   - WHITELIST_STATUS_UNKNOWN
 minLength: 1
 maxLength: 50
+

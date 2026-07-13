@@ -1,5 +1,4 @@
 type: number
-x-stoplight:
-  id: 5jqrvmu8yt75t
 description: The total number of items.
 example: 123
+

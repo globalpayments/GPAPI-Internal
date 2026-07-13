@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: pqei1e6j8zcet
 description: Language used by the payer
 example: en
 minLength: 1
 maxLength: 50
+

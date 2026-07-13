@@ -1,5 +1,4 @@
 type: number
-x-stoplight:
-  id: pow59y7r84ef4
 description: The total number of Debit card transactions for this brand.
 example: 80
+

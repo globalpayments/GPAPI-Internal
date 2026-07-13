@@ -1,0 +1,4 @@
+type: string
+description: A description of the goods or services sold by the company/location.
+example: "Car Washes"
+

@@ -1,8 +1,7 @@
 type: string
-x-stoplight:
-  id: frld5p7kt6749
-description: >
-  For ELECTRONIC_DELIVERY, the email address to which the merchandise was delivered. The field must be submitted in the form name@host.domain. 
-  Note for European merchants - This field is recommended for SCA.
+description: |
+  For ELECTRONIC_DELIVERY, the email address to which the merchandise was delivered. The field must be submitted in the form name@host.domain.
+  Note for European merchants: This field is recommended for SCA.
 minLength: 1
 maxLength: 100
+

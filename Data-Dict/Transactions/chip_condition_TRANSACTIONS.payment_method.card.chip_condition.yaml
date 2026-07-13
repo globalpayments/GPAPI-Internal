@@ -1,10 +1,10 @@
 type: string
-description: |-
-  Indicates if a fallback mechanism was used to obtain the card information when EMV/chip did not work as expected. 
-                       * `PREV_SUCCESS` - indicates the previous transaction with this card was a success. 
-                       * `PREV_FAILED` - indicates the previous transaction with this card failed.
-                       * `NON_CHIP_TRANSACTION` - indicates this was not a chip transaction.
-                       * `UNKNOWN` - indicates the reason is unknown. 
+description: |
+  Indicates if a fallback mechanism was used to obtain the card information when EMV/chip did not work as expected.
+  * `PREV_SUCCESS` - indicates the previous transaction with this card was a success.
+  * `PREV_FAILED` - indicates the previous transaction with this card failed.
+  * `NON_CHIP_TRANSACTION` - indicates this was not a chip transaction.
+  * `UNKNOWN` - indicates the reason is unknown.
 example: PREV_SUCCESS
 enum:
   - PREV_SUCCESS
@@ -13,3 +13,4 @@ enum:
   - UNKNOWN
 minLength: 1
 maxLength: 50
+

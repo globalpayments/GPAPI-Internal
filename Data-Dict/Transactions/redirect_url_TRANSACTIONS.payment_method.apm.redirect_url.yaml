@@ -1,2 +1,3 @@
 type: string
 description: URL to redirect the payer from the merchant's system to the payment method system.
+

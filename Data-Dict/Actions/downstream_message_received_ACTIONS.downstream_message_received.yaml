@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: 9zwqjzby73yxy
-description: 'The message received from the downstream platform, in JSON format, for this action.'
+description: The message received from the downstream platform, in JSON format, for this action.
+

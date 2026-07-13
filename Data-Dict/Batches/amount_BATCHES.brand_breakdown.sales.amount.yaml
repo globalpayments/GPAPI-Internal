@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: jhwwo5xt9pq1m
 description: The total amount of Sale transactions for this brand.
-example: '8000'
+example: "8000"
+

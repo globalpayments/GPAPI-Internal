@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: rxs2bso7l20lg
 description: Third line of the address
 example: foyer
 maxLength: 255
+

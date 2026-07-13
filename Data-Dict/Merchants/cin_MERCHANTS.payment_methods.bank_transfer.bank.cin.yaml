@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 0k48waylwcpuo
 description: Used to capture Partner Bank CIN. Only for use by banks partnered with Global
 example: "819844"
 maxLength: 255
+

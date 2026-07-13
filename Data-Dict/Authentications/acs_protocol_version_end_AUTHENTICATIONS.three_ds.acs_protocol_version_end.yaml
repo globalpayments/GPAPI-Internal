@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 13bwxrwbwgju1
 description: The version range supported by the Directory Server (Card Scheme).
 minLength: 1
 maxLength: 50
+

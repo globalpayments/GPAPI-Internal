@@ -1,0 +1,6 @@
+type: string
+description: The city associated with the address.
+example: Beverly Hills
+minLength: 1
+maxLength: 255
+

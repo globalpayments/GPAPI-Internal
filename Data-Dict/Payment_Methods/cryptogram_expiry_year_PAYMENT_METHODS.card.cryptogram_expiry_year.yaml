@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 6gg7ynqas3cvq
 description: This is the cryptogram expiry year
 example: "25"
+

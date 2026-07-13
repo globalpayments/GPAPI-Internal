@@ -1,0 +1,4 @@
+type: string
+description: The industry for the company/location. Not all industries are applicable to all integrated partners.
+example: "Appraisals"
+

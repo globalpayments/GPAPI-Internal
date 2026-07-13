@@ -1,0 +1,14 @@
+type: string
+description: |
+  Indicates if the merchant has achieved a liability shift. If YES then the merchant has a liability shift and it's recommended to proceed and execute a card authorization.
+  * `YES`
+  * `NO`
+  * `UNSURE`
+enum:
+  - "YES"
+  - "NO"
+  - UNSURE
+  - ""
+minLength: 1
+maxLength: 50
+

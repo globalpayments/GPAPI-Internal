@@ -1,4 +1,5 @@
 type: string
-description: 'Contains the pin block info, relating to the pin code the Payer entered.'
+description: Contains the pin block info, relating to the pin code the Payer entered.
 minLength: 1
 maxLength: 50
+

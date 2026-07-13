@@ -1,0 +1,7 @@
+type: string
+description: Indicates whether the location receives payment before the delivery of the product or service.
+example: "YES"
+enum:
+  - "YES"
+  - "NO"
+

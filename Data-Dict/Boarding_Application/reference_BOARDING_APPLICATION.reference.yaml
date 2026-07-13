@@ -1,0 +1,4 @@
+type: string
+description: A unique value provided by the Partner. This will be stored in the database against the Merchant ID.
+example: ref-20250812042111-133
+

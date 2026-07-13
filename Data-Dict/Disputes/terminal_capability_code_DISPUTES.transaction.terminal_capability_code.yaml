@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: m7mj16cd4549y
-description: 'Indicates the card data input, the Cardholder Verification Method (CVM), and the security capabilities supported by the terminal'
+description: Indicates the card data input, the Cardholder Verification Method (CVM), and the security capabilities supported by the terminal
 example: E00808
+

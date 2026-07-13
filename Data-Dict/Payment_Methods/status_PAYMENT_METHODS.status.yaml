@@ -1,13 +1,12 @@
 type: string
-x-stoplight:
-  id: 94e526684f1fc
 description: |
   The overall status of the payment method.
-    * `ACTIVE` - The entity is ACTIVE and can be used.
-    * `INACTIVE` - The entity is INACTIVE and cannot be used."
-    * `DELETED` - The status is DELETED. Once returned in an action response for a resource. The resource has been removed from the platform.
+  * `ACTIVE` - The entity is ACTIVE and can be used.
+  * `INACTIVE` - The entity is INACTIVE and cannot be used."
+  * `DELETED` - The status is DELETED. Once returned in an action response for a resource. The resource has been removed from the platform.
 example: ACTIVE
 enum:
   - ACTIVE
   - INACTIVE
   - DELETED
+

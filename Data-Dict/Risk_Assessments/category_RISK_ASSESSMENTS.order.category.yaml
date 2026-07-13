@@ -1,7 +1,4 @@
 type: string
-x-stoplight:
-  id: 0ehgzxhjz108q
 description: The type of order being authenticated.
 example: GOODS_SERVICE_PURCHASE|CHECK_ACCEPTANCE|ACCOUNT_FUNDING|QUASI_CASH_TRANSACTION|PREPAID|ACTIVATION_AND_LOAD
-enum:
-  - null
+

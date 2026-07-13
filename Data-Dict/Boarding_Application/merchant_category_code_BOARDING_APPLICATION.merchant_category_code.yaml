@@ -1,0 +1,4 @@
+type: string
+description: The numeric Merchant Category Code for the company/location. Not all MCCs are applicable to all integrated partners.
+example: "5999"
+

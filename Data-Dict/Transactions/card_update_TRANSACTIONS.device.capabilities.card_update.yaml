@@ -1,7 +1,9 @@
-title: card_updated_TRANSACTIONS.device.capabilities.card_update
-x-stoplight:
-  id: pgraktfgjldoj
+type: string
 description: This field indicates the ability of the device and software to update or change the card information
+example: "NO"
 enum:
-  - 'YES'
-  - 'NO'
+  - "YES"
+  - "NO"
+minLength: 1
+maxLength: 50
+

@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: mnylag162osr5
 description: The country in ISO-3166-1(alpha-2 code) format.
 example: US
 maxLength: 2
+

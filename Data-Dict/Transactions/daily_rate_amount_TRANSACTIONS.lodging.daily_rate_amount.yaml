@@ -1,4 +1,7 @@
 type: string
 description: The amount charged for one nights lodging.
+example: "15:04:05+07:00"
+format: time
 minLength: 1
 maxLength: 50
+

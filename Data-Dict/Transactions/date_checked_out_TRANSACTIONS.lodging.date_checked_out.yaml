@@ -1,5 +1,6 @@
 type: string
 description: The check out date for a lodging stay.
+example: 15:04:05+07:00
 minLength: 1
 maxLength: 50
-example: '2024-08-23'
+

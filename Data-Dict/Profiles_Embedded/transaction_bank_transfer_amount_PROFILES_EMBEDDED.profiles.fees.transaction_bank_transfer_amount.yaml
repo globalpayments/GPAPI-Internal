@@ -1,0 +1,4 @@
+type: string
+description: The fee charged to a merchant for a transactional bank transfer
+example: "10"
+

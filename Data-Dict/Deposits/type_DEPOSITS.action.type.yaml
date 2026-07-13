@@ -1,8 +1,7 @@
 type: string
-x-stoplight:
-  id: fnugvxzwph1zw
 description: Indicates the specific action taken.
 example: DEPOSIT_SINGLE
 enum:
   - DEPOSIT_SINGLE
   - DEPOSIT_LIST
+

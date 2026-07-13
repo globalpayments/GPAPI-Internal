@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: yiix7da87pndn
-description: 'Date the customer''s account with the merchant was last changed. For example, if the billing or shipping details changed, new payment account or new users added.'
-example: '2021-11-11'
+description: Date the customer's account with the merchant was last changed. For example, if the billing or shipping details changed, new payment account or new users added.
+example: "2021-11-11"
 format: date-time
+

@@ -1,0 +1,4 @@
+type: string
+description: The phone number.
+example: "800867531"
+

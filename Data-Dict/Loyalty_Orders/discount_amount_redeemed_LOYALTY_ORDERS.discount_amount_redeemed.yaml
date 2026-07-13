@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: g9y3xrgw986o7
 description: This is the amount of the discount redeemed. Represented in the lowest denomination of the currency (i.e. $100.00 = 10000
-example: '15'
+example: "15"
+

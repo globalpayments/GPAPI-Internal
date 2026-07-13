@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: q55cs266p6jvi
 description: The unique reference created by the brands/schemes to uniquely identify the transaction.
+example: "000000321000010"
 minLength: 1
 maxLength: 50
-example: "000000321000010"
+

@@ -1,8 +1,18 @@
 type: array
-x-stoplight:
-  id: kj3o1j062117b
-description: The capabilities of a Funds Management account.
-example: PAY_OUT_ENABLE
+description: |
+  The capabilities of a Funds Management account.
+  * `PAY_OUT_ENABLE` - Inidcates that this account is able to perform a Funds Debit action, which will move funds from the FMA account, to the bank account on file.
+  * `CARD_PROCESSING_OVER_LIMIT_ENABLE` - Indicates that this account is able to process card payments which exceed their montly limit, without processing being affected.
+  * `BANK_TRANSFER_PROCESSING_OVER_LIMIT_ENABLE` - Indicates that this account is able to process bank transfer (ACH) payments which exceed their montly limit, without processing being affected.
+  * `PAY_OUT_DISABLE` - This account is not able to perfrom Funds Debit actions, which move funds from the FMA account to the bank account on file.
+  * `CARD_PROCESSING_OVER_LIMIT_DISABLE` - This account is not able to process card payments once the monthly limit is exceeded.
+  * `BANK_TRANSFER_PROCESSING_OVER_LIMIT_DISABLE` - This account is not able to process bank transfer (ACH) payment once the monthly limit is exceeded.
+  * `CARD_PRESENT_PROCESSING_DISABLE` - Disables Card Present software/processing for this account.
+  * `CARD_PRESENT_PROCESSING_ENABLE` - Enables Card Present software/processing for this account.
+  * `BLOCK_3DS_NOT_AUTHENTICATED_ENABLED`
+  * `BLOCK_3DS_NOT_AUTHENTICATED_DISABLED`
+example:
+  - PAY_OUT_ENABLE
 items:
   type: string
   enum:
@@ -12,5 +22,8 @@ items:
     - PAY_OUT_DISABLE
     - CARD_PROCESSING_OVER_LIMIT_DISABLE
     - BANK_TRANSFER_PROCESSING_OVER_LIMIT_DISABLE
-  x-stoplight:
-    id: tibizsvuj75vd
+    - CARD_PRESENT_PROCESSING_DISABLE
+    - CARD_PRESENT_PROCESSING_ENABLE
+    - BLOCK_3DS_NOT_AUTHENTICATED_ENABLED
+    - BLOCK_3DS_NOT_AUTHENTICATED_DISABLED
+

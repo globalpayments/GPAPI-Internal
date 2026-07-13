@@ -1,4 +1,5 @@
 type: string
-description: 'This value represents, or is the payment method account, stored with  the digital wallet.'
+description: This value represents, or is the payment method account, stored with the digital wallet.
 minLength: 1
 maxLength: 50
+

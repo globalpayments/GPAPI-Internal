@@ -1,12 +1,10 @@
 type: string
-x-stoplight:
-  id: 8vm04f0tct3sr
 description: |
   Method used by the customer previously to authenticate.
-      * `FRICTIONLESS_AUTHENTICATION`
-      * `CHALLENGE_OCCURRED`
-      * `AVS_VERIFIED`
-      * `OTHER_ISSUER_METHOD`
+  * `FRICTIONLESS_AUTHENTICATION`
+  * `CHALLENGE_OCCURRED`
+  * `AVS_VERIFIED`
+  * `OTHER_ISSUER_METHOD`
 example: FRICTIONLESS_AUTHENTICATION
 enum:
   - FRICTIONLESS_AUTHENTICATION
@@ -15,3 +13,4 @@ enum:
   - OTHER_ISSUER_METHOD
 minLength: 1
 maxLength: 50
+

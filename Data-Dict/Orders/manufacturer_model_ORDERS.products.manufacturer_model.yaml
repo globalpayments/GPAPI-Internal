@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 6rv8qxd232htg
 description: The name of the device being reuested
 example: A920
+

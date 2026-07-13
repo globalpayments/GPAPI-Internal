@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: pwgqe0w9s7itv
 description: This is a label to identify the merchant
 example: Unique Username
 minLength: 1
 maxLength: 100
+

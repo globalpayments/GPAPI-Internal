@@ -6,3 +6,4 @@ enum:
   - NOT_REQUIRED
 minLength: 1
 maxLength: 50
+

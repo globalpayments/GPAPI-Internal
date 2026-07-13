@@ -1,0 +1,4 @@
+type: string
+description: The total fee amount for using devices for the report.
+example: "11099"
+

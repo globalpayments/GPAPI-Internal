@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: t85vh5ydfb54s
 description: Indicates what industry the merchant belongs to.
 example: OTHER
 default: OTHER
@@ -19,3 +17,4 @@ enum:
   - GAMING
 minLength: 1
 maxLength: 50
+

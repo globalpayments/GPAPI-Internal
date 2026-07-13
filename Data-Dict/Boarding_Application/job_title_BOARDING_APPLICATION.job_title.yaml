@@ -1,0 +1,4 @@
+type: string
+description: The job title of the person at the company.
+example: CPO
+

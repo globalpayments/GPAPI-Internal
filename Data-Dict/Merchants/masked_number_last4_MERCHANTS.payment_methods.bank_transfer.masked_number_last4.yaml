@@ -1,3 +1,4 @@
 type: string
 description: The last 4 digits of the merchant's bank account
-example: '1234'
+example: "1234"
+

@@ -1,0 +1,4 @@
+type: string
+description: The tming of ACH representments
+example: 2 DAYS
+

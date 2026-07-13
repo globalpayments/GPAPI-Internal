@@ -1,0 +1,4 @@
+type: string
+description: The total amount of gratuity across one or more items.
+example: "100"
+

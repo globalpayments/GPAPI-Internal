@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: xjpajne743g9h
-description: 'The SID, or store identifier that uniquely identifies the merchant''s store on the CIL platform.'
+description: The SID, or store identifier that uniquely identifies the merchant's store on the CIL platform.
+

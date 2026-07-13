@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: ad6spxfmffn96
 description: A meaningful label for the merchant account set by Global Payments.
-example: Settlement_Reporting
+example: settlement_reporting
 minLength: 1
 maxLength: 50
+

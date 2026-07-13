@@ -1,11 +1,12 @@
 type: string
-description: >
-  Indicates if a tax amount was included in the setttled merchant amount 
-      * `TRUE` - The tax amount was added to the settled merchant amount
-      * `FALSE` - The tax amount was not added to the settled merchant amount 
-example: TRUE
+description: |
+  Indicates if a tax amount was included in the setttled merchant amount
+  *`TRUE` - The tax amount was added to the settled merchant amount
+  *`FALSE` - The tax amount was not added to the settled merchant amount
+example: "TRUE"
 enum:
- - TRUE
- - FALSE
+  - "TRUE"
+  - "FALSE"
 minLength: 1
 maxLength: 50
+

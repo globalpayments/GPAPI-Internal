@@ -1,5 +1,4 @@
 type: number
-x-stoplight:
-  id: g9ljm2j1l0mfn
 description: The number of transactions in the batch for this brand.
 example: 83
+

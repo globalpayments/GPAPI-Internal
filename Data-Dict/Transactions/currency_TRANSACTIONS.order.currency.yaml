@@ -2,3 +2,4 @@ type: string
 description: The currency of the amount of the order.
 minLength: 1
 maxLength: 50
+

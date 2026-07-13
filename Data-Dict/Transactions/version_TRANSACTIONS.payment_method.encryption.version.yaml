@@ -1,5 +1,6 @@
 type: string
-description: The version of encryption being used. It is in the form of a two digit value. For example 05 or 06
+description: The version of encryption being used. It is in the form of a two digit value. For example 05 or 06.
+example: "06"
 minLength: 1
 maxLength: 50
-example: '05'
+

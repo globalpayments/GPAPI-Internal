@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: kfd3uu0oh3427
 description: The billing postal code
-example: '90210'
+example: "90210"
 maxLength: 50
+

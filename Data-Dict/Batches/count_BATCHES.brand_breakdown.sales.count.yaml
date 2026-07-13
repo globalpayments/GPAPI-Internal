@@ -1,5 +1,4 @@
 type: number
-x-stoplight:
-  id: xqa39tv4pplme
 description: The total number of Sale transactions for this brand.
 example: 80
+

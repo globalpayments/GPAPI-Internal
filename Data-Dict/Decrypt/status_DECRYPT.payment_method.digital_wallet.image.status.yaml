@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: gpf3h7oj096x1
 description: Indicates the state of the Digital Card
 example: ACTIVE
 enum:
@@ -11,3 +9,4 @@ enum:
   - CANCELLED
 minLength: 1
 maxLength: 50
+

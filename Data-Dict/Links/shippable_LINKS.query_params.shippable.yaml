@@ -1,0 +1,7 @@
+type: string
+description: Indicates if you want to capture the customers shipping information on the hosted payment page. If you enable this field you can also set an optional shipping fee in the shipping_amount.
+example: "YES"
+enum:
+  - "YES"
+  - "NO"
+

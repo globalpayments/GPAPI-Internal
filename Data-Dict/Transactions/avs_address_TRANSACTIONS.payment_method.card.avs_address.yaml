@@ -2,3 +2,4 @@ type: string
 description: First line of the address associated with the card.
 minLength: 1
 maxLength: 50
+

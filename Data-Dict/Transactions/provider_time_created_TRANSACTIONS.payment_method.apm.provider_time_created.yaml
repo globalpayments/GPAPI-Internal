@@ -1,5 +1,6 @@
 type: string
 description: The time the payment method provider created the transaction at on their system.
+format: date-time
 minLength: 1
 maxLength: 50
-format: date-time
+

@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 0v1s8tbr1xct4
 description: The result of the AVS postal code check.
 example: MATCHED
 enum:
@@ -9,3 +7,4 @@ enum:
   - NOT_CHECKED
 minLength: 1
 maxLength: 50
+

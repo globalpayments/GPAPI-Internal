@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 72vo0yvkvyhot
 description: The discount percentage applied to a transaction. Corresponds with transDiscountName. This does not impact transaction functionality. It is used for reporting purposes.
 minLength: 1
 maxLength: 50
+

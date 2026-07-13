@@ -1,9 +1,8 @@
 type: string
-x-stoplight:
-  id: wx2489l3xp3yh
 description: This is the frequency of the payments in the installment plan
 example: MONTH
 enum:
   - DAY
   - MONTH
   - YEAR
+

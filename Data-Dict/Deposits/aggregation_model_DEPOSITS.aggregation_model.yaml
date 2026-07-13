@@ -1,5 +1,21 @@
 type: string
-x-stoplight:
-  id: r8zkxu8ik7sdj
-description: 'Indicates how a merchant''s payment processing activity across Sales, Refunds, Disputes and Fees is structured for a Deposit. Activity can be aggregated into one daily amount or all activity separately funded via different deposits.'
+description: Indicates how a merchant's payment processing activity across Sales, Refunds, Disputes and Fees is structured for a Deposit. Activity can be aggregated into one daily amount or all activity separately funded via different deposits.
 example: 4-No Summary
+enum:
+  - 1-Fees Separate
+  - 2-No Summary
+  - 3-No Summary
+  - 4-No Summary
+  - 5-Consolidate
+  - 6-Trans and Fees Consolidated
+  - 7-Fees Separate
+  - 8-No Summary
+  - 9-No Summary
+  - A-Consolidate
+  - B-Trans and Fees Consolidated
+  - D-By Date
+  - E-By Date
+  - F-No Summary
+  - G-No Summary
+  - H-By Date
+

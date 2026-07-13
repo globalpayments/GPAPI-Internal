@@ -1,10 +1,9 @@
 type: string
-x-stoplight:
-  id: lxen2go24r9tr
-description: 'Indicates whether Payment Account Reference (PAR) should be returned with the authorization, when available'
+description: Indicates whether Payment Account Reference (PAR) should be returned with the authorization, when available
 example: REQUESTED
 enum:
   - REQUESTED
   - NOT_REQUESTED
 minLength: 1
 maxLength: 50
+

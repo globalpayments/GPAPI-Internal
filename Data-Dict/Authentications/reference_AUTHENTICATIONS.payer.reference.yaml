@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: hc84p8nv0g9ke
 description: An integrator's reference to the payer.
 minLength: 1
 maxLength: 50
+

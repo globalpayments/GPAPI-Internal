@@ -1,6 +1,6 @@
 type: string
-x-stoplight:
-  id: k41ir5pugdwds
 description: The full name of the payer.
 example: James Mason
+minLength: 0
 maxLength: 100
+

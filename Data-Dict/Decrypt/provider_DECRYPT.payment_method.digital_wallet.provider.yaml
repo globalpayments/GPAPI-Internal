@@ -1,9 +1,8 @@
 type: string
-x-stoplight:
-  id: zo0mk7ghmcgaa
 description: Identifies the digital wallet provider to the payer.
 example: CLICK_TO_PAY
 enum:
   - CLICK_TO_PAY
 minLength: 1
 maxLength: 50
+

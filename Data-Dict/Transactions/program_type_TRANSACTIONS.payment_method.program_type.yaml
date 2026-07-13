@@ -1,9 +1,9 @@
-title: program_type_TRANSACTIONS.payment_method.program_type
-x-stoplight:
-  id: giq2e735695jq
+type: string
+description: This Indicates the Program type for the Bill payment
+example: WALLET_TRANSFER
 enum:
   - WALLET_TRANSFER
   - ACCOUNT_TO_ACCOUNT
   - DIRECT_TRANSFER
   - CONSUMER_BILL_PAYMENT
-description: This Indicates the Program type for the Bill payment
+

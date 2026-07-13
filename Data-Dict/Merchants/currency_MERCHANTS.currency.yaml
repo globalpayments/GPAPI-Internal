@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: ipssaog6tprr8
-description: The currency in which the funds are held in ISO-4217(alpha-3).
+description: The currency in which the funds are held. (alpha-3)
 example: USD
 minLength: 3
 maxLength: 3
+

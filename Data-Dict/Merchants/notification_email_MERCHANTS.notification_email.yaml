@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: fbshjmrngmcfm
-description: 'Primary email configured with the merchant. If not provided, communication will be routed to persons.email, where function= APPLICANT'
+description: Primary email configured with the merchant. If not provided, communication will be routed to persons.email, where function= APPLICANT
 example: merchant@example.com
 maxLength: 50
+

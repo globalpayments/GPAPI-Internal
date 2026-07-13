@@ -11,3 +11,4 @@ items:
     - MASKED_NUMBER_LAST4
 minLength: 1
 maxLength: 50
+

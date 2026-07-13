@@ -2,7 +2,8 @@ type: string
 description: Indicates whether to debit the amount to a bank account/payout card, or credit the amount to the Global Funds Management account.
 example: DEBIT
 enum:
- - DEBIT
- - CREDIT
+  - DEBIT
+  - CREDIT
 minLength: 1
 maxLength: 50
+

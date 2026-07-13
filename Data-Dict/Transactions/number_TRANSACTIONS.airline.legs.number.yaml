@@ -2,3 +2,4 @@ type: string
 description: The leg number of the airline booking.
 minLength: 1
 maxLength: 50
+

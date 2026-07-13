@@ -1,5 +1,4 @@
 type: number
-x-stoplight:
-  id: l4pi4j971loy4
 description: The quantity of the specified product ordered.
 example: 1
+

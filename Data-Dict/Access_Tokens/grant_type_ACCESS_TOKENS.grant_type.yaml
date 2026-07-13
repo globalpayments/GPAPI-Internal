@@ -1,0 +1,10 @@
+type: string
+description: |
+  This is an Oauth specific field that must be set to client_credentials. This indicates to the platform to give access to the apps own resources.
+  * `client_credentials`
+example: client_credentials
+enum:
+  - client_credentials
+minLength: 1
+maxLength: 50
+

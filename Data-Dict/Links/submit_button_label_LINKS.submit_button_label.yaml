@@ -1,0 +1,3 @@
+type: string
+description: The text that will appear on the Hosted Payment Page (HPP) "Pay Now" button. This field is typically used if you want to localize the Pay Now button to be in a different language.
+

@@ -1,7 +1,10 @@
 type: string
-x-stoplight:
-  id: 7abdx9kz2k5of
-description: ' Indicates the specific action taken.'
+description: |
+  Indicates the specific action taken.
+  *`ORDER_INITIATED` - indicates an order action has been initiated.
+  * `ORDER_PRICE` - indicates the price of the order is being checked.
+  *`ORDER_STATUS_NOTIFICATION` - indicates an a webhook to notify of an updated order status.
+  * `ORDER_LIST`
 example: ORDER_INITIATED
 enum:
   - ORDER_INITIATED
@@ -9,3 +12,4 @@ enum:
   - ORDER_PRICE
   - ORDER_SINGLE
   - ORDER_LIST
+

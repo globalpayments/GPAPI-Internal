@@ -1,5 +1,5 @@
 type: string
-x-stoplight:
-  id: 18fzhmhbo28dk
 description: The result of the AVS postal code check from the card issuer..
+minLength: 0
 maxLength: 50
+

@@ -1,0 +1,7 @@
+type: array
+description: The merchant's business sector, used for reporting compliance
+example:
+  - Accounting
+items:
+  type: string
+

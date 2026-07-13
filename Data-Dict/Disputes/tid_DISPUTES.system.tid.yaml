@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: pu7isb40fngi0
 description: Terminal Identifier from Global Payments system for some features.
 minLength: 1
 maxLength: 50
+

@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 42c58esmnzgoo
 description: The email address of the developer.
 example: abc@globalpay.com
 minLength: 1
 maxLength: 255
+

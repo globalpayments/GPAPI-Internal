@@ -1,9 +1,8 @@
 type: string
-x-stoplight:
-  id: nsvzjfcdry06i
 description: Describes whether the transaction was processed in a face to face(CP) scenario or a Customer Not Present (CNP) scenario.
 example: CNP
 default: CNP
 enum:
   - CP
   - CNP
+

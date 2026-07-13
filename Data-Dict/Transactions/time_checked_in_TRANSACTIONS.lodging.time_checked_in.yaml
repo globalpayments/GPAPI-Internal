@@ -1,6 +1,7 @@
 type: string
 description: The time of the day of the check in.
+example: 15:04:05+07:00
+format: time
 minLength: 1
 maxLength: 50
-example: '15:04:05+07:00'
-format: time
+

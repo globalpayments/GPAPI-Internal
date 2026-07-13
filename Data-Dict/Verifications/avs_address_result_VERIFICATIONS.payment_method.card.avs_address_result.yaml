@@ -1,9 +1,8 @@
 type: string
-x-stoplight:
-  id: pq0kip7qi4znv
 description: The result of the AVS address check.
 example: MATCHED
 enum:
   - MATCHED
   - NOT_MATCHED
   - NOT_CHECKED
+

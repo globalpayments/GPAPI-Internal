@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: a3yhnn1lvg5vp
 description: |
   Indicates the behaviour of the payment method token.
   * `SINGLE` - This value must be used if using the Hosted Fields or the Drop-in UI integration types. When creating the payment method token, this option ensures the payment method token is temporary and will be removed once a transaction is executed or after a short period of time.
@@ -16,3 +14,4 @@ enum:
   - USE_NETWORK_TOKEN
 minLength: 1
 maxLength: 50
+

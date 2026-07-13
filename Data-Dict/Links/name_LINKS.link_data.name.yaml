@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 7hz28vo4gf4oa
 description: A descriptive name for the link. This will be visible to the customer on the payment page.
 example: Mobile Bill Payment
 minLength: 1
 maxLength: 120
+

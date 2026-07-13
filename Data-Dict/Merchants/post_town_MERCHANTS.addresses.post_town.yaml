@@ -1,0 +1,6 @@
+type: string
+description: UK only. The post town associated with the address.
+example: London
+minLength: 1
+maxLength: 255
+

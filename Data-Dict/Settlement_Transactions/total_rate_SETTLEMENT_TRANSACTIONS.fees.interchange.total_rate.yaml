@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: hbzveu9mf18ag
 description: This is the total rate applied for interchange fees for this type of transaction
 minLength: 1
 maxLength: 50
+

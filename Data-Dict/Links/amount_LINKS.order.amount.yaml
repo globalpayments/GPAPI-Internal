@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 05c35m0q3vktl
 description: The amount to transfer between Payer and Merchant for a SALE or a REFUND. It is always represented in the lowest denomination of the related currency. and with no decimal point.
-example: 1999
+example: "1999"
 minLength: 1
 maxLength: 50
+

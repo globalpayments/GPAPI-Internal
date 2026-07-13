@@ -1,3 +1,4 @@
 type: string
 description: The URL that the customer was redirected to in order to make their payment
-example: "https://www.example.com"
+example: https://apis.sandbox.globalpay.com/ucp/postback/MjAyMTAzMjJfeU85RVhx
+

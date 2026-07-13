@@ -2,3 +2,4 @@ type: string
 description: The time the base exchange rate was obtained from the source.
 minLength: 1
 maxLength: 50
+

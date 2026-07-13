@@ -1,5 +1,6 @@
 type: string
-x-stoplight:
-  id: 63ao3had62f9e
 description: The amount that reflects the additional charge the merchant applied to the transaction for using a specific payment method.
-example: '500'
+example: "500"
+minLength: 1
+maxLength: 50
+

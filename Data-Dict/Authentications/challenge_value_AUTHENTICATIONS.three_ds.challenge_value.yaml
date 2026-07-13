@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: u9u4aqkrsjsq7
 description: The value to be submitted in the request to the redirect_url when challenging an authentication. It is Base64url encoded and must be sent to the ACS.
 minLength: 1
 maxLength: 50
+

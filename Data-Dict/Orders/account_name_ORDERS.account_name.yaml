@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 8dpvocvsnyccx
 description: A unique identifier for the account set by Global Payments.
 example: transaciton processing
+

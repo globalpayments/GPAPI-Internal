@@ -1,12 +1,10 @@
 type: string
-x-stoplight:
-  id: as0s3ls9lbg6r
 description: |
   Indicates the delivery timeframe for the order.
-       * `ELECTRONIC_DELIVERY`
-       * `SAME_DAY`
-       * `OVERNIGHT`
-       * `TWO_DAYS_OR_MORE`
+  * `ELECTRONIC_DELIVERY`
+  * `SAME_DAY`
+  * `OVERNIGHT`
+  * `TWO_DAYS_OR_MORE`
 example: ELECTRONIC_DELIVERY
 enum:
   - ELECTRONIC_DELIVERY
@@ -15,3 +13,4 @@ enum:
   - TWO_DAYS_OR_MORE
 minLength: 1
 maxLength: 50
+

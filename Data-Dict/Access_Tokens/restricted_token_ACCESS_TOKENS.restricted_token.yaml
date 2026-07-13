@@ -1,0 +1,12 @@
+type: string
+description: |
+  Masks the account, merchant and app details that is returned in the response to a tokenisation request.
+  * `YES` - A restricted access token will be created. Restricted access token is used when integrating with Drop-in UI or Hosted Fields to create a single-use payment token.
+  * `NO` - A restricted access token will not be created.
+example: "NO"
+enum:
+  - "YES"
+  - "NO"
+minLength: 1
+maxLength: 50
+

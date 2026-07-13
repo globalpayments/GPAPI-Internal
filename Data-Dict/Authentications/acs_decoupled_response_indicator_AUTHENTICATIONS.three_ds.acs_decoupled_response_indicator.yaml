@@ -1,10 +1,8 @@
 type: array
-x-stoplight:
-  id: 0ai55i6lcojj7
 description: |
   Indicates whether the ACS will utilise Decoupled Authentication to authenticate the Cardholder.
-     * `DECOUPLED_AUTHENTICATION_UTILISED`
-     * `DECOUPLED_AUTHENTICATION_NOT_UTILISED`
+  * `DECOUPLED_AUTHENTICATION_UTILISED`
+  * `DECOUPLED_AUTHENTICATION_NOT_UTILISED`
 example:
   - DECOUPLED_AUTHENTICATION_UTILISED
 items:
@@ -12,7 +10,6 @@ items:
   enum:
     - DECOUPLED_AUTHENTICATION_UTILISED
     - DECOUPLED_AUTHENTICATION_NOT_UTILISED
-  x-stoplight:
-    id: wl6ejk3s63i7a
 minLength: 1
 maxLength: 50
+

@@ -1,5 +1,5 @@
 type: string
-x-stoplight:
-  id: 53pvbyvfhwyq8
 description: Time indicating when the transaction was created in ISO-8601 format.
-example: '2026-05-03T21:23:39.718Z'
+example: "2026-05-03T21:23:39.718Z"
+format: date-time
+

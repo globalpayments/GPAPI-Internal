@@ -1,8 +1,8 @@
 type: array
 description: |
   Describes the functions that an address can have.
-           * `BUSINESS` - The business address of the merchant.
-           * `SHIPPING` - The address product is sent to.     
+  * `BUSINESS` - The business address of the merchant.
+  * `SHIPPING` - The address product is sent to.
 example:
   - SHIPPING
 items:
@@ -10,3 +10,4 @@ items:
   enum:
     - SHIPPING
     - BUSINESS
+

@@ -1,0 +1,4 @@
+type: string
+description: The owner's social security number.
+example: "132435168"
+

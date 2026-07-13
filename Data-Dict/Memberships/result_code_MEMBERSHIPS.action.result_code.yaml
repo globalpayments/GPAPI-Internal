@@ -1,0 +1,6 @@
+type: string
+example: string:enum
+default: "Y"
+minLength: SUCCESS
+maxLength: 1
+

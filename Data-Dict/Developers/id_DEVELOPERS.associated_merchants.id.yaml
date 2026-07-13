@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 7po81yojav6fl
 description: The Id of merchant associated with the merchant management account.
 example: PAR_c0c8edd3002a4a1eb3c911700f1cb8e7
 minLength: 1
 maxLength: 50
+

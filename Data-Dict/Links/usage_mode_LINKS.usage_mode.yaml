@@ -1,8 +1,7 @@
 type: string
-x-stoplight:
-  id: yok1upi5oy3kw
 description: Indicates whether the link can be used once or multiple times
 example: SINGLE
 enum:
   - SINGLE
   - MULTIPLE
+

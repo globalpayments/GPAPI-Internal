@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: r49dd4f3ufpo0
 description: The full name of the payer.
 minLength: 1
 maxLength: 50
+

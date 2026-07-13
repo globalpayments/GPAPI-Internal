@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: vadmi8rpdj5bf
 description: The numeric value printed on the physical card. This field is required when the usage_mode is SINGLE
-example: '852'
+example: "852"
 minLength: 3
 maxLength: 4
+

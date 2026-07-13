@@ -8,3 +8,4 @@ enum:
   - PENDING_REVIEW
 minLength: 1
 maxLength: 50
+

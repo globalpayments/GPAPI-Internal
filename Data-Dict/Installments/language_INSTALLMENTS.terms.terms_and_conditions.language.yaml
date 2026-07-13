@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: ju2su94e1o0dz
-description: The language for the terms and conditions text. In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
-example: en
+description: The language for the terms and conditions text.
+example: "en"
+

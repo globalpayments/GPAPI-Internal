@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 1vlybzbv225yr
-description: 'Upfront fees charged to the consumer for this installment plan. '
-example: '100'
+description: upfront fees charged to the consumer for this installment plan.
+example: "100"
+

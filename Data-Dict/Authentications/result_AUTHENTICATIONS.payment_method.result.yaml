@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: 0aklefk6xle2s
 description: Result code from the payment method provider
+

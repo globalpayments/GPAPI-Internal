@@ -1,7 +1,10 @@
 type: string
-description: >
-    Indicates the type of organization entitiy being boarded. Must always be set to MERCHANT.
- 
-     * `MERCHANT` - The entity is selling their own goods and services
-     * `PARTNER` - The entity managing multiple merchants within their integration. 
+description: |
+  Indicates the type of organization entity being boarded. Must always be set to MERCHANT.
+  * `MERCHANT` - The entity is selling their own goods and services
+  * `PARTNER` - The entity managing multiple merchants within their integration.
 example: MERCHANT
+enum:
+  - MERCHANT
+  - PARTNER
+

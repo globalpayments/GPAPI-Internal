@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: uqdjpvjp4slc7
 description: Result code from the payment method provider.
 example: "00"
 minLength: 1
 maxLength: 50
+

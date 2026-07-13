@@ -1,0 +1,6 @@
+type: string
+description: Indicates the message compression algorithm
+example: gzip
+enum:
+  - gzip
+

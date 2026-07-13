@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: rzze7h1mw5nfq
 description: The amount of the health care transaction attributed to vision or optical expenses. Available for Visa transactions.
 minLength: 1
 maxLength: 50
+

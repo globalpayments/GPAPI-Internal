@@ -1,0 +1,6 @@
+type: string
+description: A label that further describes the payment method
+example: John's Visa
+minLength: 0
+maxLength: 255
+

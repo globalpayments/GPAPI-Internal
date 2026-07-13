@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: kh68ljj4o7k7t
-description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific installment request. Begins with the three letters, INS.'
+description: A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific installment request. Begins with the three letters, INS.
 example: INS_hAxxDJ3C4pWKh039jkGNqQ8xF1Oa4w
 minLength: 1
 maxLength: 50
+

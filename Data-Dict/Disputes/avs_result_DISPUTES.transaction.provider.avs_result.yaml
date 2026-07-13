@@ -1,10 +1,9 @@
 type: string
-x-stoplight:
-  id: zbp174al1lga6
 description: AVS result code from the card provider (issuer) .
-example: 'Y'
+example: "Y"
 enum:
-  - 'Y'
-  - 'N'
+  - "Y"
+  - "N"
   - Z
   - A
+

@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: tuwinpgdq5iu1
 description: The amount associated with the risk assessment.
-example: 1109
+example: "1109"
+

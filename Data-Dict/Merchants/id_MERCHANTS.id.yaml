@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: nz8c5kk4fcdl0
 description: A unique identifier for the merchant set by Global Payments.
 example: MER_31087d9c-e68c-4389-9f13-39378e166ea5
 maxLength: 50
+

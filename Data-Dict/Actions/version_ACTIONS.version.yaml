@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: rutq69m0cd4pz
 description: The version of the platform the action relates to.
+

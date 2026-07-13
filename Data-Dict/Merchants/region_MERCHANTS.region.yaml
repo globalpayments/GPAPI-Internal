@@ -1,5 +1,3 @@
-title: region_MERCHANTS.region
-x-stoplight:
-  id: viaqzsgkjsbxg
 type: string
 description: The region the merchant belongs to.
+

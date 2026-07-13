@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: tixniqa75wiaa
 description: This is the country of the address represented as in ISO 3166-1 format. Please click on <a href="https://developer.globalpay.com/resources/codes/country-codes" target="_blank">Country Codes</a> to access the full list of countries
 example: "840"
 minLength: 3
 maxLength: 3
+

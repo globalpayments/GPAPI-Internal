@@ -1,12 +1,10 @@
 type: string
-x-stoplight:
-  id: 4hsg96x0hymhg
 description: |
   Indicates if the payer is enrolled for 3DS with this card.
-     * `ENROLLED`
-     * `NOT_ENROLLED`
-     * `NOT_ENROLLED_ATTEMPT`
-     * `UNABLE_TO_VERIFY`
+  * `ENROLLED`
+  * `NOT_ENROLLED`
+  * `NOT_ENROLLED_ATTEMPT`
+  * `UNABLE_TO_VERIFY`
 example: ENROLLED
 enum:
   - ENROLLED
@@ -15,3 +13,4 @@ enum:
   - UNABLE_TO_VERIFY
 minLength: 1
 maxLength: 50
+

@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 2reohh5xt7o4f
 description: The payment method provider's reference for the dispute.
 example: CASE_NO_23423863
+

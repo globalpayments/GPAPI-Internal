@@ -2,3 +2,4 @@ type: string
 description: Masked network token but last 4 digits of the network token are visible.
 minLength: 4
 maxLength: 4
+

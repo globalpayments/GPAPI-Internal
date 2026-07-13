@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: qnvfhfd4z3mdq
-description: 'First line of address. Specifies Apartment, Suite or Unit number'
+description: First line of address. Specifies Apartment, Suite or Unit number
 minLength: 1
 maxLength: 255
+

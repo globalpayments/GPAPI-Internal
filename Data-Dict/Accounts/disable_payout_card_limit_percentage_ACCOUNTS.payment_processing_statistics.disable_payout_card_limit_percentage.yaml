@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: s05fmgpwvhi8g
-description: The percentage at which funding will be disabled on an acocunt. The percentage is calulated by dividing the card_month_to_date_amount by the  card_monthly_limit_amount.
+description: The percentage at which funding will be disabled on an account. The percentage is calculated by dividing the card_month_to_date_amount by the card_monthly_limit_amount.
 example: "100"
+

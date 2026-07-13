@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: eyjrgngfg3cod
 description: A meaningful label for the document set by Global Payments.
 example: UNDERWRITING_718564831_8vOut0YO32
+

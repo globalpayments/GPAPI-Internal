@@ -1,6 +1,7 @@
 type: string
 description: The date and time of leg arrival
+example: "15:04:05+07:00"
+format: time
 minLength: 1
 maxLength: 50
-format: time
-example: '15:04:05+07:00'
+

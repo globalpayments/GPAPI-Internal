@@ -1,4 +1,3 @@
 type: number
-x-stoplight:
-  id: uur6qrejpl6ca
-description: 'The waiting interval between payments for the RECURRING transactions.For example, interval=MONTH and interval_count=3 bills every 3 months.'
+description: The waiting interval between payments for the RECURRING transactions.For example, interval=MONTH and interval_count=3 bills every 3 months.
+

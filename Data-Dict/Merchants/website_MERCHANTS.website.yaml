@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: kdvpgrfen7xrg
 description: The merchant's business website URL
-example: 'https://example.com/'
+example: "https://example.com/"
+

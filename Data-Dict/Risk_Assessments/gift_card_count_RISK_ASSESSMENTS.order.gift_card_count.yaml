@@ -1,5 +1,5 @@
 type: number
-x-stoplight:
-  id: tbguvxj34uzpn
 description: The total number of prepaid or gift cards purchased.
-maxLength: 500
+minimum: 0
+maximum: 500
+

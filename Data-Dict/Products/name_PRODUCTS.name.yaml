@@ -1,0 +1,4 @@
+type: string
+description: Unique human understandable label used to uniquely reference a product on the platform.
+example: PARTNER_TOKEN_STORE
+

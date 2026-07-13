@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 0rr2prbicl9w3
 description: This is the amount to be paid at each installment
-example: '3000'
+example: "3000"
+

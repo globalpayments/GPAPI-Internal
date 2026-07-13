@@ -1,0 +1,5 @@
+type: string
+description: Time indicating when the object was created in ISO-8601 format.
+example: "2025-08-12T20:21:05.091Z"
+format: date-time
+

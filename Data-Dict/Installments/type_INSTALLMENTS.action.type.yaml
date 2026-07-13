@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: ft0o1enmct0ba
 description: Indicates the specific action taken.
 example: INSTALLMENT_QUERY
 enum:
@@ -9,3 +7,4 @@ enum:
   - INSTALLMENT_LIST
 minLength: 1
 maxLength: 50
+

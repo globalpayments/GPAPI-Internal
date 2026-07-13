@@ -1,15 +1,13 @@
 type: string
-x-stoplight:
-  id: 7g6rk4n8vebwb
 description: |
   Method used by the customer to previously authenticate with the merchant.
-      * `NOT_AUTHENTICATED`
-      * `MERCHANT_SYSTEM_AUTHENTICATION`
-      * `FEDERATED_ID_AUTHENTICATION`
-      * `ISSUER_CREDENTIAL_AUTHENTICATION`
-      * `THIRD_PARTY_AUTHENTICATION`
-       * `FIDO_AUTHENTICATION`
-       Note for European merchants: This field is recommended for SCA.
+  * `NOT_AUTHENTICATED`
+  * `MERCHANT_SYSTEM_AUTHENTICATION`
+  * `FEDERATED_ID_AUTHENTICATION`
+  * `ISSUER_CREDENTIAL_AUTHENTICATION`
+  * `THIRD_PARTY_AUTHENTICATION`
+  * `FIDO_AUTHENTICATION`
+  Note for European merchants: All billing fields are recommended for SCA.
 example: NOT_AUTHENTICATED
 enum:
   - NOT_AUTHENTICATED
@@ -20,3 +18,4 @@ enum:
   - FIDO_AUTHENTICATION
 minLength: 1
 maxLength: 50
+

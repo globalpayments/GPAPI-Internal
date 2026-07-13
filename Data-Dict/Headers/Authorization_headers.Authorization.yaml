@@ -1,0 +1,8 @@
+type: string
+description: |
+  Bearer access token value used to authorize and access the API.
+  Must always begin with the string "Bearer".
+example: Bearer G3FA4TuYGCBiCWs4YpzrALGCYXZJ
+minLength: 1
+maxLength: 50
+

@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: w9wni970yud96
 description: The PAN reference identifier for the payment account of the cardholder. Available for Visa and Discover transactions.
 minLength: 1
 maxLength: 50
+

@@ -1,8 +1,6 @@
-title: action_create_id_FUNDS.action_create_id
-x-stoplight:
-  id: 6kf97l43m7nb3
 type: string
 description: The action reference of the initial action related to the funding event.
 example: ACT_tec6AQFrGKEeFY1BLFDA3cz3wSG69u
 minLength: 1
 maxLength: 50
+

@@ -1,0 +1,4 @@
+type: string
+description: The city associated with the address of the company.
+example: "Beverly Hills"
+

@@ -1,5 +1,6 @@
 type: string
-x-stoplight:
-  id: 4yznw5qflrj61
-description: 'Data Processing Agreement (DPA) Identifier provided during onboarding. Registered identifier for the DPA accessing the service. '
+description: Data Processing Agreement (DPA) Identifier provided during onboarding. Registered identifier for the DPA accessing the service.
+example: e4ff70d9-a345-f0cc-9e06-196ac1bb6801
 minLength: 1
+maxLength: 50
+

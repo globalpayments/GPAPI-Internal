@@ -1,11 +1,9 @@
 type: string
-x-stoplight:
-  id: 4yoenduljedg2
 description: |
   Indicates whether a challenge is required due to local/regional mandates or another variable.
-    * `MANDATED`
-    * `NOT_MANDATED`
-    * `UNKNOWN`
+  * `MANDATED`
+  * `NOT_MANDATED`
+  * `UNKNOWN`
 example: MANDATED
 enum:
   - MANDATED
@@ -13,3 +11,4 @@ enum:
   - UNKNOWN
 minLength: 1
 maxLength: 50
+

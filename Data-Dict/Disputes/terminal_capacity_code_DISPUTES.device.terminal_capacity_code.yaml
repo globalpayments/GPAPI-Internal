@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: v69n8tk1m61rx
 description: This represents the terminal capability or the terminal operating environment
-example: '1'
+example: "1"
+

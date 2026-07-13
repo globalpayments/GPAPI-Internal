@@ -1,0 +1,5 @@
+type: string
+description: ENUM
+example: ACTIVE | INACTIVE
+maxLength: Y
+

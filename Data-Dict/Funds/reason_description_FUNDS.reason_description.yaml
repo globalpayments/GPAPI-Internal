@@ -1,8 +1,5 @@
-title: reason_description_FUNDS.reason_description
-x-stoplight:
-  id: 5rihgbb0h79mc
-example: R01 Insufficient Funds
-description: |-
+type: string
+description: |
   Reason for the bank transfer return. Possible responses include:
   *R01 Insufficient Funds
   *R02 Account Closed
@@ -30,4 +27,7 @@ description: |-
   *R45 Invalid Individual Name/Company Name
   *R82 Invalid Foreign Receiving DFI Identification
   *R83 Foreign Receiving DFI Unable to Settle
-type: string
+example: R01 Insufficient Funds
+minLength: 1
+maxLength: 50
+

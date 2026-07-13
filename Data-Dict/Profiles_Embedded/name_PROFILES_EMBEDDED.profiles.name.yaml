@@ -1,0 +1,4 @@
+type: string
+description: Partner defined name associated with the profile
+example: test
+

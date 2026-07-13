@@ -1,8 +1,7 @@
 type: string
-x-stoplight:
-  id: 5sg7xsme3ur08
 description: The type of loyalty rewards a member can use for a sale
 example: POINTS
 enum:
   - POINTS
   - DISCOUNTS
+

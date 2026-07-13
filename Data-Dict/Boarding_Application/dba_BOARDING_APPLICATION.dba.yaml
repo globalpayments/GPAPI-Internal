@@ -1,0 +1,4 @@
+type: string
+description: The DBA name for the location (Doing Business As)
+example: ACB Services Limited
+

@@ -1,13 +1,12 @@
 type: string
-x-stoplight:
-  id: 9jkuapoc1gfje
 description: |
   The type of order being authenticated.
-    * `FIRST_TIME_ORDER`
-    * `REORDER`
+  * `FIRST_TIME_ORDER`
+  * `REORDER`
 example: REORDER
 enum:
   - FIRST_TIME_ORDER
   - REORDER
 minLength: 1
 maxLength: 50
+

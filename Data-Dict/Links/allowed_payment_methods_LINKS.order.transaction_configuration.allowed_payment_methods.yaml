@@ -1,14 +1,13 @@
 type: array
-x-stoplight:
-  id: vqpdes7ek9o2h
-description: 'Indicates which payment method(s) to offer the customer, or route customers to a specific one.'
-example: CARD
-minLength: 1
-maxLength: 50
+description: Indicates which payment method(s) to offer the customer, or route customers to a specific one.
+example:
+  - CARD
 items:
-  x-stoplight:
-    id: dmoz7vhnqgkfn
+  type: string
   enum:
     - CARD
     - BLIK
     - BANK_PAYMENT
+minLength: 1
+maxLength: 50
+

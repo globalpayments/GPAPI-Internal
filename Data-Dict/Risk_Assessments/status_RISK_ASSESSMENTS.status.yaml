@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: ze6li3ghxogky
 description: Indicates where the risk assessment is in its lifecycle.
 example: ACCEPTED
 enum:
@@ -8,3 +6,4 @@ enum:
   - REJECTED
   - CHALLENGE
   - PENDING_REVIEW
+

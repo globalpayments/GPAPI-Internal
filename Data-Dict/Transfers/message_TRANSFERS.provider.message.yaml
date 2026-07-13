@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: xrkydjhgx26bm
 description: The gateway provider textual response for the requested transfer
 example: SUCCESS
+

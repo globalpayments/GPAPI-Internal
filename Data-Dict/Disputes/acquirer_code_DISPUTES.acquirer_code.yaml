@@ -1,13 +1,12 @@
 type: string
-x-stoplight:
-  id: ejdgjyyabst11
-description: |-
+description: |
   Contains the acquirer code which helps identify the processing gateway.
-  * `GPN` - Global gateway 
-  * `HPY` -  Heartland gateway. 
+  * `GPN` - Global gateway
+  * `HPY` - Heartland gateway.
   * `EVO` - EVO gateway
 example: GPN
 enum:
   - GPN
   - HPY
   - EVO
+

@@ -1,4 +1,5 @@
 type: string
-description: The number that identifies the track data type. This field is required if the track data is encrypted.
+description: "\"The number that identifies the track data type. This field is required if the track data is encrypted.\""
 minLength: 1
 maxLength: 1
+

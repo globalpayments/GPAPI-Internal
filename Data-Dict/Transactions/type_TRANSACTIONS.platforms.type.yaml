@@ -1,9 +1,9 @@
 type: string
 description: |
   Indicators the platform the data relates to
-     * `PORTICO`
-     * `ECOM`
-     * `TRANSIT`
+  * `PORTICO`
+  * `ECOM`
+  * `TRANSIT`
 example: PORTICO
 enum:
   - PORTICO
@@ -11,3 +11,4 @@ enum:
   - TRANSIT
 minLength: 1
 maxLength: 50
+

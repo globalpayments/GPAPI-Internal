@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 081ml21cn8y8n
 description: Code generated when the card is successfully authorized.
 minLength: 0
 maxLength: 50
+

@@ -1,7 +1,7 @@
-x-stoplight:
-  id: lfql5ff15lrg7
+type: string
 description: This field is used to ask whether or not the cardholder's CVV on the HPP form. By default this is a YES value
+default: "YES"
 enum:
-  - 'YES'
-  - 'NO'
-default: 'YES'
+  - "YES"
+  - "NO"
+

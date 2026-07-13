@@ -1,11 +1,12 @@
 type: string
-description: >
-  Week of the month that the RECURRING payment occurs on. Required under the following conditions
-    * frequency_type is MONTH 
-    * day_of_week is specified and day_of_month is not specified
+description: |
+  Week of month that the RECURRING payment occurs on.Required if both
+  frequency_type is MONTH
+  day_of_week is specified and day_of_month is not specified
 enum:
- - FIRST
- - SECOND
- - THIRD
- - FOURTH
- - LAST
+  - FIRST
+  - SECOND
+  - THIRD
+  - FOURTH
+  - LAST
+

@@ -1,0 +1,4 @@
+type: string
+description: The landline phone number.
+example: "1234567890"
+

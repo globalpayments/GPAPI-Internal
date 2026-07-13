@@ -1,0 +1,12 @@
+type: string
+description: |
+  Indicates a group or permissions to enable for an account
+  * `DEFAULT` - Indicates to enable the default permissions.
+  * `CUSTOM` - Indicates a list of specific permissions is being supplied.
+  * `ALL` - Indicates to enable all possible permissions.
+example: DEFAULT
+enum:
+  - DEFAULT
+  - CUSTOM
+  - ALL
+

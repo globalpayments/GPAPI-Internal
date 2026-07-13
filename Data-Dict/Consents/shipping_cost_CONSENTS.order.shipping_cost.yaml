@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: fing8vix3vpms
 description: Shipping Cost of the order.
 minLength: 1
 maxLength: 50
+
