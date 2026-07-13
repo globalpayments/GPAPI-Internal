@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: on5dv5bhwydyy
-description: The preferred language of the merchant.In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
+description: The preferred language of the merchant. In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
 example: en
+

@@ -1,5 +1,3 @@
-title: integrator_MERCHANTS.integrator
-x-stoplight:
-  id: di8bpoaxa99ll
 type: string
 description: The person or company that is integrating to the platform on behalf of the merchant.
+

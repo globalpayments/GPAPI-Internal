@@ -1,0 +1,6 @@
+type: string
+description: A unique random value used to create the secret. The integrator must ensure this is unique and different for every request to create an access token.
+example: random_string
+minLength: 1
+maxLength: 50
+

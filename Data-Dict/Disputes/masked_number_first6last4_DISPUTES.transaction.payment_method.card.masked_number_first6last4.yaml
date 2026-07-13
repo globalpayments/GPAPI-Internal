@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: a003pwmqc4940
-description: 'The masked card account number, showing the first 6 and the last 4 digits.'
+description: The masked card account number, showing the first 6 and the last 4 digits.
 example: 123456xxxxx8960
+

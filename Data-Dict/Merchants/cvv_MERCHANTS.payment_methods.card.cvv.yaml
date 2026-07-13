@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: fhq6oc15fpm6q
 description: The numeric value printed on the physical card.
-example: '213'
+example: "213"
+

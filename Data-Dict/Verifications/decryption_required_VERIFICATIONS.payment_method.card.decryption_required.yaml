@@ -1,9 +1,7 @@
 type: string
-x-stoplight:
-  id: hb64aptl6f4a1
-enum:
-  - 'YES'
-  - 'NO'
 description: Indicates whether Global Payments must decrypt the merchant’s encrypted data to process the transaction.
-examples:
-  - 'YES'
+example: "YES"
+enum:
+  - "YES"
+  - "NO"
+

@@ -2,21 +2,24 @@ openapi: 3.1.0
 x-stoplight:
   id: o97542k1mbbsa
 info:
-  x-gp-yaml-file-version: 1
+  x-gp-yaml-file-version: 1.2
   title: Decrypt
   version: 2021 03 22
   description: Decrypt represents the decryption of a digital wallet for a specific transaction.
   contact:
     name: API Integrations
     email: api.integrations@globalpay.com
+    url: https://developer.globalpay.com
 servers:
   - url: 'https://apis.sandbox.globalpay.com/ucp'
     description: Sandbox Environment
   - url: 'https://apis.globalpay.com/ucp'
     description: Production Environment
+tags:
+  - name: Decrypt a Digital Wallet
+    description: Decrypt a digital wallet for a specific transaction.
 paths:
   /decrypt:
-    parameters: []
     post:
       summary: Decrypt Digital Wallet
       tags:
@@ -28,7 +31,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/post_decrypt_response'
-              examples: {}
         '404':
           description: User Not Found
       operationId: create-decryption

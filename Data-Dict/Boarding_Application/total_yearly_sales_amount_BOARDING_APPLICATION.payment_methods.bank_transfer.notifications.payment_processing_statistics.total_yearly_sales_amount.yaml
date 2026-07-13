@@ -1,0 +1,4 @@
+type: string
+description: The estimated annual volume of card processing transactions.
+example: "3000000"
+

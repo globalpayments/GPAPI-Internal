@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: jxqsmm6jd90a7
 description: Specified time to close the Batch
 example: "20:00"
 minLength: 1
 maxLength: 50
+

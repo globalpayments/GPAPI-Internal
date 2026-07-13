@@ -1,0 +1,4 @@
+type: string
+description: The masked edge api key used to identify the actual api key.
+example: XXXXXXX5953
+

@@ -1,0 +1,4 @@
+type: string
+description: The citizenship country of the person.
+example: US
+

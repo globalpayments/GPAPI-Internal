@@ -12,5 +12,7 @@ enum:
   - WECHAT
   - BLIK
   - BANK_PAYMENT
+  - ERATY
 minLength: 1
 maxLength: 50
+

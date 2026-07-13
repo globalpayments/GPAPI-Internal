@@ -1,0 +1,4 @@
+type: string
+description: The merchantware api key used to authenticate to the merchantware platform.
+example: 4FlfP1625914
+

@@ -11,3 +11,4 @@ items:
     - SOFTWARE_BASED_PIN_ENTRY
 minLength: 1
 maxLength: 50
+

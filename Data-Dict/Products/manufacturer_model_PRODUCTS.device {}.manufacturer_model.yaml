@@ -1,0 +1,6 @@
+type: string
+description: This is the name of the device being requested.
+example: A920
+minLength: 0
+maxLength: 50
+

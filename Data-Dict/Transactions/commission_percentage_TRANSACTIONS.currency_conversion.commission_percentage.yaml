@@ -2,3 +2,4 @@ type: string
 description: The percentage commission taken for providing the currency conversion.
 minLength: 1
 maxLength: 50
+

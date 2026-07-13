@@ -1,14 +1,11 @@
 type: string
-x-stoplight:
-  id: tcd86c59p1xxm
-description: |
-  The result from the transaction risk analysis
+description: The result from the transaction risk analysis
 example: APPLY_EXEMPTION
 enum:
- - APPLY_EXEMPTION
- - CONTINUE
- - FORCE_SECURE
- - BLOCK
-
+  - APPLY_EXEMPTION
+  - CONTINUE
+  - FORCE_SECURE
+  - BLOCK
 minLength: 1
 maxLength: 50
+

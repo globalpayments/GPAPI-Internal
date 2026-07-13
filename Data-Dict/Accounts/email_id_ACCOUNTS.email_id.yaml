@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 0ka3rddgv1vq9
 description: The email identifier that is configured for this account. It is used to determine the data access rights the account has. It is applicable to DISPUTE_MANAGEMENT and DATA_SERVICES accounts.
 example: test@test.com
+

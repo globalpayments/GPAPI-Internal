@@ -1,5 +1,4 @@
-x-stoplight:
-  id: 43goym2qrb6wv
+type: string
 description: Used to record the reason for a reversal.
 example: CUSTOMER_CANCELLATION
 enum:
@@ -20,3 +19,6 @@ enum:
   - FRAUD
   - DUPLICATE
   - MISTAKE
+minLength: 1
+maxLength: 50
+

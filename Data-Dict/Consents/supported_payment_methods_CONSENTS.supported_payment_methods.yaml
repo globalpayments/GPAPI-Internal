@@ -1,6 +1,4 @@
 type: array
-x-stoplight:
-  id: n4e643yb0kz6x
 description: Specifies the list of payment methods the merchant supports for the transaction
 items:
   type: string
@@ -13,5 +11,4 @@ items:
     - BANK_TRANSFER_SAVINGS
     - BANK_TRANSFER_CHECKING
     - BANK_TRANSFER_LINE_OF_CREDIT
-  x-stoplight:
-    id: e2vcqylmnnpq8
+

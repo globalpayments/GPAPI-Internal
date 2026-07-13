@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: e9jhy1l4t6r1i
 description: Total upfront fees charged to the consumer for this installment plan. This is the amount charged upfront along with the first installment principal only.
-example: '100'
+example: "100"
+

@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: v9v2o6fs81nt5
 description: ARN ot Acquirer Reference Number is a Global Payments created reference sent to the card brands to identify transactions.
 minLength: 1
 maxLength: 50
+

@@ -1,0 +1,6 @@
+type: string
+description: |
+  Indicates what percentage of payment is received before delivery of the product or service.
+  Required if payment_before_delivery is true.
+example: "60"
+

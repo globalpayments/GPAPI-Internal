@@ -1,13 +1,10 @@
 type: string
-x-stoplight:
-  id: 3k9gnceuatf1w
 description: |
   The overall status of the account.
-
-   *`ACTIVE` - The entity is ACTIVE and can be used.
-
-   *`INACTIVE` - The entity is INACTIVE and cannot be used.
+  *`ACTIVE` - The entity is ACTIVE and can be used.
+  *`INACTIVE` - The entity is INACTIVE and cannot be used.
 example: ACTIVE
 enum:
   - ACTIVE
   - INACTIVE
+

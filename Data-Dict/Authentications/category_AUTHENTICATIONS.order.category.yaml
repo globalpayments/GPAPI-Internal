@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: mcr28gfdcv23h
 description: The type of order being authenticated.
 example: GOODS_SERVICE_PURCHASE
 enum:
@@ -9,3 +7,4 @@ enum:
   - ACCOUNT_FUNDING
   - QUASI_CASH_TRANSACTION
   - PREPAID_ACTIVATION_AND_LOAD
+

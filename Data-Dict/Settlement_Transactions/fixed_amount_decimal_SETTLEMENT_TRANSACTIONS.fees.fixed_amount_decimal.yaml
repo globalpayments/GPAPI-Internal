@@ -1,3 +1,6 @@
 type: string
-description: The fixed amount that is charged per transaction. Applicable for BNPL transactions only. The value can contain precision lower than the lowest denomination of the currency. For example 1298.67 USD means $12.98 and 0.67 of a penny.
-example: 129
+description: |
+  The fixed amount that is charged per transaction. Applicable for BNPL transactions only
+  The value can contain precision lower than the lowest denomination of the currency. For example 1298.67 USD means $12.98 and 0.67 of a penny.
+example: "129"
+

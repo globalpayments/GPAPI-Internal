@@ -1,6 +1,4 @@
-title: result_TRANSFERS.payment_method.result
-x-stoplight:
-  id: vgxx9trrkhugy
 type: string
 description: Result code from the payment method provider.
-example: '0'
+example: "00"
+

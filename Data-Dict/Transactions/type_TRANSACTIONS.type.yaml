@@ -1,8 +1,8 @@
 type: string
 description: |
-  Describes whether the transaction is a SALE, that moves funds from a Payer to a Merchant, or a REFUND where funds move from a Merchant to a Payer. 
-    * `SALE` - indicates the movement, or the attempt to move, funds from a Payer to a Merchant. 
-    * `REFUND` - indicates the movement, or the attempt to move, funds from a Merchant to a Payer.
+  Describes whether the transaction is a SALE, that moves funds from Payer to Merchant, or a REFUND where funds move from Merchant to Payer.
+  * `SALE` - indicates the movement, or the attempt to move, funds from payer to a merchant.
+  * `REFUND` - indicates the movement, or the attempt to move, funds from merchant to the payer.
 example: SALE
 default: SALE
 enum:
@@ -10,3 +10,4 @@ enum:
   - REFUND
 minLength: 1
 maxLength: 50
+

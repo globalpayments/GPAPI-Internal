@@ -1,11 +1,11 @@
 type: string
-description: >
+description: |
   Indicates if the transaction is foreign or domestic.
-
-   * `YES` - The transaction took place in a country different from where the card was issued
-
-   * `NO` - The transaction took place in the same country as the card was issued in.
-example: NO
+  .
+  * `YES` - The transaction took place in a country different from where the card was issued
+  * `NO` - The transaction took place in the same country as the card was issued in.
+example: "NO"
 enum:
- - YES
- - NO
+  - "YES"
+  - "NO"
+

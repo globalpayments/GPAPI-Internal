@@ -1,0 +1,4 @@
+type: string
+description: First line of the address.
+example: 123 Merchant Street
+

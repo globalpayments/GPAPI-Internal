@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 89tco2fsnzv7b
 description: Merchant defined field to reference the transaction.
 minLength: 8
 maxLength: 50
+

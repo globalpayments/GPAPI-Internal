@@ -1,0 +1,5 @@
+type: string
+description: The percentage of the transaction amount charged as interchange for this transaction.
+minLength: 1
+maxLength: 50
+

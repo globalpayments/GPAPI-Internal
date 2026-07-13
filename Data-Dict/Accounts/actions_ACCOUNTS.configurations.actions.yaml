@@ -1,11 +1,9 @@
 type: array
-x-stoplight:
-  id: i5cfpr6id22lp
 description: An array of actions configured for this routing logic.
-example: AUTHORIZE
+example:
+  - AUTHORIZE
 items:
   type: string
   enum:
     - Link to all actions
-  x-stoplight:
-    id: 13jwo8vrphc17
+

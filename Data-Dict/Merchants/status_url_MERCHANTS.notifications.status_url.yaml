@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: kzqf325zco4y2
-description: Indicates to Global Payments where the merchant wants to receive notifications of certain events that occur on the Global Payments system.
+description: Indicates to Global Payments where the merchant wants to receive notifications of certain events that occur on the platform.
+example: https://www.example.com/notifications/status
 minLength: 1
 maxLength: 255
-example: https://www.example.com/notifications/status
+

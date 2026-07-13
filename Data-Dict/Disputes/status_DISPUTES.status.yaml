@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 9xbu2dvx8iblb
 description: Indicated where the dispute is in the life-cycle.
 example: UNDER_REVIEW
 enum:
@@ -10,3 +8,4 @@ enum:
   - FUNDED
 minLength: 1
 maxLength: 50
+

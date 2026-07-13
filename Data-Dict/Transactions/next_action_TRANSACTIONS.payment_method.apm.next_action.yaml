@@ -8,3 +8,4 @@ enum:
   - INVOKE_WALLET
 minLength: 1
 maxLength: 50
+

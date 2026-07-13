@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: cr3012nhoaw17
 description: The name of the owner of the payment method. For example the cardholder's name.
 example: John's payment method
 maxLength: 100
+

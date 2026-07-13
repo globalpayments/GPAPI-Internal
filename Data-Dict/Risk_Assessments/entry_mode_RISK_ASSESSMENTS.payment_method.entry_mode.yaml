@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: ba75ph1f3meiu
 description: Indicates how the payment method information was obtained by the Merchant for this transaction
 example: MOTO
 enum:
@@ -16,3 +14,4 @@ enum:
   - CONTACTLESS_SWIPE
 minLength: 1
 maxLength: 50
+

@@ -1,0 +1,4 @@
+type: string
+description: The fee charged to the merchant when a bank transfer fails.
+example: "1000"
+

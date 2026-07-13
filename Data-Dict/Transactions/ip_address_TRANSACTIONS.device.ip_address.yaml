@@ -2,3 +2,4 @@ type: string
 description: The IP address of the device used for this transaction.
 minLength: 1
 maxLength: 50
+

@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: n6wgg16uba3vn
 description: Method used by the customer previously to authenticate.
 example: FRICTIONLESS_AUTHENTICATION
 enum:
@@ -8,3 +6,4 @@ enum:
   - CHALLENGE_OCCURED
   - AVS_VERIFIED
   - OTHER_ISSUER_METHOD
+

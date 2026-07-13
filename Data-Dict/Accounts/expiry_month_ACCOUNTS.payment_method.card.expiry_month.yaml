@@ -1,0 +1,6 @@
+type: string
+description: The 2 digit expiry date month of the card.
+example: "05"
+minLength: 2
+maxLength: 2
+

@@ -1,15 +1,14 @@
 type: string
-x-stoplight:
-  id: y2fgffr8ij23z
 description: |
-  Indicates whether a challenge is requested for this transaction. The Issuer may override whatever preference is specified in this field.  
-                   * `NO_PREFERENCE` - No preference as to whether the customer is challenged 
-                   * `NO_CHALLENGE_REQUESTED` - Preference is for the customer not be challenged 
-                   * `CHALLENGE_PREFERRED` - Preference is for the customer to be challenged. 
-                   * `CHALLENGE_MANDATED` - A challenge is required for the transaction to be authorized due to local/regional mandates or other variables. NO_CHALLENGE_REQUESTED_TRANSACTION_RISK_ANALYSIS_PERFORMED
-                   * `NO_CHALLENGE_REQUESTED_SCA_ALREADY_PERFORMED` - Used in case of trusted beneficiaries, when SCA is already performed. This is not recommended to use.
-                   * `NO_CHALLENGE_REQUESTED_WHITELIST`- Used in case of trusted beneficiaries for requests involving a beneficiary that has already been whitelisted.
-                   * `CHALLENGE_REQUESTED_PROMPT_FOR_WHITELIST` - Used in case of trusted beneficiaries for an initial request with a new beneficiary who is not yet whitelisted
+  Indicates whether a challenge is requested for this transaction. The Issuer may override whatever preference is specified in this field.
+  * `NO_PREFERENCE` - No preference as to whether the customer is challenged
+  * `NO_CHALLENGE_REQUESTED` - Preference is for the customer not be challenged
+  * `CHALLENGE_PREFERRED` - Preference is for the customer to be challenged.
+  * `CHALLENGE_MANDATED` - A challenge is required for the transaction to be authorized due to local/regional mandates or other variables. NO_CHALLENGE_REQUESTED_TRANSACTION_RISK_ANALYSIS_PERFORMED
+  * `NO_CHALLENGE_REQUESTED_DATA_SHARE_ONLY`
+  * `NO_CHALLENGE_REQUESTED_SCA_ALREADY_PERFORMED`
+  * `NO_CHALLENGE_REQUESTED_WHITELIST`
+  * `CHALLENGE_REQUESTED_PROMPT_FOR_WHITELIST`
 example: NO_PREFERENCE
 enum:
   - NO_PREFERENCE
@@ -17,8 +16,10 @@ enum:
   - CHALLENGE_PREFERRED
   - CHALLENGE_MANDATED
   - NO_CHALLENGE_REQUESTED_TRANSACTION_RISK_ANALYSIS_PERFORMED
+  - NO_CHALLENGE_REQUESTED_DATA_SHARE_ONLY
   - NO_CHALLENGE_REQUESTED_SCA_ALREADY_PERFORMED
   - NO_CHALLENGE_REQUESTED_WHITELIST
   - CHALLENGE_REQUESTED_PROMPT_FOR_WHITELIST
 minLength: 1
 maxLength: 50
+

@@ -1,7 +1,7 @@
-x-stoplight:
-  id: hnhahn3y7uu71
+type: string
 description: This field is used to hide or display the cardholder's full name on the HPP form.
+default: "YES"
 enum:
-  - 'YES'
-  - 'NO'
-default: 'YES'
+  - "YES"
+  - "NO"
+

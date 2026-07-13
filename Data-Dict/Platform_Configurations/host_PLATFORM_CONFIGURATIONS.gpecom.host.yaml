@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: w8d4tovdso2zg
 description: The authorization host that is used by the gateway for this platform configuration.
 example: GSAPNA
+

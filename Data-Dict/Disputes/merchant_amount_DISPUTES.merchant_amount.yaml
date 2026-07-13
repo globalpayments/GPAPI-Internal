@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: eednzhle7tvcf
 description: The amount the payer is disputing in the merchant's currency.
-example: 1999'
+example: "1999"
+

@@ -1,5 +1,6 @@
 type: string
 description: The last 4 digits of the card number.
-example: '1234'
+example: "1234"
 minLength: 1
 maxLength: 4
+

@@ -1,8 +1,7 @@
 type: string
-x-stoplight:
-  id: piiam72mg4jtb
 description: Indicates the type of interface provided by the mobile SDK to present the challenge to the user.
 example: BOTH
 enum:
   - NATIVE
   - BOTH
+

@@ -1,14 +1,12 @@
 type: string
-x-stoplight:
-  id: ls6y75zyhfh4c
 description: |
-  Indicates whether there has been suspicious activity on this customer's account, including fraudulent activity.        
-      * `SUSPICIOUS_ACTIVITY`
-      * `NO_SUSPICIOUS_ACTIVITY`
-    Note for European merchants - This field is recommended for SCA.
+  Indicates whether there has been suspicious activity on this customer's account, including fraudulent activity. Note for European merchants: This field is recommended for SCA.
+  * `SUSPICIOUS_ACTIVITY`
+  * `NO_SUSPICIOUS_ACTIVITY`
 example: SUSPICIOUS_ACTIVITY
 enum:
   - SUSPICIOUS_ACTIVITY
   - NO_SUSPICIOUS_ACTIVITY
 minLength: 1
 maxLength: 50
+

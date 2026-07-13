@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: lf5fbka4k5ghu
 description: The total amount the Merchant has been financially impacted by this Dispute.
-example: 1999'
+example: "1999"
+

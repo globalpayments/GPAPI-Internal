@@ -1,0 +1,9 @@
+type: string
+description: Inidicates the card brand
+enum:
+  - VISA
+  - MASTERCARD
+  - DISCOVER
+  - AMERICAN_EXPRESS
+  - INTERAC
+

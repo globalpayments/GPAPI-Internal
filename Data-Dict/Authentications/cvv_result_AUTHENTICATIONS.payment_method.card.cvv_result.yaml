@@ -1,9 +1,8 @@
 type: string
-x-stoplight:
-  id: bvyjdjgv4to23
 description: The result of the CVV check.
 example: MATCHED
 enum:
   - MATCHED
   - NOT_MATCHED
   - NOT_CHECKED
+

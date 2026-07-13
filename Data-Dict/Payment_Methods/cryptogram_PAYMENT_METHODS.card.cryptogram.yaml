@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: a3s1kgted2jja
 description: This is the cryptogram that is needed to process a CIT Network Tokenization request
-example: AwAAAAABI3p6kP8AAABMgkwAAAA=
+example: "AwAAAAABI3p6kP8AAABMgkwAAAA="
+

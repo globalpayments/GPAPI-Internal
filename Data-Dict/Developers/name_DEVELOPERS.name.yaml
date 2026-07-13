@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: fk4r5l8r44v7x
 description: The name of the developer
 example: John
 minLength: 1
 maxLength: 255
+

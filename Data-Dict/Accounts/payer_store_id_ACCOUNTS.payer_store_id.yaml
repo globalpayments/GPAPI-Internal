@@ -1,0 +1,6 @@
+type: string
+description: A unique identifier that links payers across merchants and partners. When a shared payer_store_id is used, all payers associated with it become accessible to every merchant and partner linked to that same identifier. If not provided in the request, this value is auto-generated.
+example: cd3ed8370ff94426b95bd0d736c4e975
+minLength: 32
+maxLength: 32
+

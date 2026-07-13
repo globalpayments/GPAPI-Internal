@@ -1,0 +1,4 @@
+type: string
+description: The total interchange amount fee for the report, set by the brands.
+example: "11099"
+

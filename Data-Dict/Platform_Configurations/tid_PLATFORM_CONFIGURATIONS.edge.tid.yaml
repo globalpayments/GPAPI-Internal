@@ -1,0 +1,4 @@
+type: string
+description: The edge api key used to authenticate to the edge platform.
+example: "20251015955"
+

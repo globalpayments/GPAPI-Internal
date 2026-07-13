@@ -1,0 +1,4 @@
+type: string
+description: The bank routing number.
+example: "124002971"
+

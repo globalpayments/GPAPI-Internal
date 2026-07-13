@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 2tkmwc1lltrq5
 description: Date the customer opened their account with the merchant.
-example: '2021-11-11'
+example: "2021-11-11"
 format: date-time
+

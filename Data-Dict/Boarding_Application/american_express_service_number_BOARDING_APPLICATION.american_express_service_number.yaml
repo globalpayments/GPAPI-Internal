@@ -1,0 +1,4 @@
+type: string
+description: The American Express Service Establishment number
+example: "888554477"
+

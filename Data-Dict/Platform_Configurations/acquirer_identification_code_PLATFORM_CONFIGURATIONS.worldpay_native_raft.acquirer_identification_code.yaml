@@ -1,0 +1,4 @@
+type: string
+description: An Acquirer Institution Identification Code is used to identify the bank or financial institution that acquires the transaction from a merchant
+example: "000071773543"
+

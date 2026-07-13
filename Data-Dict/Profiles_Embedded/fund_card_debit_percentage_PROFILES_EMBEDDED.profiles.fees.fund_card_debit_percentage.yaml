@@ -1,0 +1,4 @@
+type: string
+description: The fee (percentage) charged when perfomring a fund to their card on file.
+example: "1"
+

@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: pdlmcn6r5yzr7
 description: The merchant name of the account that sent the transfer.
 example: Curtis_Douglas49
+

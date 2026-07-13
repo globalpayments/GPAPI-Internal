@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: wxl7t6dqqrj98
 description: The 2 digit expiry date year of the card
 example: "23"
 minLength: 2
 maxLength: 2
+

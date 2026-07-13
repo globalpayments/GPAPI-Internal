@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: mx784wbl3f9ea
 description: The total amount of Debit card transactions.
-example: '10000'
+example: "10000"
+

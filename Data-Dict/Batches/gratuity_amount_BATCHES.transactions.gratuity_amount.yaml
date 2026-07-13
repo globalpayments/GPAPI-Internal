@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: lmc40rt6rd5f7
 description: The amount of the gratuity for a transaction.
-example: '11099'
+example: "11099"
 minLength: 1
 maxLength: 50
+

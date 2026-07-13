@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: l55qhlt9213eq
 description: GP API platform date and time that indicates when this instance of a platform configuration was created.
 format: date-time
+

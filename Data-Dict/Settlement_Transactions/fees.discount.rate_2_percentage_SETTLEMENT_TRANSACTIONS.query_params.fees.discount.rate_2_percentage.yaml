@@ -1,0 +1,5 @@
+type: string
+description: The discount percentage charged based on the rate number.
+minLength: 1
+maxLength: 50
+

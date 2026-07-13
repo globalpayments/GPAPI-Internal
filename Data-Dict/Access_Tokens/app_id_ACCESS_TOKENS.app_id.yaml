@@ -1,0 +1,6 @@
+type: string
+description: The id of the app that was used to create the token.
+example: i9R0byBBor6RqTQNj3g4MuVBwH5rd7yR
+minLength: 1
+maxLength: 50
+

@@ -1,0 +1,4 @@
+type: string
+description: The equipment name
+example: VeriFone_P400
+

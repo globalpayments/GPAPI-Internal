@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 8aht4bihj05ng
 description: The amount to transfer between Payer and Merchant for a SALE or a REFUND. Represented in the lowest denomination of the currency (i.e. $100.00 = 10000). It is used to determine the rewards that can be redeemed for a SALE
-example: '100'
+example: "100"
+

@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 1h3zpoj4i4c49
 description: Time the last adjustment was created.
-example: '2021-02-22T10:24:43.761Z'
+example: "2021-02-22T10:24:43.761Z"
 format: date-time
+

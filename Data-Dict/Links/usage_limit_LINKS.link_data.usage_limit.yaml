@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: cs4upq88g6yxs
 description: The number of the times that the link could be used or paid.
-example: 5
+example: "5"
+

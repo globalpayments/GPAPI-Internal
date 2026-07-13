@@ -1,4 +1,6 @@
 type: number
-x-stoplight:
-  id: og9bcvi5zec1u
 description: Number of transactions (successful and abandoned) for this customer account with the merchant in the previous year.
+example: 05
+minimum: 1
+maximum: 50
+

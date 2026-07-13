@@ -1,0 +1,4 @@
+type: string
+description: Merchants boarded with this profile should relate to one of these avaialble merchant category codes.
+example: "5999"
+

@@ -1,0 +1,11 @@
+type: string
+description: The result of the action executed.
+example: SUCCESS
+enum:
+  - SUCCESS
+  - DECLINED
+  - PENDING
+  - ERROR
+minLength: 1
+maxLength: 50
+

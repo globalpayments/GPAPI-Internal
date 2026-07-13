@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: u990fnaxyzynx
 description: Unique identifier for the Dispute on the platform.
 example: DIS_SAND_abcd1236
 minLength: 1
 maxLength: 50
+

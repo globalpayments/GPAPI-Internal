@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: ba30fi5r07pe5
 description: The first name of the Payer
 example: John
 minLength: 1
 maxLength: 50
+

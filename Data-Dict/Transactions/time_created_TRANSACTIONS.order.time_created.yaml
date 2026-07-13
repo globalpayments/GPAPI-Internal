@@ -1,0 +1,4 @@
+type: string
+description: Time indicating when the order was created.
+format: date-time
+

@@ -1,0 +1,7 @@
+type: array
+description: Identifier for a pricing plan or fee structure applied to the merchant
+example:
+  - Partner Name 2.80
+items:
+  type: string
+

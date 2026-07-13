@@ -1,0 +1,4 @@
+type: string
+description: The email address of the primary contact.
+example: john.oliver@gmail.com
+

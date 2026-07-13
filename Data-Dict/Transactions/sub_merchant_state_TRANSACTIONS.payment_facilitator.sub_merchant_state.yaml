@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 3qcqbypi4h4u1
-description: The state or province code for the third-party merchant�s address.
-example: 'AB, BC, MB'
+description: The state or province code for the third-party merchant’s address.
+example: AB, BC, MB
 minLength: 1
 maxLength: 50
+

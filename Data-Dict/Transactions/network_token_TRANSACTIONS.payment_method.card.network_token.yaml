@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 6shk0w3x2iqt2
-description: 'The network token,provided by the brands as a more secure alternative to the card number.'
+description: The network token provided by the brands as a more secure alternative to the card number.
 example: "4895370019060711"
+

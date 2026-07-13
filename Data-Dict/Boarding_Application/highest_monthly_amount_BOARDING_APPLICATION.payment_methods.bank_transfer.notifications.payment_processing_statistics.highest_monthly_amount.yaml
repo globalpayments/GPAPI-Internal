@@ -1,0 +1,6 @@
+type: string
+description: |
+  The dollar amount of check/ACH transactions for the highest performing month of the year.
+  As an example, a merchant has a high-performing month of June. They process on average $30,000 of volume during that month whereas the rest of year they process an average of $10,000 per month. 30000 should be used in this example scenario
+example: "1000000"
+

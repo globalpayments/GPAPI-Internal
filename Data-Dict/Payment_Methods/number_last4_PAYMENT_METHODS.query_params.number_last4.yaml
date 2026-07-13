@@ -1,0 +1,5 @@
+type: string
+description: Last 4 digits of card number
+minLength: 1
+maxLength: 50
+

@@ -1,7 +1,4 @@
 type: string
-x-stoplight:
-  id: h98k42ktl4via
 description: Indicates whether the link was used once or multiple times
 example: SINGLE
-enum:
-  - null
+

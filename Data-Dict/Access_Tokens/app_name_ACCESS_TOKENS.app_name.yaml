@@ -1,0 +1,6 @@
+type: string
+description: A meaningful label that better identifies the app.
+example: my_lovely_app
+minLength: 1
+maxLength: 50
+

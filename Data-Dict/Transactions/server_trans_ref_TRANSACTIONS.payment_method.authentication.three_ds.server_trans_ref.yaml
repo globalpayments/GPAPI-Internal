@@ -1,6 +1,7 @@
 type: string
-description: >
+description: |
   The reference created by the 3DSecure provider to identify the specific authentication attempt.
-  Note - Mandatory if using 3DS and <a href="https://developer.globalpay.com/api/transactions#/transactions_post_request_authentication_id" target="_blank">payment_method.authentication.id</a> is not passed. 
+  Note - Mandatory if using 3DS and <a href="https://developer.globalpay.com/api/transactions#/transactions_post_request_authentication_id" target="_blank">payment_method.authentication.id</a> is not passed.
 minLength: 1
 maxLength: 50
+

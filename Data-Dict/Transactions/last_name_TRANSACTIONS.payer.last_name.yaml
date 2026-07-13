@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 7dk98ffvlg34i
 description: The last name of the Payer
 example: James
 minLength: 1
 maxLength: 50
+

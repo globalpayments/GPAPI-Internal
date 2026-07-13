@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 3zgqiaqxgm3qy
 description: The time the action was last updated
 format: date-time
+

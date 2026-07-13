@@ -1,0 +1,6 @@
+type: string
+description: The postal code of the address
+example: "90210"
+minLength: 1
+maxLength: 255
+

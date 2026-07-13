@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: tu3iabsonb4mc
 description: The time the merchant needs to respond to the dispute by.
-example: '2025-02-22T10:24:43.761Z'
+example: "2025-02-22T10:24:43.761Z"
 format: date-time
+

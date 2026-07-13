@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: m4dxpl9x85img
-description: The url of the website that shows the merchant's contact details.Please note that local URLs are not allowed. The URL provided has to be valid
+description: The url of the website that shows the merchant's contact details. Please note that local URLs are not allowed. The URL provided has to be valid
+

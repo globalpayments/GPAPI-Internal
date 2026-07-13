@@ -3,3 +3,4 @@ description: The merchant's reference for the order the transaction is associate
 example: INV#88547
 minLength: 1
 maxLength: 50
+

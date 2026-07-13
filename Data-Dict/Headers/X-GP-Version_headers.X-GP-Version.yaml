@@ -1,0 +1,4 @@
+type: string
+description: Indicates the version of the API to utilise for this message.
+example: "2021-03-22"
+

@@ -1,0 +1,9 @@
+type: string
+description: This indicates whether the surcharge is a DEBIT or CREDIT to the merchant
+example: DEBIT
+enum:
+  - DEBIT
+  - CREDIT
+minLength: 1
+maxLength: 50
+

@@ -1,0 +1,4 @@
+type: number
+description: The percentage of transactions that are performed through a website, including shopping carts, or other web based methods.
+example: 25
+

@@ -1,0 +1,4 @@
+type: string
+description: The postal code of the address of the company.
+example: "90210"
+

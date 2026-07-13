@@ -1,5 +1,5 @@
 type: string
-x-stoplight:
-  id: lza6d5e85y2q1
 description: The time indicating when the transaction was created. This represents the day of the transaction and will not identically match the real time transaction time created value
-example: '2026-05-03T21:23:39.718Z'
+example: "2026-05-03T21:23:39.718Z"
+format: date-time
+

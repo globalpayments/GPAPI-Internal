@@ -1,0 +1,4 @@
+type: string
+description: The amount that should be credited or debited. It is always represented in the lowest denomination of the related currency.
+example: "500"
+

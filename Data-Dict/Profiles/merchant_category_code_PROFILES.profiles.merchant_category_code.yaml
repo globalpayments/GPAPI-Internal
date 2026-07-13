@@ -1,0 +1,7 @@
+type: array
+description: A four-digit number used to classify the merchant into an industry or market segment.
+example:
+  - "1520"
+items:
+  type: string
+

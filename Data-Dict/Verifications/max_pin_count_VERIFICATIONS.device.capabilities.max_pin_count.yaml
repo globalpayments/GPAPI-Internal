@@ -1,19 +1,18 @@
 type: string
-x-stoplight:
-  id: uy5j1ykf2e8nb
 description: Indicates the maximum accepted length for PIN number.
 example: NOT_SUPPORTED
 enum:
   - UNKNOWN
   - NOT_SUPPORTED
-  - 4
-  - 5
-  - 6
-  - 7
-  - 8
-  - 9
-  - 10
-  - 11
-  - 12
+  - "4"
+  - "5"
+  - "6"
+  - "7"
+  - "8"
+  - "9"
+  - "10"
+  - "11"
+  - "12"
 minLength: 1
 maxLength: 50
+

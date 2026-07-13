@@ -1,10 +1,13 @@
 type: array
-x-stoplight:
-  id: ytppsd5evve4k
-description: 'The payment methods available to create transactions with. * `CARD` - Debit, credit, charge or prepaid; local or international, consumer or corporate payment method based on a 12 to 16 digital number, expiry date and security code.'
-example: CARD
+description: The payment methods available to create transactions with. * `CARD` - Debit, credit, charge or prepaid; local or international, consumer or corporate payment method based on a 12 to 16 digital number, expiry date and security code.
+example:
+  - CARD
 items:
-  x-stoplight:
-    id: tfravv5pibbza
+  type: string
   enum:
+    - BLIK
+    - BANK_PAYMENT
     - CARD
+minLength: 1
+maxLength: 50
+

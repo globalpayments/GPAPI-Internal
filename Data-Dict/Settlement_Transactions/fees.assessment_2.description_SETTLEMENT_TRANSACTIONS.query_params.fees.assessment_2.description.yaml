@@ -1,0 +1,5 @@
+type: string
+description: The description for this assessment charge.
+minLength: 1
+maxLength: 50
+

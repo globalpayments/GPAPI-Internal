@@ -1,5 +1,4 @@
 type: number
-x-stoplight:
-  id: 6835h1sm9v03p
 description: The number of transactions in the batch.
 example: 126
+

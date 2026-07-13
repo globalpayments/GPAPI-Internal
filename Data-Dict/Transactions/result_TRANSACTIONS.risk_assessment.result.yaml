@@ -10,3 +10,4 @@ enum:
   - RELEASE_SUCCESSFUL
 minLength: 1
 maxLength: 50
+

@@ -1,0 +1,4 @@
+type: string
+description: The merchantware site_id used to identify a merchant's outlet or location.
+example: DyJtUa625916
+

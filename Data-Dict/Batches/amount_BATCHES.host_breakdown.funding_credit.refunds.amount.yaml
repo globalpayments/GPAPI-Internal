@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: gxrgrcpaq54p8
 description: The total amount of Refund transactions.
-example: '300'
+example: "300"
+

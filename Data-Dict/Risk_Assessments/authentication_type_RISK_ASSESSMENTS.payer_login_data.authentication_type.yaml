@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: lvjccdhpwpvk7
 description: Method used by the customer previously to authenticate with the merchant.
 example: NOT_AUTHENTICATED
 enum:
@@ -10,3 +8,4 @@ enum:
   - ISSUER_CREDENTIAL_AUTHENTICATION
   - THIRD_PARTY_AUTHENTICATION
   - FIDO_AUTHENTICATION
+

@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: m5bso1vsjhi3p
 description: The card number.
-example: '4111111111111111'
+example: "4111111111111111"
 maxLength: 50
+

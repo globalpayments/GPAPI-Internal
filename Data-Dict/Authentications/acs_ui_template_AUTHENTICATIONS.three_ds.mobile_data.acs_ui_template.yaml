@@ -1,6 +1,10 @@
 type: string
-x-stoplight:
-  id: nqwe4089bm5ii
 description: |
-  Identifies the UI Template format that the ACS first presents to the consumer. Possible values TEXT SINGLE_SELECT MULTI_SELECT OOB HTML_OTHER
+  Identifies the UI Template format that the ACS first presents to the consumer. Possible values
+  TEXT
+  SINGLE_SELECT
+  MULTI_SELECT
+  OOB
+  HTML_OTHER
 example: MULTI_SELECT
+

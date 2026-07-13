@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: zom6ro6wcb22p
-description: 'The city where the cardholder received the services, only applicable if it is different from the merchants business location.'
+description: The city where the cardholder received the services, only applicable if it is different from the merchants business location.
 example: atlanta
 minLength: 1
 maxLength: 50
+

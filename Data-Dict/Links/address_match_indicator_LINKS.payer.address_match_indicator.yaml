@@ -1,10 +1,9 @@
 type: string
-x-stoplight:
-  id: k6ugbbiy5urol
 description: Indicates whether the shipping address matches the billing address.
-example: 'YES'
+example: "YES"
 enum:
-  - 'YES'
-  - 'NO'
+  - "YES"
+  - "NO"
 minLength: 1
 maxLength: 50
+

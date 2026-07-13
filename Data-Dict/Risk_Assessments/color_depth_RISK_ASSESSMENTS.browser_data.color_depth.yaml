@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 706fe89xp59sp
 description: Browser color depth.
 example: ONE_BIT
 enum:
@@ -13,4 +11,6 @@ enum:
   - TWENTY_FOUR_BITS
   - THIRTY_TWO_BITS
   - FORTY_EIGHT_BITS
+minLength: 0
 maxLength: 39
+

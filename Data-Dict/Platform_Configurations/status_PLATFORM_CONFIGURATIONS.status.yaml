@@ -1,5 +1,7 @@
 type: string
-x-stoplight:
-  id: w71o6ey8bhslm
 description: The overall status of the platform_configuration on the GP API platform.ACTIVE - The entity is ACTIVE and can be used.INACTIVE - The entity is INACTIVE and cannot be used.
 example: ACTIVE
+enum:
+  - ACTIVE
+  - INACTIVE
+

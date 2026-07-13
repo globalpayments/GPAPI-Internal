@@ -1,0 +1,4 @@
+type: string
+description: The account name for the account that sent a transfer.
+example: Merchant_Management_Account
+

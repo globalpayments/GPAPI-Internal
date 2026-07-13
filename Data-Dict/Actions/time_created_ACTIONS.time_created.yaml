@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: obj5rb2rbelxc
 description: The time the action that initialed the activity this notification was executed.
 format: date-time
+

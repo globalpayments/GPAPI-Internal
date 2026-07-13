@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 57ealow1g69qs
-description: The postal/ZIP code for the third-party merchant�s address.
+description: The postal/ZIP code for the third-party merchant’s address.
 minLength: 1
 maxLength: 50
+

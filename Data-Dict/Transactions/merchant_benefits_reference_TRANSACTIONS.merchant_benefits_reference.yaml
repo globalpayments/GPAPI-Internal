@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: sl38vbt0uu0x3
-description: 'This is the merchants unique identifier that enables them to accept Benefit cards. In the US, this is the Food and Consumer Service (FCS) ID and it is required for EBT Food Stamp and Electronic Voucher transactions. '
-example: '1234567'
+description: This is the merchants unique identifier that enables them to accept Benefit cards. In the US, this is the Food and Consumer Service (FCS) ID and it is required for EBT Food Stamp and Electronic Voucher transactions.
+example: "98098"
+

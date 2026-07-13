@@ -1,9 +1,8 @@
 type: string
-x-stoplight:
-  id: ou0otegmiwvj5
 description: Indicated where the dispute is in the life-cycle.
 example: FUNDED
 enum:
   - FUNDED
 minLength: 1
 maxLength: 50
+

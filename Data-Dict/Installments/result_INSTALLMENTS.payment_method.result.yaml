@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: a77j7crg2p2s0
 description: The result code associated with the payment method used to process this transaction.
 example: "00"
 minLength: 1
 maxLength: 50
+

@@ -1,6 +1,6 @@
-title: percentage_TRANSACTIONS.order.taxes.percentage
-x-stoplight:
-  id: q3fx9txvx1it2
 type: string
-description: Tax rate. Must be between 0.1 and 22%
+description: Tax percentage rate.
 example: "1"
+minLength: 1
+maxLength: 50
+

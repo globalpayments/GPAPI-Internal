@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: jjsnee4rab54h
 description: A CIL terminal identifier that identifies the point of origin of the transaction within a merchant's store.
+

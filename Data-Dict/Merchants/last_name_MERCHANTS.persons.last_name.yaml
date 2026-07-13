@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: wb1p3j3kudhvp
 description: The last name of the person.
 example: Mason
 minLength: 1
 maxLength: 100
+

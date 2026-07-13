@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 4mbdm3m856vfx
 description: The total amount of Credit card transactions for this brand.
-example: '300'
+example: "300"
+

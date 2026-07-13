@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 22kwi8g725m2l
 description: Indicates the specific action taken.
 example: MERCHANT_CREATE
 enum:
@@ -9,3 +7,4 @@ enum:
   - MERCHANT_SINGLE
   - MERCHANT_LIST
   - MERCHANT_CREATE_STATUS_NOTIFICATION
+

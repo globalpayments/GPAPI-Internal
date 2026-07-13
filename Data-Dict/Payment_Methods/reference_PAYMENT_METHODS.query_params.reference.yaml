@@ -1,0 +1,6 @@
+type: string
+description: Merchant defined field to uniquely reference the stored payment method.
+example: CustABC_Card_1
+minLength: 1
+maxLength: 50
+

@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: fpb2hc5mp7ho3
 description: Certification reference Number assigned by the ACS.
 minLength: 1
 maxLength: 50
+

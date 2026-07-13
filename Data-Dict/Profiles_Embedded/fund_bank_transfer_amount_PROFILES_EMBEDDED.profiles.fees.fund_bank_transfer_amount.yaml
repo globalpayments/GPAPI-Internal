@@ -1,0 +1,4 @@
+type: string
+description: The fee chareged to the merchant when performing a fund to their bank account.
+example: "10"
+

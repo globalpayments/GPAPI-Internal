@@ -1,0 +1,6 @@
+type: string
+description: Merchant Identifier from the Global Payments acquiring system.
+example: "84345562"
+minLength: 1
+maxLength: 50
+

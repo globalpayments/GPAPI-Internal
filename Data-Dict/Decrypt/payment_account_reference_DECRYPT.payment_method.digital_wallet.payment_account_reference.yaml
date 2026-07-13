@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 5fpaipq627ulx
 description: This is the Payment Account Reference (PAR) that is returned by the Issuer when requested and available.
 minLength: 1
 maxLength: 35
+

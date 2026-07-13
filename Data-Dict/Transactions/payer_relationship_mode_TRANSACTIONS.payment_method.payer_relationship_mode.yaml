@@ -1,9 +1,8 @@
 type: string
-x-stoplight:
-  id: p1gkgrtps8sy0
 description: Used to Specify whether to store the Tokenized card against the payer reference provided by the integrator
 example: USE_PAYER_REFERENCE
 enum:
   - USE_PAYER_REFERENCE
 minLength: 1
 maxLength: 50
+

@@ -1,9 +1,8 @@
 type: string
-x-stoplight:
-  id: xnnuj5w11e35k
 description: Indicates if the discount can be stacked with other discounts.
 enum:
   - SINGLE
   - MULTIPLE
 minLength: 1
 maxLength: 50
+

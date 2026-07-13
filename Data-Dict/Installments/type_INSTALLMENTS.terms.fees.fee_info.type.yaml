@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 24c3js4ov5246
 description: Fee type(s) with the associated cost percentage or flat fee.
 example: CONSUMER
 enum:
@@ -8,3 +6,4 @@ enum:
   - CONSUMER_UPFRONT
   - MERCHANT_FUNDING
   - MERCHANT_SERVICE
+

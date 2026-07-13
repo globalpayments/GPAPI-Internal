@@ -1,0 +1,5 @@
+type: string
+description: Indicates the version of 3DS.
+minLength: 1
+maxLength: 50
+

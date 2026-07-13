@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: kb12d653za6w6
 description: The identifier used when Click To Pay is being used for this platform configuration.
+

@@ -1,4 +1,5 @@
 type: string
-description: 'Key used to encrypt the PIN which is maintained in the device''''s PIN Pad. When returned in a transaction, the value is the working key to be used in the next transaction.'
+description: Key used to encrypt the PIN which is maintained in the device''s PIN Pad. When returned in a transaction, the value is the working key to be used in the next transaction.
 minLength: 1
 maxLength: 50
+

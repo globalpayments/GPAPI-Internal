@@ -1,0 +1,5 @@
+type: string
+description: An integrator's reference to the payer.
+minLength: 1
+maxLength: 50
+

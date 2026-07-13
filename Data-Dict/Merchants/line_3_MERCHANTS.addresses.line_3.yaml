@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 1vjkl2e7z58hk
 description: Third line of the address. For the UK this should be the district.
 example: foyer
 maxLength: 255
+

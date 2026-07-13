@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: qu0wl0qsc2jzb
-description: 'The address search reference returned from the GET Addresses function.  This value will improve the merchant boarding success rate for merchants in the UK.  '
-example: '12535421321'
+description: The address search reference returned from the GET Addresses function. This value will improve the merchant boarding success rate for merchants in the UK.
+example: "12535421321"
 minLength: 0
 maxLength: 50
+

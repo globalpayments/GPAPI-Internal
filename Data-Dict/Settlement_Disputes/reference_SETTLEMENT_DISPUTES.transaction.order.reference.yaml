@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: grdw0xtre8xfi
 description: Merchant defined field to reference the order
 example: b636294sd5b6826hjdnde92
+

@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: v0yerczzkrrwt
-description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.'
+description: A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.
 example: MER_A6A1EC44522F96630ABEA17A
 minLength: 1
 maxLength: 50
+

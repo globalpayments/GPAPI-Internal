@@ -1,0 +1,4 @@
+type: string
+description: The total fee amount for processing authorizations for the report
+example: "11099"
+

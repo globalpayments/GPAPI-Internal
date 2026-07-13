@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: ars507ruof7yu
 description: The postal code of the address.
 example: CB6 1AS
 minLength: 1
 maxLength: 255
+

@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: drqrowsiivnvs
 description: The amount that has been paid
 example: "100"
+

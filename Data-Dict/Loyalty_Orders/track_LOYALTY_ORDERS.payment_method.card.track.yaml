@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 36wmmaqwuimjm
 description: Data from magnetic stripe of a card.
 minLength: 1
 maxLength: 200
+

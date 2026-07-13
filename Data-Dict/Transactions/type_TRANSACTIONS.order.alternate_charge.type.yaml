@@ -1,7 +1,5 @@
 type: string
-x-stoplight:
-  id: sl00ulpc54yur
-description: 'The breakdown of charges specific to a particular market, region, or transaction type.'
+description: The breakdown of charges specific to a particular market, region, or transaction type.
 enum:
   - GOODS_AND_SERVICES_TAX
   - ROOM_TAX
@@ -43,3 +41,4 @@ enum:
   - AUTO_RENTAL_ADJUSTMENT
 minLength: 1
 maxLength: 50
+

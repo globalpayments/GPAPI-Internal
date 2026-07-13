@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: jwypp0a66r3v1
 description: The pricing profile the ordering merchant is configured for. Only required if the merchant has changed to a new pricing profile after boarding.
 example: test
 maxLength: 255
+

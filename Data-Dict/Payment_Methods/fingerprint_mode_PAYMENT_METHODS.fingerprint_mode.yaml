@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: ig8mmbny0gh94
 description: |
   Indicates whether to execute the fingerprint signature functionality.
   * `ALWAYS` - Always check and create the fingerprint value regardless of the result of the card authorization.
@@ -11,3 +9,4 @@ enum:
   - ON_SUCCESS
 minLength: 1
 maxLength: 50
+

@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: mpwjlq13g4xke
-description: 'Date and time in UTC of the prior customer authentication. Minimum of 3 microseconds precision, can be up to 6. Must also include timezone.'
+description: Date and time in UTC of the prior customer authentication. Minimum of 3 microseconds precision, can be up to 6. Must also include timezone.
 format: date-time
+

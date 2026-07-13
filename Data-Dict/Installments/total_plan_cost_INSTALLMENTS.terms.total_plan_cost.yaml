@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: rjlr2cevcmtkx
 description: This is the total cost of the installment plan inclusive of fees
-example: '383883'
+example: "383883"
+

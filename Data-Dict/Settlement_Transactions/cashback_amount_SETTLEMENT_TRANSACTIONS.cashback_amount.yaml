@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: rpmw33iqa8mzh
 description: The amount of cash requested at the point of sale that the card holder recieves. This amount can be charged independently or it is addded to the cost of the items purchased.
-example: '11099'
+example: "11099"
 minLength: 1
 maxLength: 50
+

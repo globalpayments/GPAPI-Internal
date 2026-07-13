@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: s91q1w1fniig6
 description: The currency of the merchant_amount in ISO-4217(alpha-3)
 example: USD
 enum:
@@ -14,3 +12,4 @@ enum:
   - MOP etc.
 minLength: 3
 maxLength: 3
+

@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: rtk96416n9qpn
 description: The currency of the discount_amount in ISO-4217(alpha-3)
 example: USD
 enum:
@@ -14,3 +12,4 @@ enum:
   - MOP etc.
 minLength: 3
 maxLength: 3
+

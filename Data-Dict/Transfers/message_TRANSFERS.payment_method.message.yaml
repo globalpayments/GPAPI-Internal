@@ -1,7 +1,4 @@
-title: message_TRANSFERS.payment_method.message
-x-stoplight:
-  id: tcl7ukbq9bzi3
 type: string
 description: Result message from the payment method provider corresponding to the result code.
-examples:
-  - Succesful
+example: Successful
+

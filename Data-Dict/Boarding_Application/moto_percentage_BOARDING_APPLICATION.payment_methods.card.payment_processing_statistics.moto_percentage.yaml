@@ -1,0 +1,4 @@
+type: string
+description: The percentage of transactions that are via mail order or telephone purchase (MOTO)
+example: "25"
+

@@ -1,0 +1,21 @@
+type: string
+description: |
+  ">
+  Search by the payment method used to create a transaction.
+  * `CARD ` - A card was used.
+  * `DIGITAL_WALLET` - A digital wallet like Appley pay or Google Pay was used.
+  * `BANK_TRANSFER` - A bank account was used.
+  * `BNPL` - A Buy Now Pay Later was used.
+  * `APM` - An Alternate Payment method was used
+  * `NETWORK_TOKEN` - A network token was used.
+example: CARD
+enum:
+  - CARD
+  - DIGITAL_WALLET
+  - APM
+  - BANK_TRANSFER
+  - BNPL
+  - NETWORK_TOKEN
+minLength: 1
+maxLength: 50
+

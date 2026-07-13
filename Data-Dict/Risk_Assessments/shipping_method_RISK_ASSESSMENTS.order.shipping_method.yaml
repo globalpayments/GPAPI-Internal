@@ -1,7 +1,5 @@
 type: string
-x-stoplight:
-  id: lv41mafsqycls
-description: 'Indicates shipping method chosen for the transaction. Must be specific to this transaction, not generally to the merchant. If one or more items are included in the sale, use the Shipping Indicator code for the physical goods. If all the goods are digital, use the Shipping Method code that describes the most expensive item'
+description: Indicates shipping method chosen for the transaction. Must be specific to this transaction, not generally to the merchant. If one or more items are included in the sale, use the Shipping Indicator code for the physical goods. If all the goods are digital, use the Shipping Method code that describes the most expensive item
 example: BILLING_ADDRESS
 enum:
   - BILLING_ADDRESS
@@ -11,3 +9,4 @@ enum:
   - DIGITAL_GOODS
   - TRAVEL_AND_EVENT_TICKETS
   - OTHER
+

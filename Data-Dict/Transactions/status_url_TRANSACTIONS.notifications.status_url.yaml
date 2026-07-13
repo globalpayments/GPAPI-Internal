@@ -1,2 +1,3 @@
 type: string
-description: Indicates to Global Payments where the merchant wants to receive notifications of certain status events that occur on the Global Payments system.
+description: Indicates to Global Payments where the merchant wants to receive notifications of certain status events that occur on the platform.
+

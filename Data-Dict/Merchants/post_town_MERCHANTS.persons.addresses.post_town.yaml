@@ -1,7 +1,6 @@
-title: post_town_MERCHANTS.persons.addresses.post_town
-x-stoplight:
-  id: 4ldkecldssfux
 type: string
-description: 'UK only. The post town associated with the address. '
+description: UK only. The post town associated with the address.
 example: London
-maxLength: 100
+minLength: 1
+maxLength: 255
+

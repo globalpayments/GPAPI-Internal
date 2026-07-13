@@ -1,0 +1,6 @@
+type: string
+description: Third line of the address.
+example: Foyer
+minLength: 0
+maxLength: 255
+

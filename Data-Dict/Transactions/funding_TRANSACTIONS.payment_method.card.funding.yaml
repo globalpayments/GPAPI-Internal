@@ -1,12 +1,12 @@
 type: string
 description: |
   Indicates how the card is funded:
-                             * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount. 
-                             * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
-                             * `FOOD_STAMP` - indicates the card is an, Electronic Benefits Transfer, for food stamps.
-                             * `CASH_BENEFITS` - indicates the card is an, Electronic Benefits Transfer, for cash benefits.
-                             * `PREPAID` - indicates the card is a prepaid card where the funds are loaded to the card account to fulfill the transaction amount. Unlike a debit card, a prepaid is not linked to a bank account.
-                             * `ELECTRONIC_VOUCHER` - indicates that card is an electronic voucher which requires a voucher code and number to fulfill the transaction
+  * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount.
+  * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
+  * `FOOD_STAMP` - indicates the card is an, Electronic Benefits Transfer, for food stamps.
+  * `CASH_BENEFITS` - indicates the card is an, Electronic Benefits Transfer, for cash benefits.
+  * `PREPAID` - indicates the card is a prepaid card where the funds are loaded to the card account to fulfill the transaction amount. Unlike a debit card, a prepaid is not linked to a bank account.
+  * `ELECTRONIC_VOUCHER` - Indicates that card is an electronic voucher which requires a voucher code and number to fulfil the transaction
 example: CREDIT
 enum:
   - DEBIT
@@ -17,3 +17,4 @@ enum:
   - ELECTRONIC_VOUCHER
 minLength: 1
 maxLength: 50
+

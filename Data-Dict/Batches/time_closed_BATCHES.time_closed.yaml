@@ -1,7 +1,7 @@
 type: string
-x-stoplight:
-  id: y0ojvsweuo501
 description: Time indicating when the batch was closed
-example: '2021-05-03T21:23:39.718Z'
+example: "2021-05-03T21:23:39.718Z"
+format: date-time
 minLength: 1
 maxLength: 50
+

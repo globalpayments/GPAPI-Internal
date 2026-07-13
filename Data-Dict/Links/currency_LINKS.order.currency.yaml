@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: z8t15sgetme2k
 description: The currency of the amount in ISO-4217(alpha-3).
 example: USD
 minLength: 3
 maxLength: 3
+

@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: ut82a7ks425im
 description: A four-digit number used to classify the merchant into an industry or market segment.
-example: '5999'
+example: "5999"
+

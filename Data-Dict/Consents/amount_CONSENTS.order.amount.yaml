@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 6xq3wqh9hhgls
 description: The total amount of the order across all items being purchased and all charges.
 minLength: 1
 maxLength: 50
+

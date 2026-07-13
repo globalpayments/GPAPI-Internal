@@ -1,0 +1,5 @@
+type: string
+description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+minLength: 1
+maxLength: 50
+

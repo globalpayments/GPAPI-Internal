@@ -1,5 +1,6 @@
 type: string
 description: The amount that reflects the charge the merchant applied to the transaction for availing of a more convenient purchase.
-example: '11099'
+example: "11099"
 minLength: 1
 maxLength: 50
+

@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: q3halnwiuyuts
 description: Indicates the specific action taken.
 example: PAYER_CREATE
 enum:
@@ -9,3 +7,4 @@ enum:
   - PAYER_SINGLE
   - PAYER_LIST
   - PAYER_DELETE
+

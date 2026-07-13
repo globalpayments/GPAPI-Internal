@@ -1,8 +1,7 @@
 type: string
-x-stoplight:
-  id: zjq5qmz3qhjb3
 description: The result of the action executed.
 example: SUCCESS
 enum:
   - SUCCESS
   - NOT_VERIFIED
+

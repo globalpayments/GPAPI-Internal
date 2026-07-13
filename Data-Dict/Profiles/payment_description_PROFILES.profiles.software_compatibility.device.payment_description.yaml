@@ -1,0 +1,4 @@
+type: string
+description: Payment description
+example: PAID_RENTAL
+

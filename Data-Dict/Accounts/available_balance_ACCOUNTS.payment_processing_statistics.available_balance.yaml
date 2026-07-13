@@ -1,0 +1,4 @@
+type: string
+description: The account balance available for transfer or payout. Represented as the lowest denomination of the currency (i.e. $1.00= 100).
+example: "1000000"
+

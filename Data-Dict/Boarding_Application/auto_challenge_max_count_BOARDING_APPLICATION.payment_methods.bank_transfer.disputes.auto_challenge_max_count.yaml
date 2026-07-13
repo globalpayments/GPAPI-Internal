@@ -1,0 +1,4 @@
+type: number
+description: The maximum number of ACH representments
+example: 5
+

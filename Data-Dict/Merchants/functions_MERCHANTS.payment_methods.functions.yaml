@@ -1,10 +1,10 @@
 type: array
 description: |
-  Describes the functions that a payment method can have for the merchant. 
-    * `ACCOUNT_ACTIVATION_FEE` is the account that will be billed for account activation or account renewal fees. 
-    * `PRIMARY_PAYOUT` is the account to which merchant funds will be transferred (excepting "split sweep" configured merchants). In the case of a negative balance, funds may be pulled from this account as well. 
-    * `SECONDARY_PAYOUT` is the account to which merchant funds will be transferred if the account is configured for "split sweeps".'
-    * `FEES` - Payment method from which processing fees will be pulled if the merchant is configured for gross settlement.
+  Describes the functions that a payment method can have for the merchant.
+  * `ACCOUNT_ACTIVATION_FEE` is the account that will be billed for account activation or account renewal fees.
+  * `PRIMARY_PAYOUT` is the account to which merchant funds will be transferred (excepting "split sweep" configured merchants). In the case of a negative balance, funds may be pulled from this account as well.
+  * `SECONDARY_PAYOUT` is the account to which merchant funds will be transferred if the account is configured for "split sweeps".'
+  *`'FEES` - Payment method from which processing fees will be pulled if the merchant is configured for gross settlement.
 example:
   - ACCOUNT_ACTIVATION_FEE
 items:
@@ -14,3 +14,4 @@ items:
     - PRIMARY_PAYOUT
     - SECONDARY_PAYOUT
     - FEES
+

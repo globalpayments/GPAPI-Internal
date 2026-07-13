@@ -1,0 +1,4 @@
+type: string
+description: The total fee amount for paper supplies supplied by the principal or vendor
+example: "11099"
+

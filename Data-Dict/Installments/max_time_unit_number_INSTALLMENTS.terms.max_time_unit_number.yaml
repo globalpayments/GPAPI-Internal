@@ -1,5 +1,4 @@
-type: integer
-x-stoplight:
-  id: qg7unkeho0eow
+type: number
 description: This is used to set the maximum number of months for an available installment plan
 example: 24
+

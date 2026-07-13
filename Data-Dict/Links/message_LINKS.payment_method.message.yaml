@@ -1,3 +1,4 @@
 type: string
 description: The result message that better explains the result code.
-example: AUTHORISED
+example: "[ test system ] AUTHORISED"
+

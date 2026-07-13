@@ -1,0 +1,4 @@
+type: string
+description: The status url where notifications should be received.
+example: https://www.example.com/partnerStatusEndpoint
+

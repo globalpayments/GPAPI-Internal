@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: w4nbb12xkeqe2
 description: Merchant defined field to reference the order
+

@@ -2,3 +2,4 @@ type: string
 description: A total amount of a specific group of items being purchased with the order.
 minLength: 1
 maxLength: 50
+

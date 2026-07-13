@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: cwiqko7hy175h
-description: 'The message sent to the downstream platform, in JSON format, for this action.'
+description: The message sent to the downstream platform, in JSON format, for this action.
+

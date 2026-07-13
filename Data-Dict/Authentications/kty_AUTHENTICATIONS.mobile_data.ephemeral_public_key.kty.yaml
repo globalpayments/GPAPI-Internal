@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 6ebfuv8yvtjth
 description: Key type (typically EC)
 example: EC
+

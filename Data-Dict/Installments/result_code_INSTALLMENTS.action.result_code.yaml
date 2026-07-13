@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 4e1m6w59uxuol
 description: The result of the action executed.
 example: SUCCESS
 enum:
@@ -10,3 +8,4 @@ enum:
   - ERROR
 minLength: 1
 maxLength: 50
+

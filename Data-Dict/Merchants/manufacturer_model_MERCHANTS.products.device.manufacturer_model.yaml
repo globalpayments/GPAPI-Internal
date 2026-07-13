@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: umnuhp8ywdkdv
 description: This is the name of the device being requested.
 example: A920
+

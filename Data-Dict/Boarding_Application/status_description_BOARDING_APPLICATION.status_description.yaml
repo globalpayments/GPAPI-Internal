@@ -1,0 +1,4 @@
+type: string
+description: A further description of the status of a merchant.
+example: Awaiting Merchant Signature
+

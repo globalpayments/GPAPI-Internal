@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: wg2ohxj6z03lp
 description: Time indicating when the consumer was last updated in ISO-8601 format.
-example: '2021-05-03T21:23:39.718Z'
+format: date-time
 minLength: 1
 maxLength: 50
+

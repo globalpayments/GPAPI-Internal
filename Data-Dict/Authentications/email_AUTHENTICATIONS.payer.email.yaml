@@ -1,5 +1,6 @@
-title: email_AUTHENTICATIONS.payer.email
-x-stoplight:
-  id: uvk8h0b8drv1y
 type: string
-description: 'The email of the Payer '
+description: The email of the Payer
+example: payer@gmail.com
+minLength: 1
+maxLength: 50
+

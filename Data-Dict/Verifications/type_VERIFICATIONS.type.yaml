@@ -1,12 +1,11 @@
 type: string
-x-stoplight:
-  id: xh741rlyhilof
 description: |
-  Indications this is a  VERIFICATION.
-                   * `VERIFICATION`
+  Indications this is a VERIFICATION.
+  * `VERIFICATION`
 example: VERIFICATION
 default: VERIFICATION
 enum:
   - VERIFICATION
 minLength: 1
 maxLength: 50
+

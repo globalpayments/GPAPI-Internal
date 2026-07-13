@@ -1,0 +1,4 @@
+type: string
+description: The city associated with the address.
+maxLength: 50
+

@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: p0jmmi17mbmyb
 description: The total amount across one or more items.
-example: '120'
+example: "120"
+

@@ -1,0 +1,4 @@
+type: string
+description: Indicates the percentage which will be charged to the merchant for a CP transaction with the inidcated brand
+example: 2.95'
+

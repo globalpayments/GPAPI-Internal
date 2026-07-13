@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: piolbj1o32a8c
 description: The reference created by the 3DSecure provider to identify the specific authentication attempt.
+

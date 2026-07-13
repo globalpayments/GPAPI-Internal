@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: lt0xocpox9s5x
 description: The version of encryption being used. It is in the form of a two digit value. For example 05 or 06.
-example: 6
+example: "06"
 minLength: 1
 maxLength: 50
+

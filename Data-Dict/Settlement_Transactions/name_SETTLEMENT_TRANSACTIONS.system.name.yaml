@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: x74xnh000ahce
 description: The merchant name that exists on the platform.
 minLength: 1
 maxLength: 50
+

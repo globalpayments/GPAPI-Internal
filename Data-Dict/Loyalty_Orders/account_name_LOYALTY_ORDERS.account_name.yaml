@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: wimwnquhr4em8
 description: A meaningful label that better identifies the account.
 example: engagement_services
+

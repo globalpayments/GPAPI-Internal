@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 01t4xlfmd3gqu
 description: This is the cryptogram eci that is needed to process a CIT Network Tokenization request with 3DSecure
-example: 7
+example: "07"
+

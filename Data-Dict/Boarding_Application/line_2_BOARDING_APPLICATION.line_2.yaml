@@ -1,0 +1,4 @@
+type: string
+description: Second line of the address of the company.
+example: "Suite 2"
+

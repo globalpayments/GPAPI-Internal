@@ -1,10 +1,4 @@
-title: app_ids_LINKS.app_ids
-x-stoplight:
-  id: x1us9ta9lm1ys
-type: array
+type: string
 description: Indicates the apps you want the credentials for. Credentials will be sent to the requested app_email.
-items:
-  x-stoplight:
-    id: t51mae78ccjhf
-  type: string
-  example: yAIeZMkreGxgyGt7Azvum6iLHZAmlqcM
+example: yAIeZMkreGxgyGt7Azvum6iLHZAmlqcM
+

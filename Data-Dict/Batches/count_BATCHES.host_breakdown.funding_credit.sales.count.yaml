@@ -1,5 +1,4 @@
 type: number
-x-stoplight:
-  id: 0730k57um77oq
 description: The total number of Sale transactions.
 example: 0
+

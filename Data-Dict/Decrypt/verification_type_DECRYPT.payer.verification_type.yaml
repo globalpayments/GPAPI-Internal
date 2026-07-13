@@ -1,0 +1,8 @@
+type: string
+description: Identifies the type of consumer identity used to access stored cards for generating the payload per transaction.
+example: EMAIL_ADDRESS
+enum:
+  - EMAIL_ADDRESS
+  - MOBILE_PHONE_NUMBER
+  - CUSTOM_IDENTIFIER
+

@@ -1,7 +1,5 @@
-title: pin_key_serial_number_TRANSACTIONS.payment_method.card.pin_key_serial_number
-x-stoplight:
-  id: ndhwxji5zxt3z
 type: string
-description: 'The key serial number associated with the pin provided. '
+description: The key serial number associated with the pin provided.
 minLength: 1
 maxLength: 50
+

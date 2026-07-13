@@ -1,0 +1,4 @@
+type: string
+description: The check services pricing plan being selected, which defines the ACH processing fees. These values are specific to the integrating partner configuration.
+example: Custom DCS Standard
+

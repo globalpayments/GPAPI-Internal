@@ -2,3 +2,4 @@ type: string
 description: The foreign exchange markup in relation to a base rate.
 minLength: 1
 maxLength: 50
+

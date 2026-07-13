@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: jhles57irspxb
 description: The result code associated with the payment method used to process this transaction. It is returned from another system used to process the payment method.
 minLength: 1
 maxLength: 50
+

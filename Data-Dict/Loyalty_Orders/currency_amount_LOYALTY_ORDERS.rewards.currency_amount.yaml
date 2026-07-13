@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: izeh42ym9gqw8
 description: The amount in currency that the loyalty member has available to spend. Represented in the lowest denomination of the currency (i.e. $100.00 = 10000)
-example: '20000'
+example: "20000"
+

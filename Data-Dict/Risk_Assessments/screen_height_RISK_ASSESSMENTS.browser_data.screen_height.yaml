@@ -1,6 +1,3 @@
 type: string
-x-stoplight:
-  id: 9l5vc71fo0414
 description: Total height of the customer's screen in pixels.
-enum:
-  - null
+

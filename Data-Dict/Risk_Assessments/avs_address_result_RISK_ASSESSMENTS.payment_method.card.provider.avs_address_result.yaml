@@ -1,5 +1,5 @@
 type: string
-x-stoplight:
-  id: xagvrs2112j58
 description: The result code of the AVS address check from the card issuer.
+minLength: 0
 maxLength: 50
+

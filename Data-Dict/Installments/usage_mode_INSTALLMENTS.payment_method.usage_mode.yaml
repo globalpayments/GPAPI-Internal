@@ -1,13 +1,12 @@
 type: string
-x-stoplight:
-  id: dkkg3kyiur0t0
 description: |
-  Indicates the behaviour of the payment method token. This functionality is available based on your life configuration. 
+  Indicates the behaviour of the payment method token.
   * `USE_CARD_NUMBER` - When using the payment method token to transaction process, this indicates to use the card number also known as the PAN or FPAN.
   * `USE_NETWORK_TOKEN` - When using the payment method token to transaction process, this indicates to use the network token instead of the card number.
-example: USE_CARD_NUMBER
+example: SINGLE
 enum:
   - USE_CARD_NUMBER
   - USE_NETWORK_TOKEN
 minLength: 1
 maxLength: 50
+

@@ -1,16 +1,4 @@
 type: string
-x-stoplight:
-  id: fc9f007ea2862
-enum:
-  - ACTIVE
-  - MANUFACTURING
-  - INACTIVE
-  - LOST
-  - STOLEN
-  - HOLD
-  - EXPIRED
-  - RESET_PIN
-  - REJECTED
 description: |
   This value reflects the latest stage in the prepaid card issuance and delivery process.
   * `ACTIVE` - The prepaid card is fully operational and can be used for transactions.
@@ -23,3 +11,14 @@ description: |
   * `RESET_PIN` - The prepaid card requires a PIN reset.
   * `REJECTED` - The prepaid card issuance request has been declined.
 example: ACTIVE
+enum:
+  - ACTIVE
+  - MANUFACTURING
+  - INACTIVE
+  - LOST
+  - STOLEN
+  - HOLD
+  - EXPIRED
+  - RESET_PIN
+  - REJECTED
+

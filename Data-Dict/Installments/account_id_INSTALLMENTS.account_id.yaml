@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 9nm250nat5u5s
-description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific account. Begins with the three letters, TRA.'
+description: A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific account. Begins with the three letters, TRA.
 example: TRA_86920f927028745yt34d077d88beb29b
 minLength: 1
 maxLength: 50
+

@@ -1,4 +1,5 @@
 type: string
-description: Identifies the location of a merchant  within the merchant's corporate structure on the Global Payments system.
+description: Identifies the location of a merchant within the merchant's corporate structure on the platform.
 minLength: 1
 maxLength: 50
+

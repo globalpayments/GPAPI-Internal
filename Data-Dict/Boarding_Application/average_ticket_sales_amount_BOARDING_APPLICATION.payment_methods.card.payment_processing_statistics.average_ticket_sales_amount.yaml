@@ -1,0 +1,4 @@
+type: string
+description: The dollar amount of an average sale
+example: "50000"
+

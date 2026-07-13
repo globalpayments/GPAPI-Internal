@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: it5rer647kjmi
-description: 'The postal code where the cardholder received the services, only applicable if it is different from the merchants business location.'
-example: 12345
+description: The postal code where the cardholder received the services, only applicable if it is different from the merchants business location.
+example: "12345"
 minLength: 1
 maxLength: 50
+

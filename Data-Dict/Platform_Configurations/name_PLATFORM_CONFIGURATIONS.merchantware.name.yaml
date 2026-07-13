@@ -1,0 +1,4 @@
+type: string
+description: A understandable name to more easily identify and describe an instance of a platform_configuration.
+example: PARTNER_L2_345345345
+

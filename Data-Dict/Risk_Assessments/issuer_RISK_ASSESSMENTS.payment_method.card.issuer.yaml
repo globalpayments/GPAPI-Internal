@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: hd54nkgzzkxwv
 description: The label of the issuing bank or financial institution of the bin.
+

@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: m4xl2agwxgc85
 description: The error code of the action if the action resulted in an error.
+

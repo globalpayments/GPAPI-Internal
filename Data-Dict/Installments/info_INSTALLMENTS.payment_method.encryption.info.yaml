@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: btjockweluqml
 description: The encryption info used when sending encrypted card data to Global Payments.
 minLength: 1
 maxLength: 50
+

@@ -1,4 +1,5 @@
 type: string
 description: An indication of the degree of the authentication process when using digital wallets.
 minLength: 1
-maxLength: 50
+maxLength: 5
+

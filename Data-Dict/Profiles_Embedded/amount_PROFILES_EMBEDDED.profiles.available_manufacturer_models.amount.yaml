@@ -1,0 +1,4 @@
+type: string
+description: The price of the device.
+example: "45000"
+

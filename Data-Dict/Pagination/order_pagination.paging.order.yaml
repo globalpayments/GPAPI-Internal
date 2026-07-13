@@ -1,0 +1,8 @@
+type: string
+description: The direction of the ordering of the entire list, ASC or DESC
+example: ASC
+default: ASC
+enum:
+  - ASC
+  - DESC
+

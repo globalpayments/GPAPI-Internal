@@ -1,8 +1,7 @@
 type: string
-x-stoplight:
-  id: yppuct8229qyx
 description: This field indicates the line item amount is a credit (negative amount) This is a Level 3 Transaction specific indicator
 enum:
   - CREDIT
 minLength: 1
 maxLength: 50
+

@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 4jzdyjgbj2y7z
 description: The tracking reference number of a shipped device.
 example: "123412341234"
+
