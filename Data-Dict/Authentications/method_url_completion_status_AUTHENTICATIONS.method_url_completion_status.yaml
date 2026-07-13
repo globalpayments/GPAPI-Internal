@@ -1,13 +1,12 @@
 type: string
-x-stoplight:
-  id: i8am0tiilfjhy
 description: |
   Indicates whether the 3DS Method was completed successfully.
-    * `YES`
-    * `NO`
-example: 'YES'
+  * `YES`
+  * `NO`
+example: "YES"
 enum:
-  - 'YES'
-  - 'NO'
+  - "YES"
+  - "NO"
 minLength: 1
 maxLength: 50
+

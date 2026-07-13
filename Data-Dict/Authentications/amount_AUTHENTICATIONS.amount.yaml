@@ -1,9 +1,8 @@
 type: string
-x-stoplight:
-  id: 67zsara1wp7n9
-description: >
+description: |
   The amount to transfer between Payer and Merchant for a SALE or a REFUND. It is always represented in the lowest denomination of the related currency. and with no decimal point.
-  Note for European merchants -This field is mandatory for SCA.
-example: 11099'
+  Note for European merchants: This field is mandatory for SCA.
+example: "11099"
 minLength: 1
 maxLength: 50
+

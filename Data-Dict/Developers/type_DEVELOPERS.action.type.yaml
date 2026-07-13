@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: ll27tezeil0o4
 description: Indicates the specific action taken.
 example: DEVELOPER_CREATE
 enum:
@@ -10,3 +8,4 @@ enum:
   - DEVELOPER_LIST
   - DEVELOPER_REMOVE
   - DEVELOPER_ADD
+

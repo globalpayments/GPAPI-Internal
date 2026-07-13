@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: dhwuhu0o1pncl
 description: The name of the app that is being used to execute and sign the action
+

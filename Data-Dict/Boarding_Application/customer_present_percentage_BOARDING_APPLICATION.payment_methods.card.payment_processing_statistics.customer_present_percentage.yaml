@@ -1,0 +1,4 @@
+type: string
+description: The percentage of transactions that are face to face.
+example: "50"
+

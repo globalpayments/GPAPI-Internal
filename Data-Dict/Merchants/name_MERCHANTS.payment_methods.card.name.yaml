@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: lzp3403nhfrps
 description: First and last name on the card used
 example: John Smith
 maxLength: 100
+

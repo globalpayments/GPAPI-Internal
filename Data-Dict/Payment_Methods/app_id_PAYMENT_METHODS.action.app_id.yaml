@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: tc4tavitikv6r
 description: The id of the app that was used to create the token.
 example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+

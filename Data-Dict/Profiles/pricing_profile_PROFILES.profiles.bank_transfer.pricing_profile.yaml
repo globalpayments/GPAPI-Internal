@@ -1,0 +1,7 @@
+type: array
+description: Identifier for a pricing plan or fee structure applied to the merchant
+example:
+  - Custom DCS Standard
+items:
+  type: string
+

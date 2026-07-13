@@ -1,0 +1,5 @@
+type: string
+description: This is the total rate applied for interchange fees for this type of transaction
+minLength: 1
+maxLength: 50
+

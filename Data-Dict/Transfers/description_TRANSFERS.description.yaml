@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: s9ql4utdwuiem
 description: The description of the transfer
-example: 'Transfer 1'
+example: Transfer 1
 maxLength: 50
+

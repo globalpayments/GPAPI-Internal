@@ -1,13 +1,12 @@
 type: string
-x-stoplight:
-  id: kycj5h6lh4bde
 description: |
   Indicates whether the account customer name matches the shipping address name.
-      * `YES`
-      * `NO`
-example: 'YES'
+  * `YES`
+  * `NO`
+example: "YES"
 enum:
-  - 'YES'
-  - 'NO'
+  - "YES"
+  - "NO"
 minLength: 1
 maxLength: 50
+

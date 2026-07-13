@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 3v1t8mwl8cwst
 description: Identifies the SDK vendor and version.
 example: 3DS_LOA_SDK_PPFU_020100_00007
+

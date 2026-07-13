@@ -1,12 +1,10 @@
 type: array
-x-stoplight:
-  id: 4e5g67wc5etyi
 description: |
-  Describes the functions that a person can have in a merchant's organization. 
-    * `APPLICANT` - The person who is applying to Global Payments or payment processing services. 
-    * `BENEFICIAL_OWNER` - An owner of the company with 25% or more stake in a company. 
-    * `PAYMENT_METHOD_OWNER` - The person who owns the payment methods used to transfer funds from the Global Payments merchant account to the funds management payment methods.
-example: 
+  Describes the functions that a person can have in a merchant's organization.
+  * `APPLICANT` - The person who is applying to Global Payments or payment processing services.
+  * `BENEFICIAL_OWNER` - An owner of the company with 25% or more stake in a company.
+  * `PAYMENT_METHOD_OWNER` - The person who owns the payment methods used to transfer funds from the Global Payments merchant account to the funds management payment methods.
+example:
   - APPLICANT
 items:
   type: string
@@ -14,3 +12,4 @@ items:
     - APPLICANT
     - PAYMENT_METHOD_OWNER
     - BENEFICIAL_OWNER
+

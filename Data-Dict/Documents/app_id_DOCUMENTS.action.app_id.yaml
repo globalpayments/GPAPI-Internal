@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: midy8p8nb91ad
 description: The id of the app that is being used to execute and sign the action
 example: U1lRHKomEn7DN907RCDPxVhyMfiMLcfy
+

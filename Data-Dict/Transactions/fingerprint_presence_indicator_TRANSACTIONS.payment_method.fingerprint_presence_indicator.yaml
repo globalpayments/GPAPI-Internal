@@ -1,11 +1,12 @@
 type: string
 description: |
   If enabled, this field indicates whether the payment method has been seen before or is new.
-                             * `EXISTS` -  Indicates that the payment method was seen on the platform before by this merchant.
-                             * `NEW` - Indicates that the payment method was not seen on the platform before by this merchant.
+  * `EXISTS` - Indicates that the payment method was seen on the platform before by this merchant.
+  * `NEW` - Indicates that the payment method was not seen on the platform before by this merchant.
 example: EXISTS
 enum:
   - NEW
   - EXISTS
 minLength: 1
 maxLength: 50
+

@@ -1,7 +1,8 @@
 type: string
-x-stoplight:
-  id: l7r4bvz0zjwv6
-description: This indicates the type of Loaylty transaction being perfomed *`REDEMPTION' - Indicates a redemption of rewards that can be used for a sale
+description: |
+  This indicates the type of Loaylty transaction being perfomed
+  *`REDEMPTION' - Indicates a redemption of rewards that can be used for a sale
 example: REDEMPTION
 enum:
   - REDEMPTION
+

@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 8gek1hyalr1jr
 description: Email address of the person
 example: example@email.com
 minLength: 1
 maxLength: 50
+

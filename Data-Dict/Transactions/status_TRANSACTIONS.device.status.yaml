@@ -4,3 +4,4 @@ example: AVAILABLE
 enum:
   - AVAILABLE
   - NOT_AVAILABLE
+

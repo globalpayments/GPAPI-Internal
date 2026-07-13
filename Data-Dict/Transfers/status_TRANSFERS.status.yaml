@@ -1,13 +1,11 @@
 type: string
-x-stoplight:
-  id: e21n7zy3an6ow
 description: |
-  The overall status of the resource.  
-                    * `SUCCESS` - indicates the instant success of of a standalone transfer. 
-                    * `FAILED` - indicates the failure of an instant standalone transfer.
-                   
+  The overall status of the resource.
+  * `SUCCESS` - indicates the instant success of of a standalone transfer.
+  * `FAILED` - indicates the failure of an instant standalone transfer.
 example: SUCCESS
 enum:
   - SUCCESS
   - FAILED
   - FUNDED
+

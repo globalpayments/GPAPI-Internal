@@ -1,13 +1,12 @@
 type: string
-x-stoplight:
-  id: tfadnp82ii7qt
 description: |
-  Describes whether the transaction is a SALE, that moves funds from Payer to Merchant, or a REFUND where funds move from Merchant to Payer. 
-               * `SALE` - indicates the movement, or the attempt to move, funds from payer to a merchant. 
-               * `REFUND` - indicates the movement, or the attempt to move, funds from merchant to the payer.
+  Describes whether the transaction is a SALE, that moves funds from Payer to Merchant, or a REFUND where funds move from Merchant to Payer.
+  * `SALE` - indicates the movement, or the attempt to move, funds from payer to a merchant.
+  * `REFUND` - indicates the movement, or the attempt to move, funds from merchant to the payer.
 example: SALE
 enum:
   - SALE
   - REFUND
 minLength: 1
 maxLength: 50
+

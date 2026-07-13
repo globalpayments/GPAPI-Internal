@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: uj01fl0773jxs
 description: The card account number used to authorize the transaction. Also known as PAN or FPAN.
-example: '4263970000005262'
+example: "4263970000005262"
 minLength: 12
 maxLength: 19
+

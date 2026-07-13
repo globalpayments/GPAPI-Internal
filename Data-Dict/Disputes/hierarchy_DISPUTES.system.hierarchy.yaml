@@ -1,11 +1,9 @@
 type: string
-description: Identifies the location of a merchant within the merchant's corporate hierarchical structure. The structure for each gateway can be seen below
- 
-  * `GPN` - > (corp)-(region)-(principle)-(associate)-(chain)
-  
-  * `HPY` --> (Chain)
- 
-  * `EVO` --> (Group)-(Chain)-(TaxID)
-
+description: |
+  Identifies the location of a merchant within the merchant's corporate hierarchical structure. The structure for each gateway can be seen below:
+  GPN - > <corp>-<region>-<principle>-<associate>-<chain>
+  HPY --> <Chain>
+  EVO --> <Group>-<Chain>-<TaxID>
 minLength: 1
 maxLength: 50
+

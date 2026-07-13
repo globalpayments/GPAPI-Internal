@@ -1,0 +1,4 @@
+type: string
+description: The edge site_id used to identify a merchant's outlet or location.
+example: "20251015955"
+

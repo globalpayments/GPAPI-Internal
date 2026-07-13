@@ -1,0 +1,5 @@
+type: number
+description: The time in seconds that the access token will expire and can no longer be used.
+minimum: 60
+maximum: 604800
+

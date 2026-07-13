@@ -8,3 +8,4 @@ enum:
   - NOT_USED
 minLength: 1
 maxLength: 50
+

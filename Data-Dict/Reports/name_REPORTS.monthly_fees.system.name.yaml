@@ -1,0 +1,6 @@
+type: string
+description: The merchant name that is associated with the merchant.
+example: MERCHANT ABC INC
+minLength: 1
+maxLength: 50
+

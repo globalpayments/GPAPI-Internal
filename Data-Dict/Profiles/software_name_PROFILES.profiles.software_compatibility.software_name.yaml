@@ -1,0 +1,4 @@
+type: string
+description: Name of the merchant's software
+example: Partner_Software_15.4
+

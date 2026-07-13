@@ -1,0 +1,4 @@
+type: string
+description: The total amount across one or more items.
+example: "120"
+

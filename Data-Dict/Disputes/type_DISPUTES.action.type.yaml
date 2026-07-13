@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: qh484ry7ya8c0
 description: Indicates the specific action taken.
 example: DISPUTE_SINGLE
 enum:
@@ -8,3 +6,4 @@ enum:
   - DISPUTE_LIST
   - CHALLENGE
   - ACCEPT
+

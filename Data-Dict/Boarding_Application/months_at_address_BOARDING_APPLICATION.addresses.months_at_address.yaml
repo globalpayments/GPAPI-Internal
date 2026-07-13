@@ -1,0 +1,4 @@
+type: string
+description: The number of years that the owner has lived at their current address.
+example: "8"
+

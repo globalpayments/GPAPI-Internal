@@ -1,5 +1,4 @@
-x-stoplight:
-  id: 43goym2qrb6wv
+type: string
 description: Used to record the reason for a reversal.
 example: CUSTOMER_CANCELLATION
 enum:
@@ -16,3 +15,6 @@ enum:
   - OTHER
   - NOT_GIVEN
   - SYSTEM_ERROR
+minLength: 1
+maxLength: 50
+

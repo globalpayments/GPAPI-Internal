@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: acuzyn3ed7vqn
 description: The alternate name the merchant may be known as.
 example: MERCHANT XYZ INC
 minLength: 1
 maxLength: 100
+

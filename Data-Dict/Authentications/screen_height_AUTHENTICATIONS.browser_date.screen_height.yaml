@@ -1,9 +1,7 @@
 type: string
-x-stoplight:
-  id: ymte3akyvgmp4
-description: >
-  Total height of the customer's screen in pixels. 
-
+description: |
+  Total height of the customer's screen in pixels.
   Note for European merchants: This field is mandatory for SCA.
 minLength: 1
 maxLength: 50
+

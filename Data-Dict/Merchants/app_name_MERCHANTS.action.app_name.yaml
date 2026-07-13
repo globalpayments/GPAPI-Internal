@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: v6q01wmd66yp7
 description: The name of the app the user gave to the application.
 example: my_lovely_app
+

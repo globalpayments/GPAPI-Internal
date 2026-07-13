@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: l9c1w81othekj
 description: GP API platform date and time that indicates when this instance of a platform configuration was last updated.
 format: date-time
+

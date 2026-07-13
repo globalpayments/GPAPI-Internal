@@ -1,12 +1,16 @@
 type: string
-description: A code indicating the reason for the latest action against the transaction.This cna relates to reasons for fraud related actions such as holding or releasing a transaction.It can also relate to the reason a transaction is disputed.
+description: |
+  A code indicating the reason for the latest action against the transaction.
+  This can relate to reasons for fraud related actions such as holding or releasing a transaction.
+  It can also relate to the reason a transaction is disputed.
 example: FRAUD
 enum:
- - FRAUD
- - NON_DELIVERY
- - GOODS_BROKEN
- - FALSE_POSITIVE
- - IN_STOCK
- - OUT_OF_STOCK
- - OTHER
- - NOT_GIVEN
+  - FRAUD
+  - NON_DELIVERY
+  - GOODS_BROKEN
+  - FALSE_POSITIVE
+  - IN_STOCK
+  - OTHER
+  - NOT_GIVEN
+  - OUT_OF_STOCK
+

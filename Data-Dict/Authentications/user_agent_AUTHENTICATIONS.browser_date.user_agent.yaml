@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 3n2gk2l3dvlwe
 description: Exact content of the HTTP user-agent header sent by the browser.
 minLength: 1
-maxLength: 200
+maxLength: 50
+

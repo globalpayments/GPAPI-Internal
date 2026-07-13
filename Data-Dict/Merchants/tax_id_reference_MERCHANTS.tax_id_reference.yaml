@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: qci1929jz1jk1
-description: 'The merchantes tax identification number. For exampe, in the US the (EIN) Employer Identification Number would be used'
+description: The merchant's tax identification number. For example, in the US the (EIN) Employer Identification Number would be used
 example: "123456789"
 minLength: 1
 maxLength: 9
+

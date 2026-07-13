@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: p93zdvp2f1062
 description: A code indicating the reason for the dispute.
 example: FRAUD
 enum:
@@ -9,3 +7,4 @@ enum:
   - GOODS_BROKEN
 minLength: 1
 maxLength: 50
+

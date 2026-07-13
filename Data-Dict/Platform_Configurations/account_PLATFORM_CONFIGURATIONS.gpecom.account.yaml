@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: gxc73u8i4sa99
 description: A understandable name to more easily identify and describe an instance of a platform_configuration..
 example: PARTNER_L2_345345345
+

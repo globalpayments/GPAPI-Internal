@@ -1,8 +1,7 @@
 type: string
-x-stoplight:
-  id: 58xc3zh4km9zy
 description: The type of bank account associated with the payer's bank account.
 example: CHECKING
 enum:
   - CHECKING
   - SAVING
+

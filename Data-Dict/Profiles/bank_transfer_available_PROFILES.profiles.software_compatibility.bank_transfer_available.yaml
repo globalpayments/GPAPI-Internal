@@ -1,0 +1,7 @@
+type: string
+description: Flag that indicates if bank transfer payments are available
+example: "YES"
+enum:
+  - "YES"
+  - "NO"
+

@@ -1,0 +1,6 @@
+type: string
+description: Format of the message body.
+example: application/json
+enum:
+  - application/json
+

@@ -1,0 +1,24 @@
+type: string
+description: |
+  The time interval set for when the token will expire.
+  * `WEEK`
+  * `DAY`
+  * `12_HOURS`
+  * `6_HOURS`
+  * `3_HOURS`
+  * `1_HOUR`
+  * `30_MINUTES`
+  * `10_MINUTES`
+  * `5_MINUTES`
+example: 1_HOUR
+enum:
+  - WEEK
+  - DAY
+  - 12_HOURS
+  - 6_HOURS
+  - 3_HOURS
+  - 1_HOUR
+  - 30_MINUTES
+  - 10_MINUTES
+  - 5_MINUTES
+

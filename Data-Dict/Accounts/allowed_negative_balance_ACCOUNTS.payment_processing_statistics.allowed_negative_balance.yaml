@@ -1,0 +1,4 @@
+type: string
+description: The permitted negative balance for an account. A permissible negative balance allows a merchant to perform refunds from their account available funds. Represented as the lowest denomination of the currency (i.e. $1.00= 100).
+example: "1000000"
+

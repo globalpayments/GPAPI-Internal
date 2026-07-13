@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: fs3zj80mb88w6
-description: 'This is the 2-digit region code used to identiy the region of the Dispute..Valid values are AP, EU and NA'
+description: This is the 2-digit region code used to identiy the region of the Dispute..Valid values are AP, EU and NA
 example: NA
+

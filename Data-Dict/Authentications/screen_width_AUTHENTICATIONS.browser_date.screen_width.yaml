@@ -1,8 +1,5 @@
 type: string
-x-stoplight:
-  id: dwsveaox79lfj
-description: >
-  Total width of the customer's screen in pixels. 
-  Note for European merchants: This field is mandatory for SCA.
+description: Total width of the customer's screen in pixels.
 minLength: 1
 maxLength: 50
+

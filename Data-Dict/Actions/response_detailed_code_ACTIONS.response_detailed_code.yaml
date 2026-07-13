@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: o1wt6rj8ftntq
 description: The detailed error code of the action provides more detail on why the action erred.
+

@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: ttx4w1x2sd1a8
 description: A verbal description of the error which will help users of the platform understand the error.
+

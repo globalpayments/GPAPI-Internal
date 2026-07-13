@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: 7jwdcd3ypdf38
 description: The time in milliseconds it took the downstream platform to complete the action.
+

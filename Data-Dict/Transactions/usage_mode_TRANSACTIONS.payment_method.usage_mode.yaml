@@ -13,3 +13,4 @@ enum:
   - USE_NETWORK_TOKEN
 minLength: 1
 maxLength: 50
+

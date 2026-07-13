@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: w6mhm8mxrdxu8
 description: A unique value that identifies the lane of the transaction origin point.
-example: 12345678
+example: "12345678"
 minLength: 1
 maxLength: 50
+

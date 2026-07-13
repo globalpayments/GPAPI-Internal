@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 9cfgh1n87y7wy
 description: Name of the Installment Plan
-example: a637373
+example: "a637373"
+

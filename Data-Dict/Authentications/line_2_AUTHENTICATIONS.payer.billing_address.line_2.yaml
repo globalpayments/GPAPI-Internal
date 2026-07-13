@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: tzcyskarbak2h
 description: Second line of the address.
 example: Suite 2
 minLength: 1
 maxLength: 50
+

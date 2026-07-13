@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: m3y4676zg9lpe
 description: Mobile phone number of the payer.
 minLength: 1
 maxLength: 50
+

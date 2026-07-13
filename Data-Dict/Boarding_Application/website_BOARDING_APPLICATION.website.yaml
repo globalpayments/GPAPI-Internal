@@ -1,0 +1,4 @@
+type: string
+description: The Uniform Resource Location (URL) for the company website, specific to the location.
+example: https://example.com
+

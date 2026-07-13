@@ -1,12 +1,13 @@
 type: string
 description: |
   Indicates whether the shipping address matches the billing address.
-   * `TRUE`
-   * `FALSE`
-   Note for European merchants- This field is recommended for SCA.
-example: 'TRUE'
+  * `TRUE`
+  * `FALSE`
+  Note for European merchants: This field is recommended for SCA.
+example: "TRUE"
 enum:
-  - 'TRUE'
-  - 'FALSE'
+  - "TRUE"
+  - "FALSE"
 minLength: 1
 maxLength: 50
+

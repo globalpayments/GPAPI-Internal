@@ -1,0 +1,4 @@
+type: string
+description: The fee for boarding a merchant to this profile, which can be charged to the merchant or partner.
+example: "1000"
+

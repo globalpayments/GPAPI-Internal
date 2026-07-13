@@ -1,10 +1,6 @@
 type: string
-x-stoplight:
-  id: x12yxn6lgq9pc
 description: Indicates the specific action taken.
-example: PAYER_CREATE
+example: BIN_LOOKUP
 enum:
-  - PAYER_CREATE
-  - PAYER_EDIT
-  - PAYER_SINGLE
-  - PAYER_LIST
+  - BIN_LOOKUP
+

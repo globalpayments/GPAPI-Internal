@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: oiyceqwpihlh0
 description: Masked card number with last 4 digits
 example: XXXXXXXXXXXX7025
 minLength: 12
 maxLength: 50
+

@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 9w9hkngf09deg
 description: This is the format of the file being uploaded.
 example: TIF
 enum:
@@ -13,3 +11,4 @@ enum:
   - PNG
   - DOC
   - DOCX
+

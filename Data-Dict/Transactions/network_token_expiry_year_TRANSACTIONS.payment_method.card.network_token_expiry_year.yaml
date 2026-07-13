@@ -1,3 +1,4 @@
 type: string
 description: The 2 digit expiry date year of the network token.
-example: '30'
+example: "29"
+

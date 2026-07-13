@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: o72k2ccpg7el3
-description: 'The country where the cardholder recieved the services. For example, if the transaction occured in Canada it must be set to CA.The country in ISO-3166-1(alpha-2 code) format. Only applicable if it is different from the merchants business location.'
+description: The country where the cardholder recieved the services. For example, if the transaction occured in Canada it must be set to CA.The country in ISO-3166-1(alpha-2 code) format. Only applicable if it is different from the merchants business location.
 example: US
 minLength: 1
 maxLength: 50
+

@@ -9,3 +9,4 @@ enum:
   - SCA_DELEGATION
 minLength: 1
 maxLength: 50
+

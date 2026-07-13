@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: c51me5dpjh5pf
 description: Indicates the cost of shipping when the shippable field is set to YES.
-example: 1000
+example: "1000"
+

@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: rewy3yofyzk1q
-description: The network token provided by the brands as a more secure alternative to the card number.
+description: The network token, provided by the brands as a more secure alternative to the card number.
 example: "4895370019221065"
+

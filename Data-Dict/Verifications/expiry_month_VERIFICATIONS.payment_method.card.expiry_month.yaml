@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 0a8dhm4u48lx0
 description: The 2 digit expiry date month of the card.
-example: '05'
+example: "05"
 minLength: 2
 maxLength: 2
+

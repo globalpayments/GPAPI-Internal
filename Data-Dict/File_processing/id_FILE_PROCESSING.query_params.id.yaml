@@ -1,0 +1,4 @@
+type: string
+description: A unique identifier for the merchant account set by Global Payments.
+example: FMA_2d4ddd693ff7448b97ea420b13aecac2
+

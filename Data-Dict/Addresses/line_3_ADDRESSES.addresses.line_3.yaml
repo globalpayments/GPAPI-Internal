@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: zq4fvc2n7lxja
 description: Third line of the address
 example: Harrow
 maxLength: 255
+

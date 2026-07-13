@@ -1,0 +1,6 @@
+type: string
+description: First and last name on the payment method used.
+example: John Doe
+minLength: 1
+maxLength: 50
+

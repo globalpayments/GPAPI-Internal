@@ -1,8 +1,8 @@
-x-stoplight:
-  id: 2zmemlhe7jz5c
+type: string
 description: Indicates the delivery method of the link notification
 example: EMAIL
 enum:
   - EMAIL
   - SMS
   - EMAIL_AND_SMS
+

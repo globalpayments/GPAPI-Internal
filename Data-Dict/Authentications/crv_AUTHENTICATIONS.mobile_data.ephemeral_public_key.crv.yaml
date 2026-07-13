@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 7vfwn3x3eand6
 description: Curve type (typically P-256)
 example: P-256
+

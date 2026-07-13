@@ -1,13 +1,11 @@
 type: string
-x-stoplight:
-  id: qtq7bferkz6r8
 description: |
   Indicates how the card is funded:
-                             * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount. 
-                             * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
-                             * `FOOD_STAMP` - indicates the card is an, Electronic Benefits Transfer, for food stamps.
-                             * `CASH_BENEFITS` - indicates the card is an, Electronic Benefits Transfer, for cash benefits.
-                             * `PREPAID` - indicates the card is a prepaid card where the funds are loaded to the card account to fulfill the transaction amount. Unlike a debit card, a prepaid is not linked to a bank account.
+  * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount.
+  * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
+  * `FOOD_STAMP` - indicates the card is an, Electronic Benefits Transfer, for food stamps.
+  * `CASH_BENEFITS` - indicates the card is an, Electronic Benefits Transfer, for cash benefits.
+  * `PREPAID` - indicates the card is a prepaid card where the funds are loaded to the card account to fulfill the transaction amount. Unlike a debit card, a prepaid is not linked to a bank account.
 example: CREDIT
 enum:
   - DEBIT
@@ -17,3 +15,4 @@ enum:
   - PREPAID
 minLength: 1
 maxLength: 50
+

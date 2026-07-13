@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 4rwqjvlb6m9cl
 description: A meaningful label that better identifies the merchant.
 example: Curtis_Douglas49
+

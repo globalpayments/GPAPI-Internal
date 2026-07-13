@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: zkpzlmyxqlf9n
 description: The reference created by the 3DSecure provider to identify the specific authentication attempt.
 minLength: 1
 maxLength: 50
+

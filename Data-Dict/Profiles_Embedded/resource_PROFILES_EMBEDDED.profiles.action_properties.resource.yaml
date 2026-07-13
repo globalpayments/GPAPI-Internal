@@ -1,0 +1,6 @@
+type: string
+description: Inidcates the resource of an action
+example: MERCHANT
+enum:
+  - MERCHANT
+

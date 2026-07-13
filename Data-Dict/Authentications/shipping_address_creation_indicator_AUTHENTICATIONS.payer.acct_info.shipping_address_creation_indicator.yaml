@@ -1,0 +1,16 @@
+type: string
+description: |
+  When the shipping address was first used with the merchant.
+  * `THIS_TRANSACTION`
+  * `LESS_THAN_THIRTY_DAYS`
+  * `THIRTY_TO_SIXTY_DAYS`
+  * `MORE_THAN_SIXTY_DAYS`
+example: LESS_THAN_THIRTY_DAYS
+enum:
+  - THIS_TRANSACTION
+  - LESS_THAN_THIRTY_DAYS
+  - THIRTY_TO_SIXTY_DAYS
+  - MORE_THAN_SIXTY_DAYS
+minLength: 1
+maxLength: 50
+

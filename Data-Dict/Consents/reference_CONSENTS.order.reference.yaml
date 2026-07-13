@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: k18tearu7216q
 description: The merchant's reference for the order the transaction is associated with.
 minLength: 1
 maxLength: 50
+

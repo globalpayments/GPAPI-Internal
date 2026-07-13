@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: mcj6s27lg0kb8
 description: Merchant defined field to reference a specifc store.
-example: '6'
+example: "6"
+

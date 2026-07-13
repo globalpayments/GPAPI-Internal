@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 6c9az5mnmqv01
-description: The city for the third-party merchant�s address.
+description: The city for the third-party merchant’s address.
 minLength: 1
 maxLength: 50
+

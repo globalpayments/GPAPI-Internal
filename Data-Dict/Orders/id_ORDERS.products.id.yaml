@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 44ylsy464ldhh
 description: Unique platform generated id used to uniquely reference a product on the platform.
 example: PRO_TRA_CP-US-CARD-A920_SP
 minLength: 5
 maxLength: 50
+

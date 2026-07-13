@@ -1,0 +1,12 @@
+type: string
+description: Indicates where the merchant is in its lifecycle.
+example: IN_PROGRESS
+enum:
+  - IN_PROGRESS
+  - CANCELLED
+  - UNDER_REVIEW
+  - ON_HOLD
+  - DECLINED
+  - APPROVED
+  - PARTIAL_APPROVAL
+

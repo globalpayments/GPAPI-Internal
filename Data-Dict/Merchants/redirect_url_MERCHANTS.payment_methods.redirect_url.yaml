@@ -1,0 +1,5 @@
+type: string
+description: URL to redirect the merchant to, in order to validate their payment method
+minLength: 1
+maxLength: 50
+

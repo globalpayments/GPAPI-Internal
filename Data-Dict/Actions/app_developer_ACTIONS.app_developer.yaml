@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 0zdlg0f1afdc6
 description: Email registered with the application that was used to access this token
 example: james.mason@example.com
+

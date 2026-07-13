@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: bmui2egdae71y
 description: The total amount of Sale transactions.
-example: '8000'
+example: "8000"
+

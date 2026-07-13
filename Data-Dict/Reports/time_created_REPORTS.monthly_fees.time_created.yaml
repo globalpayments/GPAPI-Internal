@@ -1,0 +1,4 @@
+type: string
+description: The time the report was first created.
+format: date-time
+

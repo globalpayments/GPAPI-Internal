@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 1rge8tkjerjio
 description: The unique identifier of the Independent Sales Organization (ISO) associated with the merchant.
 minLength: 1
 maxLength: 50
+

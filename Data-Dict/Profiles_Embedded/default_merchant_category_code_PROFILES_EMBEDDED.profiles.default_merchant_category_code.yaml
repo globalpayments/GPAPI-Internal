@@ -1,0 +1,4 @@
+type: string
+description: The merchant category code that each merchant is boarded with by default
+example: "5999"
+

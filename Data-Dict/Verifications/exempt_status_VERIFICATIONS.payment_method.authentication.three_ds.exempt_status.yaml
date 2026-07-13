@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: e5n06995bj667
 description: Indicates if any exemptions apply to this transaction.
 example: LOW_VALUE
 enum:
@@ -11,3 +9,4 @@ enum:
   - SCA_DELEGATION
 minLength: 1
 maxLength: 50
+

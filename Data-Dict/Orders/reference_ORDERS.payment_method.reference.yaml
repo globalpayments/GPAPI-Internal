@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: mpe4aq6uw201g
 description: Merchant defined field to reference the payment method.
-example: '123456'
+example: "123456"
 maxLength: 50
+

@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: hncm16vm5png0
 description: The markup percentage charged for Multi-Currency processing.
 minLength: 1
 maxLength: 50
+

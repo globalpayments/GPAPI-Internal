@@ -1,5 +1,6 @@
 type: string
 description: The time returned by the card brand indicating when the transaction was processed on the brand's system.
+format: date-time
 minLength: 1
 maxLength: 50
-format: date-time
+

@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: 5jpm8q78f66th
 description: The number or reference for the check.
-example: 879987767
+example: "879987767"
+

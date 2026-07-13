@@ -1,0 +1,10 @@
+type: string
+description: Time indicating when the object was created in ISO-8601 format..
+example: FUNDED
+enum:
+  - FUNDED
+  - IRREG
+  - RESERVED
+  - DELAYED
+  - RELEASED
+

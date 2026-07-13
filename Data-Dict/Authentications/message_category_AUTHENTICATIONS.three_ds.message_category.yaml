@@ -1,13 +1,12 @@
 type: string
-x-stoplight:
-  id: k7u98v9tav77f
 description: |
-  Indicates the reason category the authentication was initiated. 
-                   * `PAYMENT_AUTHENTICATION` - The authentication relates to a payment.
-                   * `NON_PAYMENT_AUTHENTICATION` - non payment activity such as adding or maintaining cards or card verification (OTB).
+  Indicates the reason category the authentication was initiated.
+  * `PAYMENT_AUTHENTICATION` - The authentication relates to a payment.
+  * `NON_PAYMENT_AUTHENTICATION` - non payment activity such as adding or maintaining cards or card verification (OTB).
 example: PAYMENT_AUTHENTICATION
 enum:
   - PAYMENT_AUTHENTICATION
   - NON_PAYMENT_AUTHENTICATION
 minLength: 1
 maxLength: 50
+

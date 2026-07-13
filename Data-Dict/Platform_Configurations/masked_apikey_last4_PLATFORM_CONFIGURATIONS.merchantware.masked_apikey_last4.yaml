@@ -1,0 +1,4 @@
+type: string
+description: The masked merchantware api key used to identify the actual merchantware api key.
+example: XXXXXXXX6916
+

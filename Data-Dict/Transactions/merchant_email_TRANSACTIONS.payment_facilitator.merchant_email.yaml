@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 618kj5nv2dad3
-description: The third-party merchant�s email address.
+description: The third-party merchant’s email address.
 minLength: 1
 maxLength: 50
+

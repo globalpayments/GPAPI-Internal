@@ -3,3 +3,4 @@ description: A Global Payments created reference that uniquely identifies the ba
 example: BAT_234234234
 minLength: 1
 maxLength: 50
+

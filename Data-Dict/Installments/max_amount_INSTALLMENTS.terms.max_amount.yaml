@@ -1,7 +1,7 @@
 type: string
-description: >
-  This is used to set the max amount of each installment in an available plan. It determines how plans are returned. 
-  if amount > max_amout then Installment plans are returned in order of longest duration 
+description: |
+  This is used to set the max amount of each installment in an available plan. It determines how plans are returned.
+  if amount > max_amout then Installment plans are returned in order of longest duration
   if amount < max_amount then Installment plans are returned in order of shortest duration
-
 example: "200"
+

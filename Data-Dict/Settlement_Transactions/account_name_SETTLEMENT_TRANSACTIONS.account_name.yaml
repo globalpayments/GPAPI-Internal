@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: chumu2zt9p0jw
 description: A meaningful label that better identifies the account.
-example: Settlement_Reporting
+example: settlement_reporting
 minLength: 1
 maxLength: 50
+

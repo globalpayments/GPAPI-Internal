@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: hs5uwf46gv2d2
 description: The HTTP response code for the action.
+

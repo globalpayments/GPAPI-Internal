@@ -1,0 +1,4 @@
+type: string
+example: array:object
+default: "Y"
+

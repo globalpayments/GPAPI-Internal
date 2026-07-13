@@ -1,0 +1,4 @@
+type: string
+description: The fee (percentage) charged when for a transactional bank transfer
+example: "2"
+

@@ -1,10 +1,9 @@
 type: string
-x-stoplight:
-  id: qazqgaap7i8is
 description: Indicates if the device is capable of pulling the card into the device while the transaction is taking place
-example: 'NO'
+example: "NO"
 enum:
-  - 'YES'
-  - 'NO'
+  - "YES"
+  - "NO"
 minLength: 1
 maxLength: 50
+

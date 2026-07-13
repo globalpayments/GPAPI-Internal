@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: ue78d0emj6lgv
 description: The tax identification number of the merchant that reported the alternate tax amount.
 minLength: 1
 maxLength: 50
+

@@ -1,0 +1,4 @@
+type: number
+description: The total number of items.
+example: 5
+

@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: u0banb2c0qdvq
 description: Postal code of the address associated with the card.
 example: TGX562
 maxLength: 50
+

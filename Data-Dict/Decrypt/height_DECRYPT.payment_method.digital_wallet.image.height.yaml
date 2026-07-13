@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: 03gdymexpxxl6
 description: Total height of the card art in pixels.
+

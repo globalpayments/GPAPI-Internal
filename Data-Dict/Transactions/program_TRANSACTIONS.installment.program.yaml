@@ -1,8 +1,6 @@
 type: string
-description: >
-  This field indicates the installment program the merchant is participating in.
-     * `VIS` - Visa Installments
+description: The installment payment plan program.
 example: VIS
 enum:
- - VIS
+  - VIS
 

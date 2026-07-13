@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 4iv7qvnwqaf2a
 description: Indicates where a resource object is in its life-cycle.
 example: DECRYPTED
 enum:
@@ -8,3 +6,4 @@ enum:
   - FAILED
 minLength: 1
 maxLength: 50
+

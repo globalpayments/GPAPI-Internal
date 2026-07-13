@@ -1,0 +1,10 @@
+type: string
+description: |
+  The method of payment that the merchant will use to pay for the equipment .
+  * `PURCAHSE`
+  * `PAID_RENTAL`
+example: PURCHASE
+enum:
+  - PURCHASE
+  - PAIDRENTAL
+

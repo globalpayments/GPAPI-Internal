@@ -1,0 +1,8 @@
+type: string
+description: |
+  Indicates the reason why a Prepaid Card needs to be replaced
+  * `LOST` - The card has either been lost or stolen. This will immediately disable the currently-assigned card and issue a new card with a new number. The card Pin number will be mailed to the accounts shipping address
+example: LOST
+enum:
+  - LOST
+

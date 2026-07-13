@@ -1,0 +1,4 @@
+type: string
+description: Indicates the amount which will be charged to the merchant for a CNP transaction with the inidcated brand
+example: "35"
+

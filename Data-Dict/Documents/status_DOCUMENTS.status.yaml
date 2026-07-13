@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: we1gq9abqbvp6
 description: Indicates where the document is in its lifecycle.
 example: UPLOADED
+

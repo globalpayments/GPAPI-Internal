@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: m0hl4rbn91f77
 description: Contains the value a merchant wishes to appear on the payer's payment method statement for this transaction.
 minLength: 1
 maxLength: 50
+

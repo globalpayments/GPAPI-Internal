@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: pqwx7a351fzoq
 description: The JSON message returned by the platform for this action.
+

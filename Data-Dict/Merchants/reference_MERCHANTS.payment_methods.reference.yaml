@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 05473393q7myn
 description: A client indicated payment method reference number.
 example: "1536547895"
 minLength: 0
 maxLength: 50
+

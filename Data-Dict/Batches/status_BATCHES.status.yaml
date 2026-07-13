@@ -1,9 +1,10 @@
-x-stoplight:
-  id: gu5jv4sh64hsv
+type: string
 description: |
-  Indicates where a batch is in its life cycle. *`OPEN` - Batch is open and can accept more transactions.
+  Indicates where a batch is in its life cycle.
+  *`OPEN` - Batch is open and can accept more transactions.
   *`CLOSED` - Batch is closed and cannot accept more transactions.
 example: OPEN
 enum:
   - OPEN
   - CLOSED
+

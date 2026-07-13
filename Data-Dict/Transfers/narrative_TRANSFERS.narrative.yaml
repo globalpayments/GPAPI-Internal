@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: y768zdtx4ogac
 description: A merchant provided transaction identifier.
 example: transaction 754849
 maxLength: 50
+

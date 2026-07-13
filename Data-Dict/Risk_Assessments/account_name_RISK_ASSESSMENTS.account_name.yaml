@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: qjxxyvkrmku7i
 description: A meaningful label for the merchant account set by Global Payments.
 example: transaction_processing
 minLength: 1
 maxLength: 50
+

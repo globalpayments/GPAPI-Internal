@@ -1,9 +1,11 @@
 type: array
-x-stoplight:
-  id: yrpzzddjeqfuv
 description: |
-  Describes the functions that an address can have.  * BUSINESS - The business address of the merchant.  *PREVIOUS_BUSINESS - The previous business address of the merchant (if the merchant has not been at current address for at least 24 months).  * SHIPPING - The address product is sent to. * LEGAL - The legal registered business address of the merchant. 
-example: 
+  Describes the functions that an address can have.
+  * BUSINESS - The business address of the merchant.
+  *PREVIOUS_BUSINESS - The previous business address of the merchant (if the merchant has not been at current address for at least 24 months).
+  * SHIPPING - The address product is sent to.
+  * LEGAL - The legal registered business address of the merchant.
+example:
   - BUSINESS
 items:
   type: string
@@ -12,5 +14,4 @@ items:
     - PREVIOUS_BUSINESS
     - LEGAL
     - SHIPPING
-  x-stoplight:
-    id: lorpct7rp2wu8
+

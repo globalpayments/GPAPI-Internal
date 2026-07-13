@@ -1,0 +1,7 @@
+type: array
+description: Addtional services to enable
+example:
+  - Check Verification Services
+items:
+  type: string
+

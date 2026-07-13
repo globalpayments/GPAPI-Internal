@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 6dq5zdp9amdii
 description: Contains the date when the dispute was initiated with the card brand.
-example: '2021-02-22T10:24:43.761Z'
+example: "2021-02-22T10:24:43.761Z"
 format: date-time
+

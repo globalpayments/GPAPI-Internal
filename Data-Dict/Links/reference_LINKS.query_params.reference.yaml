@@ -1,0 +1,5 @@
+type: string
+description: Merchant defined field to reference the transaction.
+minLength: 1
+maxLength: 50
+

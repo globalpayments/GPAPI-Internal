@@ -3,3 +3,4 @@ description: An alphanumeric reference to identify the booking for a lodging sta
 example: nxqHwJxr724gKgcuiyxv
 minLength: 1
 maxLength: 25
+

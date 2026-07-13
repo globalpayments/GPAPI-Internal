@@ -1,5 +1,5 @@
 type: string
-x-stoplight:
-  id: h06g63kdf4exb
 description: The result code of the AVS check from the card issuer.
+minLength: 0
 maxLength: 50
+

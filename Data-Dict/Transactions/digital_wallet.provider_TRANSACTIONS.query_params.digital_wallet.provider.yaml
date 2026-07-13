@@ -1,0 +1,9 @@
+type: string
+description: Identifies the digital wallet provider to the payer.
+example: GOOGLE_PAY
+enum:
+  - APPLEPAY
+  - GOOGLE_PAY
+minLength: 1
+maxLength: 50
+

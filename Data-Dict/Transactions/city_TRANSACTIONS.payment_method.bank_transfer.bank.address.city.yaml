@@ -1,3 +1,4 @@
 type: string
 description: The city associated with the address.
 example: Beverly Hills
+

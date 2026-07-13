@@ -1,10 +1,10 @@
 type: string
-description: >
-
+description: |
   This is used to specify the number of plans returned.
-    * `LIMITED`- Returns two plans. 
-    * `FULL` - Returns all available plans 
+  *`LIMITED`- Returns two plans.
+  *`FULL` - Returns all available plans
 example: LIMITED
 enum:
- - LIMITED
- - FULL
+  - LIMITED
+  - FULL
+

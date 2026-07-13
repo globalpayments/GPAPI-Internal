@@ -1,0 +1,21 @@
+type: array
+description: |
+  Describes the functions that a person can have.
+  * `BENEFICIAL_OWNER`
+  * `REFERRING_EMPLOYEE`
+  * `APPLICANT`
+  * `PRIMARY_CONTACT`
+  * `DESIGNATED_SIGNER`
+  * `PAYMENT_METHOD_OWNER`
+example:
+  - BENEFICIAL_OWNER
+items:
+  type: string
+  enum:
+    - BENEFICIAL_OWNER
+    - REFERRING_EMPLOYEE
+    - APPLICANT
+    - PRIMARY_CONTACT
+    - DESIGNATED_SIGNER
+    - PAYMENT_METHOD_OWNER
+

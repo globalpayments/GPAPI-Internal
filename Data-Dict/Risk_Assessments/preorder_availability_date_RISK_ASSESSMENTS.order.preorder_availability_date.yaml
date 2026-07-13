@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 8cz0aid8lapcn
 description: In the case of a preorder; the expected date when the merchandise will be available
-example: 'Thu Nov 11 2021 00:00:00 GMT-0500 (Eastern Standard Time)'
+example: "2021-11-11 00:00:00"
 format: date-time
+

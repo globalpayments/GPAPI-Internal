@@ -1,9 +1,7 @@
 type: string
-x-stoplight:
-  id: mw8il1n0elbk7
-description: >
+description: |
   Exact content of the HTTP user-agent header sent by the browser.
-
   Note for European merchants: This field is mandatory for SCA.
 minLength: 1
 maxLength: 50
+

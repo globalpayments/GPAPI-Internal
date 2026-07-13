@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: vdnho5tklosto
 description: Indicates the card brand that this batch summary pertains to.
 example: VISA
 enum:
@@ -13,3 +11,4 @@ enum:
   - CUP
 minLength: 1
 maxLength: 50
+

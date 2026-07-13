@@ -1,0 +1,4 @@
+type: string
+description: The highest single check/ACH transaction dollar amount processed or expected to be processed.
+example: "50000"
+

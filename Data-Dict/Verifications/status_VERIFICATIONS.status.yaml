@@ -1,8 +1,7 @@
 type: string
-x-stoplight:
-  id: blt8n7niorcno
 description: Indicates where a resource object is in its life-cycle.
 example: VERIFIED
 enum:
   - VERIFIED
   - NOT_VERIFIED
+

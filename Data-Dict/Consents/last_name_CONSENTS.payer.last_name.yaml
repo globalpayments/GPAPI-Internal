@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 5jvvoeo0196tq
 description: The last name of the Payer
 minLength: 1
 maxLength: 50
+

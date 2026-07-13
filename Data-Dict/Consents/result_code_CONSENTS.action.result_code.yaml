@@ -1,8 +1,7 @@
 type: string
-x-stoplight:
-  id: g8gnbaib1a64e
 description: The result of the action executed. SUCCESS - indicates the action executed successfully.
 enum:
   - SUCCESS
 minLength: 1
 maxLength: 50
+

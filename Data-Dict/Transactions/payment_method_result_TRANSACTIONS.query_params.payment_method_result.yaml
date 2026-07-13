@@ -1,0 +1,5 @@
+type: string
+description: The result code associated with the payment method used to process this transaction.
+minLength: 1
+maxLength: 50
+

@@ -1,14 +1,12 @@
 type: array
-x-stoplight:
-  id: u069dx4m2a5n8
 description: |
   Identifies the 3D Secure 2 features that the ACS supports, for example, Whitelisting or Decoupled Authentication.
-      * `NOT_AVAILABLE`
-      * `AUTHENTICATION_AVAILABLE_AT_ACS`
-      * `ATTEMPTS_SUPPORTED_BY_ACS`
-      * `DECOUPLED_AUTHENTICATION_SUPPORTED`
-      * `WHITELISTING_SUPPORTED`
-      * `SCHEME_INFO_INDICATOR_##`
+  * `NOT_AVAILABLE`
+  * `AUTHENTICATION_AVAILABLE_AT_ACS`
+  * `ATTEMPTS_SUPPORTED_BY_ACS`
+  * `DECOUPLED_AUTHENTICATION_SUPPORTED`
+  * `WHITELISTING_SUPPORTED`
+  * `SCHEME_INFO_INDICATOR_##`
 example:
   - NOT_AVAILABLE
 items:
@@ -20,7 +18,6 @@ items:
     - DECOUPLED_AUTHENTICATION_SUPPORTED
     - WHITELISTING_SUPPORTED
     - SCHEME_INFO_INDICATOR_##
-  x-stoplight:
-    id: vbsyof42m6mrh
 minLength: 1
 maxLength: 50
+

@@ -1,0 +1,3 @@
+type: string
+description: The portico api key used to authenticate to the portico platform.
+

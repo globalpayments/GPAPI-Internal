@@ -1,0 +1,7 @@
+type: string
+description: The value to order the search list results by.
+example: TIME_CREATED
+enum:
+  - TIME_CREATED
+  - STATUS
+

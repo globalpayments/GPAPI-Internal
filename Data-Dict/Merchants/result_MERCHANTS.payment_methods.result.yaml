@@ -1,0 +1,5 @@
+type: string
+description: The result code associated with the payment method when validating the payment method.
+minLength: 1
+maxLength: 50
+

@@ -2,3 +2,4 @@ type: string
 description: The authentication value use to verify the validity of the digit wallet transaction.
 minLength: 1
 maxLength: 50
+

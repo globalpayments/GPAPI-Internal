@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: kj19bqpkghanm
 description: The first name of the owner of the payment method
 example: JANE
 minLength: 1
 maxLength: 50
+

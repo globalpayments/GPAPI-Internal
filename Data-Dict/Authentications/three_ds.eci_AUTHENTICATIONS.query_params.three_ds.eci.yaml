@@ -1,0 +1,5 @@
+type: string
+description: An indication of the degree of the authentication and liability shift obtained for this transaction. It is determined during the 3D Secure process.
+minLength: 1
+maxLength: 50
+

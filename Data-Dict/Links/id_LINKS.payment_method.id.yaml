@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: hejjrep9lo47l
 description: This is the ID of the Payment Method used in the transaction this callback is referring to
 example: PMT_30d0e8b2-1a00-4fa6-8397-bccc967a6172
+

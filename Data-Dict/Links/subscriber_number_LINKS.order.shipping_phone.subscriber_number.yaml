@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: bg7zh2ehvt2ga
 description: The phone number.
-example: 23456789
+example: "23456789"
 minLength: 1
 maxLength: 50
+

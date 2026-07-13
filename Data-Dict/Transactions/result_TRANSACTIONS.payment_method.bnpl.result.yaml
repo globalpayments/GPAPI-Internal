@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 181500prq211s
 description: Result code from the buy now pay later provider
 example: 201 CREATED
 minLength: 1
 maxLength: 50
+

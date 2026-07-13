@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: l8nk5p0688rod
 description: Unique identifier for the Developer on the platform.
 example: DVL_1ad79ad473034d58b3b6ef74023f8d02
 minLength: 1
 maxLength: 50
+

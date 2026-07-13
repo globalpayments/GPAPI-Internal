@@ -2,3 +2,4 @@ type: string
 description: The shipping amount associated with the items being purchased.
 minLength: 1
 maxLength: 50
+

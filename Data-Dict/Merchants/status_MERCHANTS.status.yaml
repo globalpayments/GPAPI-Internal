@@ -1,14 +1,11 @@
 type: string
-x-stoplight:
-  id: 123lgrvm100rf
 description: |
-  Indicates where the merchant is in its lifecycle. 
-  * `ACTIVE` - The entity is active on the Global Payments platform and can use the capabilities that are configured and active to payment process. 
-  *` INACTIVE` - The entity is disabled on the Global Payments platform and cannot use any payment processing capabilities. 
-  *`UNDER_REVIEW` - The entity is under review and cannot use any of the payment processing capabilities until the review is complete and the merchant is switched to active. 
-  *` DECLINED` - The entity did not complete the risk review process and cannot use any payment processing capabilities. 
-
-   * `WITH_MERCHAN`T - The entity must submit additional information or documentation before activation.
+  Indicates where the merchant is in its lifecycle.
+  * `ACTIVE` - The entity is active on the Global Payments platform and can use the capabilities that are configured and active to payment process.
+  *` INACTIVE` - The entity is disabled on the Global Payments platform and cannot use any payment processing capabilities.
+  *`UNDER_REVIEW` - The entity is under review and cannot use any of the payment processing capabilities until the review is complete and the merchant is switched to active.
+  *` DECLINED` - The entity did not complete the risk review process and cannot use any payment processing capabilities.
+  * `WITH_MERCHAN`T - The entity must submit additional information or documentation before activation. minLength 1
 example: ACTIVE
 enum:
   - ACTIVE
@@ -16,3 +13,4 @@ enum:
   - UNDER_REVIEW
   - DECLINED
   - WITH_MERCHANT
+

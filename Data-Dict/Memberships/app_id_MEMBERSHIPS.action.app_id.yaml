@@ -1,0 +1,5 @@
+type: string
+example: string
+default: "Y"
+maxLength: 1
+

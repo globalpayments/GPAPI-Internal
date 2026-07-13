@@ -1,12 +1,11 @@
 type: string
-x-stoplight:
-  id: qc42kdz8z6gsv
 description: Indicates the specific action taken.
 example: FUNDS
 enum:
   - FUNDS
-  - FUNDS_LIST
   - FUNDS_SINGLE
+  - FUNDS_LIST
   - BANK_TRANSFER_RETURN_NOTIFICATION
 minLength: 1
 maxLength: 50
+

@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 9333c9r5lwrxw
 description: Specify the first name of the owner of the payment method.
 example: James
 maxLength: 50
+

@@ -1,11 +1,10 @@
 type: string
-x-stoplight:
-  id: mhz1ke5uv6t5f
 description: |
   Indications the type.
-                   * `DECRYPT`
+  * `DECRYPT`
 example: DECRYPT
 enum:
   - DECRYPT
 minLength: 1
 maxLength: 50
+

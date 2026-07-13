@@ -1,7 +1,5 @@
 type: string
-x-stoplight:
-  id: obvo021fpjoqm
-description: This is the format of the account name that Global Payments will create for an accounts created as a part of this product request.
+description: This is the format of the account name that the platform will create for an accounts created as a part of this product request.
 example: SERIAL_NUMBER
 enum:
   - RANDOM_STRONG
@@ -9,3 +7,4 @@ enum:
   - V_NUMBER
 minLength: 0
 maxLength: 50
+

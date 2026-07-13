@@ -1,14 +1,11 @@
 type: string
-x-stoplight:
-  id: jwhadqsp6o7w8
 description: |
-  Length of time the customer has had an account with the merchant.        
-     * `NO_ACCOUNT`
-     * `THIS_TRANSACTION`
-     * `LESS_THAN_THIRTY_DAYS`
-     * `THIRTY_TO_SIXTY_DAYS`
-     * `MORE_THAN_SIXTY_DAYS`
-     Note for European merchants: This field is recommended for SCA.
+  Length of time the customer has had an account with the merchant. Note for European merchants: This field is recommended for SCA.
+  * `NO_ACCOUNT`
+  * `THIS_TRANSACTION`
+  * `LESS_THAN_THIRTY_DAYS`
+  * `THIRTY_TO_SIXTY_DAYS`
+  * `MORE_THAN_SIXTY_DAYS`
 example: NO_ACCOUNT
 enum:
   - NO_ACCOUNT
@@ -18,3 +15,4 @@ enum:
   - MORE_THAN_SIXTY_DAYS
 minLength: 1
 maxLength: 50
+

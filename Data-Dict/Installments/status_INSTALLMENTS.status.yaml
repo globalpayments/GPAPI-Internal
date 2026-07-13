@@ -1,8 +1,7 @@
 type: string
-x-stoplight:
-  id: 0a9xf1jb5ydyc
 description: Indicates the status of the installment.
 example: AVAILABLE
 enum:
   - AVAILABLE
   - NOT_AVAILABLE
+

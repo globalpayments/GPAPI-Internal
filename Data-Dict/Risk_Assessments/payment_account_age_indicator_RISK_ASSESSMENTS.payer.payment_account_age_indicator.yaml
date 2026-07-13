@@ -1,6 +1,4 @@
 type: string
-x-stoplight:
-  id: 77io581a6qhcu
 description: Length of time the customer has had an account with the merchant.
 example: NO_ACCOUNT
 enum:
@@ -9,3 +7,4 @@ enum:
   - LESS_THAN_THIRTY_DAYS
   - THIRTY_TO_SIXTY_DAYS
   - MORE_THEN_SIXTY_DAYS
+

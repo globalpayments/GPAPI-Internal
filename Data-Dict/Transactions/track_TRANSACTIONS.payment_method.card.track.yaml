@@ -2,3 +2,4 @@ type: string
 description: Data from magnetic stripe of a card.
 minLength: 1
 maxLength: 200
+

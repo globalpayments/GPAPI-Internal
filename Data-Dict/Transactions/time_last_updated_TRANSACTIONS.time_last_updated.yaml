@@ -1,4 +1,5 @@
 type: string
-description: Global Payments generated time indicating when the object was last updated in ISO-8601 format.
-example: '2026-05-03T21:23:39.718Z'
+description: Time indicating when the object was last updated in ISO-8601 format.
+example: "2026-05-03T21:23:39.718Z"
 format: date-time
+

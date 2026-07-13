@@ -1,3 +1,4 @@
 type: string
 description: The postal code of the address.
-example: '90210'
+example: "90210"
+

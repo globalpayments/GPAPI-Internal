@@ -1,0 +1,4 @@
+type: string
+description: The pricing profile name of the merchant.
+example: Pricing Profile Name
+

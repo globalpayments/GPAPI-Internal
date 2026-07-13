@@ -1,0 +1,4 @@
+type: string
+description: A unique identifier for the merchant account set by Global Payments.
+example: PAR_4279e1563cb244afbc01aa5dc37e4db8
+

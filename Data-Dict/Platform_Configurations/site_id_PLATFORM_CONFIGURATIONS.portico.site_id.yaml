@@ -1,4 +1,3 @@
 type: string
-x-stoplight:
-  id: ti9eowi1qnrcu
 description: The portico site_id used to identify a merchant's outlet or location.
+

@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 89pznnch7y0v0
 description: The document represented as a base64 encoded string.
-example: R0lGODlhigPCAXAAACwAAAAAigPCAYf
+example: R0lGODlhigPCAXAAACwAAAAAigPCAYf///8AQnv=
 minLength: 1
 maxLength: 1000
+

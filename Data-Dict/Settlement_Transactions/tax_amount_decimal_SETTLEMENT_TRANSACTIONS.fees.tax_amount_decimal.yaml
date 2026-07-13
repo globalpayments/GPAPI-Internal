@@ -1,3 +1,6 @@
 type: string
-description: Tax on merchant fees. Applicable for BNPL transactions only. The value can contain precision lower than the lowest denomination of the currency. For example 1298.67 USD means $12.98 and 0.67 of a penny.
-example: 129
+description: |
+  Tax on merchant fees. Applicable for BNPL transactions only.
+  The value can contain precision lower than the lowest denomination of the currency. For example 1298.67 USD means $12.98 and 0.67 of a penny.
+example: "129"
+

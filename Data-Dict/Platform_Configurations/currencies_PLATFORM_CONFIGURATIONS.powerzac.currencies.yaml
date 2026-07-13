@@ -1,0 +1,7 @@
+type: array
+description: The currencies that are available to use when communicating with Powerzac. This is limited to only one currency
+items:
+  type: string
+minLength: 1
+maxLength: 1
+

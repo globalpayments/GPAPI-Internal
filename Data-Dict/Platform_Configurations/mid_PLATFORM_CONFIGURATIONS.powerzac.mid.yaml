@@ -1,0 +1,3 @@
+type: string
+description: The MID associated with the platform_configuration that identifies the merchant on downstream systems.
+

@@ -1,11 +1,7 @@
 type: array
-x-stoplight:
-  id: je4g19zy7vors
-description: All of the permissions or activites that may be performed by the account.
-example: AUTHORIZE
+description: All of the permissions or activities that may be performed by the account.
+example:
+  - AUTHORIZE
 items:
   type: string
-  enum:
-    - null
-  x-stoplight:
-    id: 74fnqv86v88mw
+

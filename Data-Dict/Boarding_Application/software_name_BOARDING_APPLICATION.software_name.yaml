@@ -1,0 +1,4 @@
+type: string
+description: The software being selected. These values are specific to the integrating partner configuration.
+example: Genuis T650P
+

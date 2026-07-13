@@ -1,0 +1,4 @@
+type: string
+description: string
+maxLength: Y
+

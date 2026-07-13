@@ -1,2 +1,3 @@
 type: string
 description: The URL to the QR Code image that can be rendered to the user.
+

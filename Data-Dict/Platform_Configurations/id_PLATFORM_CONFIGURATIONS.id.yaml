@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: sdo3fim8ukqhb
-description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning a specific platform_configuration. Begins with the three letters, PFC.'
+description: A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning a specific platform_configuration. Begins with the three letters, PFC.
 example: PFC_A6A1EC44522F96630ABEA17A
+

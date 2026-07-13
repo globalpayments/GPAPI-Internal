@@ -1,6 +1,5 @@
 type: string
 description: The timestamp associated with the agreement of the attestation (name).
-example: '2021-05-03T21:23:39.718Z'
+example: "2021-05-03T21:23:39.718Z"
 format: date-time
-examples:
-  - '2021-05-03T21:23:39.718Z'
+

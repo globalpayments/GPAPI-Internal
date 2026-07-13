@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: wyf679s39x87c
 description: A meaningful label for the merchant set by Global Payments.
 example: Curtis_Douglas49
+

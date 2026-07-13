@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 2zi5edhd23mdh
 description: The first name of the Payer
 minLength: 1
 maxLength: 50
+

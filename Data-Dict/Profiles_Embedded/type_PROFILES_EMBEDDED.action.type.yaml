@@ -1,0 +1,6 @@
+type: string
+description: Indicates the specific action taken.
+example: PROFILE_LIST
+enum:
+  - PROFILE_LIST
+

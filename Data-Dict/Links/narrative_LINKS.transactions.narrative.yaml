@@ -1,5 +1,4 @@
 type: string
-x-stoplight:
-  id: kx1g7apw5boay
 description: Contains the value a merchant wishes to appear on the payer's payment method statement for this transaction.
 example: CP
+

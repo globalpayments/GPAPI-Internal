@@ -1,5 +1,5 @@
 type: string
-x-stoplight:
-  id: qfpzpdnvq67c8
 description: Global Payments generated time indicating when the consent was created in ISO-8601 format
 example: 2026-05-03T212339.718Z
+format: date-time
+

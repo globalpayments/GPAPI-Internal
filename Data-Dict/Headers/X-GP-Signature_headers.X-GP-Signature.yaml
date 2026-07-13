@@ -1,0 +1,49 @@
+type: string
+description: |
+  The signature of the notification message to the merchant's URL endpoint.
+  Use this value, to validate that the notification came from Global Payments,
+  by comparing it to a value the integrator calculates using the app_key
+  and the SHA512 algorithm.
+  _***HTTP GET***_:
+  For a HTTP GET the data the X-GP-Signature is calculated from the data
+  in the query string after the X-GP-Signature value and ampersand.
+  1) Take the full query string value after the ampersand (&) immediately
+  following the X-GP-Signature value.
+  2) Concatenate the APP_KEY of the app used to initiate the corresponding
+  request to Global Payments, to the value from step 1.
+  3) SHA512 that value.
+  e.g.
+  X-GP-Signature in header of notification = 7e21df4601eef8e0147f628cd652ddfdec9b314a5e3e7a909d39e7f9d67ee4e9c79b42b48b324c879fb97ea2ec3de04c90e99e60bce6fd3fc87b263cb658884c
+  URL with full querystring =
+  https://www.mydomain.com/?X-GP-Signature=7e21df4601eef8e0147f628cd652ddfdec9b314a5e3e7a909d39e7f9d67ee4e9c79b42b48b324c879fb97ea2ec3de04c90e99e60bce6fd3fc87b263cb658884c&id=TRN_tBEaWmAzQq2Eq1VWND9hE044Sz955h&status=PENDING&reference=TRANS-20190905020000
+  1) Query string to hash =
+  id=TRN_tBEaWmAzQq2Eq1VWND9hE044Sz955h&status=PENDING&reference=TRANS-20190905020000
+  2) app_key=mUJvvbN1DsG2r3RY
+  3) SHA512(id=TRN_tBEaWmAzQq2Eq1VWND9hE044Sz955h&status=PENDING&reference=TRANS-20190905020000mUJvvbN1DsG2r3RY) =
+  = 7e21df4601eef8e0147f628cd652ddfdec9b314a5e3e7a909d39e7f9d67ee4e9c79b42b48b324c879fb97ea2ec3de04c90e99e60bce6fd3fc87b263cb658884c
+  Both signatures match as they have the value
+  "7e21df4601eef8e0147f628cd652ddfdec9b314a5e3e7a909d39e7f9d67ee4e9c79b42b48b324c879fb97ea2ec3de04c90e99e60bce6fd3fc87b263cb658884c".
+  _***HTTP POST***_:
+  For a HTTP POST the X-GP-Signature is calculated from the data in the HTTP body.
+  1) Take the full payload in the HTTP body and minify.
+  2) Concatenate the APP_KEY, of the app used to initiate the corresponding request
+  to Global Payments, to the value from step 1.
+  3) SHA512 that value.
+  e.g.
+  X-GP-Signature in header of notification = b4164c6695950d0a4e3ef08af9eea19c80f35c39de9c41d3b7117fce8603580036b350ec94ea96302bc913380aefa361f260c54b2b63bd25ee56ac5536dd68e1
+  HTTP Body is:
+  {
+  "id": "TRN_xlpbtLshO36emk6HNuGBruOIWGp1",
+  "status": "CAPTURED",
+  "action": {
+  "id": "ACT_7oNF2NGoWmzaynLK46vwX2qeSSeHVB",
+  "type": "STATUS_NOTIFICATION",
+  "result_code": "SUCCESS",
+  "app_id": "8zjesobm33RlAGdEV2feptZOJoVLR6lE"
+  }
+  }
+  1) Minify the HTTP Body = {"id":"TRN_xlpbtLshO36emk6HNuGBruOIWGp1","status":"CAPTURED","action":{"id":"ACT_7oNF2NGoWmzaynLK46vwX2qeSSeHVB","type":"STATUS_NOTIFICATION","result_code":"SUCCESS","app_id":"8zjesobm33RlAGdEV2feptZOJoVLR6lE"}}
+  2) app_key=mUJvvbN1DsG2r3RY
+  3) SHA512({"id":"TRN_xlpbtLshO36emk6HNuGBruOIWGp1","status":"CAPTURED","action":{"id":"ACT_7oNF2NGoWmzaynLK46vwX2qeSSeHVB","type":"STATUS_NOTIFICATION","result_code":"SUCCESS","app_id":"8zjesobm33RlAGdEV2feptZOJoVLR6lE"}}mUJvvbN1DsG2r3RY) = b4164c6695950d0a4e3ef08af9eea19c80f35c39de9c41d3b7117fce8603580036b350ec94ea96302bc913380aefa361f260c54b2b63bd25ee56ac5536dd68e1
+  Both SHA512 signatures are matched (b4164c6695950d0a4e3ef08af9eea19c80f35c39de9c41d3b7117fce8603580036b350ec94ea96302bc913380aefa361f260c54b2b63bd25ee56ac5536dd68e1)
+

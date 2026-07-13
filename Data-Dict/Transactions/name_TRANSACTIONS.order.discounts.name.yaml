@@ -1,6 +1,5 @@
 type: string
-x-stoplight:
-  id: 5u6nug2ajl7se
 description: The name of the discount applied to the transaction.This field is used for reporting.
 minLength: 1
 maxLength: 50
+

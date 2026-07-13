@@ -1,0 +1,9 @@
+type: number
+description: |
+  The total number of records to return in a single page for a list.
+  The maximum this value can be 1000, meaning that the maximum number of records to return is 1000.
+example: 5
+default: "5"
+minimum: 1
+maximum: 1000
+

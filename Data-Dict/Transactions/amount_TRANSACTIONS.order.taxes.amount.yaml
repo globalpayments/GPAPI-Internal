@@ -1,6 +1,6 @@
-title: amount_TRANSACTIONS.order.taxes.amount
-x-stoplight:
-  id: 0hsr4d9o9516k
 type: string
 description: Tax amount.
-example: '1000'
+example: "10"
+minLength: 1
+maxLength: 50
+

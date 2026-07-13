@@ -7,3 +7,4 @@ enum:
   - NOT_CHECKED
 minLength: 1
 maxLength: 50
+

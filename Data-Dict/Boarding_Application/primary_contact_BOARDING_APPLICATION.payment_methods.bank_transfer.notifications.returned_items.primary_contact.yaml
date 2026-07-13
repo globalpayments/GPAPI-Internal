@@ -1,0 +1,4 @@
+type: string
+description: The primary recipient of returned item notifications
+example: primaryreturns@example.com
+
