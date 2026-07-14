@@ -1,5 +1,0 @@
-type: string
-x-stoplight:
-  id: nlgst0va86g3h
-description: Time indicating when the object was created in ISO-8601 format. Provided in UTC.
-example: '2021-05-03T21:23:39.718Z'

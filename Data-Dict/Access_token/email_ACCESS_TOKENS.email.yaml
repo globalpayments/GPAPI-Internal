@@ -1,7 +1,0 @@
-type: string
-x-stoplight:
-  id: k4yout8scjnoa
-description: Email registered with the app that was used to create the access token
-minLength: 1
-maxLength: 50
-example: james.mason@example.com

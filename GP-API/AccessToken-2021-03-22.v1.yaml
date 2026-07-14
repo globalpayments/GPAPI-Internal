@@ -144,43 +144,41 @@ components:
         - grant_type
       properties:
         app_id:
-          $ref: ../Data-Dict/Access_token/app_id_ACCESS_TOKENS.app_id.yaml
+          $ref: ../Data-Dict/Access_Tokens/app_id_ACCESS_TOKENS.app_id.yaml
         nonce:
-          $ref: ../Data-Dict/Access_token/nonce_ACCESS_TOKENS.nonce.yaml
+          $ref: ../Data-Dict/Access_Tokens/nonce_ACCESS_TOKENS.nonce.yaml
         secret:
-          $ref: ../Data-Dict/Access_token/secret_ACCESS_TOKENS.secret.yaml
+          $ref: ../Data-Dict/Access_Tokens/secret_ACCESS_TOKENS.secret.yaml
         grant_type:
-          $ref: ../Data-Dict/Access_token/grant_type_ACCESS_TOKENS.grant_type.yaml
+          $ref: ../Data-Dict/Access_Tokens/grant_type_ACCESS_TOKENS.grant_type.yaml
         seconds_to_expire:
-          $ref: ../Data-Dict/Access_token/seconds_to_expire_ACCESS_TOKENS.seconds_to_expire.yaml
+          $ref: ../Data-Dict/Access_Tokens/seconds_to_expire_ACCESS_TOKENS.seconds_to_expire.yaml
         restricted_token:
-          $ref: ../Data-Dict/Access_token/restricted_token_ACCESS_TOKEN.restricted_token.yaml
+          $ref: ../Data-Dict/Access_Tokens/restricted_token_ACCESS_TOKENS.restricted_token.yaml
           x-stoplight:
             id: n7m258oxpvkml
         interval_to_expire:
-          $ref: ../Data-Dict/Access_token/interval_to_expire_ACCESS_TOKENS.interval_to_expire.yaml
+          $ref: ../Data-Dict/Access_Tokens/interval_to_expire_ACCESS_TOKENS.interval_to_expire.yaml
         permissions:
-          $ref: ../Data-Dict/Access_token/permissions_ACCESS_TOKENS.scope.accounts.permissions.yaml
-
-          
+          $ref: ../Data-Dict/Access_Tokens/permissions_ACCESS_TOKENS.scope.accounts.permissions.yaml
     response:
       type: object
       x-stoplight:
         id: srrmix52qzhz6
       properties:
         token:
-          $ref: ../Data-Dict/Access_token/token_ACCESS_TOKENS.token.yaml
+          $ref: ../Data-Dict/Access_Tokens/token_ACCESS_TOKENS.token.yaml
         type:
-          $ref: ../Data-Dict/Access_token/type_ACCESS_TOKENS.type.yaml
+          $ref: ../Data-Dict/Access_Tokens/type_ACCESS_TOKENS.type.yaml
         scope:
           type: object
           x-stoplight:
             id: 6kdjyslkq8owo
           properties:
             merchant_id:
-              $ref: ../Data-Dict/Access_token/merchant_id_ACCESS_TOKENS.scope.merchant_id.yaml
+              $ref: ../Data-Dict/Access_Tokens/merchant_id_ACCESS_TOKENS.scope.merchant_id.yaml
             merchant_name:
-              $ref: ../Data-Dict/Access_token/merchant_name_ACCESS_TOKENS.scope.merchant_name.yaml
+              $ref: ../Data-Dict/Access_Tokens/merchant_name_ACCESS_TOKENS.scope.merchant_name.yaml
             accounts:
               type: array
               x-stoplight:
@@ -191,21 +189,21 @@ components:
                 type: object
                 properties:
                   id:
-                    $ref: ../Data-Dict/Access_token/id_ACCESS_TOKENS.scope.accounts.id.yaml
+                    $ref: ../Data-Dict/Access_Tokens/id_ACCESS_TOKENS.scope.accounts.id.yaml
                   name:
-                    $ref: ../Data-Dict/Access_token/name_ACCESS_TOKENS.scope.accounts.name.yaml
+                    $ref: ../Data-Dict/Access_Tokens/name_ACCESS_TOKENS.scope.accounts.name.yaml
                   permissions:
-                    $ref: ../Data-Dict/Access_token/permissions_ACCESS_TOKENS.scope.accounts.permissions.yaml
+                    $ref: ../Data-Dict/Access_Tokens/permissions_ACCESS_TOKENS.scope.accounts.permissions.yaml
         app_id:
-          $ref: ../Data-Dict/Access_token/app_id_ACCESS_TOKENS.app_id.yaml
+          $ref: ../Data-Dict/Access_Tokens/app_id_ACCESS_TOKENS.app_id.yaml
         app_name:
-          $ref: ../Data-Dict/Access_token/app_name_ACCESS_TOKENS.app_name.yaml
+          $ref: ../Data-Dict/Access_Tokens/app_name_ACCESS_TOKENS.app_name.yaml
         time_created:
-          $ref: ../Data-Dict/Access_token/time_created_ACCESS_TOKENS.time_created.yaml
+          $ref: ../Data-Dict/Access_Tokens/time_created_ACCESS_TOKENS.time_created.yaml
         seconds_to_expire:
-          $ref: ../Data-Dict/Access_token/seconds_to_expire_ACCESS_TOKENS.seconds_to_expire.yaml
+          $ref: ../Data-Dict/Access_Tokens/seconds_to_expire_ACCESS_TOKENS.seconds_to_expire.yaml
         interval_to_expire:
-          $ref: ../Data-Dict/Access_token/interval_to_expire_ACCESS_TOKENS.interval_to_expire.yaml
+          $ref: ../Data-Dict/Access_Tokens/interval_to_expire_ACCESS_TOKENS.interval_to_expire.yaml
         email:
-          $ref: ../Data-Dict/Access_token/email_ACCESS_TOKENS.email.yaml
+          $ref: ../Data-Dict/Access_Tokens/email_ACCESS_TOKENS.email.yaml
   parameters: {}
