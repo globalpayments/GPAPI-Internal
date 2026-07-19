@@ -1,5 +1,5 @@
 type: string
-x-stoplight:
-  id: 3wfbtqoa6ttcc
-description: Start date of the RECURRING payment.Format  ISO-8601 format.
+description: Start date of the RECURRING payment.Format ISO-8601 format.
 example: 2026-05-03T212339.718Z
+format: date-time
+
