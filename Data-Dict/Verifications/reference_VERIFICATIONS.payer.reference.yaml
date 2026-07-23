@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: 5bplxtzs068hb
 description: An integrator's reference to the payer.
 example: 45yt34d077d88beb29b
 minLength: 1
 maxLength: 50
+
