@@ -243,7 +243,7 @@ paths:
                         amount: '2000'
                         quantity: '1'
                         description: Bluetooth Keyboard
-                        payment_type: SPLIT
+                        payment_type: PARTIL_SHIPMENT
                   fees:
                     - name: Processing Fee
                       amount: '100'
