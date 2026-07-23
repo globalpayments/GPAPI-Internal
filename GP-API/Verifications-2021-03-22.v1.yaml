@@ -368,6 +368,14 @@ components:
                   $ref: ../Data-Dict/Verifications/account_type_VERIFICATIONS.payment_method.bank_transfer.account_type.yaml
                   x-stoplight:
                     id: udavy6yxdh5z6
+                check_reference:
+                  $ref: ../Data-Dict/Verifications/check_reference_VERIFICATIONS.payment_method.bank_transfer.check_reference.yaml
+                  x-stoplight:
+                    id: 4z1x9hxl6obnf
+                'verification_level ':
+                  $ref: ../Data-Dict/Verifications/verification_level_VERIFICATIONS.payment_method.bank_transfer.verification_level.yaml
+                  x-stoplight:
+                    id: 2x1phibvs08zb
                 bank:
                   type: object
                   x-stoplight:
@@ -394,6 +402,14 @@ components:
               $ref: ../Data-Dict/Verifications/last_name_VERIFICATIONS.payer.last_name.yaml
               x-stoplight:
                 id: cnol5fft0vt9b
+            name:
+              $ref: ../Data-Dict/Verifications/name_VERIFICATIONS.payer.name.yaml
+              x-stoplight:
+                id: h5abv4up1b71k
+            reference:
+              $ref: ../Data-Dict/Verifications/reference_VERIFICATIONS.payer.reference.yaml
+              x-stoplight:
+                id: 61uz3x9lp517e
             email:
               $ref: ../Data-Dict/Verifications/email_VERIFICATIONS.payer.email.yaml
               x-stoplight:
