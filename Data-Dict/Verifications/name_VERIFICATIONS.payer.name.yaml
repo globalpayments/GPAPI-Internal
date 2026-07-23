@@ -1,7 +1,6 @@
 type: string
-x-stoplight:
-  id: p8i6djiyniwi4
 description: The full name of the payer.
 example: John Doe
 minLength: 1
 maxLength: 50
+
