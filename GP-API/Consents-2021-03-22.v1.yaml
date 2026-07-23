@@ -90,10 +90,10 @@ paths:
                         - BUSINESS
                       building_name: Winners
                       reference: Clothing store
-                      line_1: ' '
-                      line_2: '11'
-                      line_3: Shrubsall St
-                      city: Cambridge
+                      line_1: ' string'
+                      line_2: string
+                      line_3: string
+                      city: string
                       state: 'ON'
                       postal_code: N1T 0G9
                       country: Canada
@@ -103,10 +103,9 @@ paths:
                     delivery_timeframe: STANDARD
                     shipping_type: SINGLE
                     shipping_cost: '600'
-                    amount: '10000'
+                    amount: '4100'
                     currency: CAD
                     tax_amount: '700'
-                    item_amount: '7000'
                     items:
                       - label: T-shit Red
                         reference: ORD-23455
@@ -114,19 +113,7 @@ paths:
                         amount: '1250'
                         quantity: '2'
                         descritpion: Red t-shirt Zango
-                        payment_type: RECURRING
-                        recurring:
-                          type: SUBSCRIPTION
-                          amount_capped: '7000'
-                          amount_variance: '10'
-                          interval: MONTH
-                          interval_count: 1
-                          day_of_month: 5
-                          day_of_week: MON
-                          week_of_month: FIRST
-                          start_date: 2026-05-03T212339.718Z
-                          end_date: ' 2026-09-03T212339.718Z'
-                          max_count: '6'
+                        payment_type: SINGLE
                   fees:
                     - name: fast track fee
                       amount: '200'
@@ -141,6 +128,133 @@ paths:
                     - VISA_CREDIT
                     - VISA_DEBIT
                     - AMEX_CREDIT
+                    - BANK_TRANSFER_SAVINGS
+                    - BANK_TRANSFER_CHECKING
+                    - BANK_TRANSFER_LINE_OF_CREDIT
+              Create a Consent - Recurring:
+                value:
+                  account_name: transaction_processing
+                  channel: CNP
+                  merchant_category_code: '5921'
+                  reference: reference-test-00987
+                  addresses:
+                    - functions:
+                        - BUSINESS
+                      reference: reference-9876
+                      building_name: Store_Acme Headquarters
+                      line_1: '24'
+                      line_2: '200'
+                      line_3: Bay Street
+                      city: Toronto
+                      state: 'ON'
+                      postal_code: A1AB0B
+                      country: CA
+                      po_box_number: PO BOX 4001 STN A
+                      contact_phone:
+                        country_code: '+1'
+                        subscriber_number: '4155551234'
+                  order:
+                    reference: 'ord{{$timestamp}}'
+                    delivery_timeframe: EXPRESS
+                    shipping_type: SINGLE
+                    shipping_cost: '40'
+                    amount: '100'
+                    currency: CAD
+                    tax_amount: '40'
+                    first_amount: '220'
+                    items:
+                      - label: Wireless Headphones
+                        reference: item123
+                        type: TOP_UP
+                        amount: '100'
+                        quantity: '1'
+                        description: Noise-cancelling Bluetooth headphones
+                        payment_type: RECURRING
+                        recurring:
+                          type: SUBSCRIPTION
+                          amount_capped: '100'
+                          amount_variance: '10'
+                          interval: WEEK
+                          interval_count: 5
+                          day_of_month: 10
+                          day_of_week: SAT
+                          week_of_month: LAST
+                          start_date: '2026-05-03T21:23:39.718Z'
+                          end_date: '2026-09-03T21:23:39.718Z'
+                          max_count: 24
+                  fees:
+                    - name: Processing Fee
+                      amount: '20'
+                    - name: Service Fee
+                      amount: '20'
+                  payment_method:
+                    digital_wallet:
+                      provider: Konek
+                  supported_payment_methods:
+                    - MASTERCARD_CREDIT
+                    - MASTERCARD_DEBIT
+                    - VISA_CREDIT
+                    - VISA_DEBIT
+                    - BANK_TRANSFER_SAVINGS
+                    - BANK_TRANSFER_CHECKING
+                    - BANK_TRANSFER_LINE_OF_CREDIT
+              Create a Consent - Partial Shipment:
+                value:
+                  account_name: Konek_Transaction_Processing_CNP
+                  channel: CNP
+                  merchant_category_code: '5411'
+                  reference: ref202602191313
+                  addresses:
+                    - functions:
+                        - BUSINESS
+                      reference: ref202602191301
+                      building_name: R.E. ROBICHEAU LIMITED
+                      line_1: '225'
+                      line_2: WATER STREET
+                      line_3: NEAR LIBRARY
+                      city: WEST PORT
+                      state: NS
+                      postal_code: B0V 1H0
+                      country: CA
+                      po_box_number: PO BOX 4001 STN A
+                      contact_phone:
+                        country_code: '+1'
+                        subscriber_number: '7052221111'
+                  order:
+                    reference: ordref202602191313
+                    delivery_timeframe: STANDARD
+                    shipping_type: PARTIAL_SHIPMENT
+                    shipping_cost: '399'
+                    amount: '5099'
+                    currency: CAD
+                    tax_amount: '450'
+                    item_amount: '4150'
+                    items:
+                      - label: Wireless Headphones
+                        reference: '202603121001'
+                        type: OTHER
+                        amount: '2150'
+                        quantity: '1'
+                        description: Noise-cancelling Bluetooth headphones
+                        payment_type: PARTIAL_SHIPMENT
+                      - label: Wireless Keyboard
+                        reference: '202603121002'
+                        type: OTHER
+                        amount: '2000'
+                        quantity: '1'
+                        description: Bluetooth Keyboard
+                        payment_type: SPLIT
+                  fees:
+                    - name: Processing Fee
+                      amount: '100'
+                  payment_method:
+                    digital_wallet:
+                      provider: KONEK
+                  supported_payment_methods:
+                    - MASTERCARD_CREDIT
+                    - MASTERCARD_DEBIT
+                    - VISA_CREDIT
+                    - VISA_DEBIT
                     - BANK_TRANSFER_SAVINGS
                     - BANK_TRANSFER_CHECKING
                     - BANK_TRANSFER_LINE_OF_CREDIT
@@ -283,7 +397,7 @@ paths:
                   value:
                     id: CON_cd1f16d0-b7ee-4a4c-8097-5579d61e721f
                     time_created: '2021-05-03T21:23:39.718Z'
-                    time_last_updated: String
+                    time_last_updated: '2021-05-03T21:23:39.718Z'
                     status: APPROVED
                     status_description: Cancelled by - FI
                     merchant_id: MER_A6A1EC44522F96630ABEA17A
@@ -343,9 +457,9 @@ paths:
                             day_of_month: 5
                             day_of_week: MON
                             week_of_month: FIRST
-                            start_date: 2026-05-03T212339.718Z
-                            end_date: ' 2026-09-03T212339.718Z'
-                            max_count: '6'
+                            start_date: '2026-05-03T21:23:39.718Z'
+                            end_date: '2026-09-03T21:23:39.718Z'
+                            max_count: 6
                     payer:
                       first_name: James
                       last_name: Mason
@@ -456,7 +570,7 @@ paths:
                 Cancel Consent:
                   value:
                     id: CON_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
-                    time_created: 2026-05-03T212339.718Z
+                    time_created: '2026-05-03T21:23:39.718Z'
                     status: CANCELLED
                     merchant_id: MER_880c34767b184d5e82b10e767201e648
                     merchant_name: James_Mason49
@@ -467,7 +581,7 @@ paths:
                     action:
                       id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
                       type: CONSENT_CANCEL
-                      time_created: 2026-05-03T212339.718Z
+                      time_created: '2026-05-03T21:23:39.718Z'
                       result_code: SUCCESS
                       app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
                       app_name: my_lovely_app

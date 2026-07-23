@@ -856,6 +856,26 @@ paths:
                         server_trans_ref: mOT4xySGW22OBHNeOJK1
                         ds_trans_ref: 74f64ec6-772e-4fe5-862c-3c1086629019
                         message_version: 2.2.0
+              KONEK - Partial Shipment:
+                value:
+                  account_id: TRA_9223ce64cc994ad19c2ad04cfb918568
+                  type: SALE
+                  channel: CNP
+                  amount: '3500'
+                  currency: CAD
+                  country: CA
+                  capture_mode: AUTO
+                  reference: TRANS-2025040312345678901
+                  initiator: MERCHANT
+                  stored_credential:
+                    model: PARTIAL_SHIPMENT
+                    sequence: FIRST
+                  payment_method:
+                    entry_mode: ECOM
+                    digital_wallet:
+                      provider: KONEK
+                    consent:
+                      id: CON_5b1bb90a-0c2d-46ea-9bc7-f04d3cabe3e4
         required: true
         description: ''
       responses:
