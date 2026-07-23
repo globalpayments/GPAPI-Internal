@@ -372,7 +372,7 @@ components:
                   $ref: ../Data-Dict/Verifications/check_reference_VERIFICATIONS.payment_method.bank_transfer.check_reference.yaml
                   x-stoplight:
                     id: 4z1x9hxl6obnf
-                'verification_level ':
+                verification_level:
                   $ref: ../Data-Dict/Verifications/verification_level_VERIFICATIONS.payment_method.bank_transfer.verification_level.yaml
                   x-stoplight:
                     id: 2x1phibvs08zb
