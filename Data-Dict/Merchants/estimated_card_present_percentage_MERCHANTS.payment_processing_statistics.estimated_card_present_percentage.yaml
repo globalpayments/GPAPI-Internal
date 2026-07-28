@@ -1,0 +1,6 @@
+type: string
+description: Estimated percentage of the merchant’s total transactions where the payment card is physically present at the time of transaction.
+example: "50"
+minLength: 1
+maxLength: 50
+
