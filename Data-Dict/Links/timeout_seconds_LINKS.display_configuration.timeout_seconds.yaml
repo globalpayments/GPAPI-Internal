@@ -1,0 +1,7 @@
+type: string
+description: This field is used to determine how long a HPP session can stay open. By default a session can stay open for 24 hours. The value will be in seconds.
+example: "60"
+default: "NO"
+minLength: 60
+maxLength: 43200
+
