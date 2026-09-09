@@ -1328,7 +1328,7 @@ paths:
       summary: |
         Get a single view of a transaction using the transaction id.
       description: |-
-        Get a single view of a transaction using the transaction id.
+        Get a single view of a transaction or verification using its transaction or verification ID.
         Availability of this feature in production depends on your allowed live configuration. 
         Please contact Global Payments before coding this feature to confirm it will be available to you when you go live.
       parameters:
