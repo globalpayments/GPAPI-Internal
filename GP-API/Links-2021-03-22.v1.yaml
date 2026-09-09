@@ -778,7 +778,7 @@ paths:
                 shipping_amount:
                   $ref: ../Data-Dict/Links/shipping_amount_LINKS.shipping_amount.yaml
                 expiration_date:
-                  $ref: ../Data-Dict/Links/expriation_date_LINKS.expriation_date.yaml
+                  $ref: ../Data-Dict/Links/expiration_date_LINKS.expiration_date.yaml
                 message_type:
                   $ref: ../Data-Dict/Links/message_type_LINKS.message_type.yaml
                   x-stoplight:
