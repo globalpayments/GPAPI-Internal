@@ -2,7 +2,7 @@ openapi: 3.1.0
 x-stoplight:
   id: i6u0eaf9k9p3f
 info:
-  x-gp-yaml-file-version: 1.5
+  x-gp-yaml-file-version: 1.6
   title: Transactions
   description: 'Transactions represent the transfer, or the attempt to transfer funds between the Payer and the Merchant using a specific payment method.'
   contact:
@@ -1328,7 +1328,7 @@ paths:
       summary: |
         Get a single view of a transaction using the transaction id.
       description: |-
-        Get a single view of a transaction using the transaction id.
+        Get a single view of a transaction or verification using its transaction or verification ID.
         Availability of this feature in production depends on your allowed live configuration. 
         Please contact Global Payments before coding this feature to confirm it will be available to you when you go live.
       parameters:
