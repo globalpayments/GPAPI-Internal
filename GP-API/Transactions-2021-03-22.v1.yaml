@@ -5078,6 +5078,8 @@ components:
       x-stoplight:
         id: 27c9c7ms7eoqj
       type: object
+      required:
+        - dpa_reference
       properties:
         data:
           $ref: ../Data-Dict/Transactions/data_TRANSACTIONS.payment_method.digital_wallet.payment_token.data.yaml
