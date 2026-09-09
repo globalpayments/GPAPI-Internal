@@ -725,6 +725,10 @@ paths:
                       $ref: ../Data-Dict/Links/cvv_LINKS.display_configuration.cvv.yaml
                       x-stoplight:
                         id: i28ege8mtrvk6
+                    timeout_seconds:
+                      $ref: ../Data-Dict/Links/timeout_seconds_LINKS.display_configuration.timeout_seconds.yaml
+                      x-stoplight:
+                        id: wpumoxjt3lk3h
                 transactions:
                   type: object
                   x-stoplight:
@@ -1450,7 +1454,7 @@ paths:
                               $ref: ../Data-Dict/Links/expiration_date_LINKS.link_data.expiration_date.yaml
                             images:
                               type: array
-                              items:
+                              items: null
                               $ref: ../Data-Dict/Links/b64_content_LINKS.images.b64_content.yaml
                             notifications:
                               type: object
