@@ -1,6 +1,0 @@
-type: string
-x-stoplight:
-  id: w9x5sm5sc05t2
-description: 'Indicates the date and time after which the url returned can no longer be used to upload a file. If not set, the default will be 15 minutes from the time the  resource was created'
-example: '2025-12-20T23:59:59Z'
-format: date-time
