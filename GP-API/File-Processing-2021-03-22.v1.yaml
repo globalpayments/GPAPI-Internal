@@ -1,0 +1,488 @@
+openapi: 3.1.0
+x-stoplight:
+  id: dff2djdrpspgt
+info:
+  x-gp-yaml-file-version: 1
+  title: File Processing
+  version: 2021 03 22
+  description: 'File Processing is the Global Payments service that allows merchants and partners to securely submit bulk transactions in a single encrypted file. The API returns a signed URL for uploading the request file, orchestrates processing, and provides a signed URL to download the encrypted response file once processing is complete.'
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - description: Production Environment
+    url: 'https://apis.globalpay.com/ucp'
+paths:
+  /files:
+    post:
+      summary: Create URL
+      operationId: post-files
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateUrlResponse'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUrlRequest'
+            examples:
+              Create a URL to upload a file:
+                value:
+                  account_name: file_processing
+                  notifications:
+                    status_url: 'https://www.example.com/notifications/return'
+        description: ''
+      description: Create a File Processing resource on the Global Payments platform and return a unique signed URL that you can use to securely upload your encrypted bulk transaction file.
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Idempotency
+      tags:
+        - Create URL
+      x-stoplight:
+        id: 1sw7t2tfkes2o
+    parameters: []
+    get:
+      summary: List Files
+      operationId: get-files
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListFilesResponse'
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      description: 'Return a list of File Processing resources previously created by the merchant. Results can be filtered by status, id, and creation date range, and paginated using standard paging parameters.'
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/page_size'
+        - $ref: '#/components/parameters/order'
+        - $ref: '#/components/parameters/order_by'
+        - $ref: '#/components/parameters/status'
+        - $ref: '#/components/parameters/from_time_created'
+        - $ref: '#/components/parameters/to_time_created'
+        - schema:
+            $ref: ../Data-Dict/File_Processing/id_FILE_PROCESSING.query_params.id.yaml
+          in: query
+          name: id
+      tags:
+        - List Files
+      x-stoplight:
+        id: zfmquq8exbvef
+  '/{signed_upload_path}':
+    servers:
+      - url: 'https://storage.googleapis.com'
+        description: Google Cloud Storage (signed URL host)
+    put:
+      summary: Upload File
+      operationId: put-upload-file
+      description: |
+        Upload the encrypted bulk transaction file to the signed URL returned by `POST /files`.
+
+        This request is not sent to the Global Payments API. Instead, it must be sent as-is to the fully qualified `url` returned in the Create URL response. The signed URL contains all authentication and expires after the `expiration_date` value returned by Create URL (default 15 minutes).
+
+        Notes:
+          - Use HTTP `PUT` and stream the encrypted file as the raw request body (`--data-binary`).
+          - The `Content-Type` header must match the value that was signed when the URL was generated (`text/csv`).
+          - Do not send the `Authorization`, `X-GP-Version`, or any other Global Payments headers on this request.
+          - A successful upload returns HTTP `200` with an empty body. The file's `status` on the Global Payments platform then transitions from `INITIATED` to `UPLOADED`.
+      parameters:
+        - name: signed_upload_path
+          in: path
+          required: true
+          description: The full path and query string returned in the `url` field of the Create URL response. Send the request to the exact URL returned by Global Payments; do not modify the path or query parameters. The value shown is illustrative only — always use the fresh signed URL returned by the API.
+          example: /bkt-gouscnaic-file-processing-str01-unscanned/MER_c5d37eaf0e3841e083c232b2318af55c/Request/FPR_cc3b6f59eff1493bb7525dab70ddb565?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=...&X-Goog-Date=20260921T212903Z&X-Goog-Expires=900&X-Goog-SignedHeaders=content-type%3Bhost&X-Goog-Signature=...
+          schema:
+            type: string
+            example: /bkt-gouscnaic-file-processing-str01-unscanned/MER_c5d37eaf0e3841e083c232b2318af55c/Request/FPR_cc3b6f59eff1493bb7525dab70ddb565?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=...&X-Goog-Date=20260921T212903Z&X-Goog-Expires=900&X-Goog-SignedHeaders=content-type%3Bhost&X-Goog-Signature=...
+        - name: Content-Type
+          in: header
+          required: true
+          description: Must be `text/csv` to match the content type signed into the URL.
+          schema:
+            type: string
+            enum:
+              - text/csv
+            example: text/csv
+      requestBody:
+        required: true
+        description: 'The PGP-encrypted bulk transaction file, sent as the raw request body.'
+        content:
+          text/csv:
+            schema:
+              type: string
+              format: binary
+              description: PGP-encrypted CSV file contents.
+      responses:
+        '200':
+          description: File uploaded successfully. The response body is empty.
+          content: {}
+        '400':
+          description: Bad Request. The signed URL is malformed or the request body/headers do not match what was signed.
+          content: {}
+        '403':
+          description: 'Forbidden. The signed URL is invalid, has expired, or the `Content-Type` header does not match the value that was signed.'
+          content: {}
+      tags:
+        - Upload File
+      x-stoplight:
+        id: 3laucf0cde0tm
+    parameters: []
+  '/files/{id}':
+    get:
+      summary: Get File Details
+      operationId: get-file
+      description: 'Return the details of a previously created File Processing resource, including its current `status`, the original signed upload URL, and (once processing is complete) the list of signed URLs to download the encrypted response file(s).'
+      parameters:
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Authorization
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/Content-type
+        - $ref: ../Data-Dict/Shared/Parameters.yaml#/components/parameters/X-GP-Version
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileDetailsResponse'
+              examples: {}
+        '400':
+          $ref: ./models/errors.yaml#/components/responses/RequestInvalid_400
+        '401':
+          $ref: ./models/errors.yaml#/components/responses/AuthenticationInvalid_401
+        '403':
+          $ref: ./models/errors.yaml#/components/responses/NotAuthorized_403
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          $ref: ./models/errors.yaml#/components/responses/ServerError_500
+        '501':
+          $ref: ./models/errors.yaml#/components/responses/UnknownServerError_501
+        '502':
+          $ref: ./models/errors.yaml#/components/responses/UnknownPlatformError_502
+        '504':
+          $ref: ./models/errors.yaml#/components/responses/ServerTimeout_504
+      tags:
+        - Get File Details
+      x-stoplight:
+        id: 1pfmgh95bf1bi
+    parameters:
+      - schema:
+          $ref: ../Data-Dict/File_Processing/id_FILE_PROCESSING.id.yaml
+        name: id
+        in: path
+        required: true
+        description: 'A unique identifier for the file resource, generated by Global Payments. Returned in the `id` field of the Create URL response.'
+components:
+  schemas:
+    CreateUrlRequest:
+      title: CreateUrlRequest
+      type: object
+      description: Request body used to create a File Processing resource and obtain a signed upload URL.
+      properties:
+        account_name:
+          $ref: ../Data-Dict/File_Processing/account_name_FILE_PROCESSING.account_name.yaml
+        notifications:
+          type: object
+          description: Indicates to Global Payments where the merchant wants to receive notifications of certain events that occur on the platform.
+          properties:
+            status_url:
+              $ref: ../Data-Dict/File_Processing/status_url_FILE_PROCESSING.notifications.status_url.yaml
+          required:
+            - status_url
+      required:
+        - account_name
+        - notifications
+      x-stoplight:
+        id: 19tswlo6e8cze
+    CreateUrlResponse:
+      title: CreateUrlResponse
+      type: object
+      description: Response returned after successfully creating a File Processing resource. It contains the signed URL to upload the encrypted bulk file and the file's initial state on the platform.
+      properties:
+        id:
+          $ref: ../Data-Dict/File_Processing/id_FILE_PROCESSING.id.yaml
+        time_created:
+          $ref: ../Data-Dict/File_Processing/time_created_FILE_PROCESSING.time_created.yaml
+        status:
+          $ref: ../Data-Dict/File_Processing/status_FILE_PROCESSING.status.yaml
+        merchant_id:
+          $ref: ../Data-Dict/File_Processing/merchant_id_FILE_PROCESSING.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/File_Processing/merchant_name_FILE_PROCESSING.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/File_Processing/account_id_FILE_PROCESSING.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/File_Processing/account_name_FILE_PROCESSING.account_name.yaml
+        url:
+          $ref: ../Data-Dict/File_Processing/url_FILE_PROCESSING.url.yaml
+        expiration_date:
+          $ref: ../Data-Dict/File_Processing/expiration_date_FILE_PROCESSING.expiration_date.yaml
+        action:
+          type: object
+          description: Information about the specific action performed on the platform for this resource.
+          properties:
+            id:
+              $ref: ../Data-Dict/File_Processing/id_FILE_PROCESSING.action.id.yaml
+            type:
+              $ref: ../Data-Dict/File_Processing/type_FILE_PROCESSING.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/File_Processing/time_created_FILE_PROCESSING.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/File_Processing/result_code_FILE_PROCESSING.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/File_Processing/app_id_FILE_PROCESSING.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/File_Processing/app_name_FILE_PROCESSING.action.app_name.yaml
+      x-stoplight:
+        id: ljfkoel3ghlei
+    FileDetailsResponse:
+      title: FileDetailsResponse
+      type: object
+      description: 'Response returned by `GET /files/{id}` containing the full details of a File Processing resource. When the file has finished processing, `response_files` will contain the signed URL(s) to download the encrypted response file(s).'
+      properties:
+        id:
+          $ref: ../Data-Dict/File_Processing/id_FILE_PROCESSING.id.yaml
+        time_created:
+          $ref: ../Data-Dict/File_Processing/time_created_FILE_PROCESSING.time_created.yaml
+        status:
+          $ref: ../Data-Dict/File_Processing/status_FILE_PROCESSING.status.yaml
+        merchant_id:
+          $ref: ../Data-Dict/File_Processing/merchant_id_FILE_PROCESSING.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/File_Processing/merchant_name_FILE_PROCESSING.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/File_Processing/account_id_FILE_PROCESSING.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/File_Processing/account_name_FILE_PROCESSING.account_name.yaml
+        total_record_count:
+          type: string
+          description: The total number of records contained in the uploaded bulk file. Returned as an empty string until the file has been validated and processed.
+          example: ''
+        response_files:
+          type: array
+          description: A list of the encrypted response files generated by the File Processing solution. Empty until the file's `status` is `COMPLETED`.
+          items:
+            type: object
+            properties:
+              response_file_id:
+                $ref: ../Data-Dict/File_Processing/response_file_id_FILE_PROCESSING.response_files.response_file_id.yaml
+              name:
+                $ref: ../Data-Dict/File_Processing/naame_FILE_PROCESSING.response_files.naame.yaml
+              time_created:
+                $ref: ../Data-Dict/File_Processing/time_created_FILE_PROCESSING.response_files.time_created.yaml
+              expiration_date:
+                $ref: ../Data-Dict/File_Processing/expiration_date_FILE_PROCESSING.response_files.expiration_date.yaml
+              url:
+                $ref: ../Data-Dict/File_Processing/url_FILE_PROCESSING.response_files.url.yaml
+        action:
+          type: object
+          description: Information about the specific action performed on the platform for this resource.
+          properties:
+            id:
+              $ref: ../Data-Dict/File_Processing/id_FILE_PROCESSING.action.id.yaml
+            type:
+              $ref: ../Data-Dict/File_Processing/type_FILE_PROCESSING.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/File_Processing/time_created_FILE_PROCESSING.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/File_Processing/result_code_FILE_PROCESSING.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/File_Processing/app_id_FILE_PROCESSING.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/File_Processing/app_name_FILE_PROCESSING.action.app_name.yaml
+      x-stoplight:
+        id: n93u684rg9oct
+    ListFilesResponse:
+      title: ListFilesResponse
+      type: object
+      description: 'Response returned by `GET /files` containing a paginated list of File Processing resources for the merchant, along with the paging state and filter values used for the search.'
+      properties:
+        total_record_count:
+          type: integer
+          description: The total number of file resources that match the search criteria across all pages.
+          example: 1
+        current_page_size:
+          type: integer
+          description: The number of file resources returned on the current page.
+          example: 1
+        merchant_id:
+          $ref: ../Data-Dict/File_Processing/merchant_id_FILE_PROCESSING.merchant_id.yaml
+        merchant_name:
+          $ref: ../Data-Dict/File_Processing/merchant_name_FILE_PROCESSING.merchant_name.yaml
+        account_id:
+          $ref: ../Data-Dict/File_Processing/account_id_FILE_PROCESSING.account_id.yaml
+        account_name:
+          $ref: ../Data-Dict/File_Processing/account_name_FILE_PROCESSING.account_name.yaml
+        filter:
+          type: object
+          description: The filter values that were applied to the search.
+          properties:
+            from_time_created:
+              $ref: ../Data-Dict/File_Processing/from_time_created_FILE_PROCESSING.query_params.from_time_created.yaml
+            to_time_created:
+              $ref: ../Data-Dict/File_Processing/to_time_created_FILE_PROCESSING.query_params.to_time_created.yaml
+        paging:
+          type: object
+          description: The paging state applied to the search.
+          properties:
+            page_size:
+              type: integer
+              description: The maximum number of results returned per page.
+              example: 5
+            page:
+              type: integer
+              description: 'The page number of results returned, indexed from 1.'
+              example: 1
+            order:
+              type: string
+              description: The order in which the results are returned.
+              enum:
+                - ASC
+                - DESC
+              example: ASC
+            order_by:
+              type: string
+              description: The value used to order the results.
+              enum:
+                - TIME_CREATED
+                - ID
+              example: TIME_CREATED
+        files:
+          type: array
+          description: The list of File Processing resources returned for the current page.
+          items:
+            type: object
+            properties:
+              id:
+                $ref: ../Data-Dict/File_Processing/id_FILE_PROCESSING.id.yaml
+              time_created:
+                $ref: ../Data-Dict/File_Processing/time_created_FILE_PROCESSING.time_created.yaml
+              status:
+                $ref: ../Data-Dict/File_Processing/status_FILE_PROCESSING.status.yaml
+              merchant_id:
+                $ref: ../Data-Dict/File_Processing/merchant_id_FILE_PROCESSING.merchant_id.yaml
+              merchant_name:
+                $ref: ../Data-Dict/File_Processing/merchant_name_FILE_PROCESSING.merchant_name.yaml
+              account_id:
+                $ref: ../Data-Dict/File_Processing/account_id_FILE_PROCESSING.account_id.yaml
+              account_name:
+                $ref: ../Data-Dict/File_Processing/account_name_FILE_PROCESSING.account_name.yaml
+        action:
+          type: object
+          description: Information about the specific action performed on the platform for this resource.
+          properties:
+            id:
+              $ref: ../Data-Dict/File_Processing/id_FILE_PROCESSING.action.id.yaml
+            type:
+              $ref: ../Data-Dict/File_Processing/type_FILE_PROCESSING.action.type.yaml
+            time_created:
+              $ref: ../Data-Dict/File_Processing/time_created_FILE_PROCESSING.action.time_created.yaml
+            result_code:
+              $ref: ../Data-Dict/File_Processing/result_code_FILE_PROCESSING.action.result_code.yaml
+            app_id:
+              $ref: ../Data-Dict/File_Processing/app_id_FILE_PROCESSING.action.app_id.yaml
+            app_name:
+              $ref: ../Data-Dict/File_Processing/app_name_FILE_PROCESSING.action.app_name.yaml
+      x-stoplight:
+        id: p22bvh7jix3yw
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  parameters:
+    page:
+      name: page
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/Shared/page.paging.page.yaml
+    page_size:
+      name: page_size
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/Shared/page_size.paging.page_size.yaml
+    order:
+      name: order
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/Shared/order.paging.order.yaml
+    order_by:
+      name: order_by
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/File_Processing/order_by_FILE_PROCESSING.query_params.order_by.yaml
+    status:
+      name: status
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/File_Processing/status_FILE_PROCESSING.query_params.status.yaml
+    from_time_created:
+      name: from_time_created
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/File_Processing/from_time_created_FILE_PROCESSING.query_params.from_time_created.yaml
+    to_time_created:
+      name: to_time_created
+      in: query
+      required: false
+      schema:
+        $ref: ../Data-Dict/File_Processing/to_time_created_FILE_PROCESSING.query_params.to_time_created.yaml
+security:
+  - bearerAuth: []
+tags:
+  - name: Create URL
+  - name: Upload File
+  - name: Get File Details
+  - name: List Files
