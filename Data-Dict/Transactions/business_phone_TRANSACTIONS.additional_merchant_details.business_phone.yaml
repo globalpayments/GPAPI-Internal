@@ -1,0 +1,6 @@
+type: string
+description: Merchant phone number
+example: "9876548710"
+minLength: 1
+maxLength: 16
+

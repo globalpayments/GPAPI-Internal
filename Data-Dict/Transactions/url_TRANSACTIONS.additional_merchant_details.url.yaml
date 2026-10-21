@@ -1,0 +1,6 @@
+type: string
+description: Merchant url
+example: www.xyz.com
+minLength: 1
+maxLength: 30
+

@@ -1,0 +1,6 @@
+type: string
+description: Merchant customer care number
+example: "1800888888"
+minLength: 1
+maxLength: 16
+
