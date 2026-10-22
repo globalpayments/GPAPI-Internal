@@ -1,5 +1,5 @@
 type: string
-description: Merchant url
+description: The url address of the Merchant.
 example: www.xyz.com
 minLength: 1
 maxLength: 30
