@@ -1,6 +1,6 @@
 type: string
 description: Merchant's street address, including street number, street name, and location identifiers (e.g., building or unit number).
-example: 123 Rose Street, ABC Towers
+example: 123 Rose St, ABC Towers
 minLength: 1
 maxLength: 25
 
