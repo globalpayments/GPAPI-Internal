@@ -1,5 +1,5 @@
 type: string
-description: Merchant phone number
+description: The phone number of the Merchant.
 example: "9876548710"
 minLength: 1
 maxLength: 16
