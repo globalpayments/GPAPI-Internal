@@ -2909,6 +2909,32 @@ components:
               $ref: ../Data-Dict/Transactions/merchant_email_TRANSACTIONS.payment_facilitator.merchant_email.yaml
               x-stoplight:
                 id: dyejzfvxqelxf
+        additional_merchant_details:
+          type: object
+          x-stoplight:
+            id: cz9sqwkp0dh4b
+          properties:
+            address:
+              type: object
+              x-stoplight:
+                id: 79o766u1u2jnp
+              properties:
+                line_1:
+                  $ref: ../Data-Dict/Transactions/line_1_TRANSACTIONS.additional_merchant_details.address.line_1.yaml
+                  x-stoplight:
+                    id: 2nmcotcwzqgvk
+            business_phone:
+              $ref: ../Data-Dict/Transactions/business_phone_TRANSACTIONS.additional_merchant_details.business_phone.yaml
+              x-stoplight:
+                id: 1gagiwy53wq8g
+            inquiry_phone:
+              $ref: ../Data-Dict/Transactions/inquiry_phone_TRANSACTIONS.additional_merchant_details.inquiry_phone.yaml
+              x-stoplight:
+                id: 2ojek02axjn9z
+            url:
+              $ref: ../Data-Dict/Transactions/url_TRANSACTIONS.additional_merchant_details.url.yaml
+              x-stoplight:
+                id: 6xjudgiusikdn
     create_response:
       type: object
       x-stoplight:

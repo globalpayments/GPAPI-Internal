@@ -559,6 +559,32 @@ components:
           $ref: ../Data-Dict/Verifications/initiator_VERIFICATIONS.initiator.yaml
           x-stoplight:
             id: qrs8d73epihfw
+        additional_merchant_details:
+          type: object
+          x-stoplight:
+            id: 3fjy5kudtv2fo
+          properties:
+            address:
+              type: object
+              x-stoplight:
+                id: x9wzf0rm2u621
+              properties:
+                line_1:
+                  $ref: ../Data-Dict/Verifications/line_1_VERIFICATIONS.additional_merchant_details.address.line_1.yaml
+                  x-stoplight:
+                    id: e3ihibxxm4f4a
+            business_phone:
+              $ref: ../Data-Dict/Verifications/business_phone_VERIFICATIONS.additional_merchant_details.business_phone.yaml
+              x-stoplight:
+                id: h5u7cyjbyxshj
+            inquiry_phone:
+              $ref: ../Data-Dict/Verifications/inquiry_phone_VERIFICATIONS.additional_merchant_details.inquiry_phone.yaml
+              x-stoplight:
+                id: diisrvcd6fyhp
+            url:
+              $ref: ../Data-Dict/Verifications/url_VERIFICATIONS.additional_merchant_details.url.yaml
+              x-stoplight:
+                id: 91we417vf6vk2
     create_response:
       type: object
       x-stoplight:
