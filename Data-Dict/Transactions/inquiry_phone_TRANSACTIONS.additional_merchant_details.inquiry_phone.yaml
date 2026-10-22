@@ -1,5 +1,5 @@
 type: string
-description: Merchant customer care number
+description: The customer care number of the Merchant.
 example: "1800888888"
 minLength: 1
 maxLength: 16
