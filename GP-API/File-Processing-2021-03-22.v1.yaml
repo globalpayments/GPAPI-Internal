@@ -180,7 +180,6 @@ paths:
           text/csv:
             schema:
               type: string
-              format: binary
               description: PGP-encrypted CSV file contents.
       responses:
         '200':
