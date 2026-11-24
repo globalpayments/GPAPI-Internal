@@ -1,0 +1,4 @@
+type: string
+description: A reference that links this verification to a related transaction.
+example: TLK_000012345
+

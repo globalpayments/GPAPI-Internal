@@ -1,0 +1,4 @@
+type: string
+description: Masked network token but last 4 digits of the network token are visible.
+example: XXXXXXXXXXXX1234
+

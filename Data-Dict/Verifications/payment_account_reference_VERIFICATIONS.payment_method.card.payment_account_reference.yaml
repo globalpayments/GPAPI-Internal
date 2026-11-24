@@ -1,0 +1,4 @@
+type: string
+description: This is the Payment Account Reference (PAR) that is returned by the Issuer when requested and available.
+example: PAR_1234567890123456789012345
+

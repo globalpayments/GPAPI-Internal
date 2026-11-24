@@ -1,0 +1,13 @@
+type: string
+description: Indicates the method used to verify the payer.
+example: PINPAD
+enum:
+  - NOT_VERIFIED
+  - PINPAD
+  - ELECTRONIC_SIGNATURE_ANALYSIS
+  - MANUAL_SIGNATURE_ANALYSIS
+  - MANUAL_OTHER
+  - UNKNOWN
+  - SYSTEMATIC_OTHER
+  - OFFLINE_PIN
+

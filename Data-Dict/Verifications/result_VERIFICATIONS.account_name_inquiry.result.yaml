@@ -1,0 +1,13 @@
+type: string
+description: The overall outcome of the account name inquiry.
+example: MATCHED
+enum:
+  - MATCHED
+  - PARTIAL_MATCH
+  - NOT_MATCHED
+  - NOT_CHECKED
+  - NOT_SUPPORTED
+  - SUCCESSFUL
+  - FAILED
+  - UNKNOWN
+

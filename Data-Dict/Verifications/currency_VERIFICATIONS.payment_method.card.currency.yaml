@@ -1,0 +1,6 @@
+type: string
+description: The currency associated with the country of issuing bank.
+example: USD
+minLength: 3
+maxLength: 3
+
