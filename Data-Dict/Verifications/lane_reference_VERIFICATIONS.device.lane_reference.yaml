@@ -1,0 +1,5 @@
+type: string
+description: A unique value that identifies the lane of the transaction origin point.
+example: "5"
+maxLength: 8
+

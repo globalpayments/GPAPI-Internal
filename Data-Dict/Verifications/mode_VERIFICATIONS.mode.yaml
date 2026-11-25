@@ -1,0 +1,6 @@
+type: string
+description: Indicates the type of verification to perform. Set to BALANCE_INQUIRY to retrieve the balance of a prepaid card instead of performing a standard account verification.
+example: BALANCE_INQUIRY
+enum:
+  - BALANCE_INQUIRY
+
