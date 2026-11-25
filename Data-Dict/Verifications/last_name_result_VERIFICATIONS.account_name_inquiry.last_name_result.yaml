@@ -1,0 +1,8 @@
+type: string
+description: The result of comparing the last name provided in the request with the middle name on file for the account.
+example: MATCHED
+enum:
+  - MATCHED
+  - PARTIAL_MATCH
+  - NOT_MATCHED
+

@@ -1,0 +1,4 @@
+type: string
+description: The identifier assigned to the token requestor, which is the entity requesting the token. It is passed to the processor with the request.
+example: "40010000001"
+

@@ -1,0 +1,4 @@
+type: string
+description: The merchant's reporting identifier, which the merchant uses to track balance inquiry requests in reporting.
+example: MER_REPORT_001
+

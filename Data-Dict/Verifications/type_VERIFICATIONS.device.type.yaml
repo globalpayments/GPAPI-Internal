@@ -1,16 +1,12 @@
 type: string
-x-stoplight:
-  id: zsawkxydy46hl
 description: |
-  Indicates the type of physical device used to process the transaction.
-
-      * `MOBILE_POS` - Mobile device with no add-on hardware.
-      * `MOBILE_POS_PLUS_HARDWARE` - Mobile device with add-on hardware.
-      * `MOBILE_POS_PLUS_DONGLE` - Dedicated mPOS Terminal with PCI compliant dongle.
-      * `DONGLE_PIN` - Dongle with software-based application that supports PIN entry on glass.
-      * `MOBILE_POS_PIN` - Off the shelf mobile device with software-based application that supports PIN entry on glass.
-     *  'OFF_THE_SHELF' - Off the shelf mobile device
-                
+  "Indicates the type of physical device used to process the transaction.
+  * `MOBILE_POS` - Mobile device with no add-on hardware.
+  * `MOBILE_POS_PLUS_HARDWARE` - Mobile device with add-on hardware.
+  * `MOBILE_POS_PLUS_DONGLE` - Dedicated mPOS Terminal with PCI compliant dongle.
+  * `DONGLE_PIN` - Dongle with software-based application that supports PIN entry on glass.
+  * `MOBILE_POS_PIN` - Off the shelf mobile device with software-based application that supports PIN entry on glass.
+  * 'OFF_THE_SHELF' - Off the shelf mobile device"
 example: MOBILE_POS
 enum:
   - MOBILE_POS
@@ -19,5 +15,4 @@ enum:
   - DONGLE_PIN
   - MOBILE_POS_PIN
   - OFF_THE_SHELF
-minLength: 1
-maxLength: 50
+

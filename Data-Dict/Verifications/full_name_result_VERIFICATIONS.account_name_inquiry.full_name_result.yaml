@@ -1,0 +1,8 @@
+type: string
+description: The result of comparing the full name provided in the request with the name on file for the account.
+example: MATCHED
+enum:
+  - MATCHED
+  - PARTIAL_MATCH
+  - NOT_MATCHED
+

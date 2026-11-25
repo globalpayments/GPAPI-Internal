@@ -1,0 +1,6 @@
+type: string
+description: The result of the AVS address check.
+example: MATCHED
+enum:
+  - MATCHED
+

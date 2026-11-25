@@ -1,0 +1,7 @@
+type: string
+description: Indicates whether an account name inquiry (also known as confirmation of payee) is performed as part of this verification
+example: REQUESTED
+enum:
+  - REQUESTED
+  - NOT_REQUESTED
+
