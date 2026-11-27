@@ -1,2 +1,5 @@
-$ref: ../Verifications/middle_name_result_VERIFICATIONS.account_name_inquiry.middle_name_result.yaml
-description: 'The 8-11 character code that identifies your bank''s country, city, bank, and branch.'
+type: string
+description: The 8-11 character code that identifies your bank's country, city, bank, and branch.
+example: PNBPIE2D
+maxLength: 250
+

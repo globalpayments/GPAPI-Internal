@@ -1,9 +1,12 @@
 type: string
-description: |-
+description: |
   "Indicates whether the transaction is to be captured automatically, later or later using more than 1 partial capture.
   * `AUTO` - If a transaction is authorized, funds will exchange between the payer and merchant automatically and as soon as possible.
   * `LATER` - If a transaction is authorized, funds will not exchange between the payer and merchant automatically and will require a subsequent separate action to capture that transaction and start the funding process. Only one successful capture is permitted.
+  * `MULTIPLE` - If a transaction is authorized, funds will not exchange between the payer and merchant automatically. One or more subsequent separate capture actions are required to capture that transaction in parts and start the funding process for the part captured. One or many successful capture are permitted once the total amount captured is within a range of the original authorized amount.
+  * 'LATER_FINAL' - If a transaction is authorized, funds will not exchange between the payer and merchant automatically and will require a subsequent separate action to capture that transaction and start the funding process. In this case, the separate capture amount must be the same as the initial auth."
 example: AUTO
 enum:
   - AUTO
   - LATER
+

@@ -262,42 +262,6 @@ components:
           $ref: ../Data-Dict/Verifications/reference_VERIFICATIONS.reference.yaml
         country:
           $ref: ../Data-Dict/Verifications/country_VERIFICATIONS.country.yaml
-        merchant_identifier:
-          $ref: ../Data-Dict/Verifications/merchant_identifier_VERIFICATIONS.merchant_identifier.yaml
-          x-stoplight:
-            id: gz0koo4a1h4j7
-        mode:
-          $ref: ../Data-Dict/Verifications/mode_VERIFICATIONS.mode.yaml
-          x-stoplight:
-            id: d2syinhenpmki
-        language:
-          $ref: ../Data-Dict/Verifications/language_VERIFICATIONS.language.yaml
-          x-stoplight:
-            id: l2yuynyl9xbvn
-        capture_mode:
-          $ref: ../Data-Dict/Verifications/capture_mode_VERIFICATIONS.capture_mode.yaml
-          x-stoplight:
-            id: cs3wi6uc54av1
-        amount:
-          $ref: ../Data-Dict/Verifications/amount_VERIFICATIONS.amount.yaml
-          x-stoplight:
-            id: ba2u6sixb7kof
-        user_reference:
-          $ref: ../Data-Dict/Verifications/user_reference_VERIFICATIONS.user_reference.yaml
-          x-stoplight:
-            id: 5h06ie41k5pfc
-        authorization_mode:
-          $ref: ../Data-Dict/Verifications/authorization_mode_VERIFICATIONS.authorization_mode.yaml
-          x-stoplight:
-            id: lx9zpdgiazaqe
-        merchant_category_code:
-          $ref: ../Data-Dict/Verifications/merchant_category_code_VERIFICATIONS.merchant_category_code.yaml
-          x-stoplight:
-            id: 3jhuj7h49a60o
-        account_name_inquiry_mode:
-          $ref: ../Data-Dict/Verifications/account_name_inquiry_mode_VERIFICATIONS.account_name_inquiry_mode.yaml
-          x-stoplight:
-            id: o503riabqbaup
         payment_method:
           type: object
           x-stoplight:
@@ -319,10 +283,6 @@ components:
               $ref: ../Data-Dict/Verifications/storage_mode_VERIFICATIONS.payment_method.storage_mode.yaml
               x-stoplight:
                 id: ex52g531hasfv
-            account_id:
-              $ref: ../Data-Dict/Verifications/account_id_VERIFICATIONS.payment_method.account_id.yaml
-              x-stoplight:
-                id: j4wmq7v44f4di
             encryption:
               x-stoplight:
                 id: v1swl7wldsdm8
@@ -395,54 +355,6 @@ components:
                   $ref: ../Data-Dict/Verifications/decryption_required_VERIFICATIONS.payment_method.card.decryption_required.yaml
                   x-stoplight:
                     id: 4p9o51wy8jv3l
-                payment_account_reference_mode:
-                  $ref: ../Data-Dict/Verifications/payment_account_reference_mode_VERIFICATIONS.payment_method.card.payment_account_reference_mode.yaml
-                  x-stoplight:
-                    id: 4g1wxwltz65d4
-                issuer:
-                  $ref: ../Data-Dict/Verifications/issuer_VERIFICATIONS.payment_method.card.issuer.yaml
-                  x-stoplight:
-                    id: s7v5h6ivnlbay
-                currency:
-                  $ref: ../Data-Dict/Verifications/currency_VERIFICATIONS.payment_method.card.currency.yaml
-                  x-stoplight:
-                    id: ydilfq6g50y3z
-                country:
-                  $ref: ../Data-Dict/Verifications/country_VERIFICATIONS.payment_method.card.country.yaml
-                  x-stoplight:
-                    id: ig9o8pmwe1cp8
-                eci:
-                  $ref: ../Data-Dict/Verifications/eci_VERIFICATIONS.payment_method.card.eci.yaml
-                  x-stoplight:
-                    id: b4gw7dvthrklr
-                network_token_expiry_month:
-                  $ref: ../Data-Dict/Verifications/network_token_expiry_month_VERIFICATIONS.payment_method.card.network_token_expiry_month.yaml
-                  x-stoplight:
-                    id: 970etrc4gcrq7
-                network_token_expiry_year:
-                  $ref: ../Data-Dict/Verifications/network_token_expiry_year_VERIFICATIONS.payment_method.card.network_token_expiry_year.yaml
-                  x-stoplight:
-                    id: r6eakyjhks22a
-                track_number:
-                  $ref: ../Data-Dict/Verifications/track_number_VERIFICATIONS.payment_method.card.track_number.yaml
-                  x-stoplight:
-                    id: 8o7ffdzppjxhu
-                masked_network_token_last4:
-                  $ref: ../Data-Dict/Verifications/masked_network_token_last4_VERIFICATIONS.payment_method.card.masked_network_token_last4.yaml
-                  x-stoplight:
-                    id: v1d88ffiqpm6u
-                transaction_link_reference:
-                  $ref: ../Data-Dict/Verifications/transaction_link_reference_VERIFICATIONS.payment_method.card.transaction_link_reference.yaml
-                  x-stoplight:
-                    id: a9rwbtkwe37xs
-                requestor_reference:
-                  $ref: ../Data-Dict/Verifications/requestor_reference_VERIFICATIONS.payment_method.card.requestor_reference.yaml
-                  x-stoplight:
-                    id: 4euur01mr4i30
-                payment_account_reference:
-                  $ref: ../Data-Dict/Verifications/payment_account_reference_VERIFICATIONS.payment_method.card.payment_account_reference.yaml
-                  x-stoplight:
-                    id: q83gdt0l7sypa
             bank_transfer:
               type: object
               x-stoplight:
@@ -477,43 +389,6 @@ components:
                       $ref: ../Data-Dict/Verifications/name_VERIFICATIONS.payment_method.bank_transfer.bank.name.yaml
                       x-stoplight:
                         id: 3359vruuqfs8v
-                    international_code:
-                      $ref: ../Data-Dict/Merchants/international_code_MERCHANTS.payment_methods.bank_transfer.bank.international_code.yaml
-                      x-stoplight:
-                        id: v9oxrbyhmpjz5
-            digital_wallet:
-              type: object
-              x-stoplight:
-                id: g42zy8f5jueqt
-              properties:
-                avs_action:
-                  $ref: ../Data-Dict/Verifications/avs_action_VERIFICATIONS.payment_method.digital_wallet.avs_action.yaml
-                  x-stoplight:
-                    id: c9j8q06v7dzoi
-                tag_response:
-                  $ref: ../Data-Dict/Verifications/tag_response_VERIFICATIONS.payment_method.digital_wallet.tag_response.yaml
-                  x-stoplight:
-                    id: e1ujx53toqnme
-                funding:
-                  $ref: ../Data-Dict/Verifications/funding_VERIFICATIONS.payment_method.digital_wallet.funding.yaml
-                  x-stoplight:
-                    id: r003ps4ymwlzb
-                avs_postal_code_result:
-                  $ref: ../Data-Dict/Verifications/avs_postal_code_result_VERIFICATIONS.payment_method.digital_wallet.avs_postal_code_result.yaml
-                  x-stoplight:
-                    id: h2gp7cvy10a38
-                payment_account_reference:
-                  $ref: ../Data-Dict/Verifications/payment_account_reference_VERIFICATIONS.payment_method.digital_wallet.payment_account_reference.yaml
-                  x-stoplight:
-                    id: puktcwlk12et1
-                avs_address_result:
-                  $ref: ../Data-Dict/Verifications/avs_address_result_VERIFICATIONS.payment_method.digital_wallet.avs_address_result.yaml
-                  x-stoplight:
-                    id: 9dai1q1w37sf3
-                cvv_result:
-                  $ref: ../Data-Dict/Verifications/cvv_result_VERIFICATIONS.payment_method.digital_wallet.cvv_result.yaml
-                  x-stoplight:
-                    id: uorvi5aswu9sm
         payer:
           type: object
           x-stoplight:
@@ -623,18 +498,6 @@ components:
               $ref: ../Data-Dict/Verifications/reference_VERIFICATIONS.device.reference.yaml
               x-stoplight:
                 id: ew1vz6tf7x1d0
-            lane_reference:
-              $ref: ../Data-Dict/Verifications/lane_reference_VERIFICATIONS.device.lane_reference.yaml
-              x-stoplight:
-                id: 90jreh1o4alb6
-            payer_verifications:
-              $ref: ../Data-Dict/Verifications/payer_verifications_VERIFICATIONS.device.payer_verifications.yaml
-              x-stoplight:
-                id: fxly2l6l2fcs4
-            session_reference:
-              $ref: ../Data-Dict/Verifications/session_reference_VERIFICATIONS.device.session_reference.yaml
-              x-stoplight:
-                id: zj7tsy8dlnan2
             capabilities:
               x-stoplight:
                 id: dqat1pjol5xoc
@@ -722,31 +585,6 @@ components:
               $ref: ../Data-Dict/Verifications/url_VERIFICATIONS.additional_merchant_details.url.yaml
               x-stoplight:
                 id: 91we417vf6vk2
-        account_name_inquiry:
-          type: object
-          x-stoplight:
-            id: 6d1t6jy1tptt0
-          properties:
-            first_name_result:
-              $ref: ../Data-Dict/Verifications/first_name_result_VERIFICATIONS.account_name_inquiry.first_name_result.yaml
-              x-stoplight:
-                id: yfkjr40zvg8lx
-            middle_name_result:
-              $ref: ../Data-Dict/Verifications/middle_name_result_VERIFICATIONS.account_name_inquiry.middle_name_result.yaml
-              x-stoplight:
-                id: r3gmuhmwa5320
-            last_name_result:
-              $ref: ../Data-Dict/Verifications/last_name_result_VERIFICATIONS.account_name_inquiry.last_name_result.yaml
-              x-stoplight:
-                id: 5lpudzf1emrlv
-            full_name_result:
-              $ref: ../Data-Dict/Verifications/full_name_result_VERIFICATIONS.account_name_inquiry.full_name_result.yaml
-              x-stoplight:
-                id: 7ak7cz9jsyr8i
-            result:
-              $ref: ../Data-Dict/Verifications/result_VERIFICATIONS.account_name_inquiry.result.yaml
-              x-stoplight:
-                id: ejd8ahf27j6rw
     create_response:
       type: object
       x-stoplight:
