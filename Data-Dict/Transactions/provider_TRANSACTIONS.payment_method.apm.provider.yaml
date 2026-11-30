@@ -13,6 +13,7 @@ enum:
   - BLIK
   - BANK_PAYMENT
   - ERATY
+  - WERO
 minLength: 1
 maxLength: 50
 

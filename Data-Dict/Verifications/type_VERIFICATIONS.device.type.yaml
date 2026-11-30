@@ -1,6 +1,6 @@
 type: string
 description: |
-  "Indicates the type of physical device used to process the transaction.
+  Indicates the type of physical device used to process the transaction.
   * `MOBILE_POS` - Mobile device with no add-on hardware.
   * `MOBILE_POS_PLUS_HARDWARE` - Mobile device with add-on hardware.
   * `MOBILE_POS_PLUS_DONGLE` - Dedicated mPOS Terminal with PCI compliant dongle.
