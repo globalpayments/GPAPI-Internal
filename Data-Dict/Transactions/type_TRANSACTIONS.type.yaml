@@ -1,8 +1,9 @@
 type: string
 description: |
-  Describes whether the transaction is a SALE, that moves funds from Payer to Merchant, or a REFUND where funds move from Merchant to Payer.
+  Describes whether the transaction is a SALE, that moves funds from Payer to Merchant, or a REFUND where funds move from Merchant to Payer, or it can be VERIFICATION.
   * `SALE` - indicates the movement, or the attempt to move, funds from payer to a merchant.
   * `REFUND` - indicates the movement, or the attempt to move, funds from merchant to the payer.
+  * `VERIFICATION` - indicates that this is a VERIFICATION.
 example: SALE
 default: SALE
 enum:
