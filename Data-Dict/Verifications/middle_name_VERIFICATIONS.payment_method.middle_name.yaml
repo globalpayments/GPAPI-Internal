@@ -1,0 +1,4 @@
+type: string
+description: Specify the middle name of the owner of the payment method.
+example: Allen
+

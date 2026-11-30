@@ -1,0 +1,4 @@
+type: string
+description: The 8-11 character code that identifies your bank's country, city, bank, and branch.
+example: CHASUS33
+

@@ -1,0 +1,6 @@
+type: string
+description: The unique reference created by the Mastercard scheme to uniquely identify the transaction.
+example: mFuAjlNxru_fC9QEUf64PI
+minLength: 1
+maxLength: 50
+

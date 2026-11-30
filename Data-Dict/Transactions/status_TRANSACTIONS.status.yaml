@@ -1,7 +1,7 @@
 type: string
 description: |
   Indicates where a transaction is in its lifecycle.
-  * `FOR_REVIEW ` - A Transaction is being created with key information like amount and goods and services being purchased.It must be reviewed and subsequently actioned before going for authorization. This status is used if the transaction needs to be shown to the payer before proceeding to authorization.
+  * `FOR_REVIEW `- A Transaction is being created with key information like amount and goods and services being purchased.It must be reviewed and subsequently actioned before going for authorization. This status is used if the transaction needs to be shown to the payer before proceeding to authorization.
   * `INITIATED` - A Transaction has been successfully initiated. An update on its status is expected via a separate asynchronous notification to a webhook.
   * `PENDING` - A Transaction has been sent to the payment method provider and are waiting for a result.
   * `PREAUTHORIZED` - A Transaction has been approved but a capture request is required to commence the movement of funds.
@@ -10,9 +10,10 @@ description: |
   * `DECLINED` - A Transaction where the payment method provider declined the transfer of funds between the payer and the merchant.
   * `FUNDED` - A Transaction where the funds have transferred between payer and merchant as expected.
   * `FAILED` - A Transaction that experienced an error after it was already created. For example a transaction that timed out waiting for a response or a transaction was successfully initiated and sent to a terminal/device that subsequently experienced an issue.
-  * `REJECTED` - A Transaction where the funds were expected to transfer between payer and merchant but the transfer was rejected during the funding process. This rarely happens but when it does it is usually addressed by Global Payments operations.                         
+  * `REJECTED` - A Transaction where the funds were expected to transfer between payer and merchant but the transfer was rejected during the funding process. This rarely happens but when it does it is usually addressed by Global Payments operations.
   * `VERIFIED` - The payment method was successfully verified.
   * `NOT_VERIFIED` - The payment method could not be verified.
+  Note: All status's are not applicable to all endpoints
 example: CAPTURED
 enum:
   - FOR_REVIEW
@@ -25,7 +26,7 @@ enum:
   - FUNDED
   - FAILED
   - REJECTED
-  - VERIFIED
+  - VERFIED
   - NOT_VERIFIED
 minLength: 1
 maxLength: 50

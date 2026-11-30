@@ -8,6 +8,7 @@ items:
     - BLIK
     - BANK_PAYMENT
     - CARD
+    - WERO
 minLength: 1
 maxLength: 50
 
