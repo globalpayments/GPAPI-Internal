@@ -9,7 +9,7 @@ default: SALE
 enum:
   - SALE
   - REFUND
-  - VERIFY
+  - VERIFICATION
 minLength: 1
 maxLength: 50
 
