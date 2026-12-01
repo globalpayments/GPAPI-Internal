@@ -267,6 +267,23 @@ components:
           $ref: ../Data-Dict/Verifications/capture_mode_VERIFICATIONS.capture_mode.yaml
           x-stoplight:
             id: o37s0cidhjnw9
+        stored_credential:
+          type: object
+          x-stoplight:
+            id: gq5jnjh7ah55g
+          properties:
+            model:
+              $ref: ../Data-Dict/Verifications/model_VERIFICATIONS.stored_credential.model.yaml
+              x-stoplight:
+                id: ftnw7vah8lvrw
+            reason:
+              $ref: ../Data-Dict/Verifications/reason_VERIFICATIONS.stored_credential.reason.yaml
+              x-stoplight:
+                id: dhv2e4ahhd93s
+            sequence:
+              $ref: ../Data-Dict/Verifications/sequence_VERIFICATIONS.stored_credential.sequence.yaml
+              x-stoplight:
+                id: oa79gmeibt9iu
         payment_method:
           type: object
           x-stoplight:
@@ -376,6 +393,14 @@ components:
                   $ref: ../Data-Dict/Verifications/eci_VERIFICATIONS.payment_method.card.eci.yaml
                   x-stoplight:
                     id: qdo9dg0wnr4vz
+                cryptogram:
+                  $ref: ../Data-Dict/Verifications/cryptogram_VERIFICATIONS.payment_method.card.cryptogram.yaml
+                  x-stoplight:
+                    id: hvmdz2zreotvd
+                brand_reference:
+                  $ref: ../Data-Dict/Verifications/brand_reference_VERIFICATIONS.payment_method.card.brand_reference.yaml
+                  x-stoplight:
+                    id: 0e7mcfvemhrli
             bank_transfer:
               type: object
               x-stoplight:
@@ -637,6 +662,23 @@ components:
           $ref: ../Data-Dict/Verifications/account_name_VERIFICATIONS.account_name.yaml
         reference:
           $ref: ../Data-Dict/Verifications/reference_VERIFICATIONS.reference.yaml
+        stored_credential:
+          type: object
+          x-stoplight:
+            id: y9dl6yy5uiioe
+          properties:
+            model:
+              $ref: ../Data-Dict/Verifications/model_VERIFICATIONS.stored_credential.model.yaml
+              x-stoplight:
+                id: 2y0ep2261p5g8
+            reason:
+              $ref: ../Data-Dict/Verifications/reason_VERIFICATIONS.stored_credential.reason.yaml
+              x-stoplight:
+                id: zqiu62qnwrkdd
+            sequence:
+              $ref: ../Data-Dict/Verifications/sequence_VERIFICATIONS.stored_credential.sequence.yaml
+              x-stoplight:
+                id: pubj0k95clk51
         payment_method:
           type: object
           properties:
@@ -681,6 +723,10 @@ components:
                   $ref: ../Data-Dict/Verifications/tag_response_VERIFICATIONS.payment_method.card.tag_response.yaml
                   x-stoplight:
                     id: zt6h1pd9b185x
+                masked_network_token_last4:
+                  $ref: ../Data-Dict/Verifications/masked_network_token_last4_VERIFICATIONS.payment_method.card.masked_network_token_last4.yaml
+                  x-stoplight:
+                    id: hjqjgoy7jqb1h
                 network_token_expiry_month:
                   $ref: ../Data-Dict/Verifications/network_token_expiry_month_VERIFICATIONS.payment_method.card.network_token_expiry_month.yaml
                   x-stoplight:
@@ -689,10 +735,6 @@ components:
                   $ref: ../Data-Dict/Verifications/network_token_expiry_year_VERIFICATIONS.payment_method.card.network_token_expiry_year.yaml
                   x-stoplight:
                     id: k561st3yspckn
-                masked_network_token_last4:
-                  $ref: ../Data-Dict/Verifications/masked_network_token_last4_VERIFICATIONS.payment_method.card.masked_network_token_last4.yaml
-                  x-stoplight:
-                    id: hjqjgoy7jqb1h
             bank_transfer:
               type: object
               x-stoplight:
