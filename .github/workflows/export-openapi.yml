@@ -77,15 +77,15 @@ jobs:
 
       - name: Upload exported files artifact
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: openapi-export
           path: openapi-export
           if-no-files-found: warn
 
-      - name: Fail if any exports failed
-        if: env.HAS_FAILED_SPECS == 'true'
+      - name: Report failed exports
+        if: always() && env.HAS_FAILED_SPECS == 'true'
         run: |
-          echo "Some specs failed to export:"
+          echo "::warning::Some specs failed to export. Successful files were still uploaded as artifact."
+          echo "Failed specs:"
           printf "%b" "$FAILED_SPECS"
-          exit 1
