@@ -48,15 +48,44 @@ jobs:
             exit 1
           fi
 
+          failed_specs=""
+          success_count=0
+
           for spec in $specs; do
             file_name=$(basename "$spec")
             output_file="openapi-export/${file_name}"
             echo "Bundling $spec -> $output_file"
-            npx --yes @apidevtools/swagger-cli@latest bundle "$spec" --outfile "$output_file" --type yaml --dereference
+
+            if npx --yes @apidevtools/swagger-cli@latest bundle "$spec" --outfile "$output_file" --type yaml --dereference; then
+              success_count=$((success_count + 1))
+            else
+              failed_specs="$failed_specs$spec\n"
+              echo "❌ Failed: $spec"
+            fi
           done
 
+          echo "Successful exports: $success_count"
+
+          if [ -n "$failed_specs" ]; then
+            echo "FAILED_SPECS<<EOF" >> "$GITHUB_ENV"
+            printf "%b" "$failed_specs" >> "$GITHUB_ENV"
+            echo "EOF" >> "$GITHUB_ENV"
+            echo "HAS_FAILED_SPECS=true" >> "$GITHUB_ENV"
+          else
+            echo "HAS_FAILED_SPECS=false" >> "$GITHUB_ENV"
+          fi
+
       - name: Upload exported files artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: openapi-export
           path: openapi-export
+          if-no-files-found: warn
+
+      - name: Fail if any exports failed
+        if: env.HAS_FAILED_SPECS == 'true'
+        run: |
+          echo "Some specs failed to export:"
+          printf "%b" "$FAILED_SPECS"
+          exit 1
