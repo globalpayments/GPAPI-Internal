@@ -1,0 +1,62 @@
+name: Export OpenAPI from Stoplight specs
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Optional single spec path (example: GP-API/Accounts-2021-03-22.v1.yaml). Leave empty to export all GP-API/*.yaml"
+        required: false
+        type: string
+  push:
+    branches:
+      - main
+    paths:
+      - GP-API/**/*.yaml
+      - Data-Dict/**/*.yaml
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Export OpenAPI yaml
+        env:
+          SPEC_INPUT: ${{ github.event.inputs.spec }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p openapi-export
+
+          if [ -n "${SPEC_INPUT:-}" ]; then
+            if [ ! -f "$SPEC_INPUT" ]; then
+              echo "Spec not found: $SPEC_INPUT"
+              exit 1
+            fi
+            specs="$SPEC_INPUT"
+          else
+            specs=$(find GP-API -maxdepth 1 -type f -name "*.yaml" | sort)
+          fi
+
+          if [ -z "$specs" ]; then
+            echo "No source specs found."
+            exit 1
+          fi
+
+          for spec in $specs; do
+            file_name=$(basename "$spec")
+            output_file="openapi-export/${file_name}"
+            echo "Bundling $spec -> $output_file"
+            npx --yes @apidevtools/swagger-cli@latest bundle "$spec" --outfile "$output_file" --type yaml --dereference
+          done
+
+      - name: Upload exported files artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: openapi-export
+          path: openapi-export
