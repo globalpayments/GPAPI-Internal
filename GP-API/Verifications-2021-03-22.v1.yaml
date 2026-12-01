@@ -397,6 +397,10 @@ components:
                   $ref: ../Data-Dict/Verifications/cryptogram_VERIFICATIONS.payment_method.card.cryptogram.yaml
                   x-stoplight:
                     id: hvmdz2zreotvd
+                brand_reference:
+                  $ref: ../Data-Dict/Verifications/brand_reference_VERIFICATIONS.payment_method.card.brand_reference.yaml
+                  x-stoplight:
+                    id: 0e7mcfvemhrli
             bank_transfer:
               type: object
               x-stoplight:
