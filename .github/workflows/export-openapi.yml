@@ -23,7 +23,7 @@ jobs:
 
     steps:
       - name: Check out repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Export OpenAPI yaml
         env:
@@ -77,7 +77,7 @@ jobs:
 
       - name: Upload exported files artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: openapi-export
           path: openapi-export
