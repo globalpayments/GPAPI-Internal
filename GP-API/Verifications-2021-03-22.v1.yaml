@@ -393,6 +393,10 @@ components:
                   $ref: ../Data-Dict/Verifications/eci_VERIFICATIONS.payment_method.card.eci.yaml
                   x-stoplight:
                     id: qdo9dg0wnr4vz
+                cryptogram:
+                  $ref: ../Data-Dict/Verifications/cryptogram_VERIFICATIONS.payment_method.card.cryptogram.yaml
+                  x-stoplight:
+                    id: hvmdz2zreotvd
             bank_transfer:
               type: object
               x-stoplight:
@@ -715,6 +719,10 @@ components:
                   $ref: ../Data-Dict/Verifications/tag_response_VERIFICATIONS.payment_method.card.tag_response.yaml
                   x-stoplight:
                     id: zt6h1pd9b185x
+                masked_network_token_last4:
+                  $ref: ../Data-Dict/Verifications/masked_network_token_last4_VERIFICATIONS.payment_method.card.masked_network_token_last4.yaml
+                  x-stoplight:
+                    id: hjqjgoy7jqb1h
                 network_token_expiry_month:
                   $ref: ../Data-Dict/Verifications/network_token_expiry_month_VERIFICATIONS.payment_method.card.network_token_expiry_month.yaml
                   x-stoplight:
@@ -723,10 +731,6 @@ components:
                   $ref: ../Data-Dict/Verifications/network_token_expiry_year_VERIFICATIONS.payment_method.card.network_token_expiry_year.yaml
                   x-stoplight:
                     id: k561st3yspckn
-                masked_network_token_last4:
-                  $ref: ../Data-Dict/Verifications/masked_network_token_last4_VERIFICATIONS.payment_method.card.masked_network_token_last4.yaml
-                  x-stoplight:
-                    id: hjqjgoy7jqb1h
             bank_transfer:
               type: object
               x-stoplight:
