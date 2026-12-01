@@ -1,5 +1,5 @@
 type: string
-description: Indicates the date and time after which the url returned can no longer be used to upload a file. If not set, the default will be 15 minutes from the time the resource was created
+description: Indicates the date and time after which the signed download URL can no longer be used to download the encrypted response file. If not set, the default is 15 minutes from the time the resource was created
 example: "2025-12-20T23:59:59Z"
 format: date-time
 
