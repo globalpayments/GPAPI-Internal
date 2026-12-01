@@ -681,6 +681,18 @@ components:
                   $ref: ../Data-Dict/Verifications/tag_response_VERIFICATIONS.payment_method.card.tag_response.yaml
                   x-stoplight:
                     id: zt6h1pd9b185x
+                network_token_expiry_month:
+                  $ref: ../Data-Dict/Verifications/network_token_expiry_month_VERIFICATIONS.payment_method.card.network_token_expiry_month.yaml
+                  x-stoplight:
+                    id: xvgki8u47iqog
+                network_token_expiry_year:
+                  $ref: ../Data-Dict/Verifications/network_token_expiry_year_VERIFICATIONS.payment_method.card.network_token_expiry_year.yaml
+                  x-stoplight:
+                    id: k561st3yspckn
+                masked_network_token_last4:
+                  $ref: ../Data-Dict/Verifications/masked_network_token_last4_VERIFICATIONS.payment_method.card.masked_network_token_last4.yaml
+                  x-stoplight:
+                    id: hjqjgoy7jqb1h
             bank_transfer:
               type: object
               x-stoplight:
