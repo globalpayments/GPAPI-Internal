@@ -1,0 +1,1814 @@
+openapi: 3.1.0
+x-stoplight:
+  id: a3sv1hopqpohp
+info:
+  x-gp-yaml-file-version: 1.1
+  title: Installments
+  version: 2021 03 22
+  description: 'Installments represent the installment payment programs that are available to your customers for a specific transaction. We support installment payment programs in multiple regions. These programs allow the cardholder to select the terms and the number of payments.  The merchant''s transaction settles for the full amount, but the cardholder gets billed a flat amount for a set number of months.'
+  contact:
+    name: API Integrations
+    email: api.integrations@globalpay.com
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+paths:
+  /installments:
+    parameters: []
+    post:
+      summary: Confirm installment plans available
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                title: post_installments_response
+                x-stoplight:
+                  id: gcpfaer9opd4d
+                type: object
+                properties:
+                  id:
+                    x-stoplight:
+                      id: m5i5x918vhg8f
+                    type: string
+                    description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific installment request. Begins with the three letters, INS.'
+                    example: INS_hAxxDJ3C4pWKh039jkGNqQ8xF1Oa4w
+                    minLength: 1
+                    maxLength: 50
+                  time_created:
+                    x-stoplight:
+                      id: ujq889e6t39x5
+                    type: string
+                    description: Time indicating when the object was created in ISO-8601 format.
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                  type:
+                    x-stoplight:
+                      id: 41w8bnlgw9mm5
+                    type: string
+                    description: The type of installment request.
+                    example: INSTALLMENT_QUERY
+                    enum:
+                      - INSTALLMENT_QUERY
+                  status:
+                    x-stoplight:
+                      id: c6ibhshg75dbo
+                    type: string
+                    description: Indicates the status of the installment.
+                    example: AVAILABLE
+                    enum:
+                      - AVAILABLE
+                      - NOT_AVAILABLE
+                  channel:
+                    x-stoplight:
+                      id: p7ke6d8vxxcee
+                    type: string
+                    description: |
+                      Describes whether the transaction was processed in a face to face(CP) scenario or a Customer Not Present (CNP) scenario.
+                      * `CP` - A Customer Present transaction is when the payer and the merchant are in direct face to face contact when exchanging payment method information to fulfill a transaction. e.g. in a store and paying at the counter that is attended by a clerk.
+                      * `CNP` - A Customer NOT Present transaction is when the payer and the merchant are not together when exchanging payment method information to fulfill a transaction. e.g. a transaction executed from a merchant's website or over the phone
+                    example: CP
+                    enum:
+                      - CP
+                      - CNP
+                    minLength: 1
+                    maxLength: 50
+                  amount:
+                    x-stoplight:
+                      id: f5dq859tayvra
+                    type: string
+                    description: The amount to transfer between Payer and Merchant for a SALE or a REFUND. It is always represented in the lowest denomination of the related currency. and with no decimal point.
+                    example: '11099'
+                    minLength: 1
+                    maxLength: 50
+                  currency:
+                    x-stoplight:
+                      id: c2shuglxo7m7r
+                    type: string
+                    description: The currency of the amount in ISO-4217(alpha-3).
+                    example: USD
+                    enum:
+                      - USD
+                      - EUR
+                      - GBP
+                      - CAD
+                      - CHF
+                      - HKD
+                      - SGD
+                      - MOP
+                    minLength: 3
+                    maxLength: 3
+                  country:
+                    x-stoplight:
+                      id: 6jts4mpyp14iu
+                    type: string
+                    description: 'This is the country the merchant is domiciled in. For example, If if the merchant is based in Canada it must be set to CA.If if the merchant is based in England it must be set to GB.If if the merchant is based in USA it must be set to US.The country in ISO-3166-1(alpha-2 code) format.'
+                    example: US
+                    enum:
+                      - US
+                      - BG
+                      - CA
+                      - HK
+                      - etc.
+                    minLength: 2
+                    maxLength: 2
+                  merchant_id:
+                    x-stoplight:
+                      id: fu34y4i9tz77h
+                    type: string
+                    description: A unique identifier for the merchant account set by Global Payments.
+                    example: MER_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  merchant_name:
+                    x-stoplight:
+                      id: 81m7ane7874y4
+                    type: string
+                    description: A meaningful label that better identifies the merchant.
+                    example: ABC INDUSTRIES
+                    minLength: 1
+                    maxLength: 50
+                  account_id:
+                    x-stoplight:
+                      id: rv1odchz17b5i
+                    type: string
+                    description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific account. Begins with the three letters, TRA.'
+                    example: TRA_86920f927028745yt34d077d88beb29b
+                    minLength: 1
+                    maxLength: 50
+                  account_name:
+                    x-stoplight:
+                      id: q8qfar7ur6s3v
+                    type: string
+                    description: A meaningful label that better identifies the account.
+                    example: transaction_processing
+                    minLength: 1
+                    maxLength: 50
+                  program:
+                    x-stoplight:
+                      id: eorycql9gyice
+                    type: string
+                    description: |
+                      This field indicates the installment program the merchant is participating in.
+                      *`VIS` - Visa Installments
+                    example: VIS
+                    enum:
+                      - VIS
+                  terms:
+                    type: array
+                    x-stoplight:
+                      id: thq28z7wapqnl
+                    items:
+                      x-stoplight:
+                        id: q2i1z24cdkuxn
+                      type: object
+                      properties:
+                        name:
+                          x-stoplight:
+                            id: 83ncgodunnc8n
+                          type: string
+                          description: Name of the Installment Plan
+                          example: a637373
+                        reference:
+                          x-stoplight:
+                            id: ljnklhmigmotf
+                          type: string
+                          description: A unique identifier used to identify the installment plan.
+                          example: 7533d4f7-6a10-5557-2e92-132d06157502
+                        mode:
+                          x-stoplight:
+                            id: n06md26qpl440
+                          type: string
+                          description: This is the type of Installment Plan.
+                          example: ISSUER_PROMOTION
+                          enum:
+                            - ISSUER_PROMOTION
+                            - BI_LATERAL
+                            - ISSUER_DEFAULT
+                            - NO_PROMOTION
+                            - NO_INTEREST
+                            - INTEREST
+                            - BNPL
+                        count:
+                          x-stoplight:
+                            id: 0y59yx1whf0wp
+                          type: number
+                          description: Indicates the total number of payments to be made over the course of the installment payment plan.
+                          example: 99
+                        grace_period_count:
+                          x-stoplight:
+                            id: 5qz2ezy5ndfwd
+                          type: string
+                          description: The grace period before the first payment. 00 indicates no grace period. This field is available to Mexico merchants only.
+                          example: '30'
+                        currency:
+                          x-stoplight:
+                            id: yq5w0xfitnnqa
+                          type: string
+                          description: The currency of the fees attached to the installment plan
+                          example: EUR
+                        time_unit:
+                          x-stoplight:
+                            id: 3q66x9pl7ssfk
+                          type: string
+                          description: This is the frequency of the payments in the installment plan
+                          example: MONTH
+                          enum:
+                            - DAY
+                            - MONTH
+                            - YEAR
+                        terms_and_conditions:
+                          type: array
+                          x-stoplight:
+                            id: 8ic5n0h1bo4k7
+                          items:
+                            x-stoplight:
+                              id: ezv0d19l9uf3j
+                            type: object
+                            properties:
+                              url:
+                                x-stoplight:
+                                  id: 4xfuw61zj8zx9
+                                type: string
+                                description: This is the Terms and conditions (T&C) URL hosted by the Issuer to be displayed to the cardholder for acceptance when initiating a plan acceptance for this plan
+                                example: www.myurl.com
+                              version:
+                                x-stoplight:
+                                  id: tophg74om7gya
+                                type: string
+                                description: This indicated the version of the Terms and Conditions displayed to the cardholder
+                                example: '2'
+                              description:
+                                x-stoplight:
+                                  id: um3g13klejzd0
+                                type: string
+                                description: Text of the terms and conditions for the installment plan.
+                                example: 'You are selecting a 24-month installment plan. The total purchase amount will be deducted from your available credit limit. As set forth in your terms, your installment fee will be 13.99% APR calculated for 24 months. If you miss an installment payment, the standard rate of purchases will apply to the remaining installment balance.'
+                              language:
+                                x-stoplight:
+                                  id: utveq4pbrqlmw
+                                type: string
+                                description: The language for the terms and conditions text.
+                                example: en
+                        cost_percentage:
+                          x-stoplight:
+                            id: 5y8qx2iddu83p
+                          type: string
+                          description: Annual percentage rate (APR) as configured by the Issuer during plan creation.
+                          example: '13.99'
+                        total_plan_cost:
+                          x-stoplight:
+                            id: ezco0d3ik5pk5
+                          type: string
+                          description: This is the total cost of the installment plan inclusive of fees
+                          example: '383883'
+                        plan_amount:
+                          x-stoplight:
+                            id: oe4iwdo0v87n2
+                          type: string
+                          description: This is the amount to be paid at each installment
+                          example: '3000'
+                        fees:
+                          type: object
+                          x-stoplight:
+                            id: rcc6whujwoawk
+                          properties:
+                            fee_info:
+                              type: array
+                              x-stoplight:
+                                id: f54ilw5o2kbf0
+                              items:
+                                x-stoplight:
+                                  id: 8btvphn5dsg1k
+                                type: object
+                                properties:
+                                  type:
+                                    x-stoplight:
+                                      id: kl9ztxyf5caub
+                                    type: string
+                                    description: Fee type(s) with the associated cost percentage or flat fee.
+                                    example: CONSUMER
+                                    enum:
+                                      - CONSUMER
+                                      - CONSUMER_UPFRONT
+                                      - MERCHANT_FUNDING
+                                      - MERCHANT_SERVICE
+                                  interest_rate:
+                                    x-stoplight:
+                                      id: wqji1a329b4kb
+                                    type: string
+                                    description: Interest fee rate in percentage applied on Installment payment.
+                                    example: '5'
+                                  flat_amount:
+                                    x-stoplight:
+                                      id: 60ai3amn0j9pf
+                                    type: string
+                                    description: Flat fee applied on the first installment payment in Issuer currency.
+                                    example: '0'
+                            total_amount:
+                              x-stoplight:
+                                id: piljxfv4ncxhv
+                              type: string
+                              description: Total fees charged calculated as total upfront fees + total recurring fees
+                              example: '10000'
+                            total_subsequent_amount:
+                              x-stoplight:
+                                id: pal6bi79wc958
+                              type: string
+                              description: Total recurring fees for this installment plan.
+                              example: '12700'
+                            subsequent_amount:
+                              x-stoplight:
+                                id: 0z9g5qxerusuj
+                              type: string
+                              description: |
+                                The consumer fee for every installment period, including the first one.
+                                This fee corresponds to the feeType
+                              example: '1270'
+                            total_upfront_amount:
+                              x-stoplight:
+                                id: 93qfgt1cwax6m
+                              type: string
+                              description: Total upfront fees charged to the consumer for this installment plan. This is the amount charged upfront along with the first installment principal only.
+                              example: '100'
+                            upfront_amount:
+                              x-stoplight:
+                                id: 8babuque5bzmy
+                              type: string
+                              description: upfront fees charged to the consumer for this installment plan.
+                              example: '100'
+                  payment_method:
+                    type: object
+                    x-stoplight:
+                      id: jufv17xf5gf56
+                    properties:
+                      entry_mode:
+                        x-stoplight:
+                          id: 3kuxk95aonbfy
+                        type: string
+                        description: |
+                          Indicates how the payment method information was obtained by the Merchant for this transaction.
+                          * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail.
+                          * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser.
+                          * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only.
+                          * `CHIP` - A CP channel entry mode where the payment method information was obtained from a chip. E.g. card is inserted into a device to read the chip.
+                          * `SWIPE` - A CP channel entry mode where the payment method information was obtained from swiping a magnetic strip. E.g. card's magnetic strip is swiped through a device to read the card information.
+                          * `MANUAL` - A CP channel entry mode where the payment method information was obtained by manually keying the payment method information into the device.
+                          * `CONTACTLESS_CHIP` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device. E.g. tap a card on or near a device to exchange card information.
+                          * `CONTACTLESS_SWIPE` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device and also swiping the card. E.g. tap a card on or near a device and swipe it through device to exchange card information
+                          * `PHONE` - A CNP channel entry mode where the payment method was obtained over the phone.
+                          * `MAIL` - A CNP channel entry mode where the payment method was obtained via postal mail.
+                          * `PRESENT`- The entry mode cannot be determined but it is a Customer Present transaction.
+                          * `UNKNOWN` - The entry mode for this transaction cannot be determined.
+                        example: ECOM
+                        enum:
+                          - MOTO
+                          - ECOM
+                          - IN_APP
+                          - CHIP
+                          - SWIPE
+                          - MANUAL
+                          - PHONE
+                          - MAIL
+                          - CONTACTLESS_CHIP
+                          - CONTACTLESS_SWIPE
+                          - PRESENT
+                          - UNKNOWN
+                        minLength: 1
+                        maxLength: 50
+                      result:
+                        x-stoplight:
+                          id: wahb4gwj40e2z
+                        type: string
+                        description: The result code associated with the payment method used to process this transaction.
+                        example: '00'
+                        minLength: 1
+                        maxLength: 50
+                      message:
+                        x-stoplight:
+                          id: 82c4a6tz8kmtm
+                        type: string
+                        description: The result message that better explains the result code.
+                        example: APPROVAL
+                        minLength: 1
+                        maxLength: 50
+                      card:
+                        type: object
+                        x-stoplight:
+                          id: xscfc5uduyoj4
+                        properties:
+                          masked_number_last4:
+                            x-stoplight:
+                              id: s3q4h57ta97yz
+                            type: string
+                            description: Masked card number with last 4 digits visible.
+                            example: xxxxxxxxxxxx5262
+                            minLength: 1
+                            maxLength: 50
+                          funding:
+                            x-stoplight:
+                              id: 36d4cm21p83vb
+                            type: string
+                            description: |
+                              Indicates how the card is funded:
+                              * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount.
+                              * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
+                              * `FOOD_STAMP` - indicates the card is an, Electronic Benefits Transfer, for food stamps.
+                              * `CASH_BENEFITS` - indicates the card is an, Electronic Benefits Transfer, for cash benefits.
+                              * `PREPAID` - indicates the card is a prepaid card where the funds are loaded to the card account to fulfill the transaction amount. Unlike a debit card, a prepaid is not linked to a bank account.
+                            example: CREDIT
+                            enum:
+                              - DEBIT
+                              - CREDIT
+                              - CASH_BENEFITS
+                              - FOOD_STAMP
+                              - PREPAID
+                            minLength: 1
+                            maxLength: 50
+                          brand:
+                            x-stoplight:
+                              id: dbpasdp01wskv
+                            type: string
+                            description: Indicates the card brand that issued the card.
+                            example: VISA
+                            enum:
+                              - VISA
+                              - MASTERCARD
+                              - AMEX
+                              - DINERS
+                              - DISCOVER
+                              - JCB
+                              - CUP
+                            minLength: 1
+                            maxLength: 50
+                          issuer:
+                            x-stoplight:
+                              id: khiq2pxwn14zm
+                            type: string
+                            description: The name of the issuing bank that issued the card.
+                            minLength: 1
+                            maxLength: 50
+                          country:
+                            x-stoplight:
+                              id: phbki3cgrkfya
+                            type: string
+                            description: This is the country the card is issued in. It represents the country the card's bank is based.The country in ISO-3166-1(alpha-2 code) format.
+                            example: US
+                            enum:
+                              - US
+                              - BG
+                              - CA
+                              - HK
+                              - etc.
+                            minLength: 2
+                            maxLength: 2
+                          masked_network_token_last4:
+                            x-stoplight:
+                              id: ycddy7icajz4w
+                            type: string
+                            description: Masked network token but last 4 digits of the network token are visible.
+                            minLength: 4
+                            maxLength: 4
+                          network_token_expiry_month:
+                            x-stoplight:
+                              id: 23qvolk55zj0m
+                            type: string
+                            description: The 2 digit expiry date month of the network token.
+                            example: '12'
+                          network_token_expiry_year:
+                            x-stoplight:
+                              id: p5suxsg8fzbnt
+                            type: string
+                            description: The 2 digit expiry date year of the network token.
+                            example: '29'
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: tm17tvomot7w6
+                    properties:
+                      id:
+                        x-stoplight:
+                          id: bowqrd7sbzhw2
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        minLength: 1
+                        maxLength: 50
+                      type:
+                        x-stoplight:
+                          id: c28ftod1bh85e
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: INSTALLMENT_QUERY
+                        enum:
+                          - INSTALLMENT_QUERY
+                          - INSTALLMENT_SINGLE
+                          - INSTALLMENT_LIST
+                        minLength: 1
+                        maxLength: 50
+                      time_created:
+                        x-stoplight:
+                          id: dpyg8fnvxvxqm
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2026-05-03T21:23:39.718Z'
+                        format: date-time
+                        minLength: 1
+                        maxLength: 50
+                      result_code:
+                        x-stoplight:
+                          id: fz6tb0gl3sbyw
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - DECLINED
+                          - PENDING
+                          - ERROR
+                        minLength: 1
+                        maxLength: 50
+                      app_id:
+                        x-stoplight:
+                          id: q9zy4e2381p68
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        minLength: 1
+                        maxLength: 50
+                      app_name:
+                        x-stoplight:
+                          id: vfwvw2zja9hct
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+                        minLength: 1
+                        maxLength: 50
+              examples:
+                Visa Installments - Confirm Available Plans:
+                  value:
+                    id: INS_vBg8whrcUs4XdaGm8mtTFCbUHo899M
+                    time_created: '2026-01-22T21:22:32.090Z'
+                    type: INSTALLMENT_QUERY
+                    status: AVAILABLE
+                    channel: CNP
+                    amount: '50000'
+                    currency: CAD
+                    country: CA
+                    merchant_id: MER_20c2b3fcfedd484e9c3723347db56b71
+                    merchant_name: UCP_Test_Automation_Merchant
+                    account_id: TRA_1ba8c2df7e8f47439dd851b4a66e8e8f
+                    account_name: Portico_VISA_IPP_CNP_CERT
+                    reference: TRANS-20251009090941938Z60065ea
+                    program: VIS
+                    terms:
+                      - name: plan6CwithAPR
+                        reference: 109bbbf5-c027-de5e-50c1-153dafa9ac01
+                        mode: ISSUER_DEFAULT
+                        time_unit: MONTH
+                        terms_and_conditions:
+                          - url: 'https://www.visa.ca/en_CA/partner-with-us/payment-technology/installments.html'
+                            version: '1'
+                            description: 'Vous sélectionnez un plan de versement de 6 mois. Le montant total de l''achat sera déduit de votre limite de crédit disponible. Comme indiqué dans vos conditions, vos frais de versement seront APR calculés pour 6 mois. Si vous manquez un paiement échelonné, le taux standard des achats s''appliquera au solde restant du versement.'
+                            language: fr
+                          - url: 'https://www.visa.ca/en_CA/partner-with-us/payment-technology/installments.html'
+                            version: '1'
+                            description: 'You are selecting a 6-month installment plan. The total purchase amount will be deducted from your available credit limit. As set forth in your terms, your installment fee will be APR calculated for 6 months. If you miss an installment payment, the standard rate of purchases will apply to the remaining installment balance.'
+                            language: en
+                        count: 6
+                        cost_percentage: '10.96'
+                        total_plan_cost: '53000'
+                        plan_amount: '8330'
+                        fees:
+                          fee_info:
+                            - type: CONSUMER
+                              interest_rate: '3.00'
+                              flat_amount: '500'
+                            - type: MERCHANT_FUNDING
+                              interest_rate: '0.00'
+                              flat_amount: '0'
+                            - type: CONSUMER_UPFRONT
+                              interest_rate: '0.00'
+                              flat_amount: '0'
+                          total_amount: '3000'
+                          total_subsequent_amount: '3000'
+                          subsequent_amount: '500'
+                          total_upfront_amount: '0'
+                          upfront_amount: '0'
+                        currency: CAD
+                      - name: plan12CPwithAPR
+                        reference: 109bbbf5-c027-de5e-50c1-153dafa9ac03
+                        mode: ISSUER_PROMOTION
+                        time_unit: MONTH
+                        terms_and_conditions:
+                          - url: 'https://www.visa.ca/en_CA/partner-with-us/payment-technology/installments.html'
+                            version: '2'
+                            description: 'You are selecting a 12-month installment plan. The total purchase amount will be deducted from your available credit limit. As set forth in your terms, your installment fee will be APR calculated for 12 months. If you miss an installment payment, the standard rate of purchases will apply to the remaining installment balance.'
+                            language: en
+                          - url: 'https://www.visa.ca/en_CA/partner-with-us/payment-technology/installments.html'
+                            version: '2'
+                            description: 'Vous sélectionnez un plan de versement de 12 mois. Le montant total de l''achat sera déduit de votre limite de crédit disponible. Comme indiqué dans vos conditions, vos frais de versement seront APR calculés pour 12 mois. Si vous manquez un paiement échelonné, le taux standard des achats s''appliquera au solde restant du versement.'
+                            language: fr
+                        count: 12
+                        cost_percentage: '2.00'
+                        total_plan_cost: '51500'
+                        plan_amount: '4163'
+                        fees:
+                          fee_info:
+                            - type: CONSUMER
+                              interest_rate: '3.00'
+                              flat_amount: '0'
+                            - type: MERCHANT_FUNDING
+                              interest_rate: '0.00'
+                              flat_amount: '0'
+                            - type: CONSUMER_UPFRONT
+                              interest_rate: '0.00'
+                              flat_amount: '0'
+                          total_amount: '1500'
+                          total_subsequent_amount: '1500'
+                          subsequent_amount: '125'
+                          total_upfront_amount: '0'
+                          upfront_amount: '0'
+                        currency: CAD
+                    payment_method:
+                      result: '00'
+                      message: APPROVAL
+                      entry_mode: ECOM
+                      card:
+                        brand: VISA
+                        masked_number_last4: XXXXXXXXXXXX5262
+                        authcode: ''
+                        brand_reference: ''
+                    action:
+                      id: ACT_vBg8whrcUs4XdaGm8mtTFCbUHo899M
+                      type: INSTALLMENT_QUERY
+                      time_created: '2026-01-22T21:22:32.090Z'
+                      result_code: SUCCESS
+                      app_id: PJoqXXSANSbA8292ASpE0ChpAPrmOwqO
+                      app_name: UCP_Test_Automation_Partner_App_01
+        '404':
+          description: User Not Found
+      operationId: create-installment
+      description: "Confirm which installments plans are available to the cardholder for a specific transaction.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
+      x-stoplight:
+        id: 2pbqjcuwxcie3
+      parameters:
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer REkHCEZXhqkbdQ3OzurolO3eDANL
+            default: Bearer REkHCEZXhqkbdQ3OzurolO3eDANL
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              title: post_installments_request
+              x-stoplight:
+                id: q3msowqgkd9zh
+              type: object
+              properties:
+                account_name:
+                  x-stoplight:
+                    id: hl6lce541u0tu
+                  type: string
+                  description: A meaningful label that better identifies the account.
+                  example: transaction_processing
+                  minLength: 1
+                  maxLength: 50
+                channel:
+                  x-stoplight:
+                    id: w51u6pywi8ewu
+                  type: string
+                  description: |
+                    Describes whether the transaction was processed in a face to face(CP) scenario or a Customer Not Present (CNP) scenario.
+                    * `CP` - A Customer Present transaction is when the payer and the merchant are in direct face to face contact when exchanging payment method information to fulfill a transaction. e.g. in a store and paying at the counter that is attended by a clerk.
+                    * `CNP` - A Customer NOT Present transaction is when the payer and the merchant are not together when exchanging payment method information to fulfill a transaction. e.g. a transaction executed from a merchant's website or over the phone
+                  example: CP
+                  enum:
+                    - CP
+                    - CNP
+                  minLength: 1
+                  maxLength: 50
+                amount:
+                  x-stoplight:
+                    id: atjw3im7un98r
+                  type: string
+                  description: The amount to transfer between Payer and Merchant for a SALE or a REFUND. It is always represented in the lowest denomination of the related currency. and with no decimal point.
+                  example: '11099'
+                  minLength: 1
+                  maxLength: 50
+                currency:
+                  x-stoplight:
+                    id: zp8oqvh1v76k0
+                  type: string
+                  description: The currency of the amount in ISO-4217(alpha-3).
+                  example: USD
+                  enum:
+                    - USD
+                    - EUR
+                    - GBP
+                    - CAD
+                    - CHF
+                    - HKD
+                    - SGD
+                    - MOP
+                  minLength: 3
+                  maxLength: 3
+                country:
+                  x-stoplight:
+                    id: rsx2cos9lg3tr
+                  type: string
+                  description: 'This is the country the merchant is domiciled in. For example, If if the merchant is based in Canada it must be set to CA.If if the merchant is based in England it must be set to GB.If if the merchant is based in USA it must be set to US.The country in ISO-3166-1(alpha-2 code) format.'
+                  example: US
+                  enum:
+                    - US
+                    - BG
+                    - CA
+                    - HK
+                    - etc.
+                  minLength: 2
+                  maxLength: 2
+                reference:
+                  x-stoplight:
+                    id: cotjl6hk55yht
+                  type: string
+                  description: Merchant defined field to reference the transaction.
+                  example: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  minLength: 1
+                  maxLength: 50
+                program:
+                  x-stoplight:
+                    id: 4q7s5uj62g44o
+                  type: string
+                  description: |
+                    This field indicates the installment program the merchant is participating in.
+                    *`VIS` - Visa Installments
+                  example: VIS
+                  enum:
+                    - VIS
+                payment_method:
+                  type: object
+                  x-stoplight:
+                    id: fap4li5bgp4yb
+                  properties:
+                    id:
+                      x-stoplight:
+                        id: kbbq6540c3ewe
+                      type: string
+                      description: Unique platform generated id used to reference a stored payment method on the platform. Often referred to as the payment method token. This value can be used instead of payment method details such as a card number and expiry date.
+                      example: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+                      minLength: 1
+                      maxLength: 50
+                    entry_mode:
+                      x-stoplight:
+                        id: es40mq69uadmr
+                      type: string
+                      description: |
+                        Indicates how the payment method information was obtained by the Merchant for this transaction.
+                        * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail.
+                        * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser.
+                        * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only.
+                        * `CHIP` - A CP channel entry mode where the payment method information was obtained from a chip. E.g. card is inserted into a device to read the chip.
+                        * `SWIPE` - A CP channel entry mode where the payment method information was obtained from swiping a magnetic strip. E.g. card's magnetic strip is swiped through a device to read the card information.
+                        * `MANUAL` - A CP channel entry mode where the payment method information was obtained by manually keying the payment method information into the device.
+                        * `CONTACTLESS_CHIP` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device. E.g. tap a card on or near a device to exchange card information.
+                        * `CONTACTLESS_SWIPE` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device and also swiping the card. E.g. tap a card on or near a device and swipe it through device to exchange card information
+                        * `PHONE` - A CNP channel entry mode where the payment method was obtained over the phone.
+                        * `MAIL` - A CNP channel entry mode where the payment method was obtained via postal mail.
+                        * `PRESENT`- The entry mode cannot be determined but it is a Customer Present transaction.
+                        * `UNKNOWN` - The entry mode for this transaction cannot be determined.
+                      example: ECOM
+                      enum:
+                        - MOTO
+                        - ECOM
+                        - IN_APP
+                        - CHIP
+                        - SWIPE
+                        - MANUAL
+                        - PHONE
+                        - MAIL
+                        - CONTACTLESS_CHIP
+                        - CONTACTLESS_SWIPE
+                        - PRESENT
+                        - UNKNOWN
+                      minLength: 1
+                      maxLength: 50
+                    usage_mode:
+                      x-stoplight:
+                        id: j2cu3wpxk08kj
+                      type: string
+                      description: |
+                        Indicates the behaviour of the payment method token.
+                        * `USE_CARD_NUMBER` - When using the payment method token to transaction process, this indicates to use the card number also known as the PAN or FPAN.
+                        * `USE_NETWORK_TOKEN` - When using the payment method token to transaction process, this indicates to use the network token instead of the card number.
+                      example: SINGLE
+                      enum:
+                        - USE_CARD_NUMBER
+                        - USE_NETWORK_TOKEN
+                      minLength: 1
+                      maxLength: 50
+                    card:
+                      type: object
+                      x-stoplight:
+                        id: q6tn6eznadxyv
+                      properties:
+                        number:
+                          x-stoplight:
+                            id: jhjee5z2meyrg
+                          type: string
+                          description: The the card account number used to authorize the transaction. Also known as PAN.
+                          example: '4263970000005262'
+                          minLength: 1
+                          maxLength: 50
+                        expiry_month:
+                          x-stoplight:
+                            id: 6jaab4o05xuwf
+                          type: string
+                          description: The 2 digit expiry date month of the card.
+                          example: '12'
+                          minLength: 1
+                          maxLength: 50
+                        expiry_year:
+                          x-stoplight:
+                            id: aian9vbn3p9ry
+                          type: string
+                          description: The 2 digit expiry date year of the card.
+                          example: '29'
+                          minLength: 1
+                          maxLength: 50
+                        track:
+                          x-stoplight:
+                            id: m6mdmv2y2ri0g
+                          type: string
+                          description: Data from magnetic stripe of a card.
+                          minLength: 1
+                          maxLength: 200
+                        tag:
+                          x-stoplight:
+                            id: gzu7plwg2vzlm
+                          type: string
+                          description: The full card tag data for an EMV/chip card transaction.
+                          minLength: 1
+                          maxLength: 500
+                        network_token:
+                          x-stoplight:
+                            id: ee0oh24hl5pkt
+                          type: string
+                          description: 'The network token,provided by the brands as a more secure alternative to the card number.'
+                    encryption:
+                      type: object
+                      x-stoplight:
+                        id: 32090mmyhqhs4
+                      properties:
+                        method:
+                          x-stoplight:
+                            id: kjvq9gnydalqn
+                          type: string
+                          description: The encryption method used when sending encrypted card data to Global Payments.
+                          example: KTB
+                          minLength: 1
+                          maxLength: 50
+                        version:
+                          x-stoplight:
+                            id: z1299o0zq3z7x
+                          type: string
+                          description: The version of encryption being used.
+                          minLength: 1
+                          maxLength: 50
+                        info:
+                          x-stoplight:
+                            id: 3tgo5cs5ij4n6
+                          type: string
+                          description: The encryption info used when sending encrypted card data to Global Payments.
+                          minLength: 1
+                          maxLength: 50
+                        type:
+                          x-stoplight:
+                            id: 6zurtkhs0d4jh
+                          type: string
+                          description: |
+                            Indicates the encryption encoding format used to encrypt the data.
+                            * `BINARY` - Indicates data is binary encoded.
+                            * `ASCII` - Indicates data is encoded as ASCII.
+                          example: ASCII
+                          enum:
+                            - BINARY
+                            - ASCII
+                funding_mode:
+                  x-stoplight:
+                    id: w2ya3dpjhixr7
+                  type: string
+                  description: |
+                    Indicates the funding mode of the Installment plan. Availablity of each funding mode is based on your live configuration
+                    * MERCHANT_FUNDED - This will return merchant funded plans only
+                    * CONSUMER_FUNDED - This will return consumer funded plans only
+                    * HYBRID_FUNDED - This will return both merchant and consumer funded plans
+                    * BILATERAL - This will return BILATERAL plans only
+                    * ANY - This will return all available plans
+                  example: MERCHANT_FUNDED
+                  enum:
+                    - MERCHANT_FUNDED
+                    - CONSUMER_FUNDED
+                    - HYBRID_FUNDED
+                    - BILATERAL
+                    - ANY
+                eligible_plans:
+                  x-stoplight:
+                    id: nrws840msrc0i
+                  type: string
+                  description: |
+                    This is used to specify the number of plans returned.
+                    *`LIMITED`- Returns two plans.
+                    *`FULL` - Returns all available plans
+                  example: LIMITED
+                  enum:
+                    - LIMITED
+                    - FULL
+                terms:
+                  type: object
+                  x-stoplight:
+                    id: 43ufqep26zzq7
+                  properties:
+                    max_time_unit_number:
+                      x-stoplight:
+                        id: mhm0zyr94uhil
+                      type: number
+                      description: This is used to set the maximum number of months for an available installment plan
+                      example: 24
+                    max_amount:
+                      x-stoplight:
+                        id: 6ve2t2cl9s7d3
+                      type: string
+                      description: |
+                        This is used to set the max amount of each installment in an available plan. It determines how plans are returned.
+                        if amount > max_amout then Installment plans are returned in order of longest duration
+                        if amount < max_amount then Installment plans are returned in order of shortest duration
+                      example: '200'
+            examples:
+              Confirm Available Installment Plans:
+                value:
+                  account_name: transaction_processing
+                  channel: CP
+                  amount: '11099'
+                  currency: USD
+                  country: US
+                  reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  payment_method:
+                    entry_mode: ECOM
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '12'
+                      expiry_year: '30'
+              Visa Installments - Confirm Available Plans:
+                value:
+                  account_name: Portico_VISA_IPP_CNP_CERT
+                  channel: CNP
+                  amount: '50000'
+                  currency: CAD
+                  country: CA
+                  reference: TRANS-20251009090941938Z60065ea
+                  payment_method:
+                    entry_mode: ECOM
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '11'
+                      expiry_year: '28'
+                  program: VIS
+                  funding_mode: CONSUMER_FUNDED
+                  eligible_plans: LIMITED
+                  terms:
+                    max_time_unit_number: 24
+                    max_amount: '1000000'
+      tags:
+        - Get Available Installment Plans
+components:
+  schemas:
+    post_installments_request:
+      title: post_installments_request
+      x-stoplight:
+        id: q3msowqgkd9zh
+      type: object
+      properties:
+        account_name:
+          x-stoplight:
+            id: hl6lce541u0tu
+          type: string
+          description: A meaningful label that better identifies the account.
+          example: transaction_processing
+          minLength: 1
+          maxLength: 50
+        channel:
+          x-stoplight:
+            id: w51u6pywi8ewu
+          type: string
+          description: |
+            Describes whether the transaction was processed in a face to face(CP) scenario or a Customer Not Present (CNP) scenario.
+            * `CP` - A Customer Present transaction is when the payer and the merchant are in direct face to face contact when exchanging payment method information to fulfill a transaction. e.g. in a store and paying at the counter that is attended by a clerk.
+            * `CNP` - A Customer NOT Present transaction is when the payer and the merchant are not together when exchanging payment method information to fulfill a transaction. e.g. a transaction executed from a merchant's website or over the phone
+          example: CP
+          enum:
+            - CP
+            - CNP
+          minLength: 1
+          maxLength: 50
+        amount:
+          x-stoplight:
+            id: atjw3im7un98r
+          type: string
+          description: The amount to transfer between Payer and Merchant for a SALE or a REFUND. It is always represented in the lowest denomination of the related currency. and with no decimal point.
+          example: '11099'
+          minLength: 1
+          maxLength: 50
+        currency:
+          x-stoplight:
+            id: zp8oqvh1v76k0
+          type: string
+          description: The currency of the amount in ISO-4217(alpha-3).
+          example: USD
+          enum:
+            - USD
+            - EUR
+            - GBP
+            - CAD
+            - CHF
+            - HKD
+            - SGD
+            - MOP
+          minLength: 3
+          maxLength: 3
+        country:
+          x-stoplight:
+            id: rsx2cos9lg3tr
+          type: string
+          description: 'This is the country the merchant is domiciled in. For example, If if the merchant is based in Canada it must be set to CA.If if the merchant is based in England it must be set to GB.If if the merchant is based in USA it must be set to US.The country in ISO-3166-1(alpha-2 code) format.'
+          example: US
+          enum:
+            - US
+            - BG
+            - CA
+            - HK
+            - etc.
+          minLength: 2
+          maxLength: 2
+        reference:
+          x-stoplight:
+            id: cotjl6hk55yht
+          type: string
+          description: Merchant defined field to reference the transaction.
+          example: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+          minLength: 1
+          maxLength: 50
+        program:
+          x-stoplight:
+            id: 4q7s5uj62g44o
+          type: string
+          description: |
+            This field indicates the installment program the merchant is participating in.
+            *`VIS` - Visa Installments
+          example: VIS
+          enum:
+            - VIS
+        payment_method:
+          type: object
+          x-stoplight:
+            id: fap4li5bgp4yb
+          properties:
+            id:
+              x-stoplight:
+                id: kbbq6540c3ewe
+              type: string
+              description: Unique platform generated id used to reference a stored payment method on the platform. Often referred to as the payment method token. This value can be used instead of payment method details such as a card number and expiry date.
+              example: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+              minLength: 1
+              maxLength: 50
+            entry_mode:
+              x-stoplight:
+                id: es40mq69uadmr
+              type: string
+              description: |
+                Indicates how the payment method information was obtained by the Merchant for this transaction.
+                * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail.
+                * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser.
+                * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only.
+                * `CHIP` - A CP channel entry mode where the payment method information was obtained from a chip. E.g. card is inserted into a device to read the chip.
+                * `SWIPE` - A CP channel entry mode where the payment method information was obtained from swiping a magnetic strip. E.g. card's magnetic strip is swiped through a device to read the card information.
+                * `MANUAL` - A CP channel entry mode where the payment method information was obtained by manually keying the payment method information into the device.
+                * `CONTACTLESS_CHIP` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device. E.g. tap a card on or near a device to exchange card information.
+                * `CONTACTLESS_SWIPE` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device and also swiping the card. E.g. tap a card on or near a device and swipe it through device to exchange card information
+                * `PHONE` - A CNP channel entry mode where the payment method was obtained over the phone.
+                * `MAIL` - A CNP channel entry mode where the payment method was obtained via postal mail.
+                * `PRESENT`- The entry mode cannot be determined but it is a Customer Present transaction.
+                * `UNKNOWN` - The entry mode for this transaction cannot be determined.
+              example: ECOM
+              enum:
+                - MOTO
+                - ECOM
+                - IN_APP
+                - CHIP
+                - SWIPE
+                - MANUAL
+                - PHONE
+                - MAIL
+                - CONTACTLESS_CHIP
+                - CONTACTLESS_SWIPE
+                - PRESENT
+                - UNKNOWN
+              minLength: 1
+              maxLength: 50
+            usage_mode:
+              x-stoplight:
+                id: j2cu3wpxk08kj
+              type: string
+              description: |
+                Indicates the behaviour of the payment method token.
+                * `USE_CARD_NUMBER` - When using the payment method token to transaction process, this indicates to use the card number also known as the PAN or FPAN.
+                * `USE_NETWORK_TOKEN` - When using the payment method token to transaction process, this indicates to use the network token instead of the card number.
+              example: SINGLE
+              enum:
+                - USE_CARD_NUMBER
+                - USE_NETWORK_TOKEN
+              minLength: 1
+              maxLength: 50
+            card:
+              type: object
+              x-stoplight:
+                id: q6tn6eznadxyv
+              properties:
+                number:
+                  x-stoplight:
+                    id: jhjee5z2meyrg
+                  type: string
+                  description: The the card account number used to authorize the transaction. Also known as PAN.
+                  example: '4263970000005262'
+                  minLength: 1
+                  maxLength: 50
+                expiry_month:
+                  x-stoplight:
+                    id: 6jaab4o05xuwf
+                  type: string
+                  description: The 2 digit expiry date month of the card.
+                  example: '12'
+                  minLength: 1
+                  maxLength: 50
+                expiry_year:
+                  x-stoplight:
+                    id: aian9vbn3p9ry
+                  type: string
+                  description: The 2 digit expiry date year of the card.
+                  example: '29'
+                  minLength: 1
+                  maxLength: 50
+                track:
+                  x-stoplight:
+                    id: m6mdmv2y2ri0g
+                  type: string
+                  description: Data from magnetic stripe of a card.
+                  minLength: 1
+                  maxLength: 200
+                tag:
+                  x-stoplight:
+                    id: gzu7plwg2vzlm
+                  type: string
+                  description: The full card tag data for an EMV/chip card transaction.
+                  minLength: 1
+                  maxLength: 500
+                network_token:
+                  x-stoplight:
+                    id: ee0oh24hl5pkt
+                  type: string
+                  description: 'The network token,provided by the brands as a more secure alternative to the card number.'
+            encryption:
+              type: object
+              x-stoplight:
+                id: 32090mmyhqhs4
+              properties:
+                method:
+                  x-stoplight:
+                    id: kjvq9gnydalqn
+                  type: string
+                  description: The encryption method used when sending encrypted card data to Global Payments.
+                  example: KTB
+                  minLength: 1
+                  maxLength: 50
+                version:
+                  x-stoplight:
+                    id: z1299o0zq3z7x
+                  type: string
+                  description: The version of encryption being used.
+                  minLength: 1
+                  maxLength: 50
+                info:
+                  x-stoplight:
+                    id: 3tgo5cs5ij4n6
+                  type: string
+                  description: The encryption info used when sending encrypted card data to Global Payments.
+                  minLength: 1
+                  maxLength: 50
+                type:
+                  x-stoplight:
+                    id: 6zurtkhs0d4jh
+                  type: string
+                  description: |
+                    Indicates the encryption encoding format used to encrypt the data.
+                    * `BINARY` - Indicates data is binary encoded.
+                    * `ASCII` - Indicates data is encoded as ASCII.
+                  example: ASCII
+                  enum:
+                    - BINARY
+                    - ASCII
+        funding_mode:
+          x-stoplight:
+            id: w2ya3dpjhixr7
+          type: string
+          description: |
+            Indicates the funding mode of the Installment plan. Availablity of each funding mode is based on your live configuration
+            * MERCHANT_FUNDED - This will return merchant funded plans only
+            * CONSUMER_FUNDED - This will return consumer funded plans only
+            * HYBRID_FUNDED - This will return both merchant and consumer funded plans
+            * BILATERAL - This will return BILATERAL plans only
+            * ANY - This will return all available plans
+          example: MERCHANT_FUNDED
+          enum:
+            - MERCHANT_FUNDED
+            - CONSUMER_FUNDED
+            - HYBRID_FUNDED
+            - BILATERAL
+            - ANY
+        eligible_plans:
+          x-stoplight:
+            id: nrws840msrc0i
+          type: string
+          description: |
+            This is used to specify the number of plans returned.
+            *`LIMITED`- Returns two plans.
+            *`FULL` - Returns all available plans
+          example: LIMITED
+          enum:
+            - LIMITED
+            - FULL
+        terms:
+          type: object
+          x-stoplight:
+            id: 43ufqep26zzq7
+          properties:
+            max_time_unit_number:
+              x-stoplight:
+                id: mhm0zyr94uhil
+              type: number
+              description: This is used to set the maximum number of months for an available installment plan
+              example: 24
+            max_amount:
+              x-stoplight:
+                id: 6ve2t2cl9s7d3
+              type: string
+              description: |
+                This is used to set the max amount of each installment in an available plan. It determines how plans are returned.
+                if amount > max_amout then Installment plans are returned in order of longest duration
+                if amount < max_amount then Installment plans are returned in order of shortest duration
+              example: '200'
+    post_installments_response:
+      title: post_installments_response
+      x-stoplight:
+        id: gcpfaer9opd4d
+      type: object
+      properties:
+        id:
+          x-stoplight:
+            id: m5i5x918vhg8f
+          type: string
+          description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific installment request. Begins with the three letters, INS.'
+          example: INS_hAxxDJ3C4pWKh039jkGNqQ8xF1Oa4w
+          minLength: 1
+          maxLength: 50
+        time_created:
+          x-stoplight:
+            id: ujq889e6t39x5
+          type: string
+          description: Time indicating when the object was created in ISO-8601 format.
+          example: '2021-05-03T21:23:39.718Z'
+          format: date-time
+        type:
+          x-stoplight:
+            id: 41w8bnlgw9mm5
+          type: string
+          description: The type of installment request.
+          example: INSTALLMENT_QUERY
+          enum:
+            - INSTALLMENT_QUERY
+        status:
+          x-stoplight:
+            id: c6ibhshg75dbo
+          type: string
+          description: Indicates the status of the installment.
+          example: AVAILABLE
+          enum:
+            - AVAILABLE
+            - NOT_AVAILABLE
+        channel:
+          x-stoplight:
+            id: p7ke6d8vxxcee
+          type: string
+          description: |
+            Describes whether the transaction was processed in a face to face(CP) scenario or a Customer Not Present (CNP) scenario.
+            * `CP` - A Customer Present transaction is when the payer and the merchant are in direct face to face contact when exchanging payment method information to fulfill a transaction. e.g. in a store and paying at the counter that is attended by a clerk.
+            * `CNP` - A Customer NOT Present transaction is when the payer and the merchant are not together when exchanging payment method information to fulfill a transaction. e.g. a transaction executed from a merchant's website or over the phone
+          example: CP
+          enum:
+            - CP
+            - CNP
+          minLength: 1
+          maxLength: 50
+        amount:
+          x-stoplight:
+            id: f5dq859tayvra
+          type: string
+          description: The amount to transfer between Payer and Merchant for a SALE or a REFUND. It is always represented in the lowest denomination of the related currency. and with no decimal point.
+          example: '11099'
+          minLength: 1
+          maxLength: 50
+        currency:
+          x-stoplight:
+            id: c2shuglxo7m7r
+          type: string
+          description: The currency of the amount in ISO-4217(alpha-3).
+          example: USD
+          enum:
+            - USD
+            - EUR
+            - GBP
+            - CAD
+            - CHF
+            - HKD
+            - SGD
+            - MOP
+          minLength: 3
+          maxLength: 3
+        country:
+          x-stoplight:
+            id: 6jts4mpyp14iu
+          type: string
+          description: 'This is the country the merchant is domiciled in. For example, If if the merchant is based in Canada it must be set to CA.If if the merchant is based in England it must be set to GB.If if the merchant is based in USA it must be set to US.The country in ISO-3166-1(alpha-2 code) format.'
+          example: US
+          enum:
+            - US
+            - BG
+            - CA
+            - HK
+            - etc.
+          minLength: 2
+          maxLength: 2
+        merchant_id:
+          x-stoplight:
+            id: fu34y4i9tz77h
+          type: string
+          description: A unique identifier for the merchant account set by Global Payments.
+          example: MER_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+          minLength: 1
+          maxLength: 50
+        merchant_name:
+          x-stoplight:
+            id: 81m7ane7874y4
+          type: string
+          description: A meaningful label that better identifies the merchant.
+          example: ABC INDUSTRIES
+          minLength: 1
+          maxLength: 50
+        account_id:
+          x-stoplight:
+            id: rv1odchz17b5i
+          type: string
+          description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific account. Begins with the three letters, TRA.'
+          example: TRA_86920f927028745yt34d077d88beb29b
+          minLength: 1
+          maxLength: 50
+        account_name:
+          x-stoplight:
+            id: q8qfar7ur6s3v
+          type: string
+          description: A meaningful label that better identifies the account.
+          example: transaction_processing
+          minLength: 1
+          maxLength: 50
+        program:
+          x-stoplight:
+            id: eorycql9gyice
+          type: string
+          description: |
+            This field indicates the installment program the merchant is participating in.
+            *`VIS` - Visa Installments
+          example: VIS
+          enum:
+            - VIS
+        terms:
+          type: array
+          x-stoplight:
+            id: thq28z7wapqnl
+          items:
+            x-stoplight:
+              id: q2i1z24cdkuxn
+            type: object
+            properties:
+              name:
+                x-stoplight:
+                  id: 83ncgodunnc8n
+                type: string
+                description: Name of the Installment Plan
+                example: a637373
+              reference:
+                x-stoplight:
+                  id: ljnklhmigmotf
+                type: string
+                description: A unique identifier used to identify the installment plan.
+                example: 7533d4f7-6a10-5557-2e92-132d06157502
+              mode:
+                x-stoplight:
+                  id: n06md26qpl440
+                type: string
+                description: This is the type of Installment Plan.
+                example: ISSUER_PROMOTION
+                enum:
+                  - ISSUER_PROMOTION
+                  - BI_LATERAL
+                  - ISSUER_DEFAULT
+                  - NO_PROMOTION
+                  - NO_INTEREST
+                  - INTEREST
+                  - BNPL
+              count:
+                x-stoplight:
+                  id: 0y59yx1whf0wp
+                type: number
+                description: Indicates the total number of payments to be made over the course of the installment payment plan.
+                example: 99
+              grace_period_count:
+                x-stoplight:
+                  id: 5qz2ezy5ndfwd
+                type: string
+                description: The grace period before the first payment. 00 indicates no grace period. This field is available to Mexico merchants only.
+                example: '30'
+              currency:
+                x-stoplight:
+                  id: yq5w0xfitnnqa
+                type: string
+                description: The currency of the fees attached to the installment plan
+                example: EUR
+              time_unit:
+                x-stoplight:
+                  id: 3q66x9pl7ssfk
+                type: string
+                description: This is the frequency of the payments in the installment plan
+                example: MONTH
+                enum:
+                  - DAY
+                  - MONTH
+                  - YEAR
+              terms_and_conditions:
+                type: array
+                x-stoplight:
+                  id: 8ic5n0h1bo4k7
+                items:
+                  x-stoplight:
+                    id: ezv0d19l9uf3j
+                  type: object
+                  properties:
+                    url:
+                      x-stoplight:
+                        id: 4xfuw61zj8zx9
+                      type: string
+                      description: This is the Terms and conditions (T&C) URL hosted by the Issuer to be displayed to the cardholder for acceptance when initiating a plan acceptance for this plan
+                      example: www.myurl.com
+                    version:
+                      x-stoplight:
+                        id: tophg74om7gya
+                      type: string
+                      description: This indicated the version of the Terms and Conditions displayed to the cardholder
+                      example: '2'
+                    description:
+                      x-stoplight:
+                        id: um3g13klejzd0
+                      type: string
+                      description: Text of the terms and conditions for the installment plan.
+                      example: 'You are selecting a 24-month installment plan. The total purchase amount will be deducted from your available credit limit. As set forth in your terms, your installment fee will be 13.99% APR calculated for 24 months. If you miss an installment payment, the standard rate of purchases will apply to the remaining installment balance.'
+                    language:
+                      x-stoplight:
+                        id: utveq4pbrqlmw
+                      type: string
+                      description: The language for the terms and conditions text.
+                      example: en
+              cost_percentage:
+                x-stoplight:
+                  id: 5y8qx2iddu83p
+                type: string
+                description: Annual percentage rate (APR) as configured by the Issuer during plan creation.
+                example: '13.99'
+              total_plan_cost:
+                x-stoplight:
+                  id: ezco0d3ik5pk5
+                type: string
+                description: This is the total cost of the installment plan inclusive of fees
+                example: '383883'
+              plan_amount:
+                x-stoplight:
+                  id: oe4iwdo0v87n2
+                type: string
+                description: This is the amount to be paid at each installment
+                example: '3000'
+              fees:
+                type: object
+                x-stoplight:
+                  id: rcc6whujwoawk
+                properties:
+                  fee_info:
+                    type: array
+                    x-stoplight:
+                      id: f54ilw5o2kbf0
+                    items:
+                      x-stoplight:
+                        id: 8btvphn5dsg1k
+                      type: object
+                      properties:
+                        type:
+                          x-stoplight:
+                            id: kl9ztxyf5caub
+                          type: string
+                          description: Fee type(s) with the associated cost percentage or flat fee.
+                          example: CONSUMER
+                          enum:
+                            - CONSUMER
+                            - CONSUMER_UPFRONT
+                            - MERCHANT_FUNDING
+                            - MERCHANT_SERVICE
+                        interest_rate:
+                          x-stoplight:
+                            id: wqji1a329b4kb
+                          type: string
+                          description: Interest fee rate in percentage applied on Installment payment.
+                          example: '5'
+                        flat_amount:
+                          x-stoplight:
+                            id: 60ai3amn0j9pf
+                          type: string
+                          description: Flat fee applied on the first installment payment in Issuer currency.
+                          example: '0'
+                  total_amount:
+                    x-stoplight:
+                      id: piljxfv4ncxhv
+                    type: string
+                    description: Total fees charged calculated as total upfront fees + total recurring fees
+                    example: '10000'
+                  total_subsequent_amount:
+                    x-stoplight:
+                      id: pal6bi79wc958
+                    type: string
+                    description: Total recurring fees for this installment plan.
+                    example: '12700'
+                  subsequent_amount:
+                    x-stoplight:
+                      id: 0z9g5qxerusuj
+                    type: string
+                    description: |
+                      The consumer fee for every installment period, including the first one.
+                      This fee corresponds to the feeType
+                    example: '1270'
+                  total_upfront_amount:
+                    x-stoplight:
+                      id: 93qfgt1cwax6m
+                    type: string
+                    description: Total upfront fees charged to the consumer for this installment plan. This is the amount charged upfront along with the first installment principal only.
+                    example: '100'
+                  upfront_amount:
+                    x-stoplight:
+                      id: 8babuque5bzmy
+                    type: string
+                    description: upfront fees charged to the consumer for this installment plan.
+                    example: '100'
+        payment_method:
+          type: object
+          x-stoplight:
+            id: jufv17xf5gf56
+          properties:
+            entry_mode:
+              x-stoplight:
+                id: 3kuxk95aonbfy
+              type: string
+              description: |
+                Indicates how the payment method information was obtained by the Merchant for this transaction.
+                * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail.
+                * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser.
+                * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only.
+                * `CHIP` - A CP channel entry mode where the payment method information was obtained from a chip. E.g. card is inserted into a device to read the chip.
+                * `SWIPE` - A CP channel entry mode where the payment method information was obtained from swiping a magnetic strip. E.g. card's magnetic strip is swiped through a device to read the card information.
+                * `MANUAL` - A CP channel entry mode where the payment method information was obtained by manually keying the payment method information into the device.
+                * `CONTACTLESS_CHIP` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device. E.g. tap a card on or near a device to exchange card information.
+                * `CONTACTLESS_SWIPE` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device and also swiping the card. E.g. tap a card on or near a device and swipe it through device to exchange card information
+                * `PHONE` - A CNP channel entry mode where the payment method was obtained over the phone.
+                * `MAIL` - A CNP channel entry mode where the payment method was obtained via postal mail.
+                * `PRESENT`- The entry mode cannot be determined but it is a Customer Present transaction.
+                * `UNKNOWN` - The entry mode for this transaction cannot be determined.
+              example: ECOM
+              enum:
+                - MOTO
+                - ECOM
+                - IN_APP
+                - CHIP
+                - SWIPE
+                - MANUAL
+                - PHONE
+                - MAIL
+                - CONTACTLESS_CHIP
+                - CONTACTLESS_SWIPE
+                - PRESENT
+                - UNKNOWN
+              minLength: 1
+              maxLength: 50
+            result:
+              x-stoplight:
+                id: wahb4gwj40e2z
+              type: string
+              description: The result code associated with the payment method used to process this transaction.
+              example: '00'
+              minLength: 1
+              maxLength: 50
+            message:
+              x-stoplight:
+                id: 82c4a6tz8kmtm
+              type: string
+              description: The result message that better explains the result code.
+              example: APPROVAL
+              minLength: 1
+              maxLength: 50
+            card:
+              type: object
+              x-stoplight:
+                id: xscfc5uduyoj4
+              properties:
+                masked_number_last4:
+                  x-stoplight:
+                    id: s3q4h57ta97yz
+                  type: string
+                  description: Masked card number with last 4 digits visible.
+                  example: xxxxxxxxxxxx5262
+                  minLength: 1
+                  maxLength: 50
+                funding:
+                  x-stoplight:
+                    id: 36d4cm21p83vb
+                  type: string
+                  description: |
+                    Indicates how the card is funded:
+                    * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount.
+                    * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
+                    * `FOOD_STAMP` - indicates the card is an, Electronic Benefits Transfer, for food stamps.
+                    * `CASH_BENEFITS` - indicates the card is an, Electronic Benefits Transfer, for cash benefits.
+                    * `PREPAID` - indicates the card is a prepaid card where the funds are loaded to the card account to fulfill the transaction amount. Unlike a debit card, a prepaid is not linked to a bank account.
+                  example: CREDIT
+                  enum:
+                    - DEBIT
+                    - CREDIT
+                    - CASH_BENEFITS
+                    - FOOD_STAMP
+                    - PREPAID
+                  minLength: 1
+                  maxLength: 50
+                brand:
+                  x-stoplight:
+                    id: dbpasdp01wskv
+                  type: string
+                  description: Indicates the card brand that issued the card.
+                  example: VISA
+                  enum:
+                    - VISA
+                    - MASTERCARD
+                    - AMEX
+                    - DINERS
+                    - DISCOVER
+                    - JCB
+                    - CUP
+                  minLength: 1
+                  maxLength: 50
+                issuer:
+                  x-stoplight:
+                    id: khiq2pxwn14zm
+                  type: string
+                  description: The name of the issuing bank that issued the card.
+                  minLength: 1
+                  maxLength: 50
+                country:
+                  x-stoplight:
+                    id: phbki3cgrkfya
+                  type: string
+                  description: This is the country the card is issued in. It represents the country the card's bank is based.The country in ISO-3166-1(alpha-2 code) format.
+                  example: US
+                  enum:
+                    - US
+                    - BG
+                    - CA
+                    - HK
+                    - etc.
+                  minLength: 2
+                  maxLength: 2
+                masked_network_token_last4:
+                  x-stoplight:
+                    id: ycddy7icajz4w
+                  type: string
+                  description: Masked network token but last 4 digits of the network token are visible.
+                  minLength: 4
+                  maxLength: 4
+                network_token_expiry_month:
+                  x-stoplight:
+                    id: 23qvolk55zj0m
+                  type: string
+                  description: The 2 digit expiry date month of the network token.
+                  example: '12'
+                network_token_expiry_year:
+                  x-stoplight:
+                    id: p5suxsg8fzbnt
+                  type: string
+                  description: The 2 digit expiry date year of the network token.
+                  example: '29'
+        action:
+          type: object
+          x-stoplight:
+            id: tm17tvomot7w6
+          properties:
+            id:
+              x-stoplight:
+                id: bowqrd7sbzhw2
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              minLength: 1
+              maxLength: 50
+            type:
+              x-stoplight:
+                id: c28ftod1bh85e
+              type: string
+              description: Indicates the specific action taken.
+              example: INSTALLMENT_QUERY
+              enum:
+                - INSTALLMENT_QUERY
+                - INSTALLMENT_SINGLE
+                - INSTALLMENT_LIST
+              minLength: 1
+              maxLength: 50
+            time_created:
+              x-stoplight:
+                id: dpyg8fnvxvxqm
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2026-05-03T21:23:39.718Z'
+              format: date-time
+              minLength: 1
+              maxLength: 50
+            result_code:
+              x-stoplight:
+                id: fz6tb0gl3sbyw
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+                - DECLINED
+                - PENDING
+                - ERROR
+              minLength: 1
+              maxLength: 50
+            app_id:
+              x-stoplight:
+                id: q9zy4e2381p68
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              minLength: 1
+              maxLength: 50
+            app_name:
+              x-stoplight:
+                id: vfwvw2zja9hct
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+              minLength: 1
+              maxLength: 50

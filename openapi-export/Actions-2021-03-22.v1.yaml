@@ -1,0 +1,1395 @@
+openapi: 3.1.0
+x-stoplight:
+  id: mg6z9nmx32f6u
+info:
+  x-gp-yaml-file-version: 1
+  title: Actions
+  description: Actions represent request and response messages sent to GP API.
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Get a list of Actions
+    description: Get a list of Actions using criteria passed in the query string. Page through the result set to access all records.
+  - name: Get a Single Action
+    description: Get the details of a single action using its unique id.
+paths:
+  /actions:
+    get:
+      operationId: getActionList
+      tags:
+        - Get a list of Actions
+      summary: Get a list of Actions using criteria passed in the query string. Page through the result set to access all records.
+      description: Get a list of Actions using criteria passed in the query string. Page through the result set to access all records.
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: page
+          in: query
+          schema:
+            type: number
+            x-stoplight:
+              id: f3yalmtk1ht36
+            description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+            minLength: 1
+            maxLength: 1000
+            default: 1
+            example: 1
+        - name: page_size
+          in: query
+          schema:
+            type: number
+            x-stoplight:
+              id: c4xjzukdboxq1
+            description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+            example: 5
+            default: 5
+            minimum: 1
+            maximum: 1000
+        - name: order
+          in: query
+          schema:
+            type: string
+            x-stoplight:
+              id: pp5vl4k2xa2fq
+            description: 'The direction of the ordering of the entire list, ASC or DESC'
+            example: ASC
+            enum:
+              - ASC
+              - DESC
+        - name: order_by
+          in: query
+          schema:
+            type: string
+            x-stoplight:
+              id: ovazxjcolt61j
+            description: The field to order the list by.
+            example: TIME_CREATED
+            default: TIME_CREATED
+        - name: id
+          in: query
+          schema:
+            type: string
+            description: ID of the action that was executed that initialed the activity this notification is providing an update on.
+            example: ACT_124234234234234234
+        - name: type
+          in: query
+          schema:
+            type: string
+            description: The type of action that was executed that initialed the activity this notification is providing an update on.
+            example: MERCHANT_EDIT
+            enum:
+              - MERCHANT_EDIT
+              - etc.
+        - name: resource
+          in: query
+          example: TRANSACTIONS
+          schema:
+            type: string
+            description: The resource the action is directly related to.
+        - name: resource_status
+          in: query
+          schema:
+            type: string
+            description: The status of the resource the action is directly related to.
+        - name: from_time_created
+          in: query
+          schema:
+            type: string
+            x-stoplight:
+              id: g3jamr1p7cqs4
+            example: '2022-05-01'
+            format: date
+            description: |
+              The start time to search for in a range, using the resource time_created value.
+        - name: to_time_created
+          in: query
+          schema:
+            type: string
+            x-stoplight:
+              id: 461e0zku4tbpa
+            example: '2023-05-01'
+            format: date
+            description: |
+              The end time to search for in a range, using the resource time_created value.
+        - name: merchant_name
+          in: query
+          schema:
+            type: string
+            description: A meaningful label for the merchant set by Global Payments.
+            example: Sandbox_merchant_2
+            minLength: 1
+            maxLength: 50
+        - name: account_name
+          in: query
+          schema:
+            type: string
+            description: A meaningful label for the merchant account set by Global Payments.
+            example: transaction_processing
+            minLength: 1
+            maxLength: 50
+        - name: app_name
+          in: query
+          schema:
+            type: string
+            description: The name of the app that is being used to execute and sign the action
+        - name: version
+          in: query
+          schema:
+            type: string
+            description: The version of the platform the action relates to.
+        - name: response_code
+          in: query
+          schema:
+            type: string
+            description: The error code of the action if the action resulted in an error.
+        - name: http_response_code
+          in: query
+          schema:
+            type: string
+            description: The HTTP response code for the action.
+        - schema:
+            type: string
+          in: query
+          name: resource_id
+          description: The Id of a specific resource linked to the action.
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                name: Content-type
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: application/json
+                  example: application/json
+                description: Format of the message body.
+            Content-Encoding:
+              schema:
+                name: Content-Encoding
+                in: header
+                required: false
+                schema:
+                  type: string
+                  default: gzip
+                  example: gzip
+                description: Indicates the message compression algorithm
+            X-GP-Version:
+              schema:
+                name: X-GP-Version
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: '2021-03-22'
+                  example: '2021-03-22'
+                  minLength: 1
+                  maxLength: 50
+                description: The version of the API to execute the request.
+          content:
+            application/json:
+              schema:
+                type: object
+                x-stoplight:
+                  id: 8bhdo07mhevyn
+                properties:
+                  total_record_count:
+                    type: number
+                    x-stoplight:
+                      id: q703a2i7gvk06
+                    description: 'The total number of records across all pages for the search filter. When searching for a collection of resources, this is returned on the first page only and when the date range is a month or less.'
+                    example: 1000
+                  current_page_size:
+                    type: number
+                    x-stoplight:
+                      id: ztcr1dqx08z8l
+                    description: The total number of records returned on the current page. If current_page_size is less than the page_size using in the querystring then this is the final page for that search.
+                    example: 564
+                  merchant_id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: MER_c4c0df11039c48a9b63701adeaa296c3
+                    minLength: 1
+                    maxLength: 50
+                  merchant_name:
+                    type: string
+                    description: A meaningful label for the merchant set by Global Payments.
+                    example: Sandbox_merchant_2
+                    minLength: 1
+                    maxLength: 50
+                  filter:
+                    type: object
+                    properties:
+                      from_time_created:
+                        type: string
+                        x-stoplight:
+                          id: g3jamr1p7cqs4
+                        example: '2022-05-01'
+                        format: date
+                        description: |
+                          The start time to search for in a range, using the resource time_created value.
+                      to_time_created:
+                        type: string
+                        x-stoplight:
+                          id: 461e0zku4tbpa
+                        example: '2023-05-01'
+                        format: date
+                        description: |
+                          The end time to search for in a range, using the resource time_created value.
+                  paging:
+                    title: Paging
+                    x-stoplight:
+                      id: ozxqtty02787r
+                    type: object
+                    properties:
+                      page:
+                        type: number
+                        x-stoplight:
+                          id: f3yalmtk1ht36
+                        description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+                        minLength: 1
+                        maxLength: 1000
+                        default: 1
+                        example: 1
+                      page_size:
+                        type: number
+                        x-stoplight:
+                          id: c4xjzukdboxq1
+                        description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+                        example: 5
+                        default: 5
+                        minimum: 1
+                        maximum: 1000
+                      order_by:
+                        type: string
+                        x-stoplight:
+                          id: ovazxjcolt61j
+                        description: The field to order the list by.
+                        example: TIME_CREATED
+                        default: TIME_CREATED
+                      order:
+                        type: string
+                        x-stoplight:
+                          id: pp5vl4k2xa2fq
+                        description: 'The direction of the ordering of the entire list, ASC or DESC'
+                        example: ASC
+                        enum:
+                          - ASC
+                          - DESC
+                  actions:
+                    type: array
+                    description: A list of action records.
+                    items:
+                      type: object
+                      x-stoplight:
+                        id: k6t1igvnms3n7
+                      properties:
+                        id:
+                          type: string
+                          description: ID of the action that was executed that initialed the activity this notification is providing an update on.
+                          example: ACT_124234234234234234
+                        type:
+                          type: string
+                          description: The type of action that was executed that initialed the activity this notification is providing an update on.
+                          example: MERCHANT_EDIT
+                          enum:
+                            - MERCHANT_EDIT
+                            - etc.
+                        time_created:
+                          type: string
+                          description: The time the action that initialed the activity this notification was executed.
+                          format: date-time
+                        resource:
+                          type: string
+                          description: The resource the action is directly related to.
+                        resource_id:
+                          type: string
+                          description: The id of the resource the action is directly related to.
+                        resource_status:
+                          type: string
+                          description: The status of the resource the action is directly related to.
+                        version:
+                          type: string
+                          description: The version of the platform the action relates to.
+                        http_response_code:
+                          type: string
+                          description: The HTTP response code for the action.
+                        response_code:
+                          type: string
+                          description: The error code of the action if the action resulted in an error.
+                        app_id:
+                          type: string
+                          description: The id of the app that is being used to execute and sign the action
+                        app_name:
+                          type: string
+                          description: The name of the app that is being used to execute and sign the action
+                        merchant_name:
+                          type: string
+                          description: A meaningful label for the merchant set by Global Payments.
+                          example: Sandbox_merchant_2
+                          minLength: 1
+                          maxLength: 50
+                        account_name:
+                          type: string
+                          description: A meaningful label for the merchant account set by Global Payments.
+                          example: transaction_processing
+                          minLength: 1
+                          maxLength: 50
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: 8kccvhhqblle1
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        type: string
+                        description: |
+                          Indicates the specific action taken.
+                          * `ACTION_LIST` - Get a list of actions
+                          * `ACTION_SINGLE` - Get a single action
+                        example: TRANSFER
+                        enum:
+                          - TRANSFER
+                          - etc.
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - DECLINED
+                          - PENDING
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+      x-stoplight:
+        id: lz1ilrqbp7zuz
+  '/actions/{id}':
+    get:
+      operationId: getActionSingle
+      tags:
+        - Get a Single Action
+      summary: Get the details of a single action using its unique id.
+      description: Get the details of a single action using its unique id.
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            description: ID of the action that was executed that initialed the activity this notification is providing an update on.
+            example: ACT_124234234234234234
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                name: Content-type
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: application/json
+                  example: application/json
+                description: Format of the message body.
+            Content-Encoding:
+              schema:
+                name: Content-Encoding
+                in: header
+                required: false
+                schema:
+                  type: string
+                  default: gzip
+                  example: gzip
+                description: Indicates the message compression algorithm
+            X-GP-Version:
+              schema:
+                name: X-GP-Version
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: '2021-03-22'
+                  example: '2021-03-22'
+                  minLength: 1
+                  maxLength: 50
+                description: The version of the API to execute the request.
+          content:
+            application/json:
+              schema:
+                type: object
+                x-stoplight:
+                  id: os2g3k739vkco
+                properties:
+                  id:
+                    type: string
+                    description: ID of the action that was executed that initialed the activity this notification is providing an update on.
+                    example: ACT_124234234234234234
+                  type:
+                    type: string
+                    description: The type of action that was executed that initialed the activity this notification is providing an update on.
+                    example: MERCHANT_EDIT
+                    enum:
+                      - MERCHANT_EDIT
+                      - etc.
+                  time_created:
+                    type: string
+                    description: The time the action that initialed the activity this notification was executed.
+                    format: date-time
+                  resource:
+                    type: string
+                    description: The resource the action is directly related to.
+                  resource_id:
+                    type: string
+                    description: The id of the resource the action is directly related to.
+                  resource_parent_id:
+                    type: string
+                    description: The id of the parent resource the action is relates to.
+                  resource_status:
+                    type: string
+                    description: The status of the resource the action is directly related to.
+                  resource_request_url:
+                    type: string
+                    description: The URL the action was executed to.
+                  version:
+                    type: string
+                    description: The version of the platform the action relates to.
+                  http_response_code:
+                    type: string
+                    description: The HTTP response code for the action.
+                  response_code:
+                    type: string
+                    description: The error code of the action if the action resulted in an error.
+                  response_detailed_code:
+                    type: string
+                    description: The detailed error code of the action provides more detail on why the action erred.
+                  response_detailed_message:
+                    type: string
+                    description: A verbal description of the error which will help users of the platform understand the error.
+                  app_id:
+                    type: string
+                    description: The id of the app that is being used to execute and sign the action
+                  app_name:
+                    type: string
+                    description: The name of the app that is being used to execute and sign the action
+                  email:
+                    type: string
+                    description: Email registered with the application that was used to access this token.
+                    minLength: 1
+                    maxLength: 50
+                  merchant_id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: MER_c4c0df11039c48a9b63701adeaa296c3
+                    minLength: 1
+                    maxLength: 50
+                  merchant_name:
+                    type: string
+                    description: A meaningful label for the merchant set by Global Payments.
+                    example: Sandbox_merchant_2
+                    minLength: 1
+                    maxLength: 50
+                  account_id:
+                    type: string
+                    description: A unique identifier for the merchant account set by Global Payments.
+                    example: TRA_86920f927028745yt34d077d88beb29b
+                    minLength: 1
+                    maxLength: 50
+                  account_name:
+                    type: string
+                    description: A meaningful label for the merchant account set by Global Payments.
+                    example: transaction_processing
+                    minLength: 1
+                    maxLength: 50
+                  source_location:
+                    type: string
+                    description: This indicates the IP address of the source or origin of the action.
+                  destination_location:
+                    type: string
+                    description: This indicates the IP address of the destination the action is being sent to.
+                  message_received:
+                    type: string
+                    description: The JSON message received by the platform for this action.
+                  message_sent:
+                    type: string
+                    description: The JSON message returned by the platform for this action.
+                  metrics:
+                    type: string
+                    description: The X-GP header fields captured for this action.
+                  total_time_milliseconds:
+                    type: string
+                    description: The total time in milliseconds it took the action to complete.
+                  total_time_downstream_milliseconds:
+                    type: string
+                    description: The time in milliseconds it took the downstream platform to complete the action.
+                  action:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        type: string
+                        description: |
+                          Indicates the specific action taken.
+                          * `ACTION_LIST` - Get a list of actions
+                          * `ACTION_SINGLE` - Get a single action
+                        example: TRANSFER
+                        enum:
+                          - TRANSFER
+                          - etc.
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - DECLINED
+                          - PENDING
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+      x-stoplight:
+        id: dulgnwfzb5g0m
+components:
+  schemas:
+    actions_list:
+      type: object
+      x-stoplight:
+        id: 8bhdo07mhevyn
+      properties:
+        total_record_count:
+          type: number
+          x-stoplight:
+            id: q703a2i7gvk06
+          description: 'The total number of records across all pages for the search filter. When searching for a collection of resources, this is returned on the first page only and when the date range is a month or less.'
+          example: 1000
+        current_page_size:
+          type: number
+          x-stoplight:
+            id: ztcr1dqx08z8l
+          description: The total number of records returned on the current page. If current_page_size is less than the page_size using in the querystring then this is the final page for that search.
+          example: 564
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_c4c0df11039c48a9b63701adeaa296c3
+          minLength: 1
+          maxLength: 50
+        merchant_name:
+          type: string
+          description: A meaningful label for the merchant set by Global Payments.
+          example: Sandbox_merchant_2
+          minLength: 1
+          maxLength: 50
+        filter:
+          type: object
+          properties:
+            from_time_created:
+              type: string
+              x-stoplight:
+                id: g3jamr1p7cqs4
+              example: '2022-05-01'
+              format: date
+              description: |
+                The start time to search for in a range, using the resource time_created value.
+            to_time_created:
+              type: string
+              x-stoplight:
+                id: 461e0zku4tbpa
+              example: '2023-05-01'
+              format: date
+              description: |
+                The end time to search for in a range, using the resource time_created value.
+        paging:
+          title: Paging
+          x-stoplight:
+            id: ozxqtty02787r
+          type: object
+          properties:
+            page:
+              type: number
+              x-stoplight:
+                id: f3yalmtk1ht36
+              description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+              minLength: 1
+              maxLength: 1000
+              default: 1
+              example: 1
+            page_size:
+              type: number
+              x-stoplight:
+                id: c4xjzukdboxq1
+              description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+              example: 5
+              default: 5
+              minimum: 1
+              maximum: 1000
+            order_by:
+              type: string
+              x-stoplight:
+                id: ovazxjcolt61j
+              description: The field to order the list by.
+              example: TIME_CREATED
+              default: TIME_CREATED
+            order:
+              type: string
+              x-stoplight:
+                id: pp5vl4k2xa2fq
+              description: 'The direction of the ordering of the entire list, ASC or DESC'
+              example: ASC
+              enum:
+                - ASC
+                - DESC
+        actions:
+          type: array
+          description: A list of action records.
+          items:
+            type: object
+            x-stoplight:
+              id: k6t1igvnms3n7
+            properties:
+              id:
+                type: string
+                description: ID of the action that was executed that initialed the activity this notification is providing an update on.
+                example: ACT_124234234234234234
+              type:
+                type: string
+                description: The type of action that was executed that initialed the activity this notification is providing an update on.
+                example: MERCHANT_EDIT
+                enum:
+                  - MERCHANT_EDIT
+                  - etc.
+              time_created:
+                type: string
+                description: The time the action that initialed the activity this notification was executed.
+                format: date-time
+              resource:
+                type: string
+                description: The resource the action is directly related to.
+              resource_id:
+                type: string
+                description: The id of the resource the action is directly related to.
+              resource_status:
+                type: string
+                description: The status of the resource the action is directly related to.
+              version:
+                type: string
+                description: The version of the platform the action relates to.
+              http_response_code:
+                type: string
+                description: The HTTP response code for the action.
+              response_code:
+                type: string
+                description: The error code of the action if the action resulted in an error.
+              app_id:
+                type: string
+                description: The id of the app that is being used to execute and sign the action
+              app_name:
+                type: string
+                description: The name of the app that is being used to execute and sign the action
+              merchant_name:
+                type: string
+                description: A meaningful label for the merchant set by Global Payments.
+                example: Sandbox_merchant_2
+                minLength: 1
+                maxLength: 50
+              account_name:
+                type: string
+                description: A meaningful label for the merchant account set by Global Payments.
+                example: transaction_processing
+                minLength: 1
+                maxLength: 50
+        action:
+          type: object
+          x-stoplight:
+            id: 8kccvhhqblle1
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              type: string
+              description: |
+                Indicates the specific action taken.
+                * `ACTION_LIST` - Get a list of actions
+                * `ACTION_SINGLE` - Get a single action
+              example: TRANSFER
+              enum:
+                - TRANSFER
+                - etc.
+            time_created:
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+                - DECLINED
+                - PENDING
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+    actions_list_single:
+      type: object
+      x-stoplight:
+        id: k6t1igvnms3n7
+      properties:
+        id:
+          type: string
+          description: ID of the action that was executed that initialed the activity this notification is providing an update on.
+          example: ACT_124234234234234234
+        type:
+          type: string
+          description: The type of action that was executed that initialed the activity this notification is providing an update on.
+          example: MERCHANT_EDIT
+          enum:
+            - MERCHANT_EDIT
+            - etc.
+        time_created:
+          type: string
+          description: The time the action that initialed the activity this notification was executed.
+          format: date-time
+        resource:
+          type: string
+          description: The resource the action is directly related to.
+        resource_id:
+          type: string
+          description: The id of the resource the action is directly related to.
+        resource_status:
+          type: string
+          description: The status of the resource the action is directly related to.
+        version:
+          type: string
+          description: The version of the platform the action relates to.
+        http_response_code:
+          type: string
+          description: The HTTP response code for the action.
+        response_code:
+          type: string
+          description: The error code of the action if the action resulted in an error.
+        app_id:
+          type: string
+          description: The id of the app that is being used to execute and sign the action
+        app_name:
+          type: string
+          description: The name of the app that is being used to execute and sign the action
+        merchant_name:
+          type: string
+          description: A meaningful label for the merchant set by Global Payments.
+          example: Sandbox_merchant_2
+          minLength: 1
+          maxLength: 50
+        account_name:
+          type: string
+          description: A meaningful label for the merchant account set by Global Payments.
+          example: transaction_processing
+          minLength: 1
+          maxLength: 50
+    action_single:
+      type: object
+      x-stoplight:
+        id: os2g3k739vkco
+      properties:
+        id:
+          type: string
+          description: ID of the action that was executed that initialed the activity this notification is providing an update on.
+          example: ACT_124234234234234234
+        type:
+          type: string
+          description: The type of action that was executed that initialed the activity this notification is providing an update on.
+          example: MERCHANT_EDIT
+          enum:
+            - MERCHANT_EDIT
+            - etc.
+        time_created:
+          type: string
+          description: The time the action that initialed the activity this notification was executed.
+          format: date-time
+        resource:
+          type: string
+          description: The resource the action is directly related to.
+        resource_id:
+          type: string
+          description: The id of the resource the action is directly related to.
+        resource_parent_id:
+          type: string
+          description: The id of the parent resource the action is relates to.
+        resource_status:
+          type: string
+          description: The status of the resource the action is directly related to.
+        resource_request_url:
+          type: string
+          description: The URL the action was executed to.
+        version:
+          type: string
+          description: The version of the platform the action relates to.
+        http_response_code:
+          type: string
+          description: The HTTP response code for the action.
+        response_code:
+          type: string
+          description: The error code of the action if the action resulted in an error.
+        response_detailed_code:
+          type: string
+          description: The detailed error code of the action provides more detail on why the action erred.
+        response_detailed_message:
+          type: string
+          description: A verbal description of the error which will help users of the platform understand the error.
+        app_id:
+          type: string
+          description: The id of the app that is being used to execute and sign the action
+        app_name:
+          type: string
+          description: The name of the app that is being used to execute and sign the action
+        email:
+          type: string
+          description: Email registered with the application that was used to access this token.
+          minLength: 1
+          maxLength: 50
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_c4c0df11039c48a9b63701adeaa296c3
+          minLength: 1
+          maxLength: 50
+        merchant_name:
+          type: string
+          description: A meaningful label for the merchant set by Global Payments.
+          example: Sandbox_merchant_2
+          minLength: 1
+          maxLength: 50
+        account_id:
+          type: string
+          description: A unique identifier for the merchant account set by Global Payments.
+          example: TRA_86920f927028745yt34d077d88beb29b
+          minLength: 1
+          maxLength: 50
+        account_name:
+          type: string
+          description: A meaningful label for the merchant account set by Global Payments.
+          example: transaction_processing
+          minLength: 1
+          maxLength: 50
+        source_location:
+          type: string
+          description: This indicates the IP address of the source or origin of the action.
+        destination_location:
+          type: string
+          description: This indicates the IP address of the destination the action is being sent to.
+        message_received:
+          type: string
+          description: The JSON message received by the platform for this action.
+        message_sent:
+          type: string
+          description: The JSON message returned by the platform for this action.
+        metrics:
+          type: string
+          description: The X-GP header fields captured for this action.
+        total_time_milliseconds:
+          type: string
+          description: The total time in milliseconds it took the action to complete.
+        total_time_downstream_milliseconds:
+          type: string
+          description: The time in milliseconds it took the downstream platform to complete the action.
+        action:
+          type: object
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              type: string
+              description: |
+                Indicates the specific action taken.
+                * `ACTION_LIST` - Get a list of actions
+                * `ACTION_SINGLE` - Get a single action
+              example: TRANSFER
+              enum:
+                - TRANSFER
+                - etc.
+            time_created:
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+                - DECLINED
+                - PENDING
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []

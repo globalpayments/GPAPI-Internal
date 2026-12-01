@@ -1,0 +1,3767 @@
+openapi: 3.1.0
+x-stoplight:
+  id: 12jyvg3m8howv
+info:
+  x-gp-yaml-file-version: 1
+  title: Orders
+  description: 'Orders allow an embedded partner to order devices for merchants, check the price of a potential order, and track device shipments.'
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Create an Order
+  - name: Get Orders
+  - name: Get an Order
+  - name: Complete an Order
+paths:
+  '/merchants/{id}/orders':
+    post:
+      summary: Create an Order
+      operationId: createOrder
+      x-stoplight:
+        id: we5587g8fenh3
+      description: 'Allows an embedded partner to order a device used for card present transactions or check the price of a potential order. '
+      tags:
+        - Create an Order
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: X-GP-Idempotency
+          in: header
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+          description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+        - name: id
+          in: path
+          description: This is the merchant id to uniquely identify the entity on the Global Payments system.
+          required: true
+          schema:
+            type: string
+            description: A unique identifier for the merchant set by Global Payments.
+            example: MER_31087d9c-e68c-4389-9f13-39378e166ea5
+            maxLength: 50
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              x-stoplight:
+                id: ulbvnryk4vgrl
+              properties:
+                products:
+                  type: object
+                  x-stoplight:
+                    id: ih2dhtr9a6nz7
+                  properties:
+                    id:
+                      x-stoplight:
+                        id: wqqzg2tmvxkz6
+                      type: string
+                      description: Unique platform generated id used to uniquely reference a product on the platform.
+                      example: PRO_TRA_CP-US-CARD-A920_SP
+                      minLength: 5
+                      maxLength: 50
+                    name:
+                      x-stoplight:
+                        id: rz8n20wdb26jp
+                      type: string
+                      description: Unique Global Payments generated name used to uniquely reference a product on the Global Payments system.
+                    device:
+                      type: object
+                      x-stoplight:
+                        id: 3f1bvp2s9nljn
+                      properties:
+                        quantity:
+                          x-stoplight:
+                            id: 9ah6kg2ho5m3f
+                          type: string
+                          description: The quantity of the specified product ordered. Currently the quantity is limited to 1 per order.
+                          example: '1'
+                          minLength: 1
+                          maxLength: 2
+                        manufacturer_model:
+                          x-stoplight:
+                            id: 232s8bwycoaum
+                          type: string
+                          description: The name of the device being reuested
+                          example: A920
+                        account_name_format:
+                          x-stoplight:
+                            id: 5kx1vg7pqpe8y
+                          type: string
+                          description: |
+                            The format of the name for the Global Payment's account that will be linked to the device ordered.
+                            * `SERIAL_NUMBER` - indicates that the name of the account will be the serial number of the device. The device has a static serial number.
+                            * `V_NUMBER` - indicates that the name of the account will be the v number of the device. The v number is a unique value created to associate a device with an account.
+                            * `RANDOM_STRING` - indicates that the name of the account will be a random string.
+                          example: SERIAL_NUMBER
+                          enum:
+                            - SERIAL_NUMBER
+                            - V_NUMBER
+                            - RANDOM_STRING
+                          maxLength: 50
+                pricing_profile:
+                  x-stoplight:
+                    id: 1gozzq0cr8xjf
+                  type: string
+                  description: The pricing profile the ordering merchant is configured for. Only required if the merchant has changed to a new pricing profile after boarding.
+                  example: test
+                  maxLength: 255
+                status:
+                  x-stoplight:
+                    id: lly4q1wk8enhs
+                  title: status_ORDERS.status.request
+                  description: |-
+                    The only option for an orders request is FOR_REVIEW.
+                    * `FOR_REIVEW` -  When passed in order request body, the price of the potential order will be shown. Device will not be requested until order has been completed (see complete order).
+                  enum:
+                    - FOR_REVIEW
+                addresses:
+                  type: object
+                  x-stoplight:
+                    id: ddnyro62cgu8l
+                  properties:
+                    functions:
+                      x-stoplight:
+                        id: b6pnyghmq4r6y
+                      type: string
+                      description: |
+                        Describes the functions that an address can have.
+                        * BUSINESS - The business address of the merchant.
+                        * SHIPPING - The address product is sent to.
+                      example: SHIPPING
+                      enum:
+                        - SHIPPING
+                        - BUSINESS
+                      minLength: 1
+                      maxLength: 50
+                    name:
+                      x-stoplight:
+                        id: gxmrp2e9vb6l3
+                      type: string
+                      description: The name associated with the address.
+                      example: John Doe
+                      minLength: 1
+                      maxLength: 50
+                    email:
+                      x-stoplight:
+                        id: d923k4mtd99gm
+                      type: string
+                      description: the email address associated with the address.
+                      example: Gerda.Johnston43@yahoo.com
+                      minLength: 1
+                      maxLength: 50
+                    line_1:
+                      x-stoplight:
+                        id: tcj175vjd6ifx
+                      type: string
+                      description: First line of the address.
+                      example: 123 Merchant Street
+                      minLength: 1
+                      maxLength: 50
+                    line_2:
+                      x-stoplight:
+                        id: xey3y3jsmqdf3
+                      type: string
+                      description: Second line of the address.
+                      example: Suite 2
+                      maxLength: 50
+                    line_3:
+                      x-stoplight:
+                        id: 1cj1oemedjik9
+                      type: string
+                      description: Third line of the address.
+                      example: foyer
+                      maxLength: 50
+                    city:
+                      x-stoplight:
+                        id: fsqg042ef648b
+                      type: string
+                      description: The city associated with the address.
+                      example: Beverly Hills
+                      minLength: 1
+                      maxLength: 50
+                    state:
+                      x-stoplight:
+                        id: nrou1du8vx6wy
+                      type: string
+                      description: 'The state or region of the address. ISO 3166-2 minus the country code itself. For example, US Illinois = IL, or in the case of GB counties Wiltshire = WI or Aberdeenshire = ABD'
+                      example: CA
+                      minLength: 1
+                      maxLength: 50
+                    postal_code:
+                      x-stoplight:
+                        id: 4pcm406n9lmeh
+                      type: string
+                      description: The postal code of the address.
+                      example: '90210'
+                      minLength: 1
+                      maxLength: 50
+                    country:
+                      x-stoplight:
+                        id: h6t5wzxnzqh33
+                      type: string
+                      description: The country in ISO-3166-1(alpha-2 code) format.
+                      example: US
+                      maxLength: 2
+                    contact_phone:
+                      type: object
+                      x-stoplight:
+                        id: 5cahtl84w6yxa
+                      properties:
+                        country_code:
+                          x-stoplight:
+                            id: yh63gjxoi3ivf
+                          type: string
+                          description: The country code of the phone number.
+                          example: '01'
+                          minLength: 2
+                          maxLength: 2
+                        subscriber_number:
+                          x-stoplight:
+                            id: td9ovc7v5pmau
+                          type: string
+                          description: The phone number.
+                          example: '8008675309'
+                          minLength: 1
+                          maxLength: 50
+                payment_method:
+                  type: object
+                  x-stoplight:
+                    id: oiodm2us6f1x4
+                  properties:
+                    name:
+                      x-stoplight:
+                        id: 8aargpoamxwjb
+                      type: string
+                      description: First and last name on the card used.
+                      example: John Doe
+                      maxLength: 50
+                    card:
+                      type: object
+                      x-stoplight:
+                        id: odjbfy1td0tb4
+                      properties:
+                        number:
+                          x-stoplight:
+                            id: 6tctnjc4696qp
+                          type: string
+                          description: The card number.
+                          example: '4111111111111111'
+                          maxLength: 50
+                        cvv:
+                          x-stoplight:
+                            id: yqejk6rfk04az
+                          type: string
+                          description: The CVV security code printed on the card.
+                          example: '852'
+                          maxLength: 50
+                        expiry_month:
+                          x-stoplight:
+                            id: 4nrcwrv3xbsvm
+                          type: string
+                          description: The 2 digit expiry date month of the card.
+                          example: '11'
+                          maxLength: 2
+                        expiry_year:
+                          x-stoplight:
+                            id: f0j5l2tovwt63
+                          type: string
+                          description: The 2 digit expiry date year of the card.
+                          example: '25'
+                          maxLength: 2
+                        avs_postal_code:
+                          x-stoplight:
+                            id: yef493ogc6nm8
+                          type: string
+                          description: The billing postal code
+                          example: '90210'
+                          maxLength: 50
+                notifications:
+                  type: object
+                  x-stoplight:
+                    id: kpd77wq2iyy3e
+                  properties:
+                    status_url:
+                      x-stoplight:
+                        id: viqnn05d4kyke
+                      type: string
+                      description: Indicates to Global Payments where the merchant wants to receive notifications of certain events that occur on the platform.
+                      example: 'https://www.example.com/notifications/status'
+                      minLength: 1
+                      maxLength: 255
+                batch_close_time:
+                  x-stoplight:
+                    id: l890zrg9mk3pm
+                  type: string
+                  description: Specified time to close the Batch
+                  example: '20:00'
+                  minLength: 1
+                  maxLength: 50
+            examples:
+              'Complete full order ':
+                value:
+                  products:
+                    id: PRO_TRA_CP-US-CARD-A920_SP
+                    name: string
+                    device:
+                      quantity: '1'
+                      manufacturer_model: A920
+                      account_name_format: SERIAL_NUMBER
+                  pricing_profile: test
+                  addresses:
+                    functions: SHIPPING
+                    name: John Doe
+                    email: Gerda.Johnston43@yahoo.com
+                    line_1: 123 Merchant Street
+                    line_2: Suite 2
+                    line_3: foyer
+                    city: Beverly Hills
+                    state: CA
+                    postal_code: '90210'
+                    country: US
+                    contact_phone:
+                      country_code: '01'
+                      subscriber_number: '8008675309'
+                  payment_method:
+                    name: John Doe
+                    card:
+                      number: '4111111111111111'
+                      cvv: '852'
+                      expiry_month: '11'
+                      expiry_year: '30'
+                      avs_postal_code: '90210'
+                  notifications:
+                    status_url: 'https://www.example.com/notifications/status'
+              'Check order price ':
+                value:
+                  products:
+                    id: PRO_TRA_CP-US-CARD-A920_SP
+                    name: string
+                    device:
+                      quantity: '1'
+                      manufacturer_model: A920
+                      account_name_format: SERIAL_NUMBER
+                  pricing_profile: test
+                  status: FOR_REVIEW
+                  addresses:
+                    functions: SHIPPING
+                    name: John Doe
+                    email: Gerda.Johnston43@yahoo.com
+                    line_1: 123 Merchant Street
+                    line_2: Suite 2
+                    line_3: foyer
+                    city: Beverly Hills
+                    state: CA
+                    postal_code: '90210'
+                    country: US
+                    contact_phone:
+                      country_code: '01'
+                      subscriber_number: '8008675309'
+                  payment_method:
+                    name: John Doe
+                    card:
+                      number: '4111111111111111'
+                      cvv: '852'
+                      expiry_month: '11'
+                      expiry_year: '30'
+                      avs_postal_code: '90210'
+                  notifications:
+                    status_url: 'https://www.example.com/notifications/status'
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                name: Content-type
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: application/json
+                  example: application/json
+                description: Format of the message body.
+            Content-Encoding:
+              schema:
+                name: Content-Encoding
+                in: header
+                required: false
+                schema:
+                  type: string
+                  default: gzip
+                  example: gzip
+                description: Indicates the message compression algorithm
+            X-GP-Version:
+              schema:
+                name: X-GP-Version
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: '2021-03-22'
+                  example: '2021-03-22'
+                  minLength: 1
+                  maxLength: 50
+                description: The version of the API to execute the request.
+          content:
+            application/json:
+              schema:
+                type: object
+                x-stoplight:
+                  id: c3f4gsuxosg3y
+                properties:
+                  id:
+                    x-stoplight:
+                      id: rdc5pbnbcf9tp
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+                  merchant_id:
+                    x-stoplight:
+                      id: d9r2emqpb2ca2
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: MER_c4c0df11039c48a9b63701adeaa296c3
+                  merchant_name:
+                    x-stoplight:
+                      id: xkqy8xxwt7o36
+                    type: string
+                    description: The merchant name of the account that sent the transfer.
+                    example: Curtis_Douglas49
+                  status:
+                    x-stoplight:
+                      id: ibvygswtv2i8h
+                    type: string
+                    description: |
+                      The overall status of the instance of the resource.
+                      * `INITIATED` - indicates that the order request has been submitted for fulfillment.
+                      * `IN_PROGRESS` - indicates that order request was successful, an account has been created and a device will be shipped.
+                      * `FULFILLED` - indicates that the device has been shipped.
+                      * `FAILED` - indicates that there was an error processing the order request.
+                      * `FOR_REIVEW` - When passed in order request body, the price of the potential order will be shown. Device will not be requrested until order has been completed (see complete order).
+                      * `UNDER_REIVEW` - The price of the potential order is availabe for review. Device will not be shipped until order has been completed (see complete order).
+                    example: INITIATED
+                    enum:
+                      - INITIATED
+                      - IN_PROGRESS
+                      - FULFILLED
+                      - FAILED
+                  tax_amount:
+                    x-stoplight:
+                      id: nmwcmwe19xvnr
+                    type: string
+                    description: The total amouint of tax charged for the order
+                    example: '299'
+                  tax_percentage:
+                    x-stoplight:
+                      id: jzzg5nasmhd0b
+                    type: string
+                    description: The tax percentage charged for the order
+                  total_amount:
+                    x-stoplight:
+                      id: lln59dezn97o2
+                    type: string
+                    description: Total Amount of an order
+                  time_created:
+                    x-stoplight:
+                      id: 2urcbftktii6k
+                    type: string
+                    description: GP API specific created time indicating when the instance of the resource was created.
+                    example: '2023-03-10T13:14:48.386Z'
+                    format: date-time
+                  time_last_updated:
+                    x-stoplight:
+                      id: ox1uufkeryg2f
+                    type: string
+                    description: GP API specific last updated time when the instance of the resource was last updated.
+                    example: '2023-03-10T13:14:48.386Z'
+                    format: date-time
+                  products:
+                    type: object
+                    x-stoplight:
+                      id: 5sle6ehc37bpk
+                    properties:
+                      id:
+                        x-stoplight:
+                          id: 7u6e80c130mx4
+                        type: string
+                        description: Unique platform generated id used to uniquely reference a product on the platform.
+                        example: PRO_TRA_CP-US-CARD-A920_SP
+                        minLength: 5
+                        maxLength: 50
+                      name:
+                        x-stoplight:
+                          id: i5f3wzjfg3xe0
+                        type: string
+                        description: Unique Global Payments generated name used to uniquely reference a product on the Global Payments system.
+                      quantity:
+                        x-stoplight:
+                          id: rq6wgvob54izw
+                        type: string
+                        description: The quantity of the specified product ordered. Currently the quantity is limited to 1 per order.
+                        example: '1'
+                        minLength: 1
+                        maxLength: 2
+                      manufacturer_model:
+                        x-stoplight:
+                          id: acdps232oyp9g
+                        type: string
+                        description: The name of the device being reuested
+                        example: A920
+                      amount:
+                        x-stoplight:
+                          id: 5t8mufw4lwwf0
+                        type: string
+                        description: Amount or cost associated with the product
+                        example: '500'
+                  addresses:
+                    type: object
+                    x-stoplight:
+                      id: qhjw69a5no7n7
+                    properties:
+                      functions:
+                        x-stoplight:
+                          id: n7jivjirewy76
+                        type: string
+                        description: |
+                          Describes the functions that an address can have.
+                          * BUSINESS - The business address of the merchant.
+                          * SHIPPING - The address product is sent to.
+                        example: SHIPPING
+                        enum:
+                          - SHIPPING
+                          - BUSINESS
+                        minLength: 1
+                        maxLength: 50
+                      name:
+                        x-stoplight:
+                          id: z6m0awwzxb59q
+                        type: string
+                        description: The name associated with the address.
+                        example: John Doe
+                        minLength: 1
+                        maxLength: 50
+                      email:
+                        x-stoplight:
+                          id: 0fyud6g11mtmy
+                        type: string
+                        description: the email address associated with the address.
+                        example: Gerda.Johnston43@yahoo.com
+                        minLength: 1
+                        maxLength: 50
+                      line_1:
+                        x-stoplight:
+                          id: cxgxbic26iyim
+                        type: string
+                        description: First line of the address.
+                        example: 123 Merchant Street
+                        minLength: 1
+                        maxLength: 50
+                      line_2:
+                        x-stoplight:
+                          id: sjh17ptwjr8pp
+                        type: string
+                        description: Second line of the address.
+                        example: Suite 2
+                        maxLength: 50
+                      line_3:
+                        x-stoplight:
+                          id: rj51n2jpa8yri
+                        type: string
+                        description: Third line of the address.
+                        example: foyer
+                        maxLength: 50
+                      city:
+                        x-stoplight:
+                          id: non48umyse3ja
+                        type: string
+                        description: The city associated with the address.
+                        example: Beverly Hills
+                        minLength: 1
+                        maxLength: 50
+                      state:
+                        x-stoplight:
+                          id: putqsmb3ein1s
+                        type: string
+                        description: 'The state or region of the address. ISO 3166-2 minus the country code itself. For example, US Illinois = IL, or in the case of GB counties Wiltshire = WI or Aberdeenshire = ABD'
+                        example: CA
+                        minLength: 1
+                        maxLength: 50
+                      postal_code:
+                        x-stoplight:
+                          id: i3sjf0dq0u08g
+                        type: string
+                        description: The postal code of the address.
+                        example: '90210'
+                        minLength: 1
+                        maxLength: 50
+                      country:
+                        x-stoplight:
+                          id: eu0illae9iseo
+                        type: string
+                        description: The country in ISO-3166-1(alpha-2 code) format.
+                        example: US
+                        maxLength: 2
+                      contact_phone:
+                        type: object
+                        x-stoplight:
+                          id: q0vpi5lv3iipd
+                        properties:
+                          country_code:
+                            x-stoplight:
+                              id: s5e9rh313txgl
+                            type: string
+                            description: The country code of the phone number.
+                            example: '01'
+                            minLength: 2
+                            maxLength: 2
+                          subscriber_number:
+                            x-stoplight:
+                              id: ewfnnckqme9kn
+                            type: string
+                            description: The phone number.
+                            example: '8008675309'
+                            minLength: 1
+                            maxLength: 50
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: kee62ug9dr3rf
+                    properties:
+                      id:
+                        x-stoplight:
+                          id: ldypsk1ucoli4
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        x-stoplight:
+                          id: 6b9tvls9p6tr0
+                        type: string
+                        description: |
+                          Indicates the specific action taken.
+                          *`ORDER_INITIATED` - indicates an order action has been initiated.
+                          * `ORDER_PRICE` - indicates the price of the order is being checked.
+                          *`ORDER_STATUS_NOTIFICATION` - indicates an a webhook to notify of an updated order status.
+                          * `ORDER_LIST`
+                        example: ORDER_INITIATED
+                        enum:
+                          - ORDER_INITIATED
+                          - ORDER_STATUS_NOTIFICATION
+                          - ORDER_PRICE
+                          - ORDER_SINGLE
+                          - ORDER_LIST
+                      time_created:
+                        x-stoplight:
+                          id: i3h08hplcmbnn
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                      result_code:
+                        x-stoplight:
+                          id: sr6b79r13izy2
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - DECLINED
+                      app_id:
+                        x-stoplight:
+                          id: 83x4t83snl3q2
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name:
+                        x-stoplight:
+                          id: hl1zfileolkyx
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+              examples:
+                'Complete full order ':
+                  value:
+                    id: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+                    merchant_id: MER_c4c0df11039c48a9b63701adeaa296c3
+                    merchant_name: Curtis_Douglas49
+                    status: INITIATED
+                    time_created: '2023-03-10T13:14:48.386Z'
+                    time_last_updated: '2023-03-10T13:14:48.386Z'
+                    action:
+                      id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type: ORDER_INITIATED
+                      time_created: '2021-05-03T21:23:39.718Z'
+                      result_code: SUCCESS
+                      app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name: my_lovely_app
+                Check order price:
+                  value:
+                    id: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+                    merchant_id: MER_c4c0df11039c48a9b63701adeaa296c3
+                    merchant_name: Curtis_Douglas49
+                    status: UNDER_REVIEW
+                    tax_amount: '0'
+                    tax_percentage: '0'
+                    total_amount: '0'
+                    time_created: '2023-03-10T13:14:48.386Z'
+                    time_last_updated: '2023-03-10T13:14:48.386Z'
+                    products:
+                      id: PRO_TRA_CP-US-CARD-A920_SP
+                      name: string
+                      quantity: '1'
+                      manufacturer_model: A920
+                      amount: '0'
+                    addresses:
+                      functions: SHIPPING
+                      name: John Doe
+                      email: Gerda.Johnston43@yahoo.com
+                      line_1: 123 Merchant Street
+                      line_2: Suite 2
+                      line_3: foyer
+                      city: Beverly Hills
+                      state: CA
+                      postal_code: '90210'
+                      country: US
+                      contact_phone:
+                        country_code: '01'
+                        subscriber_number: '8008675309'
+                    action:
+                      id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type: ORDER_PRICE
+                      time_created: '2021-05-03T21:23:39.718Z'
+                      result_code: SUCCESS
+                      app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name: my_lovely_app
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+    get:
+      operationId: getOrders
+      summary: Get a list of Orders
+      description: Get a list of orders made for a particular merchant. Page through the result set to access all records.
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: X-GP-Idempotency
+          in: header
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+          description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+        - name: id
+          in: path
+          description: This is the merchant id to uniquely identify the entity on the Global Payments system.
+          required: true
+          schema:
+            type: string
+            description: A unique identifier for the merchant set by Global Payments.
+            example: MER_31087d9c-e68c-4389-9f13-39378e166ea5
+            maxLength: 50
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                name: Content-type
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: application/json
+                  example: application/json
+                description: Format of the message body.
+            Content-Encoding:
+              schema:
+                name: Content-Encoding
+                in: header
+                required: false
+                schema:
+                  type: string
+                  default: gzip
+                  example: gzip
+                description: Indicates the message compression algorithm
+            X-GP-Version:
+              schema:
+                name: X-GP-Version
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: '2021-03-22'
+                  example: '2021-03-22'
+                  minLength: 1
+                  maxLength: 50
+                description: The version of the API to execute the request.
+          content:
+            application/json:
+              schema:
+                type: object
+                x-stoplight:
+                  id: syappliabxtos
+                properties:
+                  total_record_count:
+                    type: number
+                    x-stoplight:
+                      id: q703a2i7gvk06
+                    description: 'The total number of records across all pages for the search filter. When searching for a collection of resources, this is returned on the first page only and when the date range is a month or less.'
+                    example: 1000
+                  current_page_size:
+                    type: number
+                    x-stoplight:
+                      id: ztcr1dqx08z8l
+                    description: The total number of records returned on the current page. If current_page_size is less than the page_size using in the querystring then this is the final page for that search.
+                    example: 564
+                  merchant_id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: MER_c4c0df11039c48a9b63701adeaa296c3
+                  merchant_name:
+                    type: string
+                    description: The merchant name of the account that sent the transfer.
+                    example: Curtis_Douglas49
+                  account_id:
+                    type: string
+                    description: A unique identifier for the account set by Global Payments.
+                    example: TRA_6491c2bb5c5344f28a053f7698e522e9
+                  account_name:
+                    type: string
+                    description: A unique identifier for the account set by Global Payments.
+                    example: transaciton processing
+                  filter:
+                    type: object
+                    properties:
+                      from__time_created:
+                        x-stoplight:
+                          id: xn7j2pu4vglyg
+                        title: from_time_created_ORDERS.filter.from_time_created
+                        type: string
+                        format: date
+                        description: 'The start date and time to search for in a range, using the resource time_created value.'
+                      to_time_created:
+                        x-stoplight:
+                          id: 6xwyqug9x4ihm
+                        type: string
+                        example: '2023-05-01'
+                        format: date
+                        description: |
+                          The end time to search for in a range, using the resource time_created value.
+                      id:
+                        x-stoplight:
+                          id: 9m5tg9ay43a03
+                        title: id_ORDERS.filter.id
+                        type: string
+                        description: A unique identifier for the merchant set by Global Payments.
+                        example: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+                      status:
+                        x-stoplight:
+                          id: d3g0mevovhhja
+                        title: status_ORDERS.filter.status
+                        enum:
+                          - INITIATED
+                          - IN_PROGRESS
+                          - FULFILLED
+                          - FAILED
+                          - UNDER_REVIEW
+                        description: |2-
+                           The overall status of the instance of the resource.
+                                            * `INITIATED` - indicates that the order request has been submitted for fulfillment.  
+                                            * `IN_PROGRESS` -  indicates that order request was successful, an account has been created and a device will be shipped. 
+                                            * `FULFILLED` -  indicates that the device has been shipped.
+                                            * `FAILED` -  indicates that there was an error processing the order request. 
+                                            * `UNDER_REIVEW` -  The price of the potential order is availabe for review. Device will not be shipped until order has been completed (see complete order). 
+                  paging:
+                    title: Paging
+                    x-stoplight:
+                      id: ozxqtty02787r
+                    type: object
+                    properties:
+                      page:
+                        x-stoplight:
+                          id: 86mq4zs3pb8cp
+                        type: number
+                        description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+                        minLength: 1
+                        maxLength: 1000
+                        default: 1
+                        example: 1
+                      page_size:
+                        x-stoplight:
+                          id: rlvffsq5rc7uk
+                        type: number
+                        description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+                        example: 5
+                        default: 5
+                        minimum: 1
+                        maximum: 1000
+                      order_by:
+                        x-stoplight:
+                          id: q2sjyjvv6knvw
+                        type: string
+                        description: The field to order the list by.
+                        example: TIME_CREATED
+                        default: TIME_CREATED
+                      order:
+                        x-stoplight:
+                          id: t6ixqppp8ofrn
+                        type: string
+                        description: 'The direction of the ordering of the entire list, ASC or DESC'
+                        example: ASC
+                        enum:
+                          - ASC
+                          - DESC
+                  orders:
+                    type: array
+                    x-stoplight:
+                      id: k6kqvg0wwucv0
+                    items:
+                      x-stoplight:
+                        id: s11gmh2p7gtsu
+                      type: object
+                      properties:
+                        id:
+                          x-stoplight:
+                            id: futn2od3pn9bw
+                          type: string
+                          description: A unique identifier for the merchant set by Global Payments.
+                          example: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+                        merchant_id:
+                          type: string
+                          description: A unique identifier for the merchant set by Global Payments.
+                          example: MER_c4c0df11039c48a9b63701adeaa296c3
+                          x-stoplight:
+                            id: ii3ebpla8drl6
+                        merchant_name:
+                          type: string
+                          description: The merchant name of the account that sent the transfer.
+                          example: Curtis_Douglas49
+                          x-stoplight:
+                            id: wb8bkl4pa1737
+                        status:
+                          x-stoplight:
+                            id: n6cw4f4xlogbx
+                          type: string
+                          description: |
+                            The overall status of the instance of the resource.
+                            * `INITIATED` - indicates that the order request has been submitted for fulfillment.
+                            * `IN_PROGRESS` - indicates that order request was successful, an account has been created and a device will be shipped.
+                            * `FULFILLED` - indicates that the device has been shipped.
+                            * `FAILED` - indicates that there was an error processing the order request.
+                            * `FOR_REIVEW` - When passed in order request body, the price of the potential order will be shown. Device will not be requrested until order has been completed (see complete order).
+                            * `UNDER_REIVEW` - The price of the potential order is availabe for review. Device will not be shipped until order has been completed (see complete order).
+                          example: INITIATED
+                          enum:
+                            - INITIATED
+                            - IN_PROGRESS
+                            - FULFILLED
+                            - FAILED
+                        account_id:
+                          type: string
+                          description: A unique identifier for the account set by Global Payments.
+                          example: TRA_6491c2bb5c5344f28a053f7698e522e9
+                          x-stoplight:
+                            id: gbzkqbdhbfuxs
+                        account_name:
+                          type: string
+                          description: A unique identifier for the account set by Global Payments.
+                          example: transaciton processing
+                          x-stoplight:
+                            id: 4gk5dpc46mfe5
+                        time_created:
+                          x-stoplight:
+                            id: 2mczdmsmu5gq6
+                          type: string
+                          description: GP API specific created time indicating when the instance of the resource was created.
+                          example: '2023-03-10T13:14:48.386Z'
+                          format: date-time
+                        time_last_updated:
+                          x-stoplight:
+                            id: vitaxhykr9e0j
+                          type: string
+                          description: GP API specific last updated time when the instance of the resource was last updated.
+                          example: '2023-03-10T13:14:48.386Z'
+                          format: date-time
+                        reference:
+                          x-stoplight:
+                            id: w96sigqx49t9a
+                          type: string
+                          description: Merchant defined field to reference the order
+                  action:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        type: string
+                        description: |
+                          Indicates the specific action taken.
+                          *`ORDER_INITIATED` - indicates an order action has been initiated.
+                          * `ORDER_PRICE` - indicates the price of the order is being checked.
+                          *`ORDER_STATUS_NOTIFICATION` - indicates an a webhook to notify of an updated order status.
+                          * `ORDER_LIST`
+                        example: ORDER_INITIATED
+                        enum:
+                          - ORDER_INITIATED
+                          - ORDER_STATUS_NOTIFICATION
+                          - ORDER_PRICE
+                          - ORDER_SINGLE
+                          - ORDER_LIST
+                      time_created:
+                        type: string
+                        description: GP API specific created time indicating when the instance of the resource was created.
+                        example: '2023-03-10T13:14:48.386Z'
+                        format: date-time
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - DECLINED
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+      x-stoplight:
+        id: zxilk90nnfvmc
+      tags:
+        - Get Orders
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+  '/merchants/{id}/orders/{ORD_id}':
+    get:
+      operationId: getOrder
+      summary: Get info about a Order
+      description: Get info about an Order event on the Global Payments system.
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: X-GP-Idempotency
+          in: header
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+          description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            description: A unique identifier for the merchant set by Global Payments.
+            example: MER_31087d9c-e68c-4389-9f13-39378e166ea5
+            maxLength: 50
+        - name: ORD_id
+          in: path
+          required: true
+          schema:
+            type: string
+            description: A unique identifier for the merchant set by Global Payments.
+            example: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                name: Content-type
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: application/json
+                  example: application/json
+                description: Format of the message body.
+            Content-Encoding:
+              schema:
+                name: Content-Encoding
+                in: header
+                required: false
+                schema:
+                  type: string
+                  default: gzip
+                  example: gzip
+                description: Indicates the message compression algorithm
+            X-GP-Version:
+              schema:
+                name: X-GP-Version
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: '2021-03-22'
+                  example: '2021-03-22'
+                  minLength: 1
+                  maxLength: 50
+                description: The version of the API to execute the request.
+          content:
+            application/json:
+              schema:
+                type: object
+                x-stoplight:
+                  id: v698rwu4xne6s
+                properties:
+                  id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+                  merchant_id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: MER_c4c0df11039c48a9b63701adeaa296c3
+                  merchant_name:
+                    type: string
+                    description: The merchant name of the account that sent the transfer.
+                    example: Curtis_Douglas49
+                  status:
+                    type: string
+                    description: |
+                      The overall status of the instance of the resource.
+                      * `INITIATED` - indicates that the order request has been submitted for fulfillment.
+                      * `IN_PROGRESS` - indicates that order request was successful, an account has been created and a device will be shipped.
+                      * `FULFILLED` - indicates that the device has been shipped.
+                      * `FAILED` - indicates that there was an error processing the order request.
+                      * `FOR_REIVEW` - When passed in order request body, the price of the potential order will be shown. Device will not be requrested until order has been completed (see complete order).
+                      * `UNDER_REIVEW` - The price of the potential order is availabe for review. Device will not be shipped until order has been completed (see complete order).
+                    example: INITIATED
+                    enum:
+                      - INITIATED
+                      - IN_PROGRESS
+                      - FULFILLED
+                      - FAILED
+                  tax_amount:
+                    x-stoplight:
+                      id: bh02oczm7r9ba
+                    type: string
+                    description: The total amouint of tax charged for the order
+                    example: '299'
+                  tax_percentage:
+                    x-stoplight:
+                      id: 9xgiva04vqkxw
+                    type: string
+                    description: The tax percentage charged for the order
+                  total_amount:
+                    x-stoplight:
+                      id: i0qo9zfuk1zh4
+                    type: string
+                    description: Total Amount of an order
+                  account_id:
+                    type: string
+                    description: A unique identifier for the account set by Global Payments.
+                    example: TRA_6491c2bb5c5344f28a053f7698e522e9
+                    x-stoplight:
+                      id: 0ujejnhde8uxp
+                  account_name:
+                    type: string
+                    description: A unique identifier for the account set by Global Payments.
+                    example: transaciton processing
+                    x-stoplight:
+                      id: o35bmpxlb7ne2
+                  time_created:
+                    type: string
+                    description: GP API specific created time indicating when the instance of the resource was created.
+                    example: '2023-03-10T13:14:48.386Z'
+                    format: date-time
+                    x-stoplight:
+                      id: ktbugtzrtdefi
+                  time_last_updated:
+                    x-stoplight:
+                      id: tb2uei6zmyh0b
+                    type: string
+                    description: GP API specific last updated time when the instance of the resource was last updated.
+                    example: '2023-03-10T13:14:48.386Z'
+                    format: date-time
+                  reference:
+                    x-stoplight:
+                      id: etre6dzb5twbl
+                    type: string
+                    description: Merchant defined field to reference the order
+                  products:
+                    type: object
+                    x-stoplight:
+                      id: b8y2914a06qbt
+                    properties:
+                      id:
+                        x-stoplight:
+                          id: vkzkljlocomxt
+                        type: string
+                        description: Unique platform generated id used to uniquely reference a product on the platform.
+                        example: PRO_TRA_CP-US-CARD-A920_SP
+                        minLength: 5
+                        maxLength: 50
+                      name:
+                        x-stoplight:
+                          id: jscpnj7061uer
+                        type: string
+                        description: Unique Global Payments generated name used to uniquely reference a product on the Global Payments system.
+                      quantity:
+                        x-stoplight:
+                          id: lqq3jc3cnd1u4
+                        type: string
+                        description: The quantity of the specified product ordered. Currently the quantity is limited to 1 per order.
+                        example: '1'
+                        minLength: 1
+                        maxLength: 2
+                      items:
+                        type: object
+                        x-stoplight:
+                          id: gbl0cnd1zbn7p
+                        properties:
+                          manufacturer_model:
+                            x-stoplight:
+                              id: ck8l09fb6wdue
+                            type: string
+                            description: The manufacturer model or device name of the item being ordered
+                            example: A920
+                          account_name_format:
+                            x-stoplight:
+                              id: yjt79x5nbdyxg
+                            type: string
+                            description: |
+                              The format of the name for the Global Payment's account that will be linked to the device ordered.
+                              * `SERIAL_NUMBER` - indicates that the name of the account will be the serial number of the device. The device has a static serial number.
+                              * `V_NUMBER` - indicates that the name of the account will be the v number of the device. The v number is a unique value created to associate a device with an account.
+                              * `RANDOM_STRING` - indicates that the name of the account will be a random string.
+                            example: SERIAL_NUMBER
+                            enum:
+                              - SERIAL_NUMBER
+                              - V_NUMBER
+                              - RANDOM_STRING
+                            maxLength: 50
+                          amount:
+                            x-stoplight:
+                              id: t9agoxt94frvd
+                            type: string
+                            description: The amount or cost charged.
+                            example: '10000'
+                          serial_number:
+                            x-stoplight:
+                              id: n98mdh072gtwv
+                            type: string
+                            description: The serial number of the device ordered.
+                            example: 123456ASD
+                          tracking_reference:
+                            x-stoplight:
+                              id: hlc6ejwg3rzeq
+                            type: string
+                            description: The tracking reference number of a shipped device.
+                            example: '123412341234'
+                  addresses:
+                    type: object
+                    x-stoplight:
+                      id: f00o5y3aru8ve
+                    properties:
+                      functions:
+                        x-stoplight:
+                          id: 6tz7k0hihr9xq
+                        type: array
+                        items:
+                          x-stoplight:
+                            id: ic45gpz49xuas
+                          enum: []
+                      name:
+                        x-stoplight:
+                          id: 00cxwrxbejgla
+                        type: string
+                        description: The name associated with the address.
+                        example: John Doe
+                        minLength: 1
+                        maxLength: 50
+                      email:
+                        x-stoplight:
+                          id: kfpg1g3fhrsfj
+                        type: string
+                        description: the email address associated with the address.
+                        example: Gerda.Johnston43@yahoo.com
+                        minLength: 1
+                        maxLength: 50
+                      city:
+                        x-stoplight:
+                          id: 46z89dgyf1rw2
+                        type: string
+                        description: The city associated with the address.
+                        example: Beverly Hills
+                        minLength: 1
+                        maxLength: 50
+                      state:
+                        x-stoplight:
+                          id: pbi3oth2tbrw0
+                        type: string
+                        description: 'The state or region of the address. ISO 3166-2 minus the country code itself. For example, US Illinois = IL, or in the case of GB counties Wiltshire = WI or Aberdeenshire = ABD'
+                        example: CA
+                        minLength: 1
+                        maxLength: 50
+                      country:
+                        x-stoplight:
+                          id: 9m2sa9lx7u71t
+                        type: string
+                        description: The country in ISO-3166-1(alpha-2 code) format.
+                        example: US
+                        maxLength: 2
+                      line_1:
+                        x-stoplight:
+                          id: sg02m6ke8szos
+                        type: string
+                        description: First line of the address.
+                        example: 123 Merchant Street
+                        minLength: 1
+                        maxLength: 50
+                      line_2:
+                        x-stoplight:
+                          id: yui77j4f4qkwi
+                        type: string
+                        description: Second line of the address.
+                        example: Suite 2
+                        maxLength: 50
+                      line_3:
+                        x-stoplight:
+                          id: 8zdimxmsjavho
+                        type: string
+                        description: Third line of the address.
+                        example: foyer
+                        maxLength: 50
+                      postal_code:
+                        x-stoplight:
+                          id: pw7cpyekih0ee
+                        type: string
+                        description: The postal code of the address.
+                        example: '90210'
+                        minLength: 1
+                        maxLength: 50
+                      contact_phone:
+                        type: object
+                        x-stoplight:
+                          id: k4uga5aoej7m2
+                        properties:
+                          country_code:
+                            x-stoplight:
+                              id: x976cshojjyfs
+                            type: string
+                            description: The country code of the phone number.
+                            example: '01'
+                            minLength: 2
+                            maxLength: 2
+                          subscriber_number:
+                            x-stoplight:
+                              id: ycvsgl1na5ott
+                            type: string
+                            description: The phone number.
+                            example: '8008675309'
+                            minLength: 1
+                            maxLength: 50
+                  payment_method:
+                    type: object
+                    x-stoplight:
+                      id: eh1vt10vkuyvr
+                    properties:
+                      name:
+                        x-stoplight:
+                          id: d1h9fvgn8z16l
+                        type: string
+                        description: First and last name on the card used.
+                        example: John Doe
+                        maxLength: 50
+                      card:
+                        type: object
+                        x-stoplight:
+                          id: 9wx8jk5unkdo2
+                        properties:
+                          number:
+                            x-stoplight:
+                              id: m2ctyialnrbkt
+                            type: string
+                            description: The card number.
+                            example: '4111111111111111'
+                            maxLength: 50
+                          cvv:
+                            x-stoplight:
+                              id: cgyj47fr5c8ex
+                            type: string
+                            description: The CVV security code printed on the card.
+                            example: '852'
+                            maxLength: 50
+                          expiry_month:
+                            x-stoplight:
+                              id: ce9b93qu1s5nd
+                            type: string
+                            description: The 2 digit expiry date month of the card.
+                            example: '11'
+                            maxLength: 2
+                          expiry_year:
+                            x-stoplight:
+                              id: gie6m2npkyose
+                            type: string
+                            description: The 2 digit expiry date year of the card.
+                            example: '25'
+                            maxLength: 2
+                          avs_postal_code:
+                            x-stoplight:
+                              id: gy4wy2z2bk1vd
+                            type: string
+                            description: The billing postal code
+                            example: '90210'
+                            maxLength: 50
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: ftlbfn8ujzg2v
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        x-stoplight:
+                          id: i93vwqc9sptgx
+                      type:
+                        type: string
+                        description: |
+                          Indicates the specific action taken.
+                          *`ORDER_INITIATED` - indicates an order action has been initiated.
+                          * `ORDER_PRICE` - indicates the price of the order is being checked.
+                          *`ORDER_STATUS_NOTIFICATION` - indicates an a webhook to notify of an updated order status.
+                          * `ORDER_LIST`
+                        example: ORDER_INITIATED
+                        enum:
+                          - ORDER_INITIATED
+                          - ORDER_STATUS_NOTIFICATION
+                          - ORDER_PRICE
+                          - ORDER_SINGLE
+                          - ORDER_LIST
+                        x-stoplight:
+                          id: eq8hmo0y76se3
+                      time_created:
+                        type: string
+                        description: GP API specific created time indicating when the instance of the resource was created.
+                        example: '2023-03-10T13:14:48.386Z'
+                        format: date-time
+                        x-stoplight:
+                          id: gq2jqjyuhiu59
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - DECLINED
+                        x-stoplight:
+                          id: 7g2sijo721t9o
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        x-stoplight:
+                          id: 85uydzwetn62e
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+                        x-stoplight:
+                          id: l02mq2pjc1plj
+              examples: {}
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+      x-stoplight:
+        id: 96guzim1p5kay
+      tags:
+        - Get an Order
+  '/merchants/{id}/orders/{ORD_id}/initiation':
+    post:
+      description: 'Complete an order where the price has been checked. This will finalize the order and the device will be shipped. '
+      summary: Complete an Order
+      operationId: completeOrder
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: X-GP-Idempotency
+          in: header
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+          description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            description: A unique identifier for the merchant set by Global Payments.
+            example: MER_31087d9c-e68c-4389-9f13-39378e166ea5
+            maxLength: 50
+        - name: ORD_id
+          in: path
+          required: true
+          schema:
+            type: string
+            description: A unique identifier for the merchant set by Global Payments.
+            example: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+      tags:
+        - Complete an Order
+      x-stoplight:
+        id: lmb4f71gmaeqg
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                name: Content-type
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: application/json
+                  example: application/json
+                description: Format of the message body.
+            Content-Encoding:
+              schema:
+                name: Content-Encoding
+                in: header
+                required: false
+                schema:
+                  type: string
+                  default: gzip
+                  example: gzip
+                description: Indicates the message compression algorithm
+            X-GP-Version:
+              schema:
+                name: X-GP-Version
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: '2021-03-22'
+                  example: '2021-03-22'
+                  minLength: 1
+                  maxLength: 50
+                description: The version of the API to execute the request.
+          content:
+            application/json:
+              schema:
+                title: complete_order_response
+                x-stoplight:
+                  id: fojx35imwcqhl
+                type: object
+                properties:
+                  id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+                    x-stoplight:
+                      id: rm2tx6nxtt422
+                  merchant_id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: MER_c4c0df11039c48a9b63701adeaa296c3
+                    x-stoplight:
+                      id: sw1njzz65g61n
+                  merchant_name:
+                    type: string
+                    description: The merchant name of the account that sent the transfer.
+                    example: Curtis_Douglas49
+                    x-stoplight:
+                      id: l4yvgz6qoqv4c
+                  status:
+                    type: string
+                    description: |
+                      The overall status of the instance of the resource.
+                      * `INITIATED` - indicates that the order request has been submitted for fulfillment.
+                      * `IN_PROGRESS` - indicates that order request was successful, an account has been created and a device will be shipped.
+                      * `FULFILLED` - indicates that the device has been shipped.
+                      * `FAILED` - indicates that there was an error processing the order request.
+                      * `FOR_REIVEW` - When passed in order request body, the price of the potential order will be shown. Device will not be requrested until order has been completed (see complete order).
+                      * `UNDER_REIVEW` - The price of the potential order is availabe for review. Device will not be shipped until order has been completed (see complete order).
+                    example: INITIATED
+                    enum:
+                      - INITIATED
+                      - IN_PROGRESS
+                      - FULFILLED
+                      - FAILED
+                    x-stoplight:
+                      id: 1ta8r8s0ptb43
+                  time_created:
+                    type: string
+                    description: GP API specific created time indicating when the instance of the resource was created.
+                    example: '2023-03-10T13:14:48.386Z'
+                    format: date-time
+                    x-stoplight:
+                      id: ip7952x7fh4tx
+                  time_last_updated:
+                    x-stoplight:
+                      id: c0j1t7thu17c9
+                    type: string
+                    description: GP API specific last updated time when the instance of the resource was last updated.
+                    example: '2023-03-10T13:14:48.386Z'
+                    format: date-time
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: vpee398pkleym
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        x-stoplight:
+                          id: k2vqk2e8epih0
+                      type:
+                        type: string
+                        description: |
+                          Indicates the specific action taken.
+                          *`ORDER_INITIATED` - indicates an order action has been initiated.
+                          * `ORDER_PRICE` - indicates the price of the order is being checked.
+                          *`ORDER_STATUS_NOTIFICATION` - indicates an a webhook to notify of an updated order status.
+                          * `ORDER_LIST`
+                        example: ORDER_INITIATED
+                        enum:
+                          - ORDER_INITIATED
+                          - ORDER_STATUS_NOTIFICATION
+                          - ORDER_PRICE
+                          - ORDER_SINGLE
+                          - ORDER_LIST
+                        x-stoplight:
+                          id: 5y0s9w2m8vw2l
+                      time_created:
+                        x-stoplight:
+                          id: pdag1hn4v5wfi
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - DECLINED
+                        x-stoplight:
+                          id: o4c3eys6qmi6l
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        x-stoplight:
+                          id: fo68dk598w1am
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+                        x-stoplight:
+                          id: zhe7yvw6d5wej
+              examples: {}
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+components:
+  schemas:
+    order_request:
+      type: object
+      x-stoplight:
+        id: ulbvnryk4vgrl
+      properties:
+        products:
+          type: object
+          x-stoplight:
+            id: ih2dhtr9a6nz7
+          properties:
+            id:
+              x-stoplight:
+                id: wqqzg2tmvxkz6
+              type: string
+              description: Unique platform generated id used to uniquely reference a product on the platform.
+              example: PRO_TRA_CP-US-CARD-A920_SP
+              minLength: 5
+              maxLength: 50
+            name:
+              x-stoplight:
+                id: rz8n20wdb26jp
+              type: string
+              description: Unique Global Payments generated name used to uniquely reference a product on the Global Payments system.
+            device:
+              type: object
+              x-stoplight:
+                id: 3f1bvp2s9nljn
+              properties:
+                quantity:
+                  x-stoplight:
+                    id: 9ah6kg2ho5m3f
+                  type: string
+                  description: The quantity of the specified product ordered. Currently the quantity is limited to 1 per order.
+                  example: '1'
+                  minLength: 1
+                  maxLength: 2
+                manufacturer_model:
+                  x-stoplight:
+                    id: 232s8bwycoaum
+                  type: string
+                  description: The name of the device being reuested
+                  example: A920
+                account_name_format:
+                  x-stoplight:
+                    id: 5kx1vg7pqpe8y
+                  type: string
+                  description: |
+                    The format of the name for the Global Payment's account that will be linked to the device ordered.
+                    * `SERIAL_NUMBER` - indicates that the name of the account will be the serial number of the device. The device has a static serial number.
+                    * `V_NUMBER` - indicates that the name of the account will be the v number of the device. The v number is a unique value created to associate a device with an account.
+                    * `RANDOM_STRING` - indicates that the name of the account will be a random string.
+                  example: SERIAL_NUMBER
+                  enum:
+                    - SERIAL_NUMBER
+                    - V_NUMBER
+                    - RANDOM_STRING
+                  maxLength: 50
+        pricing_profile:
+          x-stoplight:
+            id: 1gozzq0cr8xjf
+          type: string
+          description: The pricing profile the ordering merchant is configured for. Only required if the merchant has changed to a new pricing profile after boarding.
+          example: test
+          maxLength: 255
+        status:
+          x-stoplight:
+            id: lly4q1wk8enhs
+          title: status_ORDERS.status.request
+          description: |-
+            The only option for an orders request is FOR_REVIEW.
+            * `FOR_REIVEW` -  When passed in order request body, the price of the potential order will be shown. Device will not be requested until order has been completed (see complete order).
+          enum:
+            - FOR_REVIEW
+        addresses:
+          type: object
+          x-stoplight:
+            id: ddnyro62cgu8l
+          properties:
+            functions:
+              x-stoplight:
+                id: b6pnyghmq4r6y
+              type: string
+              description: |
+                Describes the functions that an address can have.
+                * BUSINESS - The business address of the merchant.
+                * SHIPPING - The address product is sent to.
+              example: SHIPPING
+              enum:
+                - SHIPPING
+                - BUSINESS
+              minLength: 1
+              maxLength: 50
+            name:
+              x-stoplight:
+                id: gxmrp2e9vb6l3
+              type: string
+              description: The name associated with the address.
+              example: John Doe
+              minLength: 1
+              maxLength: 50
+            email:
+              x-stoplight:
+                id: d923k4mtd99gm
+              type: string
+              description: the email address associated with the address.
+              example: Gerda.Johnston43@yahoo.com
+              minLength: 1
+              maxLength: 50
+            line_1:
+              x-stoplight:
+                id: tcj175vjd6ifx
+              type: string
+              description: First line of the address.
+              example: 123 Merchant Street
+              minLength: 1
+              maxLength: 50
+            line_2:
+              x-stoplight:
+                id: xey3y3jsmqdf3
+              type: string
+              description: Second line of the address.
+              example: Suite 2
+              maxLength: 50
+            line_3:
+              x-stoplight:
+                id: 1cj1oemedjik9
+              type: string
+              description: Third line of the address.
+              example: foyer
+              maxLength: 50
+            city:
+              x-stoplight:
+                id: fsqg042ef648b
+              type: string
+              description: The city associated with the address.
+              example: Beverly Hills
+              minLength: 1
+              maxLength: 50
+            state:
+              x-stoplight:
+                id: nrou1du8vx6wy
+              type: string
+              description: 'The state or region of the address. ISO 3166-2 minus the country code itself. For example, US Illinois = IL, or in the case of GB counties Wiltshire = WI or Aberdeenshire = ABD'
+              example: CA
+              minLength: 1
+              maxLength: 50
+            postal_code:
+              x-stoplight:
+                id: 4pcm406n9lmeh
+              type: string
+              description: The postal code of the address.
+              example: '90210'
+              minLength: 1
+              maxLength: 50
+            country:
+              x-stoplight:
+                id: h6t5wzxnzqh33
+              type: string
+              description: The country in ISO-3166-1(alpha-2 code) format.
+              example: US
+              maxLength: 2
+            contact_phone:
+              type: object
+              x-stoplight:
+                id: 5cahtl84w6yxa
+              properties:
+                country_code:
+                  x-stoplight:
+                    id: yh63gjxoi3ivf
+                  type: string
+                  description: The country code of the phone number.
+                  example: '01'
+                  minLength: 2
+                  maxLength: 2
+                subscriber_number:
+                  x-stoplight:
+                    id: td9ovc7v5pmau
+                  type: string
+                  description: The phone number.
+                  example: '8008675309'
+                  minLength: 1
+                  maxLength: 50
+        payment_method:
+          type: object
+          x-stoplight:
+            id: oiodm2us6f1x4
+          properties:
+            name:
+              x-stoplight:
+                id: 8aargpoamxwjb
+              type: string
+              description: First and last name on the card used.
+              example: John Doe
+              maxLength: 50
+            card:
+              type: object
+              x-stoplight:
+                id: odjbfy1td0tb4
+              properties:
+                number:
+                  x-stoplight:
+                    id: 6tctnjc4696qp
+                  type: string
+                  description: The card number.
+                  example: '4111111111111111'
+                  maxLength: 50
+                cvv:
+                  x-stoplight:
+                    id: yqejk6rfk04az
+                  type: string
+                  description: The CVV security code printed on the card.
+                  example: '852'
+                  maxLength: 50
+                expiry_month:
+                  x-stoplight:
+                    id: 4nrcwrv3xbsvm
+                  type: string
+                  description: The 2 digit expiry date month of the card.
+                  example: '11'
+                  maxLength: 2
+                expiry_year:
+                  x-stoplight:
+                    id: f0j5l2tovwt63
+                  type: string
+                  description: The 2 digit expiry date year of the card.
+                  example: '25'
+                  maxLength: 2
+                avs_postal_code:
+                  x-stoplight:
+                    id: yef493ogc6nm8
+                  type: string
+                  description: The billing postal code
+                  example: '90210'
+                  maxLength: 50
+        notifications:
+          type: object
+          x-stoplight:
+            id: kpd77wq2iyy3e
+          properties:
+            status_url:
+              x-stoplight:
+                id: viqnn05d4kyke
+              type: string
+              description: Indicates to Global Payments where the merchant wants to receive notifications of certain events that occur on the platform.
+              example: 'https://www.example.com/notifications/status'
+              minLength: 1
+              maxLength: 255
+        batch_close_time:
+          x-stoplight:
+            id: l890zrg9mk3pm
+          type: string
+          description: Specified time to close the Batch
+          example: '20:00'
+          minLength: 1
+          maxLength: 50
+    order_response:
+      type: object
+      x-stoplight:
+        id: c3f4gsuxosg3y
+      properties:
+        id:
+          x-stoplight:
+            id: rdc5pbnbcf9tp
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+        merchant_id:
+          x-stoplight:
+            id: d9r2emqpb2ca2
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_c4c0df11039c48a9b63701adeaa296c3
+        merchant_name:
+          x-stoplight:
+            id: xkqy8xxwt7o36
+          type: string
+          description: The merchant name of the account that sent the transfer.
+          example: Curtis_Douglas49
+        status:
+          x-stoplight:
+            id: ibvygswtv2i8h
+          type: string
+          description: |
+            The overall status of the instance of the resource.
+            * `INITIATED` - indicates that the order request has been submitted for fulfillment.
+            * `IN_PROGRESS` - indicates that order request was successful, an account has been created and a device will be shipped.
+            * `FULFILLED` - indicates that the device has been shipped.
+            * `FAILED` - indicates that there was an error processing the order request.
+            * `FOR_REIVEW` - When passed in order request body, the price of the potential order will be shown. Device will not be requrested until order has been completed (see complete order).
+            * `UNDER_REIVEW` - The price of the potential order is availabe for review. Device will not be shipped until order has been completed (see complete order).
+          example: INITIATED
+          enum:
+            - INITIATED
+            - IN_PROGRESS
+            - FULFILLED
+            - FAILED
+        tax_amount:
+          x-stoplight:
+            id: nmwcmwe19xvnr
+          type: string
+          description: The total amouint of tax charged for the order
+          example: '299'
+        tax_percentage:
+          x-stoplight:
+            id: jzzg5nasmhd0b
+          type: string
+          description: The tax percentage charged for the order
+        total_amount:
+          x-stoplight:
+            id: lln59dezn97o2
+          type: string
+          description: Total Amount of an order
+        time_created:
+          x-stoplight:
+            id: 2urcbftktii6k
+          type: string
+          description: GP API specific created time indicating when the instance of the resource was created.
+          example: '2023-03-10T13:14:48.386Z'
+          format: date-time
+        time_last_updated:
+          x-stoplight:
+            id: ox1uufkeryg2f
+          type: string
+          description: GP API specific last updated time when the instance of the resource was last updated.
+          example: '2023-03-10T13:14:48.386Z'
+          format: date-time
+        products:
+          type: object
+          x-stoplight:
+            id: 5sle6ehc37bpk
+          properties:
+            id:
+              x-stoplight:
+                id: 7u6e80c130mx4
+              type: string
+              description: Unique platform generated id used to uniquely reference a product on the platform.
+              example: PRO_TRA_CP-US-CARD-A920_SP
+              minLength: 5
+              maxLength: 50
+            name:
+              x-stoplight:
+                id: i5f3wzjfg3xe0
+              type: string
+              description: Unique Global Payments generated name used to uniquely reference a product on the Global Payments system.
+            quantity:
+              x-stoplight:
+                id: rq6wgvob54izw
+              type: string
+              description: The quantity of the specified product ordered. Currently the quantity is limited to 1 per order.
+              example: '1'
+              minLength: 1
+              maxLength: 2
+            manufacturer_model:
+              x-stoplight:
+                id: acdps232oyp9g
+              type: string
+              description: The name of the device being reuested
+              example: A920
+            amount:
+              x-stoplight:
+                id: 5t8mufw4lwwf0
+              type: string
+              description: Amount or cost associated with the product
+              example: '500'
+        addresses:
+          type: object
+          x-stoplight:
+            id: qhjw69a5no7n7
+          properties:
+            functions:
+              x-stoplight:
+                id: n7jivjirewy76
+              type: string
+              description: |
+                Describes the functions that an address can have.
+                * BUSINESS - The business address of the merchant.
+                * SHIPPING - The address product is sent to.
+              example: SHIPPING
+              enum:
+                - SHIPPING
+                - BUSINESS
+              minLength: 1
+              maxLength: 50
+            name:
+              x-stoplight:
+                id: z6m0awwzxb59q
+              type: string
+              description: The name associated with the address.
+              example: John Doe
+              minLength: 1
+              maxLength: 50
+            email:
+              x-stoplight:
+                id: 0fyud6g11mtmy
+              type: string
+              description: the email address associated with the address.
+              example: Gerda.Johnston43@yahoo.com
+              minLength: 1
+              maxLength: 50
+            line_1:
+              x-stoplight:
+                id: cxgxbic26iyim
+              type: string
+              description: First line of the address.
+              example: 123 Merchant Street
+              minLength: 1
+              maxLength: 50
+            line_2:
+              x-stoplight:
+                id: sjh17ptwjr8pp
+              type: string
+              description: Second line of the address.
+              example: Suite 2
+              maxLength: 50
+            line_3:
+              x-stoplight:
+                id: rj51n2jpa8yri
+              type: string
+              description: Third line of the address.
+              example: foyer
+              maxLength: 50
+            city:
+              x-stoplight:
+                id: non48umyse3ja
+              type: string
+              description: The city associated with the address.
+              example: Beverly Hills
+              minLength: 1
+              maxLength: 50
+            state:
+              x-stoplight:
+                id: putqsmb3ein1s
+              type: string
+              description: 'The state or region of the address. ISO 3166-2 minus the country code itself. For example, US Illinois = IL, or in the case of GB counties Wiltshire = WI or Aberdeenshire = ABD'
+              example: CA
+              minLength: 1
+              maxLength: 50
+            postal_code:
+              x-stoplight:
+                id: i3sjf0dq0u08g
+              type: string
+              description: The postal code of the address.
+              example: '90210'
+              minLength: 1
+              maxLength: 50
+            country:
+              x-stoplight:
+                id: eu0illae9iseo
+              type: string
+              description: The country in ISO-3166-1(alpha-2 code) format.
+              example: US
+              maxLength: 2
+            contact_phone:
+              type: object
+              x-stoplight:
+                id: q0vpi5lv3iipd
+              properties:
+                country_code:
+                  x-stoplight:
+                    id: s5e9rh313txgl
+                  type: string
+                  description: The country code of the phone number.
+                  example: '01'
+                  minLength: 2
+                  maxLength: 2
+                subscriber_number:
+                  x-stoplight:
+                    id: ewfnnckqme9kn
+                  type: string
+                  description: The phone number.
+                  example: '8008675309'
+                  minLength: 1
+                  maxLength: 50
+        action:
+          type: object
+          x-stoplight:
+            id: kee62ug9dr3rf
+          properties:
+            id:
+              x-stoplight:
+                id: ldypsk1ucoli4
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              x-stoplight:
+                id: 6b9tvls9p6tr0
+              type: string
+              description: |
+                Indicates the specific action taken.
+                *`ORDER_INITIATED` - indicates an order action has been initiated.
+                * `ORDER_PRICE` - indicates the price of the order is being checked.
+                *`ORDER_STATUS_NOTIFICATION` - indicates an a webhook to notify of an updated order status.
+                * `ORDER_LIST`
+              example: ORDER_INITIATED
+              enum:
+                - ORDER_INITIATED
+                - ORDER_STATUS_NOTIFICATION
+                - ORDER_PRICE
+                - ORDER_SINGLE
+                - ORDER_LIST
+            time_created:
+              x-stoplight:
+                id: i3h08hplcmbnn
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+            result_code:
+              x-stoplight:
+                id: sr6b79r13izy2
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+                - DECLINED
+            app_id:
+              x-stoplight:
+                id: 83x4t83snl3q2
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name:
+              x-stoplight:
+                id: hl1zfileolkyx
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+    order_list:
+      type: object
+      x-stoplight:
+        id: syappliabxtos
+      properties:
+        total_record_count:
+          type: number
+          x-stoplight:
+            id: q703a2i7gvk06
+          description: 'The total number of records across all pages for the search filter. When searching for a collection of resources, this is returned on the first page only and when the date range is a month or less.'
+          example: 1000
+        current_page_size:
+          type: number
+          x-stoplight:
+            id: ztcr1dqx08z8l
+          description: The total number of records returned on the current page. If current_page_size is less than the page_size using in the querystring then this is the final page for that search.
+          example: 564
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_c4c0df11039c48a9b63701adeaa296c3
+        merchant_name:
+          type: string
+          description: The merchant name of the account that sent the transfer.
+          example: Curtis_Douglas49
+        account_id:
+          type: string
+          description: A unique identifier for the account set by Global Payments.
+          example: TRA_6491c2bb5c5344f28a053f7698e522e9
+        account_name:
+          type: string
+          description: A unique identifier for the account set by Global Payments.
+          example: transaciton processing
+        filter:
+          type: object
+          properties:
+            from__time_created:
+              x-stoplight:
+                id: xn7j2pu4vglyg
+              title: from_time_created_ORDERS.filter.from_time_created
+              type: string
+              format: date
+              description: 'The start date and time to search for in a range, using the resource time_created value.'
+            to_time_created:
+              x-stoplight:
+                id: 6xwyqug9x4ihm
+              type: string
+              example: '2023-05-01'
+              format: date
+              description: |
+                The end time to search for in a range, using the resource time_created value.
+            id:
+              x-stoplight:
+                id: 9m5tg9ay43a03
+              title: id_ORDERS.filter.id
+              type: string
+              description: A unique identifier for the merchant set by Global Payments.
+              example: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+            status:
+              x-stoplight:
+                id: d3g0mevovhhja
+              title: status_ORDERS.filter.status
+              enum:
+                - INITIATED
+                - IN_PROGRESS
+                - FULFILLED
+                - FAILED
+                - UNDER_REVIEW
+              description: |2-
+                 The overall status of the instance of the resource.
+                                  * `INITIATED` - indicates that the order request has been submitted for fulfillment.  
+                                  * `IN_PROGRESS` -  indicates that order request was successful, an account has been created and a device will be shipped. 
+                                  * `FULFILLED` -  indicates that the device has been shipped.
+                                  * `FAILED` -  indicates that there was an error processing the order request. 
+                                  * `UNDER_REIVEW` -  The price of the potential order is availabe for review. Device will not be shipped until order has been completed (see complete order). 
+        paging:
+          title: Paging
+          x-stoplight:
+            id: ozxqtty02787r
+          type: object
+          properties:
+            page:
+              x-stoplight:
+                id: 86mq4zs3pb8cp
+              type: number
+              description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+              minLength: 1
+              maxLength: 1000
+              default: 1
+              example: 1
+            page_size:
+              x-stoplight:
+                id: rlvffsq5rc7uk
+              type: number
+              description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+              example: 5
+              default: 5
+              minimum: 1
+              maximum: 1000
+            order_by:
+              x-stoplight:
+                id: q2sjyjvv6knvw
+              type: string
+              description: The field to order the list by.
+              example: TIME_CREATED
+              default: TIME_CREATED
+            order:
+              x-stoplight:
+                id: t6ixqppp8ofrn
+              type: string
+              description: 'The direction of the ordering of the entire list, ASC or DESC'
+              example: ASC
+              enum:
+                - ASC
+                - DESC
+        orders:
+          type: array
+          x-stoplight:
+            id: k6kqvg0wwucv0
+          items:
+            x-stoplight:
+              id: s11gmh2p7gtsu
+            type: object
+            properties:
+              id:
+                x-stoplight:
+                  id: futn2od3pn9bw
+                type: string
+                description: A unique identifier for the merchant set by Global Payments.
+                example: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+              merchant_id:
+                type: string
+                description: A unique identifier for the merchant set by Global Payments.
+                example: MER_c4c0df11039c48a9b63701adeaa296c3
+                x-stoplight:
+                  id: ii3ebpla8drl6
+              merchant_name:
+                type: string
+                description: The merchant name of the account that sent the transfer.
+                example: Curtis_Douglas49
+                x-stoplight:
+                  id: wb8bkl4pa1737
+              status:
+                x-stoplight:
+                  id: n6cw4f4xlogbx
+                type: string
+                description: |
+                  The overall status of the instance of the resource.
+                  * `INITIATED` - indicates that the order request has been submitted for fulfillment.
+                  * `IN_PROGRESS` - indicates that order request was successful, an account has been created and a device will be shipped.
+                  * `FULFILLED` - indicates that the device has been shipped.
+                  * `FAILED` - indicates that there was an error processing the order request.
+                  * `FOR_REIVEW` - When passed in order request body, the price of the potential order will be shown. Device will not be requrested until order has been completed (see complete order).
+                  * `UNDER_REIVEW` - The price of the potential order is availabe for review. Device will not be shipped until order has been completed (see complete order).
+                example: INITIATED
+                enum:
+                  - INITIATED
+                  - IN_PROGRESS
+                  - FULFILLED
+                  - FAILED
+              account_id:
+                type: string
+                description: A unique identifier for the account set by Global Payments.
+                example: TRA_6491c2bb5c5344f28a053f7698e522e9
+                x-stoplight:
+                  id: gbzkqbdhbfuxs
+              account_name:
+                type: string
+                description: A unique identifier for the account set by Global Payments.
+                example: transaciton processing
+                x-stoplight:
+                  id: 4gk5dpc46mfe5
+              time_created:
+                x-stoplight:
+                  id: 2mczdmsmu5gq6
+                type: string
+                description: GP API specific created time indicating when the instance of the resource was created.
+                example: '2023-03-10T13:14:48.386Z'
+                format: date-time
+              time_last_updated:
+                x-stoplight:
+                  id: vitaxhykr9e0j
+                type: string
+                description: GP API specific last updated time when the instance of the resource was last updated.
+                example: '2023-03-10T13:14:48.386Z'
+                format: date-time
+              reference:
+                x-stoplight:
+                  id: w96sigqx49t9a
+                type: string
+                description: Merchant defined field to reference the order
+        action:
+          type: object
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              type: string
+              description: |
+                Indicates the specific action taken.
+                *`ORDER_INITIATED` - indicates an order action has been initiated.
+                * `ORDER_PRICE` - indicates the price of the order is being checked.
+                *`ORDER_STATUS_NOTIFICATION` - indicates an a webhook to notify of an updated order status.
+                * `ORDER_LIST`
+              example: ORDER_INITIATED
+              enum:
+                - ORDER_INITIATED
+                - ORDER_STATUS_NOTIFICATION
+                - ORDER_PRICE
+                - ORDER_SINGLE
+                - ORDER_LIST
+            time_created:
+              type: string
+              description: GP API specific created time indicating when the instance of the resource was created.
+              example: '2023-03-10T13:14:48.386Z'
+              format: date-time
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+                - DECLINED
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+    order_single:
+      type: object
+      x-stoplight:
+        id: v698rwu4xne6s
+      properties:
+        id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_c4c0df11039c48a9b63701adeaa296c3
+        merchant_name:
+          type: string
+          description: The merchant name of the account that sent the transfer.
+          example: Curtis_Douglas49
+        status:
+          type: string
+          description: |
+            The overall status of the instance of the resource.
+            * `INITIATED` - indicates that the order request has been submitted for fulfillment.
+            * `IN_PROGRESS` - indicates that order request was successful, an account has been created and a device will be shipped.
+            * `FULFILLED` - indicates that the device has been shipped.
+            * `FAILED` - indicates that there was an error processing the order request.
+            * `FOR_REIVEW` - When passed in order request body, the price of the potential order will be shown. Device will not be requrested until order has been completed (see complete order).
+            * `UNDER_REIVEW` - The price of the potential order is availabe for review. Device will not be shipped until order has been completed (see complete order).
+          example: INITIATED
+          enum:
+            - INITIATED
+            - IN_PROGRESS
+            - FULFILLED
+            - FAILED
+        tax_amount:
+          x-stoplight:
+            id: bh02oczm7r9ba
+          type: string
+          description: The total amouint of tax charged for the order
+          example: '299'
+        tax_percentage:
+          x-stoplight:
+            id: 9xgiva04vqkxw
+          type: string
+          description: The tax percentage charged for the order
+        total_amount:
+          x-stoplight:
+            id: i0qo9zfuk1zh4
+          type: string
+          description: Total Amount of an order
+        account_id:
+          type: string
+          description: A unique identifier for the account set by Global Payments.
+          example: TRA_6491c2bb5c5344f28a053f7698e522e9
+          x-stoplight:
+            id: 0ujejnhde8uxp
+        account_name:
+          type: string
+          description: A unique identifier for the account set by Global Payments.
+          example: transaciton processing
+          x-stoplight:
+            id: o35bmpxlb7ne2
+        time_created:
+          type: string
+          description: GP API specific created time indicating when the instance of the resource was created.
+          example: '2023-03-10T13:14:48.386Z'
+          format: date-time
+          x-stoplight:
+            id: ktbugtzrtdefi
+        time_last_updated:
+          x-stoplight:
+            id: tb2uei6zmyh0b
+          type: string
+          description: GP API specific last updated time when the instance of the resource was last updated.
+          example: '2023-03-10T13:14:48.386Z'
+          format: date-time
+        reference:
+          x-stoplight:
+            id: etre6dzb5twbl
+          type: string
+          description: Merchant defined field to reference the order
+        products:
+          type: object
+          x-stoplight:
+            id: b8y2914a06qbt
+          properties:
+            id:
+              x-stoplight:
+                id: vkzkljlocomxt
+              type: string
+              description: Unique platform generated id used to uniquely reference a product on the platform.
+              example: PRO_TRA_CP-US-CARD-A920_SP
+              minLength: 5
+              maxLength: 50
+            name:
+              x-stoplight:
+                id: jscpnj7061uer
+              type: string
+              description: Unique Global Payments generated name used to uniquely reference a product on the Global Payments system.
+            quantity:
+              x-stoplight:
+                id: lqq3jc3cnd1u4
+              type: string
+              description: The quantity of the specified product ordered. Currently the quantity is limited to 1 per order.
+              example: '1'
+              minLength: 1
+              maxLength: 2
+            items:
+              type: object
+              x-stoplight:
+                id: gbl0cnd1zbn7p
+              properties:
+                manufacturer_model:
+                  x-stoplight:
+                    id: ck8l09fb6wdue
+                  type: string
+                  description: The manufacturer model or device name of the item being ordered
+                  example: A920
+                account_name_format:
+                  x-stoplight:
+                    id: yjt79x5nbdyxg
+                  type: string
+                  description: |
+                    The format of the name for the Global Payment's account that will be linked to the device ordered.
+                    * `SERIAL_NUMBER` - indicates that the name of the account will be the serial number of the device. The device has a static serial number.
+                    * `V_NUMBER` - indicates that the name of the account will be the v number of the device. The v number is a unique value created to associate a device with an account.
+                    * `RANDOM_STRING` - indicates that the name of the account will be a random string.
+                  example: SERIAL_NUMBER
+                  enum:
+                    - SERIAL_NUMBER
+                    - V_NUMBER
+                    - RANDOM_STRING
+                  maxLength: 50
+                amount:
+                  x-stoplight:
+                    id: t9agoxt94frvd
+                  type: string
+                  description: The amount or cost charged.
+                  example: '10000'
+                serial_number:
+                  x-stoplight:
+                    id: n98mdh072gtwv
+                  type: string
+                  description: The serial number of the device ordered.
+                  example: 123456ASD
+                tracking_reference:
+                  x-stoplight:
+                    id: hlc6ejwg3rzeq
+                  type: string
+                  description: The tracking reference number of a shipped device.
+                  example: '123412341234'
+        addresses:
+          type: object
+          x-stoplight:
+            id: f00o5y3aru8ve
+          properties:
+            functions:
+              x-stoplight:
+                id: 6tz7k0hihr9xq
+              type: array
+              items:
+                x-stoplight:
+                  id: ic45gpz49xuas
+                enum: []
+            name:
+              x-stoplight:
+                id: 00cxwrxbejgla
+              type: string
+              description: The name associated with the address.
+              example: John Doe
+              minLength: 1
+              maxLength: 50
+            email:
+              x-stoplight:
+                id: kfpg1g3fhrsfj
+              type: string
+              description: the email address associated with the address.
+              example: Gerda.Johnston43@yahoo.com
+              minLength: 1
+              maxLength: 50
+            city:
+              x-stoplight:
+                id: 46z89dgyf1rw2
+              type: string
+              description: The city associated with the address.
+              example: Beverly Hills
+              minLength: 1
+              maxLength: 50
+            state:
+              x-stoplight:
+                id: pbi3oth2tbrw0
+              type: string
+              description: 'The state or region of the address. ISO 3166-2 minus the country code itself. For example, US Illinois = IL, or in the case of GB counties Wiltshire = WI or Aberdeenshire = ABD'
+              example: CA
+              minLength: 1
+              maxLength: 50
+            country:
+              x-stoplight:
+                id: 9m2sa9lx7u71t
+              type: string
+              description: The country in ISO-3166-1(alpha-2 code) format.
+              example: US
+              maxLength: 2
+            line_1:
+              x-stoplight:
+                id: sg02m6ke8szos
+              type: string
+              description: First line of the address.
+              example: 123 Merchant Street
+              minLength: 1
+              maxLength: 50
+            line_2:
+              x-stoplight:
+                id: yui77j4f4qkwi
+              type: string
+              description: Second line of the address.
+              example: Suite 2
+              maxLength: 50
+            line_3:
+              x-stoplight:
+                id: 8zdimxmsjavho
+              type: string
+              description: Third line of the address.
+              example: foyer
+              maxLength: 50
+            postal_code:
+              x-stoplight:
+                id: pw7cpyekih0ee
+              type: string
+              description: The postal code of the address.
+              example: '90210'
+              minLength: 1
+              maxLength: 50
+            contact_phone:
+              type: object
+              x-stoplight:
+                id: k4uga5aoej7m2
+              properties:
+                country_code:
+                  x-stoplight:
+                    id: x976cshojjyfs
+                  type: string
+                  description: The country code of the phone number.
+                  example: '01'
+                  minLength: 2
+                  maxLength: 2
+                subscriber_number:
+                  x-stoplight:
+                    id: ycvsgl1na5ott
+                  type: string
+                  description: The phone number.
+                  example: '8008675309'
+                  minLength: 1
+                  maxLength: 50
+        payment_method:
+          type: object
+          x-stoplight:
+            id: eh1vt10vkuyvr
+          properties:
+            name:
+              x-stoplight:
+                id: d1h9fvgn8z16l
+              type: string
+              description: First and last name on the card used.
+              example: John Doe
+              maxLength: 50
+            card:
+              type: object
+              x-stoplight:
+                id: 9wx8jk5unkdo2
+              properties:
+                number:
+                  x-stoplight:
+                    id: m2ctyialnrbkt
+                  type: string
+                  description: The card number.
+                  example: '4111111111111111'
+                  maxLength: 50
+                cvv:
+                  x-stoplight:
+                    id: cgyj47fr5c8ex
+                  type: string
+                  description: The CVV security code printed on the card.
+                  example: '852'
+                  maxLength: 50
+                expiry_month:
+                  x-stoplight:
+                    id: ce9b93qu1s5nd
+                  type: string
+                  description: The 2 digit expiry date month of the card.
+                  example: '11'
+                  maxLength: 2
+                expiry_year:
+                  x-stoplight:
+                    id: gie6m2npkyose
+                  type: string
+                  description: The 2 digit expiry date year of the card.
+                  example: '25'
+                  maxLength: 2
+                avs_postal_code:
+                  x-stoplight:
+                    id: gy4wy2z2bk1vd
+                  type: string
+                  description: The billing postal code
+                  example: '90210'
+                  maxLength: 50
+        action:
+          type: object
+          x-stoplight:
+            id: ftlbfn8ujzg2v
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              x-stoplight:
+                id: i93vwqc9sptgx
+            type:
+              type: string
+              description: |
+                Indicates the specific action taken.
+                *`ORDER_INITIATED` - indicates an order action has been initiated.
+                * `ORDER_PRICE` - indicates the price of the order is being checked.
+                *`ORDER_STATUS_NOTIFICATION` - indicates an a webhook to notify of an updated order status.
+                * `ORDER_LIST`
+              example: ORDER_INITIATED
+              enum:
+                - ORDER_INITIATED
+                - ORDER_STATUS_NOTIFICATION
+                - ORDER_PRICE
+                - ORDER_SINGLE
+                - ORDER_LIST
+              x-stoplight:
+                id: eq8hmo0y76se3
+            time_created:
+              type: string
+              description: GP API specific created time indicating when the instance of the resource was created.
+              example: '2023-03-10T13:14:48.386Z'
+              format: date-time
+              x-stoplight:
+                id: gq2jqjyuhiu59
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+                - DECLINED
+              x-stoplight:
+                id: 7g2sijo721t9o
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              x-stoplight:
+                id: 85uydzwetn62e
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+              x-stoplight:
+                id: l02mq2pjc1plj
+    complete_order_response:
+      title: complete_order_response
+      x-stoplight:
+        id: fojx35imwcqhl
+      type: object
+      properties:
+        id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: ORD_zvQ6JT0n0wfhaztiL8vCyE0yQslvkz
+          x-stoplight:
+            id: rm2tx6nxtt422
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_c4c0df11039c48a9b63701adeaa296c3
+          x-stoplight:
+            id: sw1njzz65g61n
+        merchant_name:
+          type: string
+          description: The merchant name of the account that sent the transfer.
+          example: Curtis_Douglas49
+          x-stoplight:
+            id: l4yvgz6qoqv4c
+        status:
+          type: string
+          description: |
+            The overall status of the instance of the resource.
+            * `INITIATED` - indicates that the order request has been submitted for fulfillment.
+            * `IN_PROGRESS` - indicates that order request was successful, an account has been created and a device will be shipped.
+            * `FULFILLED` - indicates that the device has been shipped.
+            * `FAILED` - indicates that there was an error processing the order request.
+            * `FOR_REIVEW` - When passed in order request body, the price of the potential order will be shown. Device will not be requrested until order has been completed (see complete order).
+            * `UNDER_REIVEW` - The price of the potential order is availabe for review. Device will not be shipped until order has been completed (see complete order).
+          example: INITIATED
+          enum:
+            - INITIATED
+            - IN_PROGRESS
+            - FULFILLED
+            - FAILED
+          x-stoplight:
+            id: 1ta8r8s0ptb43
+        time_created:
+          type: string
+          description: GP API specific created time indicating when the instance of the resource was created.
+          example: '2023-03-10T13:14:48.386Z'
+          format: date-time
+          x-stoplight:
+            id: ip7952x7fh4tx
+        time_last_updated:
+          x-stoplight:
+            id: c0j1t7thu17c9
+          type: string
+          description: GP API specific last updated time when the instance of the resource was last updated.
+          example: '2023-03-10T13:14:48.386Z'
+          format: date-time
+        action:
+          type: object
+          x-stoplight:
+            id: vpee398pkleym
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              x-stoplight:
+                id: k2vqk2e8epih0
+            type:
+              type: string
+              description: |
+                Indicates the specific action taken.
+                *`ORDER_INITIATED` - indicates an order action has been initiated.
+                * `ORDER_PRICE` - indicates the price of the order is being checked.
+                *`ORDER_STATUS_NOTIFICATION` - indicates an a webhook to notify of an updated order status.
+                * `ORDER_LIST`
+              example: ORDER_INITIATED
+              enum:
+                - ORDER_INITIATED
+                - ORDER_STATUS_NOTIFICATION
+                - ORDER_PRICE
+                - ORDER_SINGLE
+                - ORDER_LIST
+              x-stoplight:
+                id: 5y0s9w2m8vw2l
+            time_created:
+              x-stoplight:
+                id: pdag1hn4v5wfi
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+                - DECLINED
+              x-stoplight:
+                id: o4c3eys6qmi6l
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              x-stoplight:
+                id: fo68dk598w1am
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+              x-stoplight:
+                id: zhe7yvw6d5wej
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []

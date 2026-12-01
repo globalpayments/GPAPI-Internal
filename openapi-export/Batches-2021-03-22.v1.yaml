@@ -1,0 +1,3710 @@
+openapi: 3.1.0
+x-stoplight:
+  id: 1hu2gl50xopc1
+info:
+  x-gp-yaml-file-version: 1.1
+  title: Batches
+  version: 2021 03 22
+  description: |
+    A Batch represents a group of transactions that commence the funding process together.  Batches have aggregate amount and count totals of all the transactions in the batch.
+    Once a batch is closed all transactions assigned to that batch will be funded to the merchant.
+    Once a batch is closed no more transactions can be added or removed from that batch. 
+    Transactions that are in a closed batch cannot be cancelled/reversed and must be refunded.
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - description: Production Environment
+    url: 'https://apis.globalpay.com/ucp'
+paths:
+  '/batches/{id}':
+    get:
+      operationId: getSingleBatch
+      tags:
+        - Get a Batch
+      summary: Get a single view of a Batch using the Global Payments Batch id.
+      description: "Get a single view of a Batch using the Global Payments Batch id.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: Accept
+          in: header
+          required: false
+          schema:
+            type: string
+            default: application/json
+          description: Indicates the expected format of the message response.
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to.
+            example: BAT_855049-899
+            minLength: 1
+            maxLength: 50
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                name: Content-type
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: application/json
+                  example: application/json
+                description: Format of the message body.
+            Content-Encoding:
+              schema:
+                name: Content-Encoding
+                in: header
+                required: false
+                schema:
+                  type: string
+                  default: gzip
+                  example: gzip
+                description: Indicates the message compression algorithm
+            X-GP-Version:
+              schema:
+                name: X-GP-Version
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: '2021-03-22'
+                  example: '2021-03-22'
+                  minLength: 1
+                  maxLength: 50
+                description: The version of the API to execute the request.
+          content:
+            application/json:
+              schema:
+                title: GetResponse
+                x-stoplight:
+                  id: ibbslhw2gc5hp
+                type: object
+                examples: []
+                x-examples: {}
+                properties:
+                  id:
+                    type: string
+                    description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to.
+                    example: BAT_855049-899
+                    minLength: 1
+                    maxLength: 50
+                  status:
+                    type: string
+                    description: |
+                      Indicates where a batch is in its life cycle.
+                      *`OPEN` - Batch is open and can accept more transactions.
+                      *`CLOSED` - Batch is closed and cannot accept more transactions.
+                    example: OPEN
+                    enum:
+                      - OPEN
+                      - CLOSED
+                  time_created:
+                    type: string
+                    description: Time indicating when the batch was created in ISO-8601 format..
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                    minLength: 1
+                    maxLength: 50
+                  time_closed:
+                    type: string
+                    description: Time indicating when the batch was closed
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                    minLength: 1
+                    maxLength: 50
+                  open_action_id:
+                    type: string
+                    description: An identifier generated by Global Payments to uniquely identify the action that opened the batch.
+                    example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                    minLength: 1
+                    maxLength: 50
+                  close_action_id:
+                    type: string
+                    description: An identifier generated by Global Payments to uniquely identify the action that closed the batch.
+                    example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                    minLength: 1
+                    maxLength: 50
+                  merchant_id:
+                    type: string
+                    description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.'
+                    example: MER_A6A1EC44522F96630ABEA17A
+                    minLength: 1
+                    maxLength: 50
+                  merchant_name:
+                    type: string
+                    description: A meaningful label that better identifies the merchant.
+                    example: ABC INDUSTRIES
+                    minLength: 1
+                    maxLength: 50
+                  account_id:
+                    type: string
+                    description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific account. Begins with the three letters, TRA.'
+                    example: TRA_86920f927028745yt34d077d88beb29b
+                    minLength: 1
+                    maxLength: 50
+                  account_name:
+                    type: string
+                    description: A meaningful label that better identifies the account.
+                    example: transaction_processing
+                    minLength: 1
+                    maxLength: 50
+                  site_reference:
+                    type: string
+                    description: A reference for the location that created the batch.
+                    minLength: 1
+                    maxLength: 50
+                  device_reference:
+                    type: string
+                    description: A reference for the device that created the batch
+                    minLength: 1
+                    maxLength: 50
+                  batch_transaction_count:
+                    x-stoplight:
+                      id: 5zrf2ajpg99kd
+                    type: number
+                    description: The number of transactions in the batch.
+                    example: 126
+                  amount:
+                    type: string
+                    description: The batch amount that is an aggregation of all the transactions' amounts in the batch. It is always represented in the lowest denomination of the related currency.
+                    example: '12000'
+                  currency:
+                    type: string
+                    description: The currency of the amount in ISO-4217(alpha-3)
+                    example: USD
+                    minLength: 3
+                    maxLength: 3
+                  gratuity_amount:
+                    type: string
+                    description: The amount that is an aggregation of all the transactions' gratuity amounts in the batch. It is always represented in the lowest denomination of the related currency.
+                    example: '500'
+                  sales:
+                    type: object
+                    properties:
+                      count:
+                        type: number
+                        description: The total number of Sale transactions.
+                        example: 123
+                      amount:
+                        type: string
+                        description: The total amount of Sale transactions.
+                        example: '12300'
+                  refunds:
+                    type: object
+                    properties:
+                      count:
+                        type: number
+                        description: The total number of Refund transactions.
+                        example: 3
+                      amount:
+                        type: string
+                        description: The total amount of Refund transactions.
+                        example: '300'
+                  funding_debit:
+                    type: object
+                    properties:
+                      count:
+                        type: number
+                        description: The total number of Debit card transactions.
+                        example: 100
+                      amount:
+                        type: string
+                        description: The total amount of Debit card transactions.
+                        example: '10000'
+                  funding_credit:
+                    type: object
+                    properties:
+                      count:
+                        type: number
+                        description: The total number of Credit card transactions.
+                        example: 26
+                      amount:
+                        type: string
+                        description: The total amount of Credit card transactions.
+                        example: '2300'
+                  brand_breakdown:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        brand:
+                          type: string
+                          description: Indicates the card brand that this batch summary pertains to.
+                          example: VISA
+                          enum:
+                            - VISA
+                            - MASTERCARD
+                            - AMEX
+                            - DINERS
+                            - DISCOVER
+                            - JCB
+                            - CUP
+                          minLength: 1
+                          maxLength: 50
+                        amount:
+                          type: string
+                          description: The batch amount that is an aggregation of all the transactions' amounts in the batch for this brand. It is always represented in the lowest denomination of the related currency.
+                          example: '8300'
+                        count:
+                          type: number
+                          description: The number of transactions in the batch for this brand.
+                          example: 83
+                        gratuity_amount:
+                          type: string
+                          description: The amount that is an aggregation of all the transactions' gratuity amounts in the batch for this brand. It is always represented in the lowest denomination of the related currency.
+                          example: '500'
+                        sales:
+                          type: object
+                          properties:
+                            count:
+                              type: number
+                              description: The total number of Sale transactions for this brand.
+                              example: 80
+                            amount:
+                              type: string
+                              description: The total amount of Sale transactions for this brand.
+                              example: '8000'
+                        refunds:
+                          type: object
+                          properties:
+                            count:
+                              type: number
+                              description: The total number of Refund transactions for this brand.
+                              example: 3
+                            amount:
+                              type: string
+                              description: The total amount of Refund transactions for this brand.
+                              example: '300'
+                        funding_debit:
+                          type: object
+                          properties:
+                            count:
+                              type: number
+                              description: The total number of Debit card transactions for this brand.
+                              example: 80
+                            amount:
+                              type: string
+                              description: The total amount of Debit card transactions for this brand.
+                              example: '8000'
+                        funding_credit:
+                          type: object
+                          properties:
+                            count:
+                              type: number
+                              description: The total number of Credit card transactions for this brand.
+                              example: 3
+                            amount:
+                              type: string
+                              description: The total amount of Credit card transactions for this brand.
+                              example: '300'
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: ev7ugz312g96y
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: BATCH_SINGLE
+                        enum:
+                          - BATCH_SINGLE
+                          - CLOSE
+                          - BATCH_LIST
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                        minLength: 1
+                        maxLength: 50
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        minLength: 1
+                        maxLength: 50
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+                        minLength: 1
+                        maxLength: 50
+              examples: {}
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+    post:
+      operationId: closeSingleBatch
+      tags:
+        - Close a Batch
+      summary: Close a Batch using the Global Payments Batch id.
+      description: "Closing a batch results in commencement of funding to the merchant all the transactions in that batch.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live."
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: Accept
+          in: header
+          required: false
+          schema:
+            type: string
+            default: application/json
+          description: Indicates the expected format of the message response.
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to.
+            example: BAT_855049-899
+            minLength: 1
+            maxLength: 50
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                name: Content-type
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: application/json
+                  example: application/json
+                description: Format of the message body.
+            Content-Encoding:
+              schema:
+                name: Content-Encoding
+                in: header
+                required: false
+                schema:
+                  type: string
+                  default: gzip
+                  example: gzip
+                description: Indicates the message compression algorithm
+            X-GP-Version:
+              schema:
+                name: X-GP-Version
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: '2021-03-22'
+                  example: '2021-03-22'
+                  minLength: 1
+                  maxLength: 50
+                description: The version of the API to execute the request.
+            X-GP-Idempotency:
+              schema:
+                name: X-GP-Idempotency
+                in: header
+                required: false
+                schema:
+                  type: string
+                  minLength: 1
+                  maxLength: 50
+                description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+          content:
+            application/json:
+              schema:
+                title: Close Response
+                type: object
+                examples: []
+                x-examples: {}
+                properties:
+                  id:
+                    type: string
+                    description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to.
+                    example: BAT_855049-899
+                    minLength: 1
+                    maxLength: 50
+                  status:
+                    type: string
+                    description: |
+                      Indicates where a batch is in its life cycle.
+                      *`OPEN` - Batch is open and can accept more transactions.
+                      *`CLOSED` - Batch is closed and cannot accept more transactions.
+                    example: OPEN
+                    enum:
+                      - OPEN
+                      - CLOSED
+                  time_created:
+                    type: string
+                    description: Time indicating when the batch was created in ISO-8601 format..
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                    minLength: 1
+                    maxLength: 50
+                  time_last_updated:
+                    type: string
+                    description: Global Payments time indicating when the batch was last updated in ISO-8601 format..
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                    minLength: 0
+                    maxLength: 50
+                  time_closed:
+                    type: string
+                    description: Time indicating when the batch was closed
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                    minLength: 1
+                    maxLength: 50
+                  open_action_id:
+                    type: string
+                    description: An identifier generated by Global Payments to uniquely identify the action that opened the batch.
+                    example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                    minLength: 1
+                    maxLength: 50
+                  close_action_id:
+                    type: string
+                    description: An identifier generated by Global Payments to uniquely identify the action that closed the batch.
+                    example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                    minLength: 1
+                    maxLength: 50
+                  merchant_id:
+                    type: string
+                    description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.'
+                    example: MER_A6A1EC44522F96630ABEA17A
+                    minLength: 1
+                    maxLength: 50
+                  merchant_name:
+                    type: string
+                    description: A meaningful label that better identifies the merchant.
+                    example: ABC INDUSTRIES
+                    minLength: 1
+                    maxLength: 50
+                  account_id:
+                    type: string
+                    description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific account. Begins with the three letters, TRA.'
+                    example: TRA_86920f927028745yt34d077d88beb29b
+                    minLength: 1
+                    maxLength: 50
+                  account_name:
+                    type: string
+                    description: A meaningful label that better identifies the account.
+                    example: transaction_processing
+                    minLength: 1
+                    maxLength: 50
+                  site_reference:
+                    type: string
+                    description: A reference for the location that created the batch.
+                    minLength: 1
+                    maxLength: 50
+                  device_reference:
+                    type: string
+                    description: A reference for the device that created the batch
+                    minLength: 1
+                    maxLength: 50
+                  transaction_count:
+                    x-stoplight:
+                      id: h9mqi27p0dqxb
+                    type: number
+                    description: The number of transactions in the batch.
+                    example: 126
+                  amount:
+                    type: string
+                    description: The batch amount that is an aggregation of all the transactions' amounts in the batch. It is always represented in the lowest denomination of the related currency.
+                    example: '12000'
+                  currency:
+                    type: string
+                    description: The currency of the amount in ISO-4217(alpha-3)
+                    example: USD
+                    minLength: 3
+                    maxLength: 3
+                  gratuity_amount:
+                    type: string
+                    description: The amount that is an aggregation of all the transactions' gratuity amounts in the batch. It is always represented in the lowest denomination of the related currency.
+                    example: '500'
+                  sales:
+                    type: object
+                    properties:
+                      count:
+                        type: number
+                        description: The total number of Sale transactions.
+                        example: 123
+                      amount:
+                        type: string
+                        description: The total amount of Sale transactions.
+                        example: '12300'
+                  refunds:
+                    type: object
+                    properties:
+                      count:
+                        type: number
+                        description: The total number of Refund transactions.
+                        example: 3
+                      amount:
+                        type: string
+                        description: The total amount of Refund transactions.
+                        example: '300'
+                  funding_debit:
+                    type: object
+                    properties:
+                      count:
+                        type: number
+                        description: The total number of Debit card transactions.
+                        example: 100
+                      amount:
+                        type: string
+                        description: The total amount of Debit card transactions.
+                        example: '10000'
+                  funding_credit:
+                    type: object
+                    properties:
+                      count:
+                        type: number
+                        description: The total number of Credit card transactions.
+                        example: 26
+                      amount:
+                        type: string
+                        description: The total amount of Credit card transactions.
+                        example: '2300'
+                  brand_breakdown:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        brand:
+                          type: string
+                          description: Indicates the card brand that this batch summary pertains to.
+                          example: VISA
+                          enum:
+                            - VISA
+                            - MASTERCARD
+                            - AMEX
+                            - DINERS
+                            - DISCOVER
+                            - JCB
+                            - CUP
+                          minLength: 1
+                          maxLength: 50
+                        amount:
+                          type: string
+                          description: The batch amount that is an aggregation of all the transactions' amounts in the batch for this brand. It is always represented in the lowest denomination of the related currency.
+                          example: '8300'
+                        count:
+                          type: number
+                          description: The number of transactions in the batch for this brand.
+                          example: 83
+                        gratuity_amount:
+                          type: string
+                          description: The amount that is an aggregation of all the transactions' gratuity amounts in the batch for this brand. It is always represented in the lowest denomination of the related currency.
+                          example: '500'
+                        sales:
+                          type: object
+                          properties:
+                            count:
+                              type: number
+                              description: The total number of Sale transactions for this brand.
+                              example: 80
+                            amount:
+                              type: string
+                              description: The total amount of Sale transactions for this brand.
+                              example: '8000'
+                        refunds:
+                          type: object
+                          properties:
+                            count:
+                              type: number
+                              description: The total number of Refund transactions for this brand.
+                              example: 3
+                            amount:
+                              type: string
+                              description: The total amount of Refund transactions for this brand.
+                              example: '300'
+                        funding_debit:
+                          type: object
+                          properties:
+                            count:
+                              type: number
+                              description: The total number of Debit card transactions for this brand.
+                              example: 80
+                            amount:
+                              type: string
+                              description: The total amount of Debit card transactions for this brand.
+                              example: '8000'
+                        funding_credit:
+                          type: object
+                          properties:
+                            count:
+                              type: number
+                              description: The total number of Credit card transactions for this brand.
+                              example: 3
+                            amount:
+                              type: string
+                              description: The total amount of Credit card transactions for this brand.
+                              example: '300'
+                  host_breakdown:
+                    type: object
+                    properties:
+                      merchant_name:
+                        type: string
+                        description: The merchant name that is associated with the batch.
+                        example: MERCHANT ABC INC.
+                        minLength: 1
+                        maxLength: 100
+                      reference:
+                        type: string
+                        description: A reference for the batch from the host.
+                      amount:
+                        type: string
+                        description: The batch amount that is an aggregation of all the transactions' amounts in the batch. It is always represented in the lowest denomination of the related currency.
+                        example: '12300'
+                      count:
+                        type: number
+                        description: The number of transactions in the batch.
+                        example: 126
+                      funding_debit:
+                        type: object
+                        properties:
+                          sales:
+                            type: object
+                            properties:
+                              count:
+                                type: number
+                                description: The total number of Sale transactions.
+                                example: 80
+                              amount:
+                                type: string
+                                description: The total amount of Sale transactions.
+                                example: '8000'
+                          refunds:
+                            type: object
+                            properties:
+                              count:
+                                type: number
+                                description: The total number of Refund transactions.
+                                example: 3
+                              amount:
+                                type: string
+                                description: The total amount of Refund transactions.
+                                example: '300'
+                      funding_credit:
+                        type: object
+                        properties:
+                          sales:
+                            type: object
+                            properties:
+                              count:
+                                type: number
+                                description: The total number of Sale transactions.
+                                example: 0
+                              amount:
+                                type: string
+                                description: The total amount of Sale transactions.
+                          refunds:
+                            type: object
+                            properties:
+                              count:
+                                type: number
+                                description: The total number of Refund transactions.
+                                example: 3
+                              amount:
+                                type: string
+                                description: The total amount of Refund transactions.
+                                example: '300'
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: dsnmn3tiqbfpd
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: BATCH_SINGLE
+                        enum:
+                          - BATCH_SINGLE
+                          - CLOSE
+                          - BATCH_LIST
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                        minLength: 1
+                        maxLength: 50
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        minLength: 1
+                        maxLength: 50
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+                        minLength: 1
+                        maxLength: 50
+              examples: {}
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+  '/batches/{id}/transactions':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Get a List of Transactions Within a Batch
+      tags:
+        - Get Transactions Within a Batch
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                title: transaction_batch_response
+                x-stoplight:
+                  id: 3qb3e50rv7nui
+                type: object
+                properties:
+                  total_record_count:
+                    x-stoplight:
+                      id: vgadui06yvz0x
+                    type: number
+                    description: 'The total number of records across all pages for the search filter. When searching for a collection of resources, this is returned on the first page only and when the date range is a month or less.'
+                    example: 1000
+                  batch_transaction_count:
+                    x-stoplight:
+                      id: sdndw721mvmw1
+                    type: number
+                    description: The number of transactions in the batch.
+                    example: 126
+                  merchant_id:
+                    type: string
+                    description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.'
+                    example: MER_A6A1EC44522F96630ABEA17A
+                    minLength: 1
+                    maxLength: 50
+                    x-stoplight:
+                      id: 9x36czqyvvrzf
+                  merchant_name:
+                    type: string
+                    description: A meaningful label that better identifies the merchant.
+                    example: ABC INDUSTRIES
+                    minLength: 1
+                    maxLength: 50
+                    x-stoplight:
+                      id: k1urfn98dqc5g
+                  account_id:
+                    type: string
+                    description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific account. Begins with the three letters, TRA.'
+                    example: TRA_86920f927028745yt34d077d88beb29b
+                    minLength: 1
+                    maxLength: 50
+                    x-stoplight:
+                      id: yl4tumop2makt
+                  account_name:
+                    type: string
+                    description: A meaningful label that better identifies the account.
+                    example: transaction_processing
+                    minLength: 1
+                    maxLength: 50
+                    x-stoplight:
+                      id: 13cey8if313mw
+                  site_reference:
+                    type: string
+                    description: A reference for the location that created the batch.
+                    minLength: 1
+                    maxLength: 50
+                    x-stoplight:
+                      id: bl6f2l8d964pf
+                  device_reference:
+                    type: string
+                    description: A reference for the device that created the batch
+                    minLength: 1
+                    maxLength: 50
+                    x-stoplight:
+                      id: tg8gatmg4thw6
+                  filter:
+                    type: object
+                    x-stoplight:
+                      id: iqyheolaedxg0
+                    properties:
+                      batch_id:
+                        type: string
+                        description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to.
+                        example: BAT_855049-899
+                        minLength: 1
+                        maxLength: 50
+                        x-stoplight:
+                          id: d60yt966yh25j
+                  transactions:
+                    type: array
+                    x-stoplight:
+                      id: g6blb4dw2ni6t
+                    items:
+                      x-stoplight:
+                        id: 6j196gqipl0n4
+                      type: object
+                      properties:
+                        id:
+                          x-stoplight:
+                            id: kr8pbi27ndzzs
+                          type: string
+                          description: A unique identifier that is used to identify and reference an instance of this resource. It is generated by Global Payments to identify the transaction and must be used to action that transaction in future.
+                          example: TRN_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                          minLength: 1
+                          maxLength: 50
+                        time_created:
+                          x-stoplight:
+                            id: vcc8mgolhsy08
+                          type: string
+                          description: Time indicating when the transaction was created in ISO-8601 format.
+                          example: '2026-05-03T21:23:39.718Z'
+                          format: date-time
+                        status:
+                          x-stoplight:
+                            id: nlcrjk6x1o3pl
+                          type: string
+                          description: |
+                            Indicates where a transaction is in its lifecycle.
+                            * `BATCHED `- A Transaction has been successfully Batched
+                            * `CAPTURED` - A Transaction has been successfully authorized and captured. The funding process will commence once the transaction remains in this status.
+                          example: BATCHED
+                          enum:
+                            - BATCHED
+                            - CAPTURED
+                          minLength: 1
+                          maxLength: 50
+                        type:
+                          x-stoplight:
+                            id: 8hn862u77fkzz
+                          type: string
+                          description: |
+                            Describes whether the transaction is a SALE, that moves funds from Payer to Merchant, or a REFUND where funds move from Merchant to Payer.
+                            * `SALE` - indicates the movement, or the attempt to move, funds from payer to a merchant.
+                            * `REFUND` - indicates the movement, or the attempt to move, funds from merchant to the payer.
+                          example: SALE
+                          default: SALE
+                          enum:
+                            - SALE
+                            - REFUND
+                          minLength: 1
+                          maxLength: 50
+                        amount:
+                          x-stoplight:
+                            id: v1sc2azmeh30t
+                          type: string
+                          description: The amount to transfer between Payer and Merchant for a SALE or a REFUND. It is always represented in the lowest denomination of the related currency. and with no decimal point.
+                          example: '11099'
+                          minLength: 1
+                          maxLength: 50
+                        tax_amount:
+                          x-stoplight:
+                            id: ovfhrm9dg2h5x
+                          type: string
+                          description: The total amount of tax charges associated with this transaction.
+                          minLength: 1
+                          maxLength: 50
+                        currency:
+                          x-stoplight:
+                            id: 18r5ho50nde7x
+                          type: string
+                          description: The currency of the amount in ISO-4217(alpha-3).
+                          example: USD
+                          enum:
+                            - USD
+                            - EUR
+                            - GBP
+                            - CAD
+                            - CHF
+                            - HKD
+                            - SGD
+                            - MOP etc.
+                          minLength: 3
+                          maxLength: 3
+                        gratuity_amount:
+                          x-stoplight:
+                            id: w4czjkkegssev
+                          type: string
+                          description: The amount of the gratuity for a transaction.
+                          example: '11099'
+                          minLength: 1
+                          maxLength: 50
+                        surcharge_amount:
+                          x-stoplight:
+                            id: 703yetac53cm0
+                          type: string
+                          description: The amount that reflects the additional charge the merchant applied to the transaction for using a specific payment method.
+                          example: '500'
+                          minLength: 1
+                          maxLength: 50
+                        cashback_amount:
+                          x-stoplight:
+                            id: cgqau5648cvn0
+                          type: string
+                          description: The amount of the transaction that relates to cashback.
+                          example: '11099'
+                          minLength: 1
+                          maxLength: 50
+                        reference:
+                          x-stoplight:
+                            id: ooln1ubvbnrnh
+                          type: string
+                          description: Merchant defined field to reference the transaction.
+                          example: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                          minLength: 8
+                          maxLength: 50
+                        payment_method:
+                          type: object
+                          x-stoplight:
+                            id: nzikt54pkmrye
+                          properties:
+                            name:
+                              x-stoplight:
+                                id: zqd5zjv6csxpz
+                              type: string
+                              description: The name of the owner of the payment method
+                              example: JANE DOE
+                              minLength: 1
+                              maxLength: 50
+                            entry_mode:
+                              x-stoplight:
+                                id: j659s7vsycd3t
+                              type: string
+                              description: |
+                                Indicates how the payment method information was obtained by the Merchant for this transaction.
+                                * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail.
+                                * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser.
+                                * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only.
+                                * `CHIP` - A CP channel entry mode where the payment method information was obtained from a chip. E.g. card is inserted into a device to read the chip.
+                                * `SWIPE` - A CP channel entry mode where the payment method information was obtained from swiping a magnetic strip. E.g. card's magnetic strip is swiped through a device to read the card information.
+                                * `MANUAL` - A CP channel entry mode where the payment method information was obtained by manually keying the payment method information into the device.
+                                * `CONTACTLESS_CHIP` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device. E.g. tap a card on or near a device to exchange card information.
+                                * `CONTACTLESS_SWIPE` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device and also swiping the card. E.g. tap a card on or near a device and swipe it through device to exchange card information
+                                * `PHONE` - A CNP channel entry mode where the payment method was obtained over the phone.
+                                * `MAIL` - A CNP channel entry mode where the payment method was obtained via postal mail.
+                                * `PRESENT`- The entry mode cannot be determined but it is a Customer Present transaction.
+                                * `UNKNOWN` - The entry mode for this transaction cannot be determined.
+                              example: ECOM
+                              enum:
+                                - MOTO
+                                - ECOM
+                                - IN_APP
+                                - CHIP
+                                - SWIPE
+                                - MANUAL
+                                - PHONE
+                                - MAIL
+                                - CONTACTLESS_CHIP
+                                - CONTACTLESS_SWIPE
+                                - PRESENT
+                                - UNKNOWN
+                              minLength: 1
+                              maxLength: 50
+                            card:
+                              type: object
+                              x-stoplight:
+                                id: bgcobm1szzkpn
+                              properties:
+                                funding:
+                                  x-stoplight:
+                                    id: k62ymlpkrhr96
+                                  type: string
+                                  description: |
+                                    Indicates how the card is funded:
+                                    * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount.
+                                    * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
+                                    * `FOOD_STAMP` - indicates the card is an, Electronic Benefits Transfer, for food stamps.
+                                    * `CASH_BENEFITS` - indicates the card is an, Electronic Benefits Transfer, for cash benefits.
+                                    * `PREPAID` - indicates the card is a prepaid card where the funds are loaded to the card account to fulfill the transaction amount. Unlike a debit card, a prepaid is not linked to a bank account.
+                                  example: CREDIT
+                                  enum:
+                                    - DEBIT
+                                    - CREDIT
+                                    - CASH_BENEFITS
+                                    - FOOD_STAMP
+                                    - PREPAID
+                                  minLength: 1
+                                  maxLength: 50
+                                brand:
+                                  x-stoplight:
+                                    id: ce9ryepv6ym7v
+                                  type: string
+                                  description: Indicates the card brand that issued the card.
+                                  example: VISA
+                                  enum:
+                                    - VISA
+                                    - MASTERCARD
+                                    - AMEX
+                                    - DINERS
+                                    - DISCOVER
+                                    - JCB
+                                    - CUP
+                                  minLength: 1
+                                  maxLength: 50
+                                masked_number_first6last4:
+                                  x-stoplight:
+                                    id: 6iku9yn8ctbih
+                                  type: string
+                                  description: Masked card number with the front 6 and last 4 digits visible.
+                                  example: 426397xxxxxx5262
+                                  minLength: 1
+                                  maxLength: 50
+                                authcode:
+                                  x-stoplight:
+                                    id: vahuyg7nahu28
+                                  type: string
+                                  description: Code generated by the card provider when the card is successfully authorized.
+                                  minLength: 1
+                                  maxLength: 50
+                                cvv_result:
+                                  x-stoplight:
+                                    id: mb372f6sv1pfc
+                                  type: string
+                                  description: The result of the CVV check.
+                                  example: MATCHED
+                                  enum:
+                                    - MATCHED
+                                    - NOT_MATCHED
+                                    - NOT_CHECKED
+                                  minLength: 1
+                                  maxLength: 50
+                                avs_address:
+                                  x-stoplight:
+                                    id: 26jaza1uwu6oe
+                                  type: string
+                                  description: First line of the address associated with the card.
+                                  minLength: 1
+                                  maxLength: 50
+                                avs_address_result:
+                                  x-stoplight:
+                                    id: n5m5fukjv2ldk
+                                  type: string
+                                  description: The result of the AVS address check.
+                                  example: MATCHED
+                                  enum:
+                                    - MATCHED
+                                    - NOT_MATCHED
+                                    - NOT_CHECKED
+                                  minLength: 1
+                                  maxLength: 50
+                                avs_postal_code_result:
+                                  x-stoplight:
+                                    id: roguiuo84jtg8
+                                  type: string
+                                  description: The result of the AVS postal code check.
+                                  example: MATCHED
+                                  enum:
+                                    - MATCHED
+                                    - NOT_MATCHED
+                                    - NOT_CHECKED
+                                  minLength: 1
+                                  maxLength: 50
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: 50fo33s29ent0
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        x-stoplight:
+                          id: l8u3umvyb7l75
+                      type:
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: BATCH_SINGLE
+                        enum:
+                          - BATCH_SINGLE
+                          - CLOSE
+                          - BATCH_LIST
+                        x-stoplight:
+                          id: 5z3mc4wqou1x6
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                        x-stoplight:
+                          id: t8scaj2uivi4q
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                        minLength: 1
+                        maxLength: 50
+                        x-stoplight:
+                          id: 6vdxm44a22zsl
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        minLength: 1
+                        maxLength: 50
+                        x-stoplight:
+                          id: pxecbq4cbm99d
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+                        minLength: 1
+                        maxLength: 50
+                        x-stoplight:
+                          id: mrg3oghjni7tu
+              examples:
+                List of Transactions within a Batch:
+                  value:
+                    total_record_count: 1000
+                    batch_transaction_count: 126
+                    merchant_id: MER_A6A1EC44522F96630ABEA17A
+                    merchant_name: ABC INDUSTRIES
+                    account_id: TRA_86920f927028745yt34d077d88beb29b
+                    account_name: transaction_processing
+                    site_reference: string
+                    device_reference: string
+                    filter:
+                      batch_id: BAT_855049-899
+                    transactions:
+                      - id: TRN_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        time_created: '2026-05-03T21:23:39.718Z'
+                        status: BATCHED
+                        type: SALE
+                        amount: '11099'
+                        tax_amount: string
+                        currency: USD
+                        gratuity_amount: '11099'
+                        surcharge_amount: '500'
+                        cashback_amount: '11099'
+                        reference: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                        payment_method:
+                          name: JANE DOE
+                          entry_mode: ECOM
+                          card:
+                            funding: CREDIT
+                            brand: VISA
+                            masked_number_first6last4: 426397xxxxxx5262
+                            authcode: string
+                            cvv_result: MATCHED
+                            avs_address: string
+                            avs_address_result: MATCHED
+                            avs_postal_code_result: MATCHED
+                    action:
+                      id: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type: BATCH_LIST
+                      time_created: '2021-05-03T21:23:39.718Z'
+                      result_code: SUCCESS
+                      app_id: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name: my_lovely_app
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+      operationId: get-batches-id-transactions
+      x-stoplight:
+        id: mmfk8suyy806r
+      description: Get the details of all transactions within a given Batch.  Availability of this feature in production depends on your allowed live configuration. Please contact Global Payments before coding this feature to confirm it will be available to you when you go live.
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: Accept
+          in: header
+          required: false
+          schema:
+            type: string
+            default: application/json
+          description: Indicates the expected format of the message response.
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to.
+            example: BAT_855049-899
+            minLength: 1
+            maxLength: 50
+    servers: []
+  /batches:
+    post:
+      summary: Close a Batch without using the Global Payments Batch id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                title: Close Response
+                type: object
+                examples: []
+                x-examples: {}
+                properties:
+                  id:
+                    type: string
+                    description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to.
+                    example: BAT_855049-899
+                    minLength: 1
+                    maxLength: 50
+                  status:
+                    type: string
+                    description: |
+                      Indicates where a batch is in its life cycle.
+                      *`OPEN` - Batch is open and can accept more transactions.
+                      *`CLOSED` - Batch is closed and cannot accept more transactions.
+                    example: OPEN
+                    enum:
+                      - OPEN
+                      - CLOSED
+                  time_created:
+                    type: string
+                    description: Time indicating when the batch was created in ISO-8601 format..
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                    minLength: 1
+                    maxLength: 50
+                  time_last_updated:
+                    type: string
+                    description: Global Payments time indicating when the batch was last updated in ISO-8601 format..
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                    minLength: 0
+                    maxLength: 50
+                  time_closed:
+                    type: string
+                    description: Time indicating when the batch was closed
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                    minLength: 1
+                    maxLength: 50
+                  open_action_id:
+                    type: string
+                    description: An identifier generated by Global Payments to uniquely identify the action that opened the batch.
+                    example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                    minLength: 1
+                    maxLength: 50
+                  close_action_id:
+                    type: string
+                    description: An identifier generated by Global Payments to uniquely identify the action that closed the batch.
+                    example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                    minLength: 1
+                    maxLength: 50
+                  merchant_id:
+                    type: string
+                    description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.'
+                    example: MER_A6A1EC44522F96630ABEA17A
+                    minLength: 1
+                    maxLength: 50
+                  merchant_name:
+                    type: string
+                    description: A meaningful label that better identifies the merchant.
+                    example: ABC INDUSTRIES
+                    minLength: 1
+                    maxLength: 50
+                  account_id:
+                    type: string
+                    description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific account. Begins with the three letters, TRA.'
+                    example: TRA_86920f927028745yt34d077d88beb29b
+                    minLength: 1
+                    maxLength: 50
+                  account_name:
+                    type: string
+                    description: A meaningful label that better identifies the account.
+                    example: transaction_processing
+                    minLength: 1
+                    maxLength: 50
+                  site_reference:
+                    type: string
+                    description: A reference for the location that created the batch.
+                    minLength: 1
+                    maxLength: 50
+                  device_reference:
+                    type: string
+                    description: A reference for the device that created the batch
+                    minLength: 1
+                    maxLength: 50
+                  transaction_count:
+                    x-stoplight:
+                      id: h9mqi27p0dqxb
+                    type: number
+                    description: The number of transactions in the batch.
+                    example: 126
+                  amount:
+                    type: string
+                    description: The batch amount that is an aggregation of all the transactions' amounts in the batch. It is always represented in the lowest denomination of the related currency.
+                    example: '12000'
+                  currency:
+                    type: string
+                    description: The currency of the amount in ISO-4217(alpha-3)
+                    example: USD
+                    minLength: 3
+                    maxLength: 3
+                  gratuity_amount:
+                    type: string
+                    description: The amount that is an aggregation of all the transactions' gratuity amounts in the batch. It is always represented in the lowest denomination of the related currency.
+                    example: '500'
+                  sales:
+                    type: object
+                    properties:
+                      count:
+                        type: number
+                        description: The total number of Sale transactions.
+                        example: 123
+                      amount:
+                        type: string
+                        description: The total amount of Sale transactions.
+                        example: '12300'
+                  refunds:
+                    type: object
+                    properties:
+                      count:
+                        type: number
+                        description: The total number of Refund transactions.
+                        example: 3
+                      amount:
+                        type: string
+                        description: The total amount of Refund transactions.
+                        example: '300'
+                  funding_debit:
+                    type: object
+                    properties:
+                      count:
+                        type: number
+                        description: The total number of Debit card transactions.
+                        example: 100
+                      amount:
+                        type: string
+                        description: The total amount of Debit card transactions.
+                        example: '10000'
+                  funding_credit:
+                    type: object
+                    properties:
+                      count:
+                        type: number
+                        description: The total number of Credit card transactions.
+                        example: 26
+                      amount:
+                        type: string
+                        description: The total amount of Credit card transactions.
+                        example: '2300'
+                  brand_breakdown:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        brand:
+                          type: string
+                          description: Indicates the card brand that this batch summary pertains to.
+                          example: VISA
+                          enum:
+                            - VISA
+                            - MASTERCARD
+                            - AMEX
+                            - DINERS
+                            - DISCOVER
+                            - JCB
+                            - CUP
+                          minLength: 1
+                          maxLength: 50
+                        amount:
+                          type: string
+                          description: The batch amount that is an aggregation of all the transactions' amounts in the batch for this brand. It is always represented in the lowest denomination of the related currency.
+                          example: '8300'
+                        count:
+                          type: number
+                          description: The number of transactions in the batch for this brand.
+                          example: 83
+                        gratuity_amount:
+                          type: string
+                          description: The amount that is an aggregation of all the transactions' gratuity amounts in the batch for this brand. It is always represented in the lowest denomination of the related currency.
+                          example: '500'
+                        sales:
+                          type: object
+                          properties:
+                            count:
+                              type: number
+                              description: The total number of Sale transactions for this brand.
+                              example: 80
+                            amount:
+                              type: string
+                              description: The total amount of Sale transactions for this brand.
+                              example: '8000'
+                        refunds:
+                          type: object
+                          properties:
+                            count:
+                              type: number
+                              description: The total number of Refund transactions for this brand.
+                              example: 3
+                            amount:
+                              type: string
+                              description: The total amount of Refund transactions for this brand.
+                              example: '300'
+                        funding_debit:
+                          type: object
+                          properties:
+                            count:
+                              type: number
+                              description: The total number of Debit card transactions for this brand.
+                              example: 80
+                            amount:
+                              type: string
+                              description: The total amount of Debit card transactions for this brand.
+                              example: '8000'
+                        funding_credit:
+                          type: object
+                          properties:
+                            count:
+                              type: number
+                              description: The total number of Credit card transactions for this brand.
+                              example: 3
+                            amount:
+                              type: string
+                              description: The total amount of Credit card transactions for this brand.
+                              example: '300'
+                  host_breakdown:
+                    type: object
+                    properties:
+                      merchant_name:
+                        type: string
+                        description: The merchant name that is associated with the batch.
+                        example: MERCHANT ABC INC.
+                        minLength: 1
+                        maxLength: 100
+                      reference:
+                        type: string
+                        description: A reference for the batch from the host.
+                      amount:
+                        type: string
+                        description: The batch amount that is an aggregation of all the transactions' amounts in the batch. It is always represented in the lowest denomination of the related currency.
+                        example: '12300'
+                      count:
+                        type: number
+                        description: The number of transactions in the batch.
+                        example: 126
+                      funding_debit:
+                        type: object
+                        properties:
+                          sales:
+                            type: object
+                            properties:
+                              count:
+                                type: number
+                                description: The total number of Sale transactions.
+                                example: 80
+                              amount:
+                                type: string
+                                description: The total amount of Sale transactions.
+                                example: '8000'
+                          refunds:
+                            type: object
+                            properties:
+                              count:
+                                type: number
+                                description: The total number of Refund transactions.
+                                example: 3
+                              amount:
+                                type: string
+                                description: The total amount of Refund transactions.
+                                example: '300'
+                      funding_credit:
+                        type: object
+                        properties:
+                          sales:
+                            type: object
+                            properties:
+                              count:
+                                type: number
+                                description: The total number of Sale transactions.
+                                example: 0
+                              amount:
+                                type: string
+                                description: The total amount of Sale transactions.
+                          refunds:
+                            type: object
+                            properties:
+                              count:
+                                type: number
+                                description: The total number of Refund transactions.
+                                example: 3
+                              amount:
+                                type: string
+                                description: The total amount of Refund transactions.
+                                example: '300'
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: dsnmn3tiqbfpd
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: BATCH_SINGLE
+                        enum:
+                          - BATCH_SINGLE
+                          - CLOSE
+                          - BATCH_LIST
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                        minLength: 1
+                        maxLength: 50
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        minLength: 1
+                        maxLength: 50
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+                        minLength: 1
+                        maxLength: 50
+      operationId: post-batches
+      x-stoplight:
+        id: 20bkipmvrx2qv
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              x-examples:
+                Example 1:
+                  account_name: transaction_account
+                  channel: CNP
+                  currency: MXN
+                  country: MX
+                  payment_methods:
+                    - APM
+              properties:
+                account_id:
+                  type: string
+                  description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific account. Begins with the three letters, TRA.'
+                  example: TRA_86920f927028745yt34d077d88beb29b
+                  minLength: 1
+                  maxLength: 50
+                  x-stoplight:
+                    id: kvb0tliwb3ht6
+                account_name:
+                  type: string
+                  description: A meaningful label that better identifies the account.
+                  example: transaction_processing
+                  minLength: 1
+                  maxLength: 50
+                channel:
+                  type: string
+                  description: |
+                    Describes whether the transaction was processed in a face to face(CP) scenario or a Customer Not Present (CNP) scenario.
+                    * `CP` - A Customer Present transaction is when the payer and the merchant are in direct face to face contact when exchanging payment method information to fulfill a transaction. e.g. in a store and paying at the counter that is attended by a clerk.
+                    * `CNP` - A Customer NOT Present transaction is when the payer and the merchant are not together when exchanging payment method information to fulfill a transaction. e.g. a transaction executed from a merchant's website or over the phone
+                  example: CP
+                  enum:
+                    - CP
+                    - CNP
+                currency:
+                  type: string
+                  description: The currency of the amount in ISO-4217(alpha-3)
+                  example: USD
+                  minLength: 3
+                  maxLength: 3
+                country:
+                  type: string
+                  description: 'This is the country the merchant is domiciled in. For example, if the merchant is based in Canada it must be set to CA.if the merchant is based in England it must be set to GB.if the merchant is based in USA it must be set to US.The country in ISO-3166-1(alpha-2 code) format.'
+                  example: US
+                  enum:
+                    - AD
+                    - AE
+                    - AF
+                    - AG
+                    - AI
+                    - AL
+                    - AM
+                    - AO
+                    - AQ
+                    - AR
+                    - AS
+                    - AT
+                    - AU
+                    - AW
+                    - AX
+                    - AZ
+                    - BA
+                    - BB
+                    - BD
+                    - BE
+                    - BF
+                    - BG
+                    - BH
+                    - BI
+                    - BJ
+                    - BL
+                    - BM
+                    - BN
+                    - BO
+                    - BQ
+                    - BR
+                    - BS
+                    - BT
+                    - BV
+                    - BW
+                    - BY
+                    - BZ
+                    - CA
+                    - CC
+                    - CD
+                    - CF
+                    - CG
+                    - CH
+                    - CI
+                    - CK
+                    - CL
+                    - CM
+                    - CN
+                    - CO
+                    - CR
+                    - CU
+                    - CV
+                    - CW
+                    - CX
+                    - CY
+                    - CZ
+                    - DE
+                    - DJ
+                    - DK
+                    - DM
+                    - DO
+                    - DZ
+                    - EC
+                    - EE
+                    - EG
+                    - EH
+                    - ER
+                    - ES
+                    - ET
+                    - FI
+                    - FJ
+                    - FK
+                    - FM
+                    - FO
+                    - FR
+                    - GA
+                    - GB
+                    - GD
+                    - GE
+                    - GF
+                    - GG
+                    - GH
+                    - GI
+                    - GL
+                    - GM
+                    - GN
+                    - GP
+                    - GQ
+                    - GR
+                    - GS
+                    - GT
+                    - GU
+                    - GW
+                    - GY
+                    - HK
+                    - HM
+                    - HN
+                    - HR
+                    - HT
+                    - HU
+                    - ID
+                    - IE
+                    - IL
+                    - IM
+                    - IN
+                    - IO
+                    - IQ
+                    - IR
+                    - IS
+                    - IT
+                    - JE
+                    - JM
+                    - JO
+                    - JP
+                    - KE
+                    - KG
+                    - KH
+                    - KI
+                    - KM
+                    - KN
+                    - KP
+                    - KR
+                    - KW
+                    - KY
+                    - KZ
+                    - LA
+                    - LB
+                    - LC
+                    - LI
+                    - LK
+                    - LR
+                    - LS
+                    - LT
+                    - LU
+                    - LV
+                    - LY
+                    - MA
+                    - MC
+                    - MD
+                    - ME
+                    - MF
+                    - MG
+                    - MH
+                    - MK
+                    - ML
+                    - MM
+                    - MN
+                    - MO
+                    - MP
+                    - MQ
+                    - MR
+                    - MS
+                    - MT
+                    - MU
+                    - MV
+                    - MW
+                    - MX
+                    - MY
+                    - MZ
+                    - NA
+                    - NC
+                    - NE
+                    - NF
+                    - NG
+                    - NI
+                    - NL
+                    - 'NO'
+                    - NP
+                    - NR
+                    - NU
+                    - NZ
+                    - OM
+                    - PA
+                    - PE
+                    - PF
+                    - PG
+                    - PH
+                    - PK
+                    - PL
+                    - PM
+                    - PN
+                    - PR
+                    - PS
+                    - PT
+                    - PW
+                    - PY
+                    - QA
+                    - RE
+                    - RO
+                    - RS
+                    - RU
+                    - RW
+                    - SA
+                    - SB
+                    - SC
+                    - SD
+                    - SE
+                    - SG
+                    - SH
+                    - SI
+                    - SJ
+                    - SK
+                    - SL
+                    - SM
+                    - SN
+                    - SO
+                    - SR
+                    - SS
+                    - ST
+                    - SV
+                    - SX
+                    - SY
+                    - SZ
+                    - TC
+                    - TD
+                    - TF
+                    - TG
+                    - TH
+                    - TJ
+                    - TK
+                    - TL
+                    - TM
+                    - TN
+                    - TO
+                    - TR
+                    - TT
+                    - TV
+                    - TW
+                    - TZ
+                    - UA
+                    - UG
+                    - UM
+                    - US
+                    - UY
+                    - UZ
+                    - VA
+                    - VC
+                    - VE
+                    - VG
+                    - VI
+                    - VN
+                    - VU
+                    - WF
+                    - WS
+                    - YE
+                    - YT
+                    - ZA
+                    - ZM
+                    - ZW
+                payment_methods:
+                  type: array
+                  description: Indicates the Payment Methods used to carry out the transactions in the batch
+                  items:
+                    type: string
+                    enum:
+                      - CARD
+                      - DIGITAL_WALLET
+                      - APM
+                      - BANK_TRANSFER
+                      - BNPL
+                      - NETWORK_TOKEN
+            examples:
+              'Close a Batch ':
+                value:
+                  account_name: transaction_account
+                  channel: CNP
+                  currency: MXN
+                  country: MX
+                  payment_methods:
+                    - APM
+        description: ''
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: Accept
+          in: header
+          required: false
+          schema:
+            type: string
+            default: application/json
+          description: Indicates the expected format of the message response.
+      description: "Closing a batch results in commencement of funding to the merchant all the transactions in that batch. Here you can close the current open batch without the unique batch id.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live.\r\n"
+      tags:
+        - Close a Batch
+components:
+  schemas:
+    GetResponse:
+      title: GetResponse
+      x-stoplight:
+        id: ibbslhw2gc5hp
+      type: object
+      examples: []
+      x-examples: {}
+      properties:
+        id:
+          type: string
+          description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to.
+          example: BAT_855049-899
+          minLength: 1
+          maxLength: 50
+        status:
+          type: string
+          description: |
+            Indicates where a batch is in its life cycle.
+            *`OPEN` - Batch is open and can accept more transactions.
+            *`CLOSED` - Batch is closed and cannot accept more transactions.
+          example: OPEN
+          enum:
+            - OPEN
+            - CLOSED
+        time_created:
+          type: string
+          description: Time indicating when the batch was created in ISO-8601 format..
+          example: '2021-05-03T21:23:39.718Z'
+          format: date-time
+          minLength: 1
+          maxLength: 50
+        time_closed:
+          type: string
+          description: Time indicating when the batch was closed
+          example: '2021-05-03T21:23:39.718Z'
+          format: date-time
+          minLength: 1
+          maxLength: 50
+        open_action_id:
+          type: string
+          description: An identifier generated by Global Payments to uniquely identify the action that opened the batch.
+          example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+          minLength: 1
+          maxLength: 50
+        close_action_id:
+          type: string
+          description: An identifier generated by Global Payments to uniquely identify the action that closed the batch.
+          example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+          minLength: 1
+          maxLength: 50
+        merchant_id:
+          type: string
+          description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.'
+          example: MER_A6A1EC44522F96630ABEA17A
+          minLength: 1
+          maxLength: 50
+        merchant_name:
+          type: string
+          description: A meaningful label that better identifies the merchant.
+          example: ABC INDUSTRIES
+          minLength: 1
+          maxLength: 50
+        account_id:
+          type: string
+          description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific account. Begins with the three letters, TRA.'
+          example: TRA_86920f927028745yt34d077d88beb29b
+          minLength: 1
+          maxLength: 50
+        account_name:
+          type: string
+          description: A meaningful label that better identifies the account.
+          example: transaction_processing
+          minLength: 1
+          maxLength: 50
+        site_reference:
+          type: string
+          description: A reference for the location that created the batch.
+          minLength: 1
+          maxLength: 50
+        device_reference:
+          type: string
+          description: A reference for the device that created the batch
+          minLength: 1
+          maxLength: 50
+        batch_transaction_count:
+          x-stoplight:
+            id: 5zrf2ajpg99kd
+          type: number
+          description: The number of transactions in the batch.
+          example: 126
+        amount:
+          type: string
+          description: The batch amount that is an aggregation of all the transactions' amounts in the batch. It is always represented in the lowest denomination of the related currency.
+          example: '12000'
+        currency:
+          type: string
+          description: The currency of the amount in ISO-4217(alpha-3)
+          example: USD
+          minLength: 3
+          maxLength: 3
+        gratuity_amount:
+          type: string
+          description: The amount that is an aggregation of all the transactions' gratuity amounts in the batch. It is always represented in the lowest denomination of the related currency.
+          example: '500'
+        sales:
+          type: object
+          properties:
+            count:
+              type: number
+              description: The total number of Sale transactions.
+              example: 123
+            amount:
+              type: string
+              description: The total amount of Sale transactions.
+              example: '12300'
+        refunds:
+          type: object
+          properties:
+            count:
+              type: number
+              description: The total number of Refund transactions.
+              example: 3
+            amount:
+              type: string
+              description: The total amount of Refund transactions.
+              example: '300'
+        funding_debit:
+          type: object
+          properties:
+            count:
+              type: number
+              description: The total number of Debit card transactions.
+              example: 100
+            amount:
+              type: string
+              description: The total amount of Debit card transactions.
+              example: '10000'
+        funding_credit:
+          type: object
+          properties:
+            count:
+              type: number
+              description: The total number of Credit card transactions.
+              example: 26
+            amount:
+              type: string
+              description: The total amount of Credit card transactions.
+              example: '2300'
+        brand_breakdown:
+          type: array
+          items:
+            type: object
+            properties:
+              brand:
+                type: string
+                description: Indicates the card brand that this batch summary pertains to.
+                example: VISA
+                enum:
+                  - VISA
+                  - MASTERCARD
+                  - AMEX
+                  - DINERS
+                  - DISCOVER
+                  - JCB
+                  - CUP
+                minLength: 1
+                maxLength: 50
+              amount:
+                type: string
+                description: The batch amount that is an aggregation of all the transactions' amounts in the batch for this brand. It is always represented in the lowest denomination of the related currency.
+                example: '8300'
+              count:
+                type: number
+                description: The number of transactions in the batch for this brand.
+                example: 83
+              gratuity_amount:
+                type: string
+                description: The amount that is an aggregation of all the transactions' gratuity amounts in the batch for this brand. It is always represented in the lowest denomination of the related currency.
+                example: '500'
+              sales:
+                type: object
+                properties:
+                  count:
+                    type: number
+                    description: The total number of Sale transactions for this brand.
+                    example: 80
+                  amount:
+                    type: string
+                    description: The total amount of Sale transactions for this brand.
+                    example: '8000'
+              refunds:
+                type: object
+                properties:
+                  count:
+                    type: number
+                    description: The total number of Refund transactions for this brand.
+                    example: 3
+                  amount:
+                    type: string
+                    description: The total amount of Refund transactions for this brand.
+                    example: '300'
+              funding_debit:
+                type: object
+                properties:
+                  count:
+                    type: number
+                    description: The total number of Debit card transactions for this brand.
+                    example: 80
+                  amount:
+                    type: string
+                    description: The total amount of Debit card transactions for this brand.
+                    example: '8000'
+              funding_credit:
+                type: object
+                properties:
+                  count:
+                    type: number
+                    description: The total number of Credit card transactions for this brand.
+                    example: 3
+                  amount:
+                    type: string
+                    description: The total amount of Credit card transactions for this brand.
+                    example: '300'
+        action:
+          type: object
+          x-stoplight:
+            id: ev7ugz312g96y
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              type: string
+              description: Indicates the specific action taken.
+              example: BATCH_SINGLE
+              enum:
+                - BATCH_SINGLE
+                - CLOSE
+                - BATCH_LIST
+            time_created:
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+              minLength: 1
+              maxLength: 50
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              minLength: 1
+              maxLength: 50
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+              minLength: 1
+              maxLength: 50
+    CloseResponse:
+      title: Close Response
+      type: object
+      examples: []
+      x-examples: {}
+      properties:
+        id:
+          type: string
+          description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to.
+          example: BAT_855049-899
+          minLength: 1
+          maxLength: 50
+        status:
+          type: string
+          description: |
+            Indicates where a batch is in its life cycle.
+            *`OPEN` - Batch is open and can accept more transactions.
+            *`CLOSED` - Batch is closed and cannot accept more transactions.
+          example: OPEN
+          enum:
+            - OPEN
+            - CLOSED
+        time_created:
+          type: string
+          description: Time indicating when the batch was created in ISO-8601 format..
+          example: '2021-05-03T21:23:39.718Z'
+          format: date-time
+          minLength: 1
+          maxLength: 50
+        time_last_updated:
+          type: string
+          description: Global Payments time indicating when the batch was last updated in ISO-8601 format..
+          example: '2021-05-03T21:23:39.718Z'
+          format: date-time
+          minLength: 0
+          maxLength: 50
+        time_closed:
+          type: string
+          description: Time indicating when the batch was closed
+          example: '2021-05-03T21:23:39.718Z'
+          format: date-time
+          minLength: 1
+          maxLength: 50
+        open_action_id:
+          type: string
+          description: An identifier generated by Global Payments to uniquely identify the action that opened the batch.
+          example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+          minLength: 1
+          maxLength: 50
+        close_action_id:
+          type: string
+          description: An identifier generated by Global Payments to uniquely identify the action that closed the batch.
+          example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+          minLength: 1
+          maxLength: 50
+        merchant_id:
+          type: string
+          description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.'
+          example: MER_A6A1EC44522F96630ABEA17A
+          minLength: 1
+          maxLength: 50
+        merchant_name:
+          type: string
+          description: A meaningful label that better identifies the merchant.
+          example: ABC INDUSTRIES
+          minLength: 1
+          maxLength: 50
+        account_id:
+          type: string
+          description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific account. Begins with the three letters, TRA.'
+          example: TRA_86920f927028745yt34d077d88beb29b
+          minLength: 1
+          maxLength: 50
+        account_name:
+          type: string
+          description: A meaningful label that better identifies the account.
+          example: transaction_processing
+          minLength: 1
+          maxLength: 50
+        site_reference:
+          type: string
+          description: A reference for the location that created the batch.
+          minLength: 1
+          maxLength: 50
+        device_reference:
+          type: string
+          description: A reference for the device that created the batch
+          minLength: 1
+          maxLength: 50
+        transaction_count:
+          x-stoplight:
+            id: h9mqi27p0dqxb
+          type: number
+          description: The number of transactions in the batch.
+          example: 126
+        amount:
+          type: string
+          description: The batch amount that is an aggregation of all the transactions' amounts in the batch. It is always represented in the lowest denomination of the related currency.
+          example: '12000'
+        currency:
+          type: string
+          description: The currency of the amount in ISO-4217(alpha-3)
+          example: USD
+          minLength: 3
+          maxLength: 3
+        gratuity_amount:
+          type: string
+          description: The amount that is an aggregation of all the transactions' gratuity amounts in the batch. It is always represented in the lowest denomination of the related currency.
+          example: '500'
+        sales:
+          type: object
+          properties:
+            count:
+              type: number
+              description: The total number of Sale transactions.
+              example: 123
+            amount:
+              type: string
+              description: The total amount of Sale transactions.
+              example: '12300'
+        refunds:
+          type: object
+          properties:
+            count:
+              type: number
+              description: The total number of Refund transactions.
+              example: 3
+            amount:
+              type: string
+              description: The total amount of Refund transactions.
+              example: '300'
+        funding_debit:
+          type: object
+          properties:
+            count:
+              type: number
+              description: The total number of Debit card transactions.
+              example: 100
+            amount:
+              type: string
+              description: The total amount of Debit card transactions.
+              example: '10000'
+        funding_credit:
+          type: object
+          properties:
+            count:
+              type: number
+              description: The total number of Credit card transactions.
+              example: 26
+            amount:
+              type: string
+              description: The total amount of Credit card transactions.
+              example: '2300'
+        brand_breakdown:
+          type: array
+          items:
+            type: object
+            properties:
+              brand:
+                type: string
+                description: Indicates the card brand that this batch summary pertains to.
+                example: VISA
+                enum:
+                  - VISA
+                  - MASTERCARD
+                  - AMEX
+                  - DINERS
+                  - DISCOVER
+                  - JCB
+                  - CUP
+                minLength: 1
+                maxLength: 50
+              amount:
+                type: string
+                description: The batch amount that is an aggregation of all the transactions' amounts in the batch for this brand. It is always represented in the lowest denomination of the related currency.
+                example: '8300'
+              count:
+                type: number
+                description: The number of transactions in the batch for this brand.
+                example: 83
+              gratuity_amount:
+                type: string
+                description: The amount that is an aggregation of all the transactions' gratuity amounts in the batch for this brand. It is always represented in the lowest denomination of the related currency.
+                example: '500'
+              sales:
+                type: object
+                properties:
+                  count:
+                    type: number
+                    description: The total number of Sale transactions for this brand.
+                    example: 80
+                  amount:
+                    type: string
+                    description: The total amount of Sale transactions for this brand.
+                    example: '8000'
+              refunds:
+                type: object
+                properties:
+                  count:
+                    type: number
+                    description: The total number of Refund transactions for this brand.
+                    example: 3
+                  amount:
+                    type: string
+                    description: The total amount of Refund transactions for this brand.
+                    example: '300'
+              funding_debit:
+                type: object
+                properties:
+                  count:
+                    type: number
+                    description: The total number of Debit card transactions for this brand.
+                    example: 80
+                  amount:
+                    type: string
+                    description: The total amount of Debit card transactions for this brand.
+                    example: '8000'
+              funding_credit:
+                type: object
+                properties:
+                  count:
+                    type: number
+                    description: The total number of Credit card transactions for this brand.
+                    example: 3
+                  amount:
+                    type: string
+                    description: The total amount of Credit card transactions for this brand.
+                    example: '300'
+        host_breakdown:
+          type: object
+          properties:
+            merchant_name:
+              type: string
+              description: The merchant name that is associated with the batch.
+              example: MERCHANT ABC INC.
+              minLength: 1
+              maxLength: 100
+            reference:
+              type: string
+              description: A reference for the batch from the host.
+            amount:
+              type: string
+              description: The batch amount that is an aggregation of all the transactions' amounts in the batch. It is always represented in the lowest denomination of the related currency.
+              example: '12300'
+            count:
+              type: number
+              description: The number of transactions in the batch.
+              example: 126
+            funding_debit:
+              type: object
+              properties:
+                sales:
+                  type: object
+                  properties:
+                    count:
+                      type: number
+                      description: The total number of Sale transactions.
+                      example: 80
+                    amount:
+                      type: string
+                      description: The total amount of Sale transactions.
+                      example: '8000'
+                refunds:
+                  type: object
+                  properties:
+                    count:
+                      type: number
+                      description: The total number of Refund transactions.
+                      example: 3
+                    amount:
+                      type: string
+                      description: The total amount of Refund transactions.
+                      example: '300'
+            funding_credit:
+              type: object
+              properties:
+                sales:
+                  type: object
+                  properties:
+                    count:
+                      type: number
+                      description: The total number of Sale transactions.
+                      example: 0
+                    amount:
+                      type: string
+                      description: The total amount of Sale transactions.
+                refunds:
+                  type: object
+                  properties:
+                    count:
+                      type: number
+                      description: The total number of Refund transactions.
+                      example: 3
+                    amount:
+                      type: string
+                      description: The total amount of Refund transactions.
+                      example: '300'
+        action:
+          type: object
+          x-stoplight:
+            id: dsnmn3tiqbfpd
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              type: string
+              description: Indicates the specific action taken.
+              example: BATCH_SINGLE
+              enum:
+                - BATCH_SINGLE
+                - CLOSE
+                - BATCH_LIST
+            time_created:
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+              minLength: 1
+              maxLength: 50
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              minLength: 1
+              maxLength: 50
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+              minLength: 1
+              maxLength: 50
+    brand_breakdown_item:
+      type: object
+      properties:
+        brand:
+          type: string
+          description: Indicates the card brand that this batch summary pertains to.
+          example: VISA
+          enum:
+            - VISA
+            - MASTERCARD
+            - AMEX
+            - DINERS
+            - DISCOVER
+            - JCB
+            - CUP
+          minLength: 1
+          maxLength: 50
+        amount:
+          type: string
+          description: The batch amount that is an aggregation of all the transactions' amounts in the batch for this brand. It is always represented in the lowest denomination of the related currency.
+          example: '8300'
+        count:
+          type: number
+          description: The number of transactions in the batch for this brand.
+          example: 83
+        gratuity_amount:
+          type: string
+          description: The amount that is an aggregation of all the transactions' gratuity amounts in the batch for this brand. It is always represented in the lowest denomination of the related currency.
+          example: '500'
+        sales:
+          type: object
+          properties:
+            count:
+              type: number
+              description: The total number of Sale transactions for this brand.
+              example: 80
+            amount:
+              type: string
+              description: The total amount of Sale transactions for this brand.
+              example: '8000'
+        refunds:
+          type: object
+          properties:
+            count:
+              type: number
+              description: The total number of Refund transactions for this brand.
+              example: 3
+            amount:
+              type: string
+              description: The total amount of Refund transactions for this brand.
+              example: '300'
+        funding_debit:
+          type: object
+          properties:
+            count:
+              type: number
+              description: The total number of Debit card transactions for this brand.
+              example: 80
+            amount:
+              type: string
+              description: The total amount of Debit card transactions for this brand.
+              example: '8000'
+        funding_credit:
+          type: object
+          properties:
+            count:
+              type: number
+              description: The total number of Credit card transactions for this brand.
+              example: 3
+            amount:
+              type: string
+              description: The total amount of Credit card transactions for this brand.
+              example: '300'
+    host_breakdown_item:
+      type: object
+      properties:
+        merchant_name:
+          type: string
+          description: The merchant name that is associated with the batch.
+          example: MERCHANT ABC INC.
+          minLength: 1
+          maxLength: 100
+        reference:
+          type: string
+          description: A reference for the batch from the host.
+        amount:
+          type: string
+          description: The batch amount that is an aggregation of all the transactions' amounts in the batch. It is always represented in the lowest denomination of the related currency.
+          example: '12300'
+        count:
+          type: number
+          description: The number of transactions in the batch.
+          example: 126
+        funding_debit:
+          type: object
+          properties:
+            sales:
+              type: object
+              properties:
+                count:
+                  type: number
+                  description: The total number of Sale transactions.
+                  example: 80
+                amount:
+                  type: string
+                  description: The total amount of Sale transactions.
+                  example: '8000'
+            refunds:
+              type: object
+              properties:
+                count:
+                  type: number
+                  description: The total number of Refund transactions.
+                  example: 3
+                amount:
+                  type: string
+                  description: The total amount of Refund transactions.
+                  example: '300'
+        funding_credit:
+          type: object
+          properties:
+            sales:
+              type: object
+              properties:
+                count:
+                  type: number
+                  description: The total number of Sale transactions.
+                  example: 0
+                amount:
+                  type: string
+                  description: The total amount of Sale transactions.
+            refunds:
+              type: object
+              properties:
+                count:
+                  type: number
+                  description: The total number of Refund transactions.
+                  example: 3
+                amount:
+                  type: string
+                  description: The total amount of Refund transactions.
+                  example: '300'
+    transaction_batch_response:
+      title: transaction_batch_response
+      x-stoplight:
+        id: 3qb3e50rv7nui
+      type: object
+      properties:
+        total_record_count:
+          x-stoplight:
+            id: vgadui06yvz0x
+          type: number
+          description: 'The total number of records across all pages for the search filter. When searching for a collection of resources, this is returned on the first page only and when the date range is a month or less.'
+          example: 1000
+        batch_transaction_count:
+          x-stoplight:
+            id: sdndw721mvmw1
+          type: number
+          description: The number of transactions in the batch.
+          example: 126
+        merchant_id:
+          type: string
+          description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.'
+          example: MER_A6A1EC44522F96630ABEA17A
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: 9x36czqyvvrzf
+        merchant_name:
+          type: string
+          description: A meaningful label that better identifies the merchant.
+          example: ABC INDUSTRIES
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: k1urfn98dqc5g
+        account_id:
+          type: string
+          description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific account. Begins with the three letters, TRA.'
+          example: TRA_86920f927028745yt34d077d88beb29b
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: yl4tumop2makt
+        account_name:
+          type: string
+          description: A meaningful label that better identifies the account.
+          example: transaction_processing
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: 13cey8if313mw
+        site_reference:
+          type: string
+          description: A reference for the location that created the batch.
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: bl6f2l8d964pf
+        device_reference:
+          type: string
+          description: A reference for the device that created the batch
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: tg8gatmg4thw6
+        filter:
+          type: object
+          x-stoplight:
+            id: iqyheolaedxg0
+          properties:
+            batch_id:
+              type: string
+              description: A unique identifier for the object created by Global Payments. The first 3 characters identifies the resource an id relates to.
+              example: BAT_855049-899
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: d60yt966yh25j
+        transactions:
+          type: array
+          x-stoplight:
+            id: g6blb4dw2ni6t
+          items:
+            x-stoplight:
+              id: 6j196gqipl0n4
+            type: object
+            properties:
+              id:
+                x-stoplight:
+                  id: kr8pbi27ndzzs
+                type: string
+                description: A unique identifier that is used to identify and reference an instance of this resource. It is generated by Global Payments to identify the transaction and must be used to action that transaction in future.
+                example: TRN_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                minLength: 1
+                maxLength: 50
+              time_created:
+                x-stoplight:
+                  id: vcc8mgolhsy08
+                type: string
+                description: Time indicating when the transaction was created in ISO-8601 format.
+                example: '2026-05-03T21:23:39.718Z'
+                format: date-time
+              status:
+                x-stoplight:
+                  id: nlcrjk6x1o3pl
+                type: string
+                description: |
+                  Indicates where a transaction is in its lifecycle.
+                  * `BATCHED `- A Transaction has been successfully Batched
+                  * `CAPTURED` - A Transaction has been successfully authorized and captured. The funding process will commence once the transaction remains in this status.
+                example: BATCHED
+                enum:
+                  - BATCHED
+                  - CAPTURED
+                minLength: 1
+                maxLength: 50
+              type:
+                x-stoplight:
+                  id: 8hn862u77fkzz
+                type: string
+                description: |
+                  Describes whether the transaction is a SALE, that moves funds from Payer to Merchant, or a REFUND where funds move from Merchant to Payer.
+                  * `SALE` - indicates the movement, or the attempt to move, funds from payer to a merchant.
+                  * `REFUND` - indicates the movement, or the attempt to move, funds from merchant to the payer.
+                example: SALE
+                default: SALE
+                enum:
+                  - SALE
+                  - REFUND
+                minLength: 1
+                maxLength: 50
+              amount:
+                x-stoplight:
+                  id: v1sc2azmeh30t
+                type: string
+                description: The amount to transfer between Payer and Merchant for a SALE or a REFUND. It is always represented in the lowest denomination of the related currency. and with no decimal point.
+                example: '11099'
+                minLength: 1
+                maxLength: 50
+              tax_amount:
+                x-stoplight:
+                  id: ovfhrm9dg2h5x
+                type: string
+                description: The total amount of tax charges associated with this transaction.
+                minLength: 1
+                maxLength: 50
+              currency:
+                x-stoplight:
+                  id: 18r5ho50nde7x
+                type: string
+                description: The currency of the amount in ISO-4217(alpha-3).
+                example: USD
+                enum:
+                  - USD
+                  - EUR
+                  - GBP
+                  - CAD
+                  - CHF
+                  - HKD
+                  - SGD
+                  - MOP etc.
+                minLength: 3
+                maxLength: 3
+              gratuity_amount:
+                x-stoplight:
+                  id: w4czjkkegssev
+                type: string
+                description: The amount of the gratuity for a transaction.
+                example: '11099'
+                minLength: 1
+                maxLength: 50
+              surcharge_amount:
+                x-stoplight:
+                  id: 703yetac53cm0
+                type: string
+                description: The amount that reflects the additional charge the merchant applied to the transaction for using a specific payment method.
+                example: '500'
+                minLength: 1
+                maxLength: 50
+              cashback_amount:
+                x-stoplight:
+                  id: cgqau5648cvn0
+                type: string
+                description: The amount of the transaction that relates to cashback.
+                example: '11099'
+                minLength: 1
+                maxLength: 50
+              reference:
+                x-stoplight:
+                  id: ooln1ubvbnrnh
+                type: string
+                description: Merchant defined field to reference the transaction.
+                example: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                minLength: 8
+                maxLength: 50
+              payment_method:
+                type: object
+                x-stoplight:
+                  id: nzikt54pkmrye
+                properties:
+                  name:
+                    x-stoplight:
+                      id: zqd5zjv6csxpz
+                    type: string
+                    description: The name of the owner of the payment method
+                    example: JANE DOE
+                    minLength: 1
+                    maxLength: 50
+                  entry_mode:
+                    x-stoplight:
+                      id: j659s7vsycd3t
+                    type: string
+                    description: |
+                      Indicates how the payment method information was obtained by the Merchant for this transaction.
+                      * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail.
+                      * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser.
+                      * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only.
+                      * `CHIP` - A CP channel entry mode where the payment method information was obtained from a chip. E.g. card is inserted into a device to read the chip.
+                      * `SWIPE` - A CP channel entry mode where the payment method information was obtained from swiping a magnetic strip. E.g. card's magnetic strip is swiped through a device to read the card information.
+                      * `MANUAL` - A CP channel entry mode where the payment method information was obtained by manually keying the payment method information into the device.
+                      * `CONTACTLESS_CHIP` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device. E.g. tap a card on or near a device to exchange card information.
+                      * `CONTACTLESS_SWIPE` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device and also swiping the card. E.g. tap a card on or near a device and swipe it through device to exchange card information
+                      * `PHONE` - A CNP channel entry mode where the payment method was obtained over the phone.
+                      * `MAIL` - A CNP channel entry mode where the payment method was obtained via postal mail.
+                      * `PRESENT`- The entry mode cannot be determined but it is a Customer Present transaction.
+                      * `UNKNOWN` - The entry mode for this transaction cannot be determined.
+                    example: ECOM
+                    enum:
+                      - MOTO
+                      - ECOM
+                      - IN_APP
+                      - CHIP
+                      - SWIPE
+                      - MANUAL
+                      - PHONE
+                      - MAIL
+                      - CONTACTLESS_CHIP
+                      - CONTACTLESS_SWIPE
+                      - PRESENT
+                      - UNKNOWN
+                    minLength: 1
+                    maxLength: 50
+                  card:
+                    type: object
+                    x-stoplight:
+                      id: bgcobm1szzkpn
+                    properties:
+                      funding:
+                        x-stoplight:
+                          id: k62ymlpkrhr96
+                        type: string
+                        description: |
+                          Indicates how the card is funded:
+                          * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount.
+                          * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
+                          * `FOOD_STAMP` - indicates the card is an, Electronic Benefits Transfer, for food stamps.
+                          * `CASH_BENEFITS` - indicates the card is an, Electronic Benefits Transfer, for cash benefits.
+                          * `PREPAID` - indicates the card is a prepaid card where the funds are loaded to the card account to fulfill the transaction amount. Unlike a debit card, a prepaid is not linked to a bank account.
+                        example: CREDIT
+                        enum:
+                          - DEBIT
+                          - CREDIT
+                          - CASH_BENEFITS
+                          - FOOD_STAMP
+                          - PREPAID
+                        minLength: 1
+                        maxLength: 50
+                      brand:
+                        x-stoplight:
+                          id: ce9ryepv6ym7v
+                        type: string
+                        description: Indicates the card brand that issued the card.
+                        example: VISA
+                        enum:
+                          - VISA
+                          - MASTERCARD
+                          - AMEX
+                          - DINERS
+                          - DISCOVER
+                          - JCB
+                          - CUP
+                        minLength: 1
+                        maxLength: 50
+                      masked_number_first6last4:
+                        x-stoplight:
+                          id: 6iku9yn8ctbih
+                        type: string
+                        description: Masked card number with the front 6 and last 4 digits visible.
+                        example: 426397xxxxxx5262
+                        minLength: 1
+                        maxLength: 50
+                      authcode:
+                        x-stoplight:
+                          id: vahuyg7nahu28
+                        type: string
+                        description: Code generated by the card provider when the card is successfully authorized.
+                        minLength: 1
+                        maxLength: 50
+                      cvv_result:
+                        x-stoplight:
+                          id: mb372f6sv1pfc
+                        type: string
+                        description: The result of the CVV check.
+                        example: MATCHED
+                        enum:
+                          - MATCHED
+                          - NOT_MATCHED
+                          - NOT_CHECKED
+                        minLength: 1
+                        maxLength: 50
+                      avs_address:
+                        x-stoplight:
+                          id: 26jaza1uwu6oe
+                        type: string
+                        description: First line of the address associated with the card.
+                        minLength: 1
+                        maxLength: 50
+                      avs_address_result:
+                        x-stoplight:
+                          id: n5m5fukjv2ldk
+                        type: string
+                        description: The result of the AVS address check.
+                        example: MATCHED
+                        enum:
+                          - MATCHED
+                          - NOT_MATCHED
+                          - NOT_CHECKED
+                        minLength: 1
+                        maxLength: 50
+                      avs_postal_code_result:
+                        x-stoplight:
+                          id: roguiuo84jtg8
+                        type: string
+                        description: The result of the AVS postal code check.
+                        example: MATCHED
+                        enum:
+                          - MATCHED
+                          - NOT_MATCHED
+                          - NOT_CHECKED
+                        minLength: 1
+                        maxLength: 50
+        action:
+          type: object
+          x-stoplight:
+            id: 50fo33s29ent0
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              x-stoplight:
+                id: l8u3umvyb7l75
+            type:
+              type: string
+              description: Indicates the specific action taken.
+              example: BATCH_SINGLE
+              enum:
+                - BATCH_SINGLE
+                - CLOSE
+                - BATCH_LIST
+              x-stoplight:
+                id: 5z3mc4wqou1x6
+            time_created:
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+              x-stoplight:
+                id: t8scaj2uivi4q
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: 6vdxm44a22zsl
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: pxecbq4cbm99d
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: mrg3oghjni7tu
+tags:
+  - name: Get a Batch
+  - name: Close a Batch

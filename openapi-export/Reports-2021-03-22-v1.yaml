@@ -1,0 +1,1383 @@
+openapi: 3.1.0
+x-stoplight:
+  id: jc3r8mmkolf0x
+info:
+  x-gp-yaml-file-version: 1
+  title: Reports
+  description: Reports are a consolidated or aggregrated view of a merchant's data from the Global Payments platform.
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Get a list of Monthly Fee Reports
+    description: Get information about the reports Global Payments created for a merchant.
+    externalDocs:
+      url: 'https://developer.globalpay.com/settlement-reporting/step-by-step-guide'
+paths:
+  /reports:
+    get:
+      summary: Transaction Summary Report
+      tags:
+        - Get a Transaction Summary Report
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                title: summary_report
+                x-stoplight:
+                  id: btx2vawnbgv4r
+                type: object
+                properties:
+                  current_page_size:
+                    x-stoplight:
+                      id: bg4jfsjac8899
+                    type: number
+                    description: The total number of records returned on the current page. If current_page_size is less than the page_size using in the querystring then this is the final page for that search.
+                    example: 564
+                  merchant_id:
+                    x-stoplight:
+                      id: xc0splkr9t5s5
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: MER_31087d9c-e68c-4389-9f13-39378e166ea5
+                    maxLength: 50
+                  merchant_name:
+                    x-stoplight:
+                      id: 6f88g6fcdyjrk
+                    type: string
+                    description: A meaningful label for the merchant set by Global Payments.
+                    example: Sandbox_merchant_2
+                    minLength: 1
+                    maxLength: 50
+                  account_id:
+                    x-stoplight:
+                      id: ru9gae1zzsjgh
+                    type: string
+                    description: A unique identifier for the merchant account set by Global Payments.
+                    example: DAA_86920f927028745yt34d077d88beb29b
+                    minLength: 1
+                    maxLength: 50
+                  account_name:
+                    x-stoplight:
+                      id: nslgtv9bnm9y2
+                    type: string
+                    description: A meaningful label that better identifies the account.
+                    example: Settlement_Reporting
+                    minLength: 1
+                    maxLength: 50
+                  filter:
+                    type: object
+                    x-stoplight:
+                      id: xkox1lnfrwejw
+                    properties:
+                      from_time_created:
+                        x-stoplight:
+                          id: s13605ek11rc6
+                        type: string
+                        example: '2022-05-01'
+                        format: date
+                        description: |
+                          The start time to search for in a range, using the resource time_created value.
+                      to_time_created:
+                        x-stoplight:
+                          id: uytc63gcba8ji
+                        type: string
+                        example: '2023-05-01'
+                        format: date
+                        description: |
+                          The end time to search for in a range, using the resource time_created value.
+                  paging:
+                    x-stoplight:
+                      id: owcyqjww7eydy
+                    title: Paging
+                    type: object
+                    properties:
+                      page:
+                        x-stoplight:
+                          id: 86mq4zs3pb8cp
+                        type: number
+                        description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+                        minLength: 1
+                        maxLength: 1000
+                        default: 1
+                        example: 1
+                      page_size:
+                        x-stoplight:
+                          id: rlvffsq5rc7uk
+                        type: number
+                        description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+                        example: 5
+                        default: 5
+                        minimum: 1
+                        maximum: 1000
+                      order_by:
+                        x-stoplight:
+                          id: q2sjyjvv6knvw
+                        type: string
+                        description: The field to order the list by.
+                        example: TIME_CREATED
+                        default: TIME_CREATED
+                      order:
+                        x-stoplight:
+                          id: t6ixqppp8ofrn
+                        type: string
+                        description: 'The direction of the ordering of the entire list, ASC or DESC'
+                        example: ASC
+                        enum:
+                          - ASC
+                          - DESC
+                  reports:
+                    type: array
+                    x-stoplight:
+                      id: 25tn4cnja7e8d
+                    items:
+                      x-stoplight:
+                        id: krhz6zihfdgzq
+                      type: object
+                      properties:
+                        type:
+                          x-stoplight:
+                            id: su9o22a06op4x
+                          type: string
+                          description: Indicates the report type
+                          example: TRANSACTION_SUMMARY
+                          enum:
+                            - TRANSACTION_SUMMARY
+                        summary:
+                          type: object
+                          x-stoplight:
+                            id: 58ej3wkl6am14
+                          properties:
+                            sales:
+                              type: object
+                              x-stoplight:
+                                id: 6slwoco7t46n7
+                              properties:
+                                count:
+                                  x-stoplight:
+                                    id: atilkc5xv5r9j
+                                  type: number
+                                  description: The total number of items.
+                                  example: 5
+                                amount:
+                                  x-stoplight:
+                                    id: bfl11xltme3fm
+                                  type: string
+                                  description: The total amount across one or more items.
+                                  example: '100'
+                            refunds:
+                              type: object
+                              x-stoplight:
+                                id: 12xok153jhupa
+                              properties:
+                                count:
+                                  x-stoplight:
+                                    id: vdodelivgl9cv
+                                  type: number
+                                  description: The total number of items.
+                                  example: 5
+                                amount:
+                                  x-stoplight:
+                                    id: mul53mekvejni
+                                  type: string
+                                  description: The total amount across one or more items.
+                                  example: '100'
+                        payment_method_breakdown:
+                          type: array
+                          x-stoplight:
+                            id: mhywm6jgpgics
+                          items:
+                            x-stoplight:
+                              id: xxauybn0cxkro
+                            type: object
+                            properties:
+                              category:
+                                x-stoplight:
+                                  id: lrltvtw6r2ouh
+                                type: string
+                                description: The payment method category used in the Transaction
+                                example: CARD
+                                enum:
+                                  - CARD
+                                  - APM
+                                  - DIGITAL_WALLETS
+                                  - BANK_TRANSFER
+                                  - UNKNOWN
+                              brand:
+                                x-stoplight:
+                                  id: 0w5bzz866ia9k
+                                type: string
+                                description: The Payment method brand used in the Transaction
+                                example: VISA
+                                enum:
+                                  - TESTPAY
+                                  - PAYPAL
+                                  - SOFORT
+                                  - IDEAL
+                                  - GIROPAY
+                                  - OPEN_BANKING
+                                  - WECHAT
+                                  - ALIPAY
+                                  - VISA
+                                  - MASTERCARD
+                                  - AMEX
+                                  - DINERS
+                                  - DISCOVER
+                                  - JCB
+                                  - CUP
+                                  - APPLE_PAY
+                                  - GOOGLE_PAY
+                              count:
+                                x-stoplight:
+                                  id: 4dvjnylhnn7au
+                                type: number
+                                description: The total number of items.
+                                example: 5
+                              amount:
+                                x-stoplight:
+                                  id: 5t6bwmwjuctmg
+                                type: string
+                                description: The total amount across one or more items.
+                                example: '100'
+                              gratuity_amount:
+                                x-stoplight:
+                                  id: t37acyumcrngn
+                                type: string
+                                description: The total amount of gratuity across one or more items.
+                                example: '100'
+                              sales:
+                                type: object
+                                x-stoplight:
+                                  id: ytza8jr4t6yip
+                                properties:
+                                  count:
+                                    x-stoplight:
+                                      id: ogp84b318xti7
+                                    type: number
+                                    description: The total number of items.
+                                    example: 5
+                                  amount:
+                                    x-stoplight:
+                                      id: aqsdqo9k2qsqq
+                                    type: string
+                                    description: The total amount across one or more items.
+                                    example: '100'
+                              refunds:
+                                type: object
+                                x-stoplight:
+                                  id: msd2yc401k3xd
+                                properties:
+                                  count:
+                                    x-stoplight:
+                                      id: zeep29bvfimca
+                                    type: number
+                                    description: The total number of items.
+                                    example: 5
+                                  amount:
+                                    x-stoplight:
+                                      id: 6v3hdeyq6brpc
+                                    type: string
+                                    description: The total amount across one or more items.
+                                    example: '100'
+                              reversals:
+                                type: object
+                                x-stoplight:
+                                  id: yjey7dmai9svi
+                                properties:
+                                  count:
+                                    x-stoplight:
+                                      id: bst9k63f0fyr3
+                                    type: number
+                                    description: The total number of items.
+                                    example: 5
+                                  amount:
+                                    x-stoplight:
+                                      id: gwiyj1xbvbu6t
+                                    type: string
+                                    description: The total amount across one or more items.
+                                    example: '100'
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: oh94ta5g192c7
+                    properties:
+                      id:
+                        x-stoplight:
+                          id: 90tfz0nu38zan
+                        type: string
+                        description: A unique identifier generated by Global Payments to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        x-stoplight:
+                          id: ll96xa742e5e4
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: REPORT_LIST
+                        enum:
+                          - REPORT_LIST
+                      time_created:
+                        x-stoplight:
+                          id: wpn22kz7c6kwx
+                        type: string
+                        description: Global Payments time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                      result_code:
+                        x-stoplight:
+                          id: 2y333jc5frkkr
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - DECLINE
+                      app_id:
+                        x-stoplight:
+                          id: 7x5k33j5lzlah
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name:
+                        x-stoplight:
+                          id: fmktnn14u6j54
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+      operationId: get-reports
+      x-stoplight:
+        id: bqurohvkos60h
+      parameters:
+        - name: Authorization
+          in: header
+          required: true
+          schema:
+            type: string
+            example: Bearer Tagh5NXSRTGCrDqGCICnvuOPNAvb
+            default: Bearer Tagh5NXSRTGCrDqGCICnvuOPNAvb
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: Accept
+          in: header
+          required: false
+          schema:
+            type: string
+            default: application/json
+          description: Indicates the expected format of the message response.
+        - name: payment_method.category
+          in: query
+          schema:
+            type: string
+            x-stoplight:
+              id: keakhtcr449br
+            description: The payment method category used in the Transaction
+            example: CARD
+            enum:
+              - CARD
+              - APM
+              - DIGITAL_WALLETS
+              - BANK_TRANSFER
+              - UNKNOWN
+        - name: type
+          in: query
+          required: true
+          schema:
+            type: string
+            x-stoplight:
+              id: tzivj2w4zb8dm
+            description: Indicates the report type
+            example: TRANSACTION_SUMMARY
+            enum:
+              - TRANSACTION_SUMMARY
+        - name: payment_method.brand
+          in: query
+          schema:
+            type: string
+            x-stoplight:
+              id: 2bbbqzykmq34j
+            description: The Payment method brand used in the Transaction
+            example: VISA
+            enum:
+              - TESTPAY
+              - PAYPAL
+              - SOFORT
+              - IDEAL
+              - GIROPAY
+              - OPEN_BANKING
+              - WECHAT
+              - ALIPAY
+              - VISA
+              - MASTERCARD
+              - AMEX
+              - DINERS
+              - DISCOVER
+              - JCB
+              - CUP
+              - APPLE_PAY
+              - GOOGLE_PAY
+        - name: from_time_created
+          in: query
+          schema:
+            type: string
+            x-stoplight:
+              id: g3jamr1p7cqs4
+            example: '2022-05-01'
+            format: date
+            description: |
+              The start time to search for in a range, using the resource time_created value.
+        - name: to_time_created
+          in: query
+          schema:
+            type: string
+            x-stoplight:
+              id: 461e0zku4tbpa
+            example: '2023-05-01'
+            format: date
+            description: |
+              The end time to search for in a range, using the resource time_created value.
+      description: "Get an aggregated view of all Transactions across all Payment Methods.\r\nAvailability of this feature in production depends on your allowed live configuration. \r\nPlease contact Global Payments before coding this feature to confirm it will be available to you when you go live. "
+    parameters: []
+components:
+  schemas:
+    monthly_fee_reports_list:
+      type: object
+      x-stoplight:
+        id: 3q7diuej6gat9
+      properties:
+        total_record_count:
+          type: number
+          x-stoplight:
+            id: q703a2i7gvk06
+          description: 'The total number of records across all pages for the search filter. When searching for a collection of resources, this is returned on the first page only and when the date range is a month or less.'
+          example: 1000
+        current_page_size:
+          type: number
+          x-stoplight:
+            id: ztcr1dqx08z8l
+          description: The total number of records returned on the current page. If current_page_size is less than the page_size using in the querystring then this is the final page for that search.
+          example: 564
+        merchant_id:
+          type: string
+          x-stoplight:
+            id: wfjpzdayqepgx
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_31087d9c-e68c-4389-9f13-39378e166ea5
+          maxLength: 50
+        merchant_name:
+          type: string
+          x-stoplight:
+            id: inxylrzutkrkw
+          description: A meaningful label for the merchant set by Global Payments.
+          example: Sandbox_merchant_2
+          minLength: 1
+          maxLength: 50
+        account_id:
+          type: string
+          x-stoplight:
+            id: 5pvr33k42n2ls
+          description: A unique identifier for the merchant account set by Global Payments.
+          example: DAA_86920f927028745yt34d077d88beb29b
+          minLength: 1
+          maxLength: 50
+        account_name:
+          type: string
+          x-stoplight:
+            id: i5qhrai28du7z
+          description: A meaningful label that better identifies the account.
+          example: Settlement_Reporting
+          minLength: 1
+          maxLength: 50
+        filter:
+          type: object
+          properties:
+            from_time_created:
+              type: string
+              x-stoplight:
+                id: g3jamr1p7cqs4
+              example: '2022-05-01'
+              format: date
+              description: |
+                The start time to search for in a range, using the resource time_created value.
+            to_time_created:
+              type: string
+              x-stoplight:
+                id: 461e0zku4tbpa
+              example: '2023-05-01'
+              format: date
+              description: |
+                The end time to search for in a range, using the resource time_created value.
+        paging:
+          title: Paging
+          x-stoplight:
+            id: ozxqtty02787r
+          type: object
+          properties:
+            page:
+              x-stoplight:
+                id: 86mq4zs3pb8cp
+              type: number
+              description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+              minLength: 1
+              maxLength: 1000
+              default: 1
+              example: 1
+            page_size:
+              x-stoplight:
+                id: rlvffsq5rc7uk
+              type: number
+              description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+              example: 5
+              default: 5
+              minimum: 1
+              maximum: 1000
+            order_by:
+              x-stoplight:
+                id: q2sjyjvv6knvw
+              type: string
+              description: The field to order the list by.
+              example: TIME_CREATED
+              default: TIME_CREATED
+            order:
+              x-stoplight:
+                id: t6ixqppp8ofrn
+              type: string
+              description: 'The direction of the ordering of the entire list, ASC or DESC'
+              example: ASC
+              enum:
+                - ASC
+                - DESC
+        monthly_fees:
+          type: array
+          description: A list of Monthly Fee Report records.
+          items:
+            type: object
+            x-stoplight:
+              id: gt7mzvq92dpkd
+            properties:
+              time_created:
+                type: string
+                x-stoplight:
+                  id: 9wm2txctfc912
+                description: The time the report was first created.
+              status:
+                type: string
+                x-stoplight:
+                  id: qlikul4p7twws
+                description: Indicated where the report is in its lifecycle.
+                example: FINALIZED
+                enum:
+                  - FINALIZED
+                  - ESTIMATED
+                minLength: 1
+                maxLength: 50
+              amount:
+                type: string
+                x-stoplight:
+                  id: a018gr2t5yw99
+                description: The total fee amount across all amounts for the report.
+                example: '11099'
+              currency:
+                type: string
+                x-stoplight:
+                  id: 008iybkc6316a
+                description: The currency of the amount in ISO-4217(alpha-3)
+                example: USD
+              interchange_amount:
+                type: string
+                x-stoplight:
+                  id: zwx8wrninm9vk
+                description: 'The total interchange amount fee for the report, set by the brands.'
+                example: '11099'
+              assessment_amount:
+                type: string
+                x-stoplight:
+                  id: 1tl13gfjp4yoa
+                description: 'The total assessment amount fee for the report, set by the brands and paid to the brands.'
+                example: '11099'
+              authorization_amount:
+                type: string
+                x-stoplight:
+                  id: hoegf0m8qgjd6
+                description: The total fee amount for processing authorizations for the report
+                example: '11099'
+              chargeback_amount:
+                type: string
+                x-stoplight:
+                  id: eqeadj57wi0nr
+                description: The total fee amount for processing disputes for the report.
+                example: '11099'
+              supplies_amount:
+                x-stoplight:
+                  id: 8yz0qqfuepxmd
+                type: string
+                description: The total fee amount for paper supplies supplied by the principal or vendor
+                example: '11099'
+              device_amount:
+                type: string
+                x-stoplight:
+                  id: wm1v5m4zp9uj8
+                description: The total fee amount for using devices for the report.
+                example: '11099'
+              discount_amount:
+                type: string
+                x-stoplight:
+                  id: g2fga3j37opmv
+                description: The total discount fee amount for the report.
+                example: '11099'
+              other_amount:
+                type: string
+                x-stoplight:
+                  id: klbwexkq34oc0
+                description: The total of any other amounts not included in the above amount fields.
+                example: '11099'
+              transaction_count:
+                type: number
+                x-stoplight:
+                  id: 3jtcir0525vyw
+                description: The total number of items.
+                example: 123
+              sales:
+                type: object
+                properties:
+                  count:
+                    x-stoplight:
+                      id: 4b6o7iitrx6kl
+                    type: number
+                    description: The total number of items.
+                    example: 123
+                  amount:
+                    x-stoplight:
+                      id: e3lxgx00tznb4
+                    type: string
+                    description: The total amount across one or more items.
+                    example: '120'
+              refunds:
+                type: object
+                properties:
+                  count:
+                    x-stoplight:
+                      id: 6ytsmfjie8440
+                    type: number
+                    description: The total number of items.
+                    example: 123
+                  amount:
+                    x-stoplight:
+                      id: z8in7qmvkvfn6
+                    type: string
+                    description: The total amount across one or more items.
+                    example: '120'
+              passthrough:
+                type: object
+                properties:
+                  amount:
+                    x-stoplight:
+                      id: ulerdxm3j22dr
+                    type: string
+                    description: The total amount across one or more items.
+                    example: '120'
+              merchant:
+                type: object
+                properties:
+                  name:
+                    x-stoplight:
+                      id: guw4jdkvg50fs
+                    type: string
+                    description: The full name of the payer.
+                    example: James Mason
+                  address:
+                    type: object
+                    x-stoplight:
+                      id: ad56lgonb1org
+                    properties:
+                      line_1:
+                        x-stoplight:
+                          id: y96woy0945817
+                        type: string
+                        description: First line of the address.
+                        maxLength: 50
+                      line_2:
+                        x-stoplight:
+                          id: mhqpoeh5oy80b
+                        type: string
+                        description: Second line of the address.
+                        maxLength: 50
+                      line_3:
+                        x-stoplight:
+                          id: ukn6ok7dje7jy
+                        type: string
+                        description: Third line of the address.
+                        maxLength: 50
+                      city:
+                        x-stoplight:
+                          id: 8kvwgvw7p9tix
+                        type: string
+                        description: The city associated with the address.
+                        maxLength: 50
+                      state:
+                        x-stoplight:
+                          id: 9jlxpqpllngbt
+                        type: string
+                        description: 'The state or region of the address. ISO 3166-2 minus the country code itself. For example, US Illinois = IL, or in the case of GB counties Wiltshire = WI or Aberdeenshire = ABD'
+                        maxLength: 50
+                      postal_code:
+                        x-stoplight:
+                          id: bo1bv969ujtho
+                        type: string
+                        description: The postal code of the address.
+                        example: '90210'
+                      country:
+                        x-stoplight:
+                          id: 5a8itsj9oey6u
+                        type: string
+                        description: The country of the address. Countries are represented by the ISO-3166-1(alpha-2 code).
+                        example: US
+                        maxLength: 2
+              system:
+                type: object
+                properties:
+                  mid:
+                    x-stoplight:
+                      id: 903auj0ag1lda
+                    type: string
+                    description: Merchant Identifier from Global Payments system for some features.
+                    minLength: 1
+                    maxLength: 50
+                  tid:
+                    x-stoplight:
+                      id: 2mthnlzzrrrbq
+                    type: string
+                    description: Terminal Identifier from Global Payments system for some features.
+                    minLength: 1
+                    maxLength: 50
+                  hierarchy:
+                    x-stoplight:
+                      id: eapgvfileo43t
+                    type: string
+                    description: Identifies the location of a merchant within the merchant's corporate hierarchical structure.
+                    minLength: 1
+                    maxLength: 50
+                  name:
+                    x-stoplight:
+                      id: be8918vtvkkuu
+                    type: string
+                    description: The merchant name that is associated with the merchant.
+                    example: MERCHANT ABC INC
+                    minLength: 1
+                    maxLength: 50
+                  dba:
+                    x-stoplight:
+                      id: l7nt977ssy9z7
+                    type: string
+                    description: The alternate name the merchant may be known as.
+                    example: MERCHANT XYZ INC.
+                    minLength: 1
+                    maxLength: 50
+        action:
+          type: object
+          properties:
+            id:
+              x-stoplight:
+                id: nf994fqbba184
+              type: string
+              description: A unique identifier generated by Global Payments to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              x-stoplight:
+                id: q0up0ffh92kx5
+              type: string
+              description: Indicates the specific action taken.
+              example: REPORT_LIST
+              enum:
+                - REPORT_LIST
+            time_created:
+              x-stoplight:
+                id: ygtx7ychmdfbl
+              type: string
+              description: Global Payments time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+            result_code:
+              x-stoplight:
+                id: f53a5395cwz65
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+                - DECLINE
+            app_id:
+              x-stoplight:
+                id: 1q329lpfen1qw
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name:
+              x-stoplight:
+                id: meq0balqkf9yw
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+    monthly_fee_report_single:
+      type: object
+      x-stoplight:
+        id: gt7mzvq92dpkd
+      properties:
+        time_created:
+          type: string
+          x-stoplight:
+            id: 9wm2txctfc912
+          description: The time the report was first created.
+        status:
+          type: string
+          x-stoplight:
+            id: qlikul4p7twws
+          description: Indicated where the report is in its lifecycle.
+          example: FINALIZED
+          enum:
+            - FINALIZED
+            - ESTIMATED
+          minLength: 1
+          maxLength: 50
+        amount:
+          type: string
+          x-stoplight:
+            id: a018gr2t5yw99
+          description: The total fee amount across all amounts for the report.
+          example: '11099'
+        currency:
+          type: string
+          x-stoplight:
+            id: 008iybkc6316a
+          description: The currency of the amount in ISO-4217(alpha-3)
+          example: USD
+        interchange_amount:
+          type: string
+          x-stoplight:
+            id: zwx8wrninm9vk
+          description: 'The total interchange amount fee for the report, set by the brands.'
+          example: '11099'
+        assessment_amount:
+          type: string
+          x-stoplight:
+            id: 1tl13gfjp4yoa
+          description: 'The total assessment amount fee for the report, set by the brands and paid to the brands.'
+          example: '11099'
+        authorization_amount:
+          type: string
+          x-stoplight:
+            id: hoegf0m8qgjd6
+          description: The total fee amount for processing authorizations for the report
+          example: '11099'
+        chargeback_amount:
+          type: string
+          x-stoplight:
+            id: eqeadj57wi0nr
+          description: The total fee amount for processing disputes for the report.
+          example: '11099'
+        supplies_amount:
+          x-stoplight:
+            id: 8yz0qqfuepxmd
+          type: string
+          description: The total fee amount for paper supplies supplied by the principal or vendor
+          example: '11099'
+        device_amount:
+          type: string
+          x-stoplight:
+            id: wm1v5m4zp9uj8
+          description: The total fee amount for using devices for the report.
+          example: '11099'
+        discount_amount:
+          type: string
+          x-stoplight:
+            id: g2fga3j37opmv
+          description: The total discount fee amount for the report.
+          example: '11099'
+        other_amount:
+          type: string
+          x-stoplight:
+            id: klbwexkq34oc0
+          description: The total of any other amounts not included in the above amount fields.
+          example: '11099'
+        transaction_count:
+          type: number
+          x-stoplight:
+            id: 3jtcir0525vyw
+          description: The total number of items.
+          example: 123
+        sales:
+          type: object
+          properties:
+            count:
+              x-stoplight:
+                id: 4b6o7iitrx6kl
+              type: number
+              description: The total number of items.
+              example: 123
+            amount:
+              x-stoplight:
+                id: e3lxgx00tznb4
+              type: string
+              description: The total amount across one or more items.
+              example: '120'
+        refunds:
+          type: object
+          properties:
+            count:
+              x-stoplight:
+                id: 6ytsmfjie8440
+              type: number
+              description: The total number of items.
+              example: 123
+            amount:
+              x-stoplight:
+                id: z8in7qmvkvfn6
+              type: string
+              description: The total amount across one or more items.
+              example: '120'
+        passthrough:
+          type: object
+          properties:
+            amount:
+              x-stoplight:
+                id: ulerdxm3j22dr
+              type: string
+              description: The total amount across one or more items.
+              example: '120'
+        merchant:
+          type: object
+          properties:
+            name:
+              x-stoplight:
+                id: guw4jdkvg50fs
+              type: string
+              description: The full name of the payer.
+              example: James Mason
+            address:
+              type: object
+              x-stoplight:
+                id: ad56lgonb1org
+              properties:
+                line_1:
+                  x-stoplight:
+                    id: y96woy0945817
+                  type: string
+                  description: First line of the address.
+                  maxLength: 50
+                line_2:
+                  x-stoplight:
+                    id: mhqpoeh5oy80b
+                  type: string
+                  description: Second line of the address.
+                  maxLength: 50
+                line_3:
+                  x-stoplight:
+                    id: ukn6ok7dje7jy
+                  type: string
+                  description: Third line of the address.
+                  maxLength: 50
+                city:
+                  x-stoplight:
+                    id: 8kvwgvw7p9tix
+                  type: string
+                  description: The city associated with the address.
+                  maxLength: 50
+                state:
+                  x-stoplight:
+                    id: 9jlxpqpllngbt
+                  type: string
+                  description: 'The state or region of the address. ISO 3166-2 minus the country code itself. For example, US Illinois = IL, or in the case of GB counties Wiltshire = WI or Aberdeenshire = ABD'
+                  maxLength: 50
+                postal_code:
+                  x-stoplight:
+                    id: bo1bv969ujtho
+                  type: string
+                  description: The postal code of the address.
+                  example: '90210'
+                country:
+                  x-stoplight:
+                    id: 5a8itsj9oey6u
+                  type: string
+                  description: The country of the address. Countries are represented by the ISO-3166-1(alpha-2 code).
+                  example: US
+                  maxLength: 2
+        system:
+          type: object
+          properties:
+            mid:
+              x-stoplight:
+                id: 903auj0ag1lda
+              type: string
+              description: Merchant Identifier from Global Payments system for some features.
+              minLength: 1
+              maxLength: 50
+            tid:
+              x-stoplight:
+                id: 2mthnlzzrrrbq
+              type: string
+              description: Terminal Identifier from Global Payments system for some features.
+              minLength: 1
+              maxLength: 50
+            hierarchy:
+              x-stoplight:
+                id: eapgvfileo43t
+              type: string
+              description: Identifies the location of a merchant within the merchant's corporate hierarchical structure.
+              minLength: 1
+              maxLength: 50
+            name:
+              x-stoplight:
+                id: be8918vtvkkuu
+              type: string
+              description: The merchant name that is associated with the merchant.
+              example: MERCHANT ABC INC
+              minLength: 1
+              maxLength: 50
+            dba:
+              x-stoplight:
+                id: l7nt977ssy9z7
+              type: string
+              description: The alternate name the merchant may be known as.
+              example: MERCHANT XYZ INC.
+              minLength: 1
+              maxLength: 50
+    summary_report:
+      title: summary_report
+      x-stoplight:
+        id: btx2vawnbgv4r
+      type: object
+      properties:
+        current_page_size:
+          x-stoplight:
+            id: bg4jfsjac8899
+          type: number
+          description: The total number of records returned on the current page. If current_page_size is less than the page_size using in the querystring then this is the final page for that search.
+          example: 564
+        merchant_id:
+          x-stoplight:
+            id: xc0splkr9t5s5
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_31087d9c-e68c-4389-9f13-39378e166ea5
+          maxLength: 50
+        merchant_name:
+          x-stoplight:
+            id: 6f88g6fcdyjrk
+          type: string
+          description: A meaningful label for the merchant set by Global Payments.
+          example: Sandbox_merchant_2
+          minLength: 1
+          maxLength: 50
+        account_id:
+          x-stoplight:
+            id: ru9gae1zzsjgh
+          type: string
+          description: A unique identifier for the merchant account set by Global Payments.
+          example: DAA_86920f927028745yt34d077d88beb29b
+          minLength: 1
+          maxLength: 50
+        account_name:
+          x-stoplight:
+            id: nslgtv9bnm9y2
+          type: string
+          description: A meaningful label that better identifies the account.
+          example: Settlement_Reporting
+          minLength: 1
+          maxLength: 50
+        filter:
+          type: object
+          x-stoplight:
+            id: xkox1lnfrwejw
+          properties:
+            from_time_created:
+              x-stoplight:
+                id: s13605ek11rc6
+              type: string
+              example: '2022-05-01'
+              format: date
+              description: |
+                The start time to search for in a range, using the resource time_created value.
+            to_time_created:
+              x-stoplight:
+                id: uytc63gcba8ji
+              type: string
+              example: '2023-05-01'
+              format: date
+              description: |
+                The end time to search for in a range, using the resource time_created value.
+        paging:
+          x-stoplight:
+            id: owcyqjww7eydy
+          title: Paging
+          type: object
+          properties:
+            page:
+              x-stoplight:
+                id: 86mq4zs3pb8cp
+              type: number
+              description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+              minLength: 1
+              maxLength: 1000
+              default: 1
+              example: 1
+            page_size:
+              x-stoplight:
+                id: rlvffsq5rc7uk
+              type: number
+              description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+              example: 5
+              default: 5
+              minimum: 1
+              maximum: 1000
+            order_by:
+              x-stoplight:
+                id: q2sjyjvv6knvw
+              type: string
+              description: The field to order the list by.
+              example: TIME_CREATED
+              default: TIME_CREATED
+            order:
+              x-stoplight:
+                id: t6ixqppp8ofrn
+              type: string
+              description: 'The direction of the ordering of the entire list, ASC or DESC'
+              example: ASC
+              enum:
+                - ASC
+                - DESC
+        reports:
+          type: array
+          x-stoplight:
+            id: 25tn4cnja7e8d
+          items:
+            x-stoplight:
+              id: krhz6zihfdgzq
+            type: object
+            properties:
+              type:
+                x-stoplight:
+                  id: su9o22a06op4x
+                type: string
+                description: Indicates the report type
+                example: TRANSACTION_SUMMARY
+                enum:
+                  - TRANSACTION_SUMMARY
+              summary:
+                type: object
+                x-stoplight:
+                  id: 58ej3wkl6am14
+                properties:
+                  sales:
+                    type: object
+                    x-stoplight:
+                      id: 6slwoco7t46n7
+                    properties:
+                      count:
+                        x-stoplight:
+                          id: atilkc5xv5r9j
+                        type: number
+                        description: The total number of items.
+                        example: 5
+                      amount:
+                        x-stoplight:
+                          id: bfl11xltme3fm
+                        type: string
+                        description: The total amount across one or more items.
+                        example: '100'
+                  refunds:
+                    type: object
+                    x-stoplight:
+                      id: 12xok153jhupa
+                    properties:
+                      count:
+                        x-stoplight:
+                          id: vdodelivgl9cv
+                        type: number
+                        description: The total number of items.
+                        example: 5
+                      amount:
+                        x-stoplight:
+                          id: mul53mekvejni
+                        type: string
+                        description: The total amount across one or more items.
+                        example: '100'
+              payment_method_breakdown:
+                type: array
+                x-stoplight:
+                  id: mhywm6jgpgics
+                items:
+                  x-stoplight:
+                    id: xxauybn0cxkro
+                  type: object
+                  properties:
+                    category:
+                      x-stoplight:
+                        id: lrltvtw6r2ouh
+                      type: string
+                      description: The payment method category used in the Transaction
+                      example: CARD
+                      enum:
+                        - CARD
+                        - APM
+                        - DIGITAL_WALLETS
+                        - BANK_TRANSFER
+                        - UNKNOWN
+                    brand:
+                      x-stoplight:
+                        id: 0w5bzz866ia9k
+                      type: string
+                      description: The Payment method brand used in the Transaction
+                      example: VISA
+                      enum:
+                        - TESTPAY
+                        - PAYPAL
+                        - SOFORT
+                        - IDEAL
+                        - GIROPAY
+                        - OPEN_BANKING
+                        - WECHAT
+                        - ALIPAY
+                        - VISA
+                        - MASTERCARD
+                        - AMEX
+                        - DINERS
+                        - DISCOVER
+                        - JCB
+                        - CUP
+                        - APPLE_PAY
+                        - GOOGLE_PAY
+                    count:
+                      x-stoplight:
+                        id: 4dvjnylhnn7au
+                      type: number
+                      description: The total number of items.
+                      example: 5
+                    amount:
+                      x-stoplight:
+                        id: 5t6bwmwjuctmg
+                      type: string
+                      description: The total amount across one or more items.
+                      example: '100'
+                    gratuity_amount:
+                      x-stoplight:
+                        id: t37acyumcrngn
+                      type: string
+                      description: The total amount of gratuity across one or more items.
+                      example: '100'
+                    sales:
+                      type: object
+                      x-stoplight:
+                        id: ytza8jr4t6yip
+                      properties:
+                        count:
+                          x-stoplight:
+                            id: ogp84b318xti7
+                          type: number
+                          description: The total number of items.
+                          example: 5
+                        amount:
+                          x-stoplight:
+                            id: aqsdqo9k2qsqq
+                          type: string
+                          description: The total amount across one or more items.
+                          example: '100'
+                    refunds:
+                      type: object
+                      x-stoplight:
+                        id: msd2yc401k3xd
+                      properties:
+                        count:
+                          x-stoplight:
+                            id: zeep29bvfimca
+                          type: number
+                          description: The total number of items.
+                          example: 5
+                        amount:
+                          x-stoplight:
+                            id: 6v3hdeyq6brpc
+                          type: string
+                          description: The total amount across one or more items.
+                          example: '100'
+                    reversals:
+                      type: object
+                      x-stoplight:
+                        id: yjey7dmai9svi
+                      properties:
+                        count:
+                          x-stoplight:
+                            id: bst9k63f0fyr3
+                          type: number
+                          description: The total number of items.
+                          example: 5
+                        amount:
+                          x-stoplight:
+                            id: gwiyj1xbvbu6t
+                          type: string
+                          description: The total amount across one or more items.
+                          example: '100'
+        action:
+          type: object
+          x-stoplight:
+            id: oh94ta5g192c7
+          properties:
+            id:
+              x-stoplight:
+                id: 90tfz0nu38zan
+              type: string
+              description: A unique identifier generated by Global Payments to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              x-stoplight:
+                id: ll96xa742e5e4
+              type: string
+              description: Indicates the specific action taken.
+              example: REPORT_LIST
+              enum:
+                - REPORT_LIST
+            time_created:
+              x-stoplight:
+                id: wpn22kz7c6kwx
+              type: string
+              description: Global Payments time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+            result_code:
+              x-stoplight:
+                id: 2y333jc5frkkr
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+                - DECLINE
+            app_id:
+              x-stoplight:
+                id: 7x5k33j5lzlah
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name:
+              x-stoplight:
+                id: fmktnn14u6j54
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []

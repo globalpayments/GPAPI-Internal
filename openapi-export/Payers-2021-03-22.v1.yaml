@@ -1,0 +1,3085 @@
+openapi: 3.1.0
+x-stoplight:
+  id: zi794k5mexh52
+info:
+  x-gp-yaml-file-version: 1
+  title: Payers
+  version: 2021 03 22
+  description: 'Payers represents entities on the Global Payments system that pay for a Merchants goods and services. Merchants can store data against a Payer and their associated Stored Payment Methods which can be used to make a sale. '
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  summary: ''
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - description: Production Environment
+    url: 'https://apis.globalpay.com/ucp'
+paths:
+  /payers:
+    post:
+      summary: Create a Payer
+      operationId: post-payer
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                title: CreateResponse
+                x-stoplight:
+                  id: j1tv5eq6ycjo3
+                type: object
+                examples: []
+                properties:
+                  id:
+                    type: string
+                    description: Unique identifier for the Payer on the platform.
+                    example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  time_created:
+                    type: string
+                    description: Time indicating when the object was created in ISO-8601 format.
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                  time_last_updated:
+                    type: string
+                    description: Global Payments time indicating when the object was last updated in ISO-8601 format.
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                  merchant_id:
+                    type: string
+                    description: A unique identifier for the merchant account set by Global Payments.
+                    example: MER_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  merchant_name:
+                    type: string
+                    description: A meaningful label for the merchant set by Global Payments.
+                    example: merchant_1
+                    minLength: 1
+                    maxLength: 50
+                  account_id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: TKA_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  account_name:
+                    type: string
+                    description: A meaningful label for the merchant account set by Global Payments.
+                    example: Tokenization
+                    minLength: 1
+                    maxLength: 50
+                  first_name:
+                    type: string
+                    description: The first name of the Payer
+                    example: John
+                    minLength: 1
+                    maxLength: 50
+                  last_name:
+                    type: string
+                    description: The last name of the Payer
+                    example: James
+                    minLength: 1
+                    maxLength: 50
+                  reference:
+                    type: string
+                    description: This is a label set by the integrator to identify the Payer
+                    example: payer-123
+                    minLength: 1
+                    maxLength: 50
+                  email:
+                    x-stoplight:
+                      id: hapspomc3m3v6
+                    type: string
+                    description: The email address of the payer.
+                    example: payer@email.com
+                  language:
+                    x-stoplight:
+                      id: i3vv7ismowqoq
+                    type: string
+                    description: The preferred language of the payer. In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
+                    example: en
+                  payment_methods:
+                    x-stoplight:
+                      id: mpd5vrsr64prs
+                    type: array
+                    items:
+                      x-stoplight:
+                        id: 0n1b0jqspyr3w
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          description: Unique identifier for the Payment method on the platform.
+                          example: PMT_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                          minLength: 1
+                          maxLength: 50
+                        default:
+                          type: string
+                          description: A flag used to identify whether the Payment method should be used as the default Payment Method for the Payer
+                          example: 'YES'
+                          default: 'NO'
+                          enum:
+                            - 'YES'
+                            - 'NO'
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: cbg0hn65a0rgk
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: PAYER_CREATE
+                        enum:
+                          - PAYER_CREATE
+                          - PAYER_EDIT
+                          - PAYER_SINGLE
+                          - PAYER_LIST
+                          - PAYER_DELETE
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - DECLINE
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+              examples:
+                Create a Payer:
+                  value:
+                    id: PYR_2ee5480308664428bef46d1094f22adc
+                    time_created: '2025-08-11T11:39:03.000Z'
+                    time_last_updated: '2025-08-11T11:39:03.000Z'
+                    first_name: JXXXXXX
+                    last_name: MXXXXXXX
+                    reference: Testing_Payer_Encrypted
+                    merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
+                    merchant_name: Sandbox_Merchant_4
+                    account_id: TKA_c1de85a8a5844c56abd9ca07bbd792c8
+                    account_name: tokenization
+                    action:
+                      id: ACT_YiMFP1AyT8984XMkfKdVvEv1IxbkSp
+                      type: PAYER_CREATE
+                      time_created: '2025-08-11T11:39:03.194Z'
+                      result_code: SUCCESS
+                      app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
+                      app_name: Postman_Collection_Test
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+      requestBody:
+        content:
+          application/json:
+            schema:
+              title: CreateRequest
+              x-stoplight:
+                id: hcb2to3g8xcyl
+              type: object
+              required:
+                - first_name
+                - last_name
+              properties:
+                first_name:
+                  type: string
+                  description: The first name of the Payer
+                  example: John
+                  minLength: 1
+                  maxLength: 50
+                last_name:
+                  type: string
+                  description: The last name of the Payer
+                  example: James
+                  minLength: 1
+                  maxLength: 50
+                reference:
+                  type: string
+                  description: This is a label set by the integrator to identify the Payer
+                  example: payer-123
+                  minLength: 1
+                  maxLength: 50
+                email:
+                  x-stoplight:
+                    id: bmq75d8yscr4p
+                  type: string
+                  description: The email address of the payer.
+                  example: payer@email.com
+                language:
+                  x-stoplight:
+                    id: r9e5bd0jqdxyh
+                  type: string
+                  description: The preferred language of the payer. In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
+                  example: en
+                payment_methods:
+                  x-stoplight:
+                    id: s2f25i0wwkk5v
+                  type: array
+                  items:
+                    x-stoplight:
+                      id: s2aoyclmm8z0d
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        description: Unique identifier for the Payment method on the platform.
+                        example: PMT_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                        minLength: 1
+                        maxLength: 50
+                      default:
+                        type: string
+                        description: A flag used to identify whether the Payment method should be used as the default Payment Method for the Payer
+                        example: 'YES'
+                        default: 'NO'
+                        enum:
+                          - 'YES'
+                          - 'NO'
+            examples:
+              Create a Payer:
+                value:
+                  first_name: John
+                  last_name: James
+                  reference: payer-123
+                  payment_methods:
+                    - id: PMT_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                      default: 'YES'
+        description: ''
+      description: 'Create a Payer on the Global Payments system that can be used when creating a sale. '
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer zhAXzQo7clrBPhs28xfen0gRZabG
+            default: Bearer zhAXzQo7clrBPhs28xfen0gRZabG
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: X-GP-Idempotency
+          in: header
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+          description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+      x-stoplight:
+        id: 76cce8ywdlmad
+      tags:
+        - Create a Payer
+    parameters: []
+    get:
+      summary: Get Payers List
+      tags:
+        - Get Payers List
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                type: string
+            Content-Encoding:
+              schema:
+                type: string
+            X-GP-Version:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                title: ListResponse
+                x-stoplight:
+                  id: r3nhul9opw5yz
+                type: object
+                x-examples: {}
+                properties:
+                  total_record_count:
+                    type: number
+                    x-stoplight:
+                      id: q703a2i7gvk06
+                    description: 'The total number of records across all pages for the search filter. When searching for a collection of resources, this is returned on the first page only and when the date range is a month or less.'
+                    example: 1000
+                  current_page_size:
+                    type: number
+                    x-stoplight:
+                      id: ztcr1dqx08z8l
+                    description: The total number of records returned on the current page. If current_page_size is less than the page_size using in the querystring then this is the final page for that search.
+                    example: 564
+                  merchant_id:
+                    type: string
+                    description: A unique identifier for the merchant account set by Global Payments.
+                    example: MER_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  merchant_name:
+                    type: string
+                    description: A meaningful label for the merchant set by Global Payments.
+                    example: merchant_1
+                    minLength: 1
+                    maxLength: 50
+                  account_id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: TKA_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  account_name:
+                    type: string
+                    description: A meaningful label for the merchant account set by Global Payments.
+                    example: Tokenization
+                    minLength: 1
+                    maxLength: 50
+                  filter:
+                    type: object
+                    properties:
+                      from_time_created:
+                        type: string
+                        x-stoplight:
+                          id: g3jamr1p7cqs4
+                        example: '2022-05-01'
+                        format: date
+                        description: |
+                          The start time to search for in a range, using the resource time_created value.
+                      to_time_created:
+                        type: string
+                        x-stoplight:
+                          id: 461e0zku4tbpa
+                        example: '2023-05-01'
+                        format: date
+                        description: |
+                          The end time to search for in a range, using the resource time_created value.
+                  paging:
+                    title: Paging
+                    x-stoplight:
+                      id: ozxqtty02787r
+                    type: object
+                    properties:
+                      page:
+                        x-stoplight:
+                          id: 86mq4zs3pb8cp
+                        type: number
+                        description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+                        minLength: 1
+                        maxLength: 1000
+                        default: 1
+                        example: 1
+                      page_size:
+                        x-stoplight:
+                          id: rlvffsq5rc7uk
+                        type: number
+                        description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+                        example: 5
+                        default: 5
+                        minimum: 1
+                        maximum: 1000
+                      order_by:
+                        x-stoplight:
+                          id: q2sjyjvv6knvw
+                        type: string
+                        description: The field to order the list by.
+                        example: TIME_CREATED
+                        default: TIME_CREATED
+                      order:
+                        x-stoplight:
+                          id: t6ixqppp8ofrn
+                        type: string
+                        description: 'The direction of the ordering of the entire list, ASC or DESC'
+                        example: ASC
+                        enum:
+                          - ASC
+                          - DESC
+                  payers:
+                    type: array
+                    x-stoplight:
+                      id: yffjyqmk9llrz
+                    items:
+                      x-stoplight:
+                        id: jgc1zpzqxnyti
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          description: Unique identifier for the Payer on the platform.
+                          example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                          minLength: 1
+                          maxLength: 50
+                        first_name:
+                          type: string
+                          description: The first name of the Payer
+                          example: John
+                          minLength: 1
+                          maxLength: 50
+                        last_name:
+                          type: string
+                          description: The last name of the Payer
+                          example: James
+                          minLength: 1
+                          maxLength: 50
+                        reference:
+                          type: string
+                          description: This is a label set by the integrator to identify the Payer
+                          example: payer-123
+                          minLength: 1
+                          maxLength: 50
+                        email:
+                          x-stoplight:
+                            id: mqka3z9o8no7w
+                          type: string
+                          description: The email address of the payer.
+                          example: payer@email.com
+                        language:
+                          x-stoplight:
+                            id: n116bnz15m1rv
+                          type: string
+                          description: The preferred language of the payer. In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
+                          example: en
+                        payment_methods:
+                          type: object
+                          x-stoplight:
+                            id: wsf9vbf3a86ze
+                          properties:
+                            id:
+                              type: string
+                              description: Unique identifier for the Payment method on the platform.
+                              example: PMT_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                              minLength: 1
+                              maxLength: 50
+                            default:
+                              type: string
+                              description: A flag used to identify whether the Payment method should be used as the default Payment Method for the Payer
+                              example: 'YES'
+                              default: 'NO'
+                              enum:
+                                - 'YES'
+                                - 'NO'
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: huvb7yr6ua9km
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: PAYER_CREATE
+                        enum:
+                          - PAYER_CREATE
+                          - PAYER_EDIT
+                          - PAYER_SINGLE
+                          - PAYER_LIST
+                          - PAYER_DELETE
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - DECLINE
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+              examples:
+                Get Payers List:
+                  value:
+                    total_record_count: 2
+                    current_page_size: 2
+                    merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
+                    merchant_name: Sandbox_Merchant_4
+                    account_id: TKA_c1de85a8a5844c56abd9ca07bbd792c8
+                    account_name: tokenization
+                    filter:
+                      from_time_created: '2025-08-08T00:00:00.000Z'
+                      to_time_created: '2025-08-11T23:59:59.999Z'
+                    paging:
+                      page_size: 5
+                      page: 1
+                      order: ASC
+                      order_by: TIME_CREATED
+                    payers:
+                      - id: PYR_7919a41f45e74ea4b8eada36ec1e1777
+                        time_created: '2025-08-08T09:24:59.000Z'
+                        time_last_updated: '2025-08-08T09:24:59.000Z'
+                        first_name: JXXXXXX
+                        last_name: MXXXXXXX
+                        reference: Testing_Payer_Encrypted
+                      - id: PYR_2ee5480308664428bef46d1094f22adc
+                        time_created: '2025-08-11T11:39:03.000Z'
+                        time_last_updated: '2025-08-11T11:46:42.000Z'
+                        first_name: JXXX
+                        last_name: JXXXX
+                        reference: Testing_Payer_Encrypted
+                        payment_methods:
+                          - id: PMT_ffc2fc7e-7292-4f3b-9798-5c231414158a
+                            default: 'YES'
+                    action:
+                      id: ACT_uFfh1AV7y6m0RJyu7HaJnwBvYhowkU
+                      type: PAYER_LIST
+                      time_created: '2025-08-11T11:49:37.525Z'
+                      result_code: SUCCESS
+                      app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
+                      app_name: Postman_Collection_Test
+        '400':
+          description: Bad Request
+        '404':
+          description: Resource Not Found
+      operationId: get-ucp-payers
+      x-stoplight:
+        id: ij8xj2d59qugc
+      description: Get a list of Payers using criteria passed in the query string. Page through the result set to access all records.
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer zhAXzQo7clrBPhs28xfen0gRZabG
+            default: Bearer zhAXzQo7clrBPhs28xfen0gRZabG
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: from_time_created
+          in: query
+          schema:
+            type: string
+            x-stoplight:
+              id: g3jamr1p7cqs4
+            example: '2022-05-01'
+            format: date
+            description: |
+              The start time to search for in a range, using the resource time_created value.
+        - name: to_time_created
+          in: query
+          schema:
+            type: string
+            x-stoplight:
+              id: 461e0zku4tbpa
+            example: '2023-05-01'
+            format: date
+            description: |
+              The end time to search for in a range, using the resource time_created value.
+        - name: id
+          in: query
+          schema:
+            type: string
+            description: Unique identifier for the Payer on the platform.
+            example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+            minLength: 1
+            maxLength: 50
+        - name: reference
+          in: query
+          schema:
+            type: string
+            description: This is a label set by the integrator to identify the Payer
+            example: payer-123
+            minLength: 1
+            maxLength: 50
+  '/payers/{id}':
+    patch:
+      summary: Edit a Payer
+      operationId: patch-payer-id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                title: CreateResponse
+                x-stoplight:
+                  id: j1tv5eq6ycjo3
+                type: object
+                examples: []
+                properties:
+                  id:
+                    type: string
+                    description: Unique identifier for the Payer on the platform.
+                    example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  time_created:
+                    type: string
+                    description: Time indicating when the object was created in ISO-8601 format.
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                  time_last_updated:
+                    type: string
+                    description: Global Payments time indicating when the object was last updated in ISO-8601 format.
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                  merchant_id:
+                    type: string
+                    description: A unique identifier for the merchant account set by Global Payments.
+                    example: MER_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  merchant_name:
+                    type: string
+                    description: A meaningful label for the merchant set by Global Payments.
+                    example: merchant_1
+                    minLength: 1
+                    maxLength: 50
+                  account_id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: TKA_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  account_name:
+                    type: string
+                    description: A meaningful label for the merchant account set by Global Payments.
+                    example: Tokenization
+                    minLength: 1
+                    maxLength: 50
+                  first_name:
+                    type: string
+                    description: The first name of the Payer
+                    example: John
+                    minLength: 1
+                    maxLength: 50
+                  last_name:
+                    type: string
+                    description: The last name of the Payer
+                    example: James
+                    minLength: 1
+                    maxLength: 50
+                  reference:
+                    type: string
+                    description: This is a label set by the integrator to identify the Payer
+                    example: payer-123
+                    minLength: 1
+                    maxLength: 50
+                  email:
+                    x-stoplight:
+                      id: hapspomc3m3v6
+                    type: string
+                    description: The email address of the payer.
+                    example: payer@email.com
+                  language:
+                    x-stoplight:
+                      id: i3vv7ismowqoq
+                    type: string
+                    description: The preferred language of the payer. In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
+                    example: en
+                  payment_methods:
+                    x-stoplight:
+                      id: mpd5vrsr64prs
+                    type: array
+                    items:
+                      x-stoplight:
+                        id: 0n1b0jqspyr3w
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          description: Unique identifier for the Payment method on the platform.
+                          example: PMT_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                          minLength: 1
+                          maxLength: 50
+                        default:
+                          type: string
+                          description: A flag used to identify whether the Payment method should be used as the default Payment Method for the Payer
+                          example: 'YES'
+                          default: 'NO'
+                          enum:
+                            - 'YES'
+                            - 'NO'
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: cbg0hn65a0rgk
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: PAYER_CREATE
+                        enum:
+                          - PAYER_CREATE
+                          - PAYER_EDIT
+                          - PAYER_SINGLE
+                          - PAYER_LIST
+                          - PAYER_DELETE
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - DECLINE
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+              examples:
+                Edit a Payer Name:
+                  value:
+                    id: PYR_2ee5480308664428bef46d1094f22adc
+                    time_created: '2025-08-11T11:39:03.000Z'
+                    time_last_updated: '2025-08-11T11:46:43.000Z'
+                    first_name: JXXX
+                    last_name: JXXXX
+                    reference: Testing_Payer_Encrypted
+                    merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
+                    merchant_name: Sandbox_Merchant_4
+                    account_id: TKA_c1de85a8a5844c56abd9ca07bbd792c8
+                    account_name: tokenization
+                    payment_methods:
+                      - id: PMT_ffc2fc7e-7292-4f3b-9798-5c231414158a
+                        default: 'YES'
+                    action:
+                      id: ACT_KXSqpFbwbZTyH8XHeN5Z6Bw6aaXarP
+                      type: PAYER_EDIT
+                      time_created: '2025-08-11T11:46:43.089Z'
+                      result_code: SUCCESS
+                      app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
+                      app_name: Postman_Collection_Test
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+      description: Update the information associated with a Payer.
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: X-GP-Idempotency
+          in: header
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+          description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            description: Unique identifier for the Payer on the platform.
+            example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+            minLength: 1
+            maxLength: 50
+      requestBody:
+        content:
+          application/json:
+            schema:
+              title: CreateRequest
+              x-stoplight:
+                id: dozlegjkik9q6
+              type: object
+              properties:
+                first_name:
+                  type: string
+                  description: The first name of the Payer
+                  example: John
+                  minLength: 1
+                  maxLength: 50
+                last_name:
+                  type: string
+                  description: The last name of the Payer
+                  example: James
+                  minLength: 1
+                  maxLength: 50
+                reference:
+                  type: string
+                  description: This is a label set by the integrator to identify the Payer
+                  example: payer-123
+                  minLength: 1
+                  maxLength: 50
+                payment_methods:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        description: Unique identifier for the Payment method on the platform.
+                        example: PMT_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                        minLength: 1
+                        maxLength: 50
+                      default:
+                        type: string
+                        description: A flag used to identify whether the Payment method should be used as the default Payment Method for the Payer
+                        example: 'YES'
+                        default: 'NO'
+                        enum:
+                          - 'YES'
+                          - 'NO'
+            examples:
+              'Edit Payer name ':
+                value:
+                  first_name: John
+                  last_name: James
+              Remove Payer Payment Methods:
+                value:
+                  payment_methods: []
+              Add a new default Payment Payment Method to Payer:
+                value:
+                  first_name: John
+                  last_name: James
+                  reference: payer-123
+                  payment_methods:
+                    - id: PMT_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    - id: PMT_oOAH6BClraQWS3Qy07dh7tZAhhjkkX2nW
+                      default: 'YES'
+      x-stoplight:
+        id: ta0s3kf13ev3o
+      tags:
+        - Edit a Payer
+    parameters:
+      - schema:
+          type: string
+          example: PYR_e1f1a86a10944ae9abea5b091450b692
+          maxLength: 50
+        name: id
+        in: path
+        required: true
+        description: Unique identifier for the Payer on the Global Payments system.
+    get:
+      summary: Get a Payer
+      tags:
+        - Get a Payer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                title: CreateResponse
+                x-stoplight:
+                  id: j1tv5eq6ycjo3
+                type: object
+                examples: []
+                properties:
+                  id:
+                    type: string
+                    description: Unique identifier for the Payer on the platform.
+                    example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  time_created:
+                    type: string
+                    description: Time indicating when the object was created in ISO-8601 format.
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                  time_last_updated:
+                    type: string
+                    description: Global Payments time indicating when the object was last updated in ISO-8601 format.
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                  merchant_id:
+                    type: string
+                    description: A unique identifier for the merchant account set by Global Payments.
+                    example: MER_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  merchant_name:
+                    type: string
+                    description: A meaningful label for the merchant set by Global Payments.
+                    example: merchant_1
+                    minLength: 1
+                    maxLength: 50
+                  account_id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: TKA_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  account_name:
+                    type: string
+                    description: A meaningful label for the merchant account set by Global Payments.
+                    example: Tokenization
+                    minLength: 1
+                    maxLength: 50
+                  first_name:
+                    type: string
+                    description: The first name of the Payer
+                    example: John
+                    minLength: 1
+                    maxLength: 50
+                  last_name:
+                    type: string
+                    description: The last name of the Payer
+                    example: James
+                    minLength: 1
+                    maxLength: 50
+                  reference:
+                    type: string
+                    description: This is a label set by the integrator to identify the Payer
+                    example: payer-123
+                    minLength: 1
+                    maxLength: 50
+                  email:
+                    x-stoplight:
+                      id: hapspomc3m3v6
+                    type: string
+                    description: The email address of the payer.
+                    example: payer@email.com
+                  language:
+                    x-stoplight:
+                      id: i3vv7ismowqoq
+                    type: string
+                    description: The preferred language of the payer. In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
+                    example: en
+                  payment_methods:
+                    x-stoplight:
+                      id: mpd5vrsr64prs
+                    type: array
+                    items:
+                      x-stoplight:
+                        id: 0n1b0jqspyr3w
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          description: Unique identifier for the Payment method on the platform.
+                          example: PMT_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                          minLength: 1
+                          maxLength: 50
+                        default:
+                          type: string
+                          description: A flag used to identify whether the Payment method should be used as the default Payment Method for the Payer
+                          example: 'YES'
+                          default: 'NO'
+                          enum:
+                            - 'YES'
+                            - 'NO'
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: cbg0hn65a0rgk
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: PAYER_CREATE
+                        enum:
+                          - PAYER_CREATE
+                          - PAYER_EDIT
+                          - PAYER_SINGLE
+                          - PAYER_LIST
+                          - PAYER_DELETE
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - DECLINE
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+              examples:
+                Get a Payer:
+                  value:
+                    id: PYR_2ee5480308664428bef46d1094f22adc
+                    time_created: '2025-08-11T11:39:03.000Z'
+                    time_last_updated: '2025-08-11T11:39:03.000Z'
+                    merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
+                    merchant_name: Sandbox_Merchant_4
+                    account_id: TKA_c1de85a8a5844c56abd9ca07bbd792c8
+                    account_name: tokenization
+                    first_name: JXXXXXX
+                    last_name: MXXXXXXX
+                    reference: Testing_Payer_Encrypted
+                    action:
+                      id: ACT_tMbpPICyMawrwPFiaZ89O4bD9GvG79
+                      type: PAYER_SINGLE
+                      time_created: '2025-08-11T11:43:44.185Z'
+                      result_code: SUCCESS
+                      app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
+                      app_name: Postman_Collection_Test
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+      operationId: get-payers-id
+      x-stoplight:
+        id: soldga2kfnkol
+      description: Get Details about a single Payer
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: X-GP-Idempotency
+          in: header
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+          description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+        - name: masked
+          in: query
+          schema:
+            type: string
+            description: 'Specifies the masking behavior for personally identifiable fields in the response. When set to YES or omitted, all identifying fields are returned in a masked format. Set to NO to retrieve the unmasked values.'
+            example: 'YES'
+            default: 'YES'
+            enum:
+              - 'YES'
+              - 'NO'
+            minLength: 1
+            maxLength: 50
+    delete:
+      summary: Delete a payer
+      tags:
+        - Delete a Payer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                x-examples:
+                  Example 1:
+                    id: PYR_f516bc231d734195aa3f1ef3850cb8c6
+                    status: DELETED
+                    action:
+                      id: ACT_Tr4VOPO0GxDMEEvW0ufoHdJ2vgmxpn
+                      type: PAYER_DELETE
+                      time_created: '2026-03-11T10:40:04.888Z'
+                      result_code: SUCCESS
+                      app_id: VDOedTC496CZy0Y47ODpDvjGy6CP4pSg
+                      app_name: PartnerHierarchy_MasterApp_02
+                properties:
+                  id:
+                    type: string
+                    description: Unique identifier for the Payer on the platform.
+                    example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  status:
+                    type: string
+                    description: |
+                      The overall status of the payer.
+                      * `DELETED` - The status is DELETED. Once returned in an action response for a resource. The resource has been removed from the platform.
+                    example: DELETED
+                    enum:
+                      - DELETED
+                  action:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: PAYER_CREATE
+                        enum:
+                          - PAYER_CREATE
+                          - PAYER_EDIT
+                          - PAYER_SINGLE
+                          - PAYER_LIST
+                          - PAYER_DELETE
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - DECLINE
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+              examples:
+                Example 1:
+                  value:
+                    id: PYR_f516bc231d734195aa3f1ef3850cb8c6
+                    status: DELETED
+                    action:
+                      id: ACT_Tr4VOPO0GxDMEEvW0ufoHdJ2vgmxpn
+                      type: PAYER_DELETE
+                      time_created: '2026-03-11T10:40:04.888Z'
+                      result_code: SUCCESS
+                      app_id: VDOedTC496CZy0Y47ODpDvjGy6CP4pSg
+                      app_name: PartnerHierarchy_MasterApp_02
+      operationId: delete-payers-id
+      x-stoplight:
+        id: 9v4vonp4caljs
+      description: Delete a Payer.
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+components:
+  schemas:
+    CreateResponse:
+      title: CreateResponse
+      x-stoplight:
+        id: j1tv5eq6ycjo3
+      type: object
+      examples: []
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the Payer on the platform.
+          example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+          minLength: 1
+          maxLength: 50
+        time_created:
+          type: string
+          description: Time indicating when the object was created in ISO-8601 format.
+          example: '2021-05-03T21:23:39.718Z'
+          format: date-time
+        time_last_updated:
+          type: string
+          description: Global Payments time indicating when the object was last updated in ISO-8601 format.
+          example: '2021-05-03T21:23:39.718Z'
+          format: date-time
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant account set by Global Payments.
+          example: MER_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+          minLength: 1
+          maxLength: 50
+        merchant_name:
+          type: string
+          description: A meaningful label for the merchant set by Global Payments.
+          example: merchant_1
+          minLength: 1
+          maxLength: 50
+        account_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: TKA_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+          minLength: 1
+          maxLength: 50
+        account_name:
+          type: string
+          description: A meaningful label for the merchant account set by Global Payments.
+          example: Tokenization
+          minLength: 1
+          maxLength: 50
+        first_name:
+          type: string
+          description: The first name of the Payer
+          example: John
+          minLength: 1
+          maxLength: 50
+        last_name:
+          type: string
+          description: The last name of the Payer
+          example: James
+          minLength: 1
+          maxLength: 50
+        reference:
+          type: string
+          description: This is a label set by the integrator to identify the Payer
+          example: payer-123
+          minLength: 1
+          maxLength: 50
+        email:
+          x-stoplight:
+            id: hapspomc3m3v6
+          type: string
+          description: The email address of the payer.
+          example: payer@email.com
+        language:
+          x-stoplight:
+            id: i3vv7ismowqoq
+          type: string
+          description: The preferred language of the payer. In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
+          example: en
+        payment_methods:
+          x-stoplight:
+            id: mpd5vrsr64prs
+          type: array
+          items:
+            x-stoplight:
+              id: 0n1b0jqspyr3w
+            type: object
+            properties:
+              id:
+                type: string
+                description: Unique identifier for the Payment method on the platform.
+                example: PMT_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                minLength: 1
+                maxLength: 50
+              default:
+                type: string
+                description: A flag used to identify whether the Payment method should be used as the default Payment Method for the Payer
+                example: 'YES'
+                default: 'NO'
+                enum:
+                  - 'YES'
+                  - 'NO'
+        action:
+          type: object
+          x-stoplight:
+            id: cbg0hn65a0rgk
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              type: string
+              description: Indicates the specific action taken.
+              example: PAYER_CREATE
+              enum:
+                - PAYER_CREATE
+                - PAYER_EDIT
+                - PAYER_SINGLE
+                - PAYER_LIST
+                - PAYER_DELETE
+            time_created:
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+                - DECLINE
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+    Detokenize:
+      title: Detokenize
+      x-stoplight:
+        id: jzcsqu24wuen5
+      type: object
+      examples: []
+      properties:
+        id:
+          type: string
+          description: Unique platform generated id used to reference a stored payment method on the platform. Often referred to as the payment method token. This value can be used instead of payment method details such as a card number and expiry date.
+          example: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+          maxLength: 50
+        time_created:
+          type: string
+          description: Global Payments time indicating when the object was created in ISO-8601 format
+          example: '2021-05-03T21:23:39.718Z'
+          format: date-time
+        status:
+          type: string
+          description: |
+            The overall status of the payment method.
+            * `ACTIVE` - The entity is ACTIVE and can be used.
+            * `INACTIVE` - The entity is INACTIVE and cannot be used."
+            * `DELETED` - The status is DELETED. Once returned in an action response for a resource. The resource has been removed from the platform.
+          example: ACTIVE
+          enum:
+            - ACTIVE
+            - INACTIVE
+            - DELETED
+        reference:
+          type: string
+          description: Merchant defined field to uniquely reference the stored payment method.
+          example: CustABC_Card_1
+          minLength: 8
+          maxLength: 50
+        usage_mode:
+          type: string
+          description: |
+            Indicates the behaviour of the payment method token.
+            * `SINGLE` - This value must be used if using the Hosted Fields or the Drop-in UI integration types. When creating the payment method token, this option ensures the payment method token is temporary and will be removed once a transaction is executed or after a short period of time.
+            * `MULTIPLE` - When creating the payment method token, this indicates it is permanent and can be used to create many transactions.
+            * `USE_CARD_NUMBER` - When using the payment method token to transaction process, this indicates to use the card number also known as the PAN or FPAN when bothe the card number and the network token are available.
+            * `USE_NETWORK_TOKEN` - When using the payment method token to transaction process, this indicates to use the network token instead of the card number if both are available.
+          example: SINGLE
+          default: MULTIPLE
+          enum:
+            - SINGLE
+            - MULTIPLE
+            - USE_CARD_NUMBER
+            - USE_NETWORK_TOKEN
+          minLength: 1
+          maxLength: 50
+        name:
+          type: string
+          description: The name of the owner of the payment method. For example the cardholder's name.
+          example: John's payment method
+          maxLength: 100
+        card:
+          type: object
+          x-stoplight:
+            id: ascoth1t4x4ox
+          properties:
+            number:
+              type: string
+              description: The card account number used to authorize the transaction. Also known as PAN or FPAN.
+              example: '4263970000005262'
+              minLength: 12
+              maxLength: 19
+            expiry_month:
+              type: string
+              description: The 2 digit expiry date month of the card.
+              example: '05'
+              minLength: 2
+              maxLength: 2
+            expiry_year:
+              type: string
+              description: The 2 digit expiry date year of the card.
+              example: '25'
+              minLength: 2
+              maxLength: 2
+            brand:
+              type: string
+              description: Indicates the card brand that issued the card.
+              example: VISA
+              enum:
+                - VISA
+                - MASTERCARD
+                - AMEX
+                - DINERS
+                - DISCOVER
+                - JCB
+                - CUP
+              maxLength: 50
+        action:
+          type: object
+          x-stoplight:
+            id: t3za5nhcy0byw
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              type: string
+              description: Indicates the specific action taken.
+              example: PAYMENT_METHOD_CREATE
+              enum:
+                - PAYMENT_METHOD_CREATE
+                - PAYMENT_METHOD_SINGLE
+                - PAYMENT_METHOD_EDIT
+                - PAYMENT_METHOD_LIST
+                - PAYMENT_METHOD_DELETE
+                - CRYPTOGRAM_CREATE
+            time_created:
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+    PatchResponse:
+      title: PatchResponse
+      x-stoplight:
+        id: c2sofkznwlnr2
+      type: object
+      examples: []
+      properties:
+        id:
+          type: string
+          description: Unique platform generated id used to reference a stored payment method on the platform. Often referred to as the payment method token. This value can be used instead of payment method details such as a card number and expiry date.
+          example: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+          maxLength: 50
+        status:
+          type: string
+          description: |
+            The overall status of the payment method.
+            * `ACTIVE` - The entity is ACTIVE and can be used.
+            * `INACTIVE` - The entity is INACTIVE and cannot be used."
+            * `DELETED` - The status is DELETED. Once returned in an action response for a resource. The resource has been removed from the platform.
+          example: ACTIVE
+          enum:
+            - ACTIVE
+            - INACTIVE
+            - DELETED
+        fingerprint_presence_indicator:
+          type: string
+          description: |
+            If enabled, this field indicates whether the payment method has been seen before or is new.
+            * `EXISTS` - Indicates that the payment method was seen on the platform before by this merchant.
+            * `NEW` - Indicates that the payment method was not seen on the platform before by this merchant.
+          example: NEW
+          enum:
+            - NEW
+            - EXISTS
+          maxLength: 256
+        fingerprint:
+          type: string
+          description: 'If enabled, this field contains the unique fingerprint signature for that payment method for that merchant. If the payment method is seen again this same value is generated. For cards the primary account number is checked only. The expiry date or the CVV is not used for this check.'
+          maxLength: 256
+        usage_mode:
+          type: string
+          description: |
+            Indicates the behaviour of the payment method token.
+            * `SINGLE` - This value must be used if using the Hosted Fields or the Drop-in UI integration types. When creating the payment method token, this option ensures the payment method token is temporary and will be removed once a transaction is executed or after a short period of time.
+            * `MULTIPLE` - When creating the payment method token, this indicates it is permanent and can be used to create many transactions.
+            * `USE_CARD_NUMBER` - When using the payment method token to transaction process, this indicates to use the card number also known as the PAN or FPAN when bothe the card number and the network token are available.
+            * `USE_NETWORK_TOKEN` - When using the payment method token to transaction process, this indicates to use the network token instead of the card number if both are available.
+          example: SINGLE
+          default: MULTIPLE
+          enum:
+            - SINGLE
+            - MULTIPLE
+            - USE_CARD_NUMBER
+            - USE_NETWORK_TOKEN
+          minLength: 1
+          maxLength: 50
+        name:
+          type: string
+          description: The name of the owner of the payment method. For example the cardholder's name.
+          example: John's payment method
+          maxLength: 100
+        card:
+          type: object
+          x-stoplight:
+            id: vj6827g800bwj
+          properties:
+            masked_number_last4:
+              type: string
+              description: Masked number but last 4 digits of card number are visible
+              example: xxxxxxxxxxxx5262
+              minLength: 1
+              maxLength: 50
+            expiry_month:
+              type: string
+              description: The 2 digit expiry date month of the card.
+              example: '05'
+              minLength: 2
+              maxLength: 2
+            expiry_year:
+              type: string
+              description: The 2 digit expiry date year of the card.
+              example: '25'
+              minLength: 2
+              maxLength: 2
+            brand:
+              type: string
+              description: Indicates the card brand that issued the card.
+              example: VISA
+              enum:
+                - VISA
+                - MASTERCARD
+                - AMEX
+                - DINERS
+                - DISCOVER
+                - JCB
+                - CUP
+              maxLength: 50
+        action:
+          type: object
+          x-stoplight:
+            id: tj3jqmqxg9h8d
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              type: string
+              description: Indicates the specific action taken.
+              example: PAYMENT_METHOD_CREATE
+              enum:
+                - PAYMENT_METHOD_CREATE
+                - PAYMENT_METHOD_SINGLE
+                - PAYMENT_METHOD_EDIT
+                - PAYMENT_METHOD_LIST
+                - PAYMENT_METHOD_DELETE
+                - CRYPTOGRAM_CREATE
+            time_created:
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+    GetResponse:
+      title: GetResponse
+      x-stoplight:
+        id: lyy0zmx9kg3j6
+      type: object
+      examples: []
+      x-examples: {}
+      properties:
+        id:
+          type: string
+          description: Unique platform generated id used to reference a stored payment method on the platform. Often referred to as the payment method token. This value can be used instead of payment method details such as a card number and expiry date.
+          example: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+          maxLength: 50
+        time_created:
+          type: string
+          description: Global Payments time indicating when the object was created in ISO-8601 format
+          example: '2021-05-03T21:23:39.718Z'
+          format: date-time
+        status:
+          type: string
+          description: |
+            The overall status of the payment method.
+            * `ACTIVE` - The entity is ACTIVE and can be used.
+            * `INACTIVE` - The entity is INACTIVE and cannot be used."
+            * `DELETED` - The status is DELETED. Once returned in an action response for a resource. The resource has been removed from the platform.
+          example: ACTIVE
+          enum:
+            - ACTIVE
+            - INACTIVE
+            - DELETED
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_c4c0df11039c48a9b63701adeaa296c3
+          minLength: 1
+          maxLength: 50
+        merchant_name:
+          type: string
+          description: A meaningful label for the merchant set by Global Payments.
+          example: Sandbox_merchant_2
+          minLength: 1
+          maxLength: 50
+        account_id:
+          type: string
+          description: A unique identifier for the merchant account set by Global Payments.
+          example: TRA_86920f927028745yt34d077d88beb29b
+          minLength: 1
+          maxLength: 50
+        account_name:
+          type: string
+          description: A meaningful label for the merchant account set by Global Payments.
+          example: Tokenization
+          minLength: 1
+          maxLength: 50
+        reference:
+          type: string
+          description: Merchant defined field to uniquely reference the stored payment method.
+          example: CustABC_Card_1
+          minLength: 8
+          maxLength: 50
+        name:
+          type: string
+          description: The name of the owner of the payment method. For example the cardholder's name.
+          example: John's payment method
+          maxLength: 100
+        card:
+          type: object
+          x-stoplight:
+            id: rto84xittjj5g
+          properties:
+            number_last4:
+              type: string
+              description: Last 4 digits of card number
+              minLength: 1
+              maxLength: 50
+            expiry_month:
+              type: string
+              description: The 2 digit expiry date month of the card.
+              example: '05'
+              minLength: 2
+              maxLength: 2
+            expiry_year:
+              type: string
+              description: The 2 digit expiry date year of the card.
+              example: '25'
+              minLength: 2
+              maxLength: 2
+            brand:
+              type: string
+              description: Indicates the card brand that issued the card.
+              example: VISA
+              enum:
+                - VISA
+                - MASTERCARD
+                - AMEX
+                - DINERS
+                - DISCOVER
+                - JCB
+                - CUP
+              maxLength: 50
+        action:
+          type: object
+          x-stoplight:
+            id: 4ljqhrls4efpa
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              type: string
+              description: Indicates the specific action taken.
+              example: PAYMENT_METHOD_CREATE
+              enum:
+                - PAYMENT_METHOD_CREATE
+                - PAYMENT_METHOD_SINGLE
+                - PAYMENT_METHOD_EDIT
+                - PAYMENT_METHOD_LIST
+                - PAYMENT_METHOD_DELETE
+                - CRYPTOGRAM_CREATE
+            time_created:
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+    CreateRequest:
+      title: CreateRequest
+      x-stoplight:
+        id: hcb2to3g8xcyl
+      type: object
+      required:
+        - first_name
+        - last_name
+      properties:
+        first_name:
+          type: string
+          description: The first name of the Payer
+          example: John
+          minLength: 1
+          maxLength: 50
+        last_name:
+          type: string
+          description: The last name of the Payer
+          example: James
+          minLength: 1
+          maxLength: 50
+        reference:
+          type: string
+          description: This is a label set by the integrator to identify the Payer
+          example: payer-123
+          minLength: 1
+          maxLength: 50
+        email:
+          x-stoplight:
+            id: bmq75d8yscr4p
+          type: string
+          description: The email address of the payer.
+          example: payer@email.com
+        language:
+          x-stoplight:
+            id: r9e5bd0jqdxyh
+          type: string
+          description: The preferred language of the payer. In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
+          example: en
+        payment_methods:
+          x-stoplight:
+            id: s2f25i0wwkk5v
+          type: array
+          items:
+            x-stoplight:
+              id: s2aoyclmm8z0d
+            type: object
+            properties:
+              id:
+                type: string
+                description: Unique identifier for the Payment method on the platform.
+                example: PMT_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                minLength: 1
+                maxLength: 50
+              default:
+                type: string
+                description: A flag used to identify whether the Payment method should be used as the default Payment Method for the Payer
+                example: 'YES'
+                default: 'NO'
+                enum:
+                  - 'YES'
+                  - 'NO'
+    EditRequest:
+      title: CreateRequest
+      x-stoplight:
+        id: dozlegjkik9q6
+      type: object
+      properties:
+        first_name:
+          type: string
+          description: The first name of the Payer
+          example: John
+          minLength: 1
+          maxLength: 50
+        last_name:
+          type: string
+          description: The last name of the Payer
+          example: James
+          minLength: 1
+          maxLength: 50
+        reference:
+          type: string
+          description: This is a label set by the integrator to identify the Payer
+          example: payer-123
+          minLength: 1
+          maxLength: 50
+        payment_methods:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                description: Unique identifier for the Payment method on the platform.
+                example: PMT_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                minLength: 1
+                maxLength: 50
+              default:
+                type: string
+                description: A flag used to identify whether the Payment method should be used as the default Payment Method for the Payer
+                example: 'YES'
+                default: 'NO'
+                enum:
+                  - 'YES'
+                  - 'NO'
+    SearchRequest:
+      title: SearchRequest
+      x-stoplight:
+        id: 71q23ag25v4w2
+      type: object
+      properties:
+        account_name:
+          type: string
+          description: A meaningful label for the merchant account set by Global Payments.
+          example: Tokenization
+          minLength: 1
+          maxLength: 50
+        card:
+          type: object
+          x-stoplight:
+            id: lq1pw3oo1w6ki
+          properties:
+            number:
+              type: string
+              description: The card account number used to authorize the transaction. Also known as PAN or FPAN.
+              example: '4263970000005262'
+              minLength: 12
+              maxLength: 19
+            expiry_month:
+              type: string
+              description: The 2 digit expiry date month of the card.
+              example: '05'
+              minLength: 2
+              maxLength: 2
+            expiry_year:
+              type: string
+              description: The 2 digit expiry date year of the card.
+              example: '25'
+              minLength: 2
+              maxLength: 2
+    SearchResponse:
+      title: SearchResponse
+      x-stoplight:
+        id: zea9g5eudhv12
+      type: object
+      x-examples: {}
+      properties:
+        total_record_count:
+          type: number
+          x-stoplight:
+            id: q703a2i7gvk06
+          description: 'The total number of records across all pages for the search filter. When searching for a collection of resources, this is returned on the first page only and when the date range is a month or less.'
+          example: 1000
+        current_page_size:
+          type: number
+          x-stoplight:
+            id: ztcr1dqx08z8l
+          description: The total number of records returned on the current page. If current_page_size is less than the page_size using in the querystring then this is the final page for that search.
+          example: 564
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_c4c0df11039c48a9b63701adeaa296c3
+          minLength: 1
+          maxLength: 50
+        merchant_name:
+          type: string
+          description: A meaningful label for the merchant set by Global Payments.
+          example: Sandbox_merchant_2
+          minLength: 1
+          maxLength: 50
+        account_id:
+          type: string
+          description: A unique identifier for the merchant account set by Global Payments.
+          example: TRA_86920f927028745yt34d077d88beb29b
+          minLength: 1
+          maxLength: 50
+        account_name:
+          type: string
+          description: A meaningful label for the merchant account set by Global Payments.
+          example: Tokenization
+          minLength: 1
+          maxLength: 50
+        filter:
+          type: object
+          x-stoplight:
+            id: s4h2md8z3ex4c
+          properties:
+            account_name:
+              type: string
+              description: A meaningful label for the merchant account set by Global Payments.
+              example: Tokenization
+              minLength: 1
+              maxLength: 50
+            number:
+              type: string
+              description: The card account number used to authorize the transaction. Also known as PAN or FPAN.
+              example: '4263970000005262'
+              minLength: 12
+              maxLength: 19
+            expiry_month:
+              type: string
+              description: The 2 digit expiry date month of the card.
+              example: '05'
+              minLength: 2
+              maxLength: 2
+            expiry_year:
+              type: string
+              description: The 2 digit expiry date year of the card.
+              example: '25'
+              minLength: 2
+              maxLength: 2
+        paging:
+          title: Paging
+          x-stoplight:
+            id: ozxqtty02787r
+          type: object
+          properties:
+            page:
+              x-stoplight:
+                id: 86mq4zs3pb8cp
+              type: number
+              description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+              minLength: 1
+              maxLength: 1000
+              default: 1
+              example: 1
+            page_size:
+              x-stoplight:
+                id: rlvffsq5rc7uk
+              type: number
+              description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+              example: 5
+              default: 5
+              minimum: 1
+              maximum: 1000
+            order_by:
+              x-stoplight:
+                id: q2sjyjvv6knvw
+              type: string
+              description: The field to order the list by.
+              example: TIME_CREATED
+              default: TIME_CREATED
+            order:
+              x-stoplight:
+                id: t6ixqppp8ofrn
+              type: string
+              description: 'The direction of the ordering of the entire list, ASC or DESC'
+              example: ASC
+              enum:
+                - ASC
+                - DESC
+        payment_methods:
+          type: array
+          x-stoplight:
+            id: qnffqfjdhsubj
+          items:
+            x-stoplight:
+              id: k3ulmb2jefpbh
+            type: object
+            properties:
+              id:
+                type: string
+                description: Unique platform generated id used to reference a stored payment method on the platform. Often referred to as the payment method token. This value can be used instead of payment method details such as a card number and expiry date.
+                example: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+                maxLength: 50
+              time_created:
+                type: string
+                description: Global Payments time indicating when the object was created in ISO-8601 format
+                example: '2021-05-03T21:23:39.718Z'
+                format: date-time
+              status:
+                type: string
+                description: |
+                  The overall status of the payment method.
+                  * `ACTIVE` - The entity is ACTIVE and can be used.
+                  * `INACTIVE` - The entity is INACTIVE and cannot be used."
+                  * `DELETED` - The status is DELETED. Once returned in an action response for a resource. The resource has been removed from the platform.
+                example: ACTIVE
+                enum:
+                  - ACTIVE
+                  - INACTIVE
+                  - DELETED
+              reference:
+                type: string
+                description: Merchant defined field to uniquely reference the stored payment method.
+                example: CustABC_Card_1
+                minLength: 8
+                maxLength: 50
+              card:
+                type: object
+                x-stoplight:
+                  id: vjlvltvfr00fb
+                properties:
+                  number_last4:
+                    type: string
+                    description: Last 4 digits of card number
+                    minLength: 1
+                    maxLength: 50
+                  brand:
+                    type: string
+                    description: Indicates the card brand that issued the card.
+                    example: VISA
+                    enum:
+                      - VISA
+                      - MASTERCARD
+                      - AMEX
+                      - DINERS
+                      - DISCOVER
+                      - JCB
+                      - CUP
+                    maxLength: 50
+                  expiry_month:
+                    type: string
+                    description: The 2 digit expiry date month of the card.
+                    example: '05'
+                    minLength: 2
+                    maxLength: 2
+                  expiry_year:
+                    type: string
+                    description: The 2 digit expiry date year of the card.
+                    example: '25'
+                    minLength: 2
+                    maxLength: 2
+        action:
+          type: object
+          x-stoplight:
+            id: yin97rxt8qten
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              type: string
+              description: Indicates the specific action taken.
+              example: PAYMENT_METHOD_CREATE
+              enum:
+                - PAYMENT_METHOD_CREATE
+                - PAYMENT_METHOD_SINGLE
+                - PAYMENT_METHOD_EDIT
+                - PAYMENT_METHOD_LIST
+                - PAYMENT_METHOD_DELETE
+                - CRYPTOGRAM_CREATE
+            time_created:
+              type: string
+              description: Global Payments time indicating when the object was created in ISO-8601 format
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+    ListResponse:
+      title: ListResponse
+      x-stoplight:
+        id: r3nhul9opw5yz
+      type: object
+      x-examples: {}
+      properties:
+        total_record_count:
+          type: number
+          x-stoplight:
+            id: q703a2i7gvk06
+          description: 'The total number of records across all pages for the search filter. When searching for a collection of resources, this is returned on the first page only and when the date range is a month or less.'
+          example: 1000
+        current_page_size:
+          type: number
+          x-stoplight:
+            id: ztcr1dqx08z8l
+          description: The total number of records returned on the current page. If current_page_size is less than the page_size using in the querystring then this is the final page for that search.
+          example: 564
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant account set by Global Payments.
+          example: MER_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+          minLength: 1
+          maxLength: 50
+        merchant_name:
+          type: string
+          description: A meaningful label for the merchant set by Global Payments.
+          example: merchant_1
+          minLength: 1
+          maxLength: 50
+        account_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: TKA_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+          minLength: 1
+          maxLength: 50
+        account_name:
+          type: string
+          description: A meaningful label for the merchant account set by Global Payments.
+          example: Tokenization
+          minLength: 1
+          maxLength: 50
+        filter:
+          type: object
+          properties:
+            from_time_created:
+              type: string
+              x-stoplight:
+                id: g3jamr1p7cqs4
+              example: '2022-05-01'
+              format: date
+              description: |
+                The start time to search for in a range, using the resource time_created value.
+            to_time_created:
+              type: string
+              x-stoplight:
+                id: 461e0zku4tbpa
+              example: '2023-05-01'
+              format: date
+              description: |
+                The end time to search for in a range, using the resource time_created value.
+        paging:
+          title: Paging
+          x-stoplight:
+            id: ozxqtty02787r
+          type: object
+          properties:
+            page:
+              x-stoplight:
+                id: 86mq4zs3pb8cp
+              type: number
+              description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+              minLength: 1
+              maxLength: 1000
+              default: 1
+              example: 1
+            page_size:
+              x-stoplight:
+                id: rlvffsq5rc7uk
+              type: number
+              description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+              example: 5
+              default: 5
+              minimum: 1
+              maximum: 1000
+            order_by:
+              x-stoplight:
+                id: q2sjyjvv6knvw
+              type: string
+              description: The field to order the list by.
+              example: TIME_CREATED
+              default: TIME_CREATED
+            order:
+              x-stoplight:
+                id: t6ixqppp8ofrn
+              type: string
+              description: 'The direction of the ordering of the entire list, ASC or DESC'
+              example: ASC
+              enum:
+                - ASC
+                - DESC
+        payers:
+          type: array
+          x-stoplight:
+            id: yffjyqmk9llrz
+          items:
+            x-stoplight:
+              id: jgc1zpzqxnyti
+            type: object
+            properties:
+              id:
+                type: string
+                description: Unique identifier for the Payer on the platform.
+                example: PYR_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                minLength: 1
+                maxLength: 50
+              first_name:
+                type: string
+                description: The first name of the Payer
+                example: John
+                minLength: 1
+                maxLength: 50
+              last_name:
+                type: string
+                description: The last name of the Payer
+                example: James
+                minLength: 1
+                maxLength: 50
+              reference:
+                type: string
+                description: This is a label set by the integrator to identify the Payer
+                example: payer-123
+                minLength: 1
+                maxLength: 50
+              email:
+                x-stoplight:
+                  id: mqka3z9o8no7w
+                type: string
+                description: The email address of the payer.
+                example: payer@email.com
+              language:
+                x-stoplight:
+                  id: n116bnz15m1rv
+                type: string
+                description: The preferred language of the payer. In the format ISO-639-1 (alpha-2) or ISO-639-1 (alpha-2)_ISO-3166(alpha-2)
+                example: en
+              payment_methods:
+                type: object
+                x-stoplight:
+                  id: wsf9vbf3a86ze
+                properties:
+                  id:
+                    type: string
+                    description: Unique identifier for the Payment method on the platform.
+                    example: PMT_oOAH6BClraQWS3Qy07dh7tZAN3X2nW
+                    minLength: 1
+                    maxLength: 50
+                  default:
+                    type: string
+                    description: A flag used to identify whether the Payment method should be used as the default Payment Method for the Payer
+                    example: 'YES'
+                    default: 'NO'
+                    enum:
+                      - 'YES'
+                      - 'NO'
+        action:
+          type: object
+          x-stoplight:
+            id: huvb7yr6ua9km
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              type: string
+              description: Indicates the specific action taken.
+              example: PAYER_CREATE
+              enum:
+                - PAYER_CREATE
+                - PAYER_EDIT
+                - PAYER_SINGLE
+                - PAYER_LIST
+                - PAYER_DELETE
+            time_created:
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+                - DECLINE
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  parameters:
+    id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Unique Global Payments generated id used to reference a stored payment method on the Global Payments system. Often referred to as the payment method token. This value can be used instead of payment method details such as a card number and expiry date.
+    page:
+      name: page
+      in: query
+      required: false
+      schema:
+        type: number
+        x-stoplight:
+          id: f3yalmtk1ht36
+        description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+        minLength: 1
+        maxLength: 1000
+        default: 1
+        example: 1
+    page_size:
+      name: page_size
+      in: query
+      required: false
+      schema:
+        type: number
+        x-stoplight:
+          id: c4xjzukdboxq1
+        description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+        example: 5
+        default: 5
+        minimum: 1
+        maximum: 1000
+    order:
+      name: order
+      in: query
+      required: false
+      schema:
+        type: string
+        x-stoplight:
+          id: pp5vl4k2xa2fq
+        description: 'The direction of the ordering of the entire list, ASC or DESC'
+        example: ASC
+        enum:
+          - ASC
+          - DESC
+    order_by:
+      name: order_by
+      in: query
+      required: false
+      schema:
+        type: string
+        x-stoplight:
+          id: ovazxjcolt61j
+        description: The field to order the list by.
+        example: TIME_CREATED
+        default: TIME_CREATED
+    reference:
+      name: reference
+      in: query
+      required: false
+      schema:
+        type: string
+        description: Merchant defined field to uniquely reference the stored payment method.
+        example: CustABC_Card_1
+        minLength: 8
+        maxLength: 50
+    status:
+      name: status
+      in: query
+      required: false
+      schema:
+        type: string
+        description: |
+          The overall status of the payment method.
+          * `ACTIVE` - The entity is ACTIVE and can be used.
+          * `INACTIVE` - The entity is INACTIVE and cannot be used."
+          * `DELETED` - The status is DELETED. Once returned in an action response for a resource. The resource has been removed from the platform.
+        example: ACTIVE
+        enum:
+          - ACTIVE
+          - INACTIVE
+          - DELETED
+    from_time_created:
+      name: from_time_created
+      in: query
+      required: false
+      schema:
+        type: string
+        x-stoplight:
+          id: g3jamr1p7cqs4
+        example: '2022-05-01'
+        format: date
+        description: |
+          The start time to search for in a range, using the resource time_created value.
+    to_time_created:
+      name: to_time_created
+      in: query
+      required: false
+      schema:
+        type: string
+        x-stoplight:
+          id: 461e0zku4tbpa
+        example: '2023-05-01'
+        format: date
+        description: |
+          The end time to search for in a range, using the resource time_created value.
+    from_time_last_updated:
+      name: from_time_last_updated
+      in: query
+      required: false
+      schema:
+        type: string
+        x-stoplight:
+          id: sls61a3t0dsec
+        format: date-time
+        description: |
+          The start time to search for in a range, using time_last_updated value.
+    to_time_last_updated:
+      name: to_time_last_updated
+      in: query
+      required: false
+      schema:
+        type: string
+        x-stoplight:
+          id: jziwve9kw1vj8
+        format: date-time
+        description: |
+          The end time to search for in a range, using time_last_updated value
+security:
+  - bearerAuth: []

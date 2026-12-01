@@ -1,0 +1,2956 @@
+openapi: 3.1.0
+x-stoplight:
+  id: xa5400mqutk9m
+info:
+  x-gp-yaml-file-version: 1
+  title: Funds
+  description: 'Funds represents the capability to move funds between a Global Payments Funds Management Account (FMA) and a business bank account or debit card. '
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Credit Or Debit a Funds Management Account (FMA)
+    description: 'Deposit funds to a business bank account or debit card, or add funds to a Funds Management Account.'
+  - name: Add Or Update a Funds Payout Card
+    description: Add or update the debit card to which account funds will be paid out to. Must be a Visa or Mastercard.
+paths:
+  '/merchants/{id}/settlement/funds':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    post:
+      operationId: fundMerchant
+      tags:
+        - Credit Or Debit a Funds Management Account (FMA)
+      description: Used to deposit funds to a connected business bank account or debit card. Can also be used to add funds to a Global Payments Funds Management Account (FMA) from a connected business bank account.
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: X-GP-Idempotency
+          in: header
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+          description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+        - name: id
+          in: path
+          required: true
+          example: MER_880c34767b184d5e82b10e767201e648
+          schema:
+            type: string
+            description: A unique identifier for the merchant set by Global Payments.
+            example: MER_880c34767b184d5e82b10e767201e648
+            minLength: 1
+            maxLength: 50
+      requestBody:
+        content:
+          application/json:
+            schema:
+              title: funds_create
+              x-stoplight:
+                id: kykuwxqnhku38
+              type: object
+              properties:
+                account_name:
+                  type: string
+                  description: The account name for the account that sent a transfer.
+                  example: '718556837_989567'
+                  minLength: 1
+                  maxLength: 50
+                account_id:
+                  type: string
+                  description: The account identifier for the account that sent a transfer.
+                  example: FMA_bde109d70fb24d78b25fd364317dd9dc
+                  minLength: 1
+                  maxLength: 50
+                type:
+                  type: string
+                  description: 'Indicates whether to debit the amount to a bank account/payout card, or credit the amount to the Global Funds Management account.'
+                  example: DEBIT
+                  enum:
+                    - DEBIT
+                    - CREDIT
+                  minLength: 1
+                  maxLength: 50
+                amount:
+                  type: string
+                  description: The amount that should be credited or debited. It is always represented in the lowest denomination of the related currency.
+                  example: '100'
+                  minLength: 1
+                  maxLength: 50
+                currency:
+                  type: string
+                  description: The currency of the amount in ISO-4217(alpha-3)
+                  example: USD
+                  minLength: 3
+                  maxLength: 3
+                payment_method:
+                  type: string
+                  description: |
+                    The payment method available to create transactions with.
+                    * `BANK_TRANSFER` - Indicates to transfer funds to or from the connected payout bank account.
+                    * `CARD` - Indicates to transfer funds to the "Funds Payout Card."
+                  example: BANK_TRANSFER
+                  enum:
+                    - BANK_TRANSFER
+                    - CARD
+                  minLength: 1
+                  maxLength: 50
+            examples:
+              Instant Payout (Debit) to Card:
+                value:
+                  account_name: '718556837_989567'
+                  account_id: FMA_bde109d70fb24d78b25fd364317dd9dc
+                  type: DEBIT
+                  amount: '500'
+                  currency: USD
+                  payment_method: CARD
+              Credit a Funds Management Account (FMA):
+                value:
+                  account_name: '718556837_989567'
+                  account_id: FMA_bde109d70fb24d78b25fd364317dd9dc
+                  type: CREDIT
+                  amount: '500'
+                  currency: USD
+                  payment_method: BANK_TRANSFER
+              Debit a Funds Management Account (FMA):
+                value:
+                  account_name: '718556837_989567'
+                  account_id: FMA_bde109d70fb24d78b25fd364317dd9dc
+                  type: DEBIT
+                  amount: '500'
+                  currency: USD
+                  payment_method: BANK_TRANSFER
+        description: ''
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                name: Content-type
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: application/json
+                  example: application/json
+                description: Format of the message body.
+            Content-Encoding:
+              schema:
+                name: Content-Encoding
+                in: header
+                required: false
+                schema:
+                  type: string
+                  default: gzip
+                  example: gzip
+                description: Indicates the message compression algorithm
+            X-GP-Version:
+              schema:
+                name: X-GP-Version
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: '2021-03-22'
+                  example: '2021-03-22'
+                  minLength: 1
+                  maxLength: 50
+                description: The version of the API to execute the request.
+          content:
+            application/json:
+              schema:
+                title: funds_response
+                x-stoplight:
+                  id: ubdkdc5nle60h
+                type: object
+                properties:
+                  id:
+                    type: string
+                    description: A unique identifier that is used to identify and reference an instance of this resource. It is generated by Global Payments to identify the transaction and must be used to action that transaction in future.
+                    example: FND_ZkGPrJiuVRMCh10VEyInhn0fbTKdfT
+                    minLength: 1
+                    maxLength: 50
+                  time_created:
+                    type: string
+                    description: GP API specific created time indicating when the instance of the resource was created.
+                    example: '2023-03-10T13:14:48.386Z'
+                    format: date-time
+                    minLength: 1
+                    maxLength: 50
+                  time_last_updated:
+                    type: string
+                    description: GP API specific last updated time when the instance of the resource was last updated.
+                    example: '2023-03-10T13:14:48.386Z'
+                    format: date-time
+                    minLength: 1
+                    maxLength: 50
+                  type:
+                    type: string
+                    description: 'Indicates whether to debit the amount to a bank account/payout card, or credit the amount to the Global Funds Management account.'
+                    example: DEBIT
+                    enum:
+                      - DEBIT
+                      - CREDIT
+                    minLength: 1
+                    maxLength: 50
+                  status:
+                    type: string
+                    description: Indicates where a resource object is in its life-cycle.
+                    example: CAPTURED
+                    enum:
+                      - CAPTURED
+                      - DECLINE
+                    minLength: 1
+                    maxLength: 50
+                  amount:
+                    type: string
+                    description: The amount that should be credited or debited. It is always represented in the lowest denomination of the related currency.
+                    example: '100'
+                    minLength: 1
+                    maxLength: 50
+                  currency:
+                    type: string
+                    description: The currency of the amount in ISO-4217(alpha-3)
+                    example: USD
+                    minLength: 3
+                    maxLength: 3
+                  payment_method:
+                    type: string
+                    description: |
+                      The payment method available to create transactions with.
+                      * `BANK_TRANSFER` - Indicates to transfer funds to or from the connected payout bank account.
+                      * `CARD` - Indicates to transfer funds to the "Funds Payout Card."
+                    example: BANK_TRANSFER
+                    enum:
+                      - BANK_TRANSFER
+                      - CARD
+                    minLength: 1
+                    maxLength: 50
+                  merchant_id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: MER_880c34767b184d5e82b10e767201e648
+                    minLength: 1
+                    maxLength: 50
+                  merchant_name:
+                    type: string
+                    description: This is a label to identify the merchant
+                    example: Curtis_Douglas49
+                    minLength: 1
+                    maxLength: 50
+                  account_id:
+                    type: string
+                    description: The account identifier for the account that sent a transfer.
+                    example: FMA_bde109d70fb24d78b25fd364317dd9dc
+                    minLength: 1
+                    maxLength: 50
+                  account_name:
+                    type: string
+                    description: The account name for the account that sent a transfer.
+                    example: '718556837_989567'
+                    minLength: 1
+                    maxLength: 50
+                  provider:
+                    type: object
+                    x-stoplight:
+                      id: jwrxruprzjn6f
+                    properties:
+                      result:
+                        type: string
+                        description: Result code from the payment method provider.
+                        example: '00'
+                        minLength: 1
+                        maxLength: 50
+                      message:
+                        type: string
+                        description: Result message from the payment method provider corresponding to the result code.
+                        example: Successful
+                        minLength: 1
+                        maxLength: 50
+                  action_create_id:
+                    x-stoplight:
+                      id: hmkyngnizrki6
+                    type: string
+                    description: The action reference of the initial action related to the funding event.
+                    example: ACT_tec6AQFrGKEeFY1BLFDA3cz3wSG69u
+                    minLength: 1
+                    maxLength: 50
+                  parent_resource_id:
+                    x-stoplight:
+                      id: t4oarsd1tgzvs
+                    type: string
+                    description: The resource id of the initial funding action referenced.
+                    example: FND_zeSDfZ9OfM8IWgInQXImc8azdqE2es
+                    minLength: 1
+                    maxLength: 50
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: f0tm90zcfha5j
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        minLength: 1
+                        maxLength: 50
+                      type:
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: FUNDS
+                        enum:
+                          - FUNDS
+                          - FUNDS_SINGLE
+                          - FUNDS_LIST
+                          - BANK_TRANSFER_RETURN_NOTIFICATION
+                        minLength: 1
+                        maxLength: 50
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                        minLength: 1
+                        maxLength: 50
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                        minLength: 1
+                        maxLength: 50
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        minLength: 1
+                        maxLength: 50
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+                        minLength: 1
+                        maxLength: 50
+              examples: {}
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+      summary: Credit Or Debit a Funds Management Account (FMA)
+      x-stoplight:
+        id: bev4447rqreh6
+      callbacks:
+        Bank Transfer Return Notification:
+          '{$request.body#/notifications.status_url}':
+            post:
+              parameters:
+                - name: Authorization
+                  in: header
+                  schema:
+                    type: string
+                    example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+                    default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+                  description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+                  required: true
+                - name: Content-type
+                  in: header
+                  required: true
+                  schema:
+                    type: string
+                    default: application/json
+                    example: application/json
+                  description: Format of the message body.
+                - name: X-GP-Version
+                  in: header
+                  required: true
+                  schema:
+                    type: string
+                    default: '2021-03-22'
+                    example: '2021-03-22'
+                    minLength: 1
+                    maxLength: 50
+                  description: The version of the API to execute the request.
+                - name: X-GP-Idempotency
+                  in: header
+                  required: false
+                  schema:
+                    type: string
+                    minLength: 1
+                    maxLength: 50
+                  description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+              requestBody:
+                content:
+                  application/json:
+                    schema:
+                      title: bank_transfer_return_notification
+                      x-stoplight:
+                        id: 9dlfiaznpcf1m
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          description: A unique identifier that is used to identify and reference an instance of this resource. It is generated by Global Payments to identify the transaction and must be used to action that transaction in future.
+                          example: FND_ZkGPrJiuVRMCh10VEyInhn0fbTKdfT
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: nbtez61zpqalw
+                        time_created:
+                          type: string
+                          description: GP API specific created time indicating when the instance of the resource was created.
+                          example: '2023-03-10T13:14:48.386Z'
+                          format: date-time
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: y70qe36400sk9
+                        time_last_updated:
+                          type: string
+                          description: GP API specific last updated time when the instance of the resource was last updated.
+                          example: '2023-03-10T13:14:48.386Z'
+                          format: date-time
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: vgpb8adsxejd3
+                        type:
+                          type: string
+                          description: 'Indicates whether to debit the amount to a bank account/payout card, or credit the amount to the Global Funds Management account.'
+                          example: DEBIT
+                          enum:
+                            - DEBIT
+                            - CREDIT
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: g710irdnhiqyv
+                        status:
+                          type: string
+                          description: Indicates where a resource object is in its life-cycle.
+                          example: CAPTURED
+                          enum:
+                            - CAPTURED
+                            - DECLINE
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: ketd4if5xls4s
+                        amount:
+                          type: string
+                          description: The amount that should be credited or debited. It is always represented in the lowest denomination of the related currency.
+                          example: '100'
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: 4ff2qvf4omcen
+                        currency:
+                          type: string
+                          description: The currency of the amount in ISO-4217(alpha-3)
+                          example: USD
+                          minLength: 3
+                          maxLength: 3
+                          x-stoplight:
+                            id: liz2bc576z9d9
+                        payment_method:
+                          type: string
+                          description: |
+                            The payment method available to create transactions with.
+                            * `BANK_TRANSFER` - Indicates to transfer funds to or from the connected payout bank account.
+                            * `CARD` - Indicates to transfer funds to the "Funds Payout Card."
+                          example: BANK_TRANSFER
+                          enum:
+                            - BANK_TRANSFER
+                            - CARD
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: sjvyy6v0hg9l1
+                        merchant_id:
+                          type: string
+                          description: A unique identifier for the merchant set by Global Payments.
+                          example: MER_880c34767b184d5e82b10e767201e648
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: hn0pjs2jlpcl1
+                        merchant_name:
+                          type: string
+                          description: This is a label to identify the merchant
+                          example: Curtis_Douglas49
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: iyap9gie8a4j9
+                        account_id:
+                          type: string
+                          description: The account identifier for the account that sent a transfer.
+                          example: FMA_bde109d70fb24d78b25fd364317dd9dc
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: 1d44otj6o7sj1
+                        account_name:
+                          type: string
+                          description: The account name for the account that sent a transfer.
+                          example: '718556837_989567'
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: p5mz3ujdr9fja
+                        return_fee_amount:
+                          x-stoplight:
+                            id: t00dtabagoj7p
+                          type: string
+                          description: Indicates the fee charged to the merchant for the return
+                          example: '100'
+                          minLength: 1
+                          maxLength: 50
+                        reason_description:
+                          x-stoplight:
+                            id: 6ew5qslouuhmi
+                          type: string
+                          description: |
+                            Reason for the bank transfer return. Possible responses include:
+                            *R01 Insufficient Funds
+                            *R02 Account Closed
+                            *R03 No Account/Unable To Locate Account
+                            *R04 Invalid Account Number
+                            *R05 Unauthorized Debit to Consumer Account Using Corporate SEC Code
+                            *R06 Returned per ODFIs Request
+                            *R07 Authorization Revoked by Customer
+                            *R08 Payment Stopped
+                            *R09 Uncollected Funds
+                            *R10 Customer Advises Not Authorized, Improper, or Ineligible
+                            *R12 Account sold to another DFI
+                            *R13 Invalid ACH Routing Number
+                            *R14 Representment payee deceased or unable to continue in that capacity
+                            *R15 Beneficiary of account holder deceased
+                            *R16 Account Frozen
+                            *R17 File Record Edit Criteria
+                            *R20 Non-Transaction Account
+                            *R23 Credit entry refused by receiver
+                            *R24 Duplicate entry
+                            *R25 Incorrect Individual Name/Receiving Company Name
+                            *R27 Trace Number Error
+                            *R29 Corporate customer advises not authorized
+                            *R34 Limited participation DFI
+                            *R45 Invalid Individual Name/Company Name
+                            *R82 Invalid Foreign Receiving DFI Identification
+                            *R83 Foreign Receiving DFI Unable to Settle
+                          example: R01 Insufficient Funds
+                          minLength: 1
+                          maxLength: 50
+                        action_create_id:
+                          x-stoplight:
+                            id: 4y3avddl1enlt
+                          type: string
+                          description: The action reference of the initial action related to the funding event.
+                          example: ACT_tec6AQFrGKEeFY1BLFDA3cz3wSG69u
+                          minLength: 1
+                          maxLength: 50
+                        action:
+                          type: object
+                          x-stoplight:
+                            id: grnckm6pcgsz5
+                          properties:
+                            id:
+                              type: string
+                              description: A unique identifier generated by the platform to identify an action.
+                              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                              minLength: 1
+                              maxLength: 50
+                              x-stoplight:
+                                id: 907j4rzodncx7
+                            type:
+                              type: string
+                              description: Indicates the specific action taken.
+                              example: FUNDS
+                              enum:
+                                - FUNDS
+                                - FUNDS_SINGLE
+                                - FUNDS_LIST
+                                - BANK_TRANSFER_RETURN_NOTIFICATION
+                              minLength: 1
+                              maxLength: 50
+                              x-stoplight:
+                                id: u4kcbwzqents0
+                            time_created:
+                              type: string
+                              description: GP API specific created time indicating when the instance of the resource was created.
+                              example: '2023-03-10T13:14:48.386Z'
+                              format: date-time
+                              minLength: 1
+                              maxLength: 50
+                              x-stoplight:
+                                id: o0jrmxex0kz7t
+                            result_code:
+                              type: string
+                              description: The result of the action executed.
+                              example: SUCCESS
+                              enum:
+                                - SUCCESS
+                              minLength: 1
+                              maxLength: 50
+                              x-stoplight:
+                                id: qnwbkc7ztxbk7
+                            app_id:
+                              type: string
+                              description: The id of the app that was used to create the token.
+                              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                              minLength: 1
+                              maxLength: 50
+                              x-stoplight:
+                                id: mxs0t1xo6rdq9
+                            app_name:
+                              type: string
+                              description: The name of the app the user gave to the application.
+                              example: my_lovely_app
+                              minLength: 1
+                              maxLength: 50
+                              x-stoplight:
+                                id: ot7tr8yqzql9n
+              description: The Funds reject notification message that will be sent to the merchant status URL.
+              responses:
+                '200':
+                  description: OK
+  '/merchants/{id}/funds/{FND_id}':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+        example: MER_880c34767b184d5e82b10e767201e648
+      - schema:
+          type: string
+        name: FND_id
+        in: path
+        required: true
+    get:
+      summary: Get a Fund
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                name: Content-type
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: application/json
+                  example: application/json
+                description: Format of the message body.
+            Content-Encoding:
+              schema:
+                name: Content-Encoding
+                in: header
+                required: false
+                schema:
+                  type: string
+                  default: gzip
+                  example: gzip
+                description: Indicates the message compression algorithm
+            X-GP-Version:
+              schema:
+                name: X-GP-Version
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: '2021-03-22'
+                  example: '2021-03-22'
+                  minLength: 1
+                  maxLength: 50
+                description: The version of the API to execute the request.
+          content:
+            application/json:
+              schema:
+                title: funds_response
+                x-stoplight:
+                  id: ubdkdc5nle60h
+                type: object
+                properties:
+                  id:
+                    type: string
+                    description: A unique identifier that is used to identify and reference an instance of this resource. It is generated by Global Payments to identify the transaction and must be used to action that transaction in future.
+                    example: FND_ZkGPrJiuVRMCh10VEyInhn0fbTKdfT
+                    minLength: 1
+                    maxLength: 50
+                  time_created:
+                    type: string
+                    description: GP API specific created time indicating when the instance of the resource was created.
+                    example: '2023-03-10T13:14:48.386Z'
+                    format: date-time
+                    minLength: 1
+                    maxLength: 50
+                  time_last_updated:
+                    type: string
+                    description: GP API specific last updated time when the instance of the resource was last updated.
+                    example: '2023-03-10T13:14:48.386Z'
+                    format: date-time
+                    minLength: 1
+                    maxLength: 50
+                  type:
+                    type: string
+                    description: 'Indicates whether to debit the amount to a bank account/payout card, or credit the amount to the Global Funds Management account.'
+                    example: DEBIT
+                    enum:
+                      - DEBIT
+                      - CREDIT
+                    minLength: 1
+                    maxLength: 50
+                  status:
+                    type: string
+                    description: Indicates where a resource object is in its life-cycle.
+                    example: CAPTURED
+                    enum:
+                      - CAPTURED
+                      - DECLINE
+                    minLength: 1
+                    maxLength: 50
+                  amount:
+                    type: string
+                    description: The amount that should be credited or debited. It is always represented in the lowest denomination of the related currency.
+                    example: '100'
+                    minLength: 1
+                    maxLength: 50
+                  currency:
+                    type: string
+                    description: The currency of the amount in ISO-4217(alpha-3)
+                    example: USD
+                    minLength: 3
+                    maxLength: 3
+                  payment_method:
+                    type: string
+                    description: |
+                      The payment method available to create transactions with.
+                      * `BANK_TRANSFER` - Indicates to transfer funds to or from the connected payout bank account.
+                      * `CARD` - Indicates to transfer funds to the "Funds Payout Card."
+                    example: BANK_TRANSFER
+                    enum:
+                      - BANK_TRANSFER
+                      - CARD
+                    minLength: 1
+                    maxLength: 50
+                  merchant_id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: MER_880c34767b184d5e82b10e767201e648
+                    minLength: 1
+                    maxLength: 50
+                  merchant_name:
+                    type: string
+                    description: This is a label to identify the merchant
+                    example: Curtis_Douglas49
+                    minLength: 1
+                    maxLength: 50
+                  account_id:
+                    type: string
+                    description: The account identifier for the account that sent a transfer.
+                    example: FMA_bde109d70fb24d78b25fd364317dd9dc
+                    minLength: 1
+                    maxLength: 50
+                  account_name:
+                    type: string
+                    description: The account name for the account that sent a transfer.
+                    example: '718556837_989567'
+                    minLength: 1
+                    maxLength: 50
+                  provider:
+                    type: object
+                    x-stoplight:
+                      id: jwrxruprzjn6f
+                    properties:
+                      result:
+                        type: string
+                        description: Result code from the payment method provider.
+                        example: '00'
+                        minLength: 1
+                        maxLength: 50
+                      message:
+                        type: string
+                        description: Result message from the payment method provider corresponding to the result code.
+                        example: Successful
+                        minLength: 1
+                        maxLength: 50
+                  action_create_id:
+                    x-stoplight:
+                      id: hmkyngnizrki6
+                    type: string
+                    description: The action reference of the initial action related to the funding event.
+                    example: ACT_tec6AQFrGKEeFY1BLFDA3cz3wSG69u
+                    minLength: 1
+                    maxLength: 50
+                  parent_resource_id:
+                    x-stoplight:
+                      id: t4oarsd1tgzvs
+                    type: string
+                    description: The resource id of the initial funding action referenced.
+                    example: FND_zeSDfZ9OfM8IWgInQXImc8azdqE2es
+                    minLength: 1
+                    maxLength: 50
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: f0tm90zcfha5j
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        minLength: 1
+                        maxLength: 50
+                      type:
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: FUNDS
+                        enum:
+                          - FUNDS
+                          - FUNDS_SINGLE
+                          - FUNDS_LIST
+                          - BANK_TRANSFER_RETURN_NOTIFICATION
+                        minLength: 1
+                        maxLength: 50
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                        minLength: 1
+                        maxLength: 50
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                        minLength: 1
+                        maxLength: 50
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        minLength: 1
+                        maxLength: 50
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+                        minLength: 1
+                        maxLength: 50
+              examples: {}
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+      operationId: getFund
+      x-stoplight:
+        id: 9doufg91qvmvf
+      description: Get info about a Funding event on the Global Payments system using the unique id created by Global Payments for that Fund.
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: X-GP-Idempotency
+          in: header
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+          description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+        - name: id
+          in: path
+          required: true
+          example: MER_880c34767b184d5e82b10e767201e648
+          schema:
+            type: string
+            description: A unique identifier for the merchant set by Global Payments.
+            example: MER_880c34767b184d5e82b10e767201e648
+            minLength: 1
+            maxLength: 50
+        - name: FND_id
+          in: path
+          required: true
+          example: FND_ZkGPrJiuVRMCh10VEyInhn0fbTKdfT
+          schema:
+            type: string
+            description: A unique identifier that is used to identify and reference an instance of this resource. It is generated by Global Payments to identify the transaction and must be used to action that transaction in future.
+            example: FND_ZkGPrJiuVRMCh10VEyInhn0fbTKdfT
+            minLength: 1
+            maxLength: 50
+      tags:
+        - Get a Fund
+  '/merchants/{id}/accounts/{FMA_id}/funds':
+    parameters:
+      - name: id
+        in: path
+        required: true
+        example: MER_880c34767b184d5e82b10e767201e648
+        schema:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_880c34767b184d5e82b10e767201e648
+          minLength: 1
+          maxLength: 50
+      - name: FMA_id
+        in: path
+        required: true
+        example: FMA_bde109d70fb24d78b25fd364317dd9dc
+        schema:
+          type: string
+          description: The account identifier for the account that sent a transfer.
+          example: FMA_bde109d70fb24d78b25fd364317dd9dc
+          minLength: 1
+          maxLength: 50
+    get:
+      summary: List Funds
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                name: Content-type
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: application/json
+                  example: application/json
+                description: Format of the message body.
+            Content-Encoding:
+              schema:
+                name: Content-Encoding
+                in: header
+                required: false
+                schema:
+                  type: string
+                  default: gzip
+                  example: gzip
+                description: Indicates the message compression algorithm
+            X-GP-Version:
+              schema:
+                name: X-GP-Version
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: '2021-03-22'
+                  example: '2021-03-22'
+                  minLength: 1
+                  maxLength: 50
+                description: The version of the API to execute the request.
+          content:
+            application/json:
+              schema:
+                title: list_funds_response
+                x-stoplight:
+                  id: 3k2nt2sz00rqo
+                type: object
+                properties:
+                  total_record_count:
+                    x-stoplight:
+                      id: nfoio7duxag4h
+                    type: number
+                    description: 'The total number of records across all pages for the search filter. When searching for a collection of resources, this is returned on the first page only and when the date range is a month or less.'
+                    example: 1000
+                  current_page_size:
+                    x-stoplight:
+                      id: xq2rdn64w91vl
+                    type: number
+                    description: The total number of records returned on the current page. If current_page_size is less than the page_size using in the querystring then this is the final page for that search.
+                    example: 564
+                  merchant_id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: MER_880c34767b184d5e82b10e767201e648
+                    minLength: 1
+                    maxLength: 50
+                    x-stoplight:
+                      id: k8i8v4a8tuz6k
+                  merchant_name:
+                    type: string
+                    description: This is a label to identify the merchant
+                    example: Curtis_Douglas49
+                    minLength: 1
+                    maxLength: 50
+                    x-stoplight:
+                      id: 3995rflq8vfd7
+                  account_id:
+                    type: string
+                    description: The account identifier for the account that sent a transfer.
+                    example: FMA_bde109d70fb24d78b25fd364317dd9dc
+                    minLength: 1
+                    maxLength: 50
+                    x-stoplight:
+                      id: nibu6r5p0rpey
+                  account_name:
+                    type: string
+                    description: The account name for the account that sent a transfer.
+                    example: '718556837_989567'
+                    minLength: 1
+                    maxLength: 50
+                    x-stoplight:
+                      id: ziiamc9mqxx0t
+                  filter:
+                    type: object
+                    x-stoplight:
+                      id: mvr69fhmtrsdi
+                    properties:
+                      from_time_created:
+                        x-stoplight:
+                          id: ooee3rhcsmpbs
+                        type: string
+                        example: '2022-05-01'
+                        format: date
+                        description: |
+                          The start time to search for in a range, using the resource time_created value.
+                      to_time_created:
+                        x-stoplight:
+                          id: 3yf6t1b4m44ps
+                        type: string
+                        example: '2023-05-01'
+                        format: date
+                        description: |
+                          The end time to search for in a range, using the resource time_created value.
+                  paging:
+                    type: object
+                    x-stoplight:
+                      id: jkebb2ifj1hxb
+                    properties:
+                      page_size:
+                        x-stoplight:
+                          id: zbro63rcunbvk
+                        type: number
+                        description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+                        example: 5
+                        default: 5
+                        minimum: 1
+                        maximum: 1000
+                      page:
+                        x-stoplight:
+                          id: bcpy85bzqvwr7
+                        type: number
+                        description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+                        minLength: 1
+                        maxLength: 1000
+                        default: 1
+                        example: 1
+                      order:
+                        x-stoplight:
+                          id: d8tn49s7mu11g
+                        type: string
+                        description: 'The direction of the ordering of the entire list, ASC or DESC'
+                        example: ASC
+                        enum:
+                          - ASC
+                          - DESC
+                      order_by:
+                        x-stoplight:
+                          id: ruezfrmxnwnwf
+                        type: string
+                        description: The field to order the list by.
+                        example: TIME_CREATED
+                        default: TIME_CREATED
+                  funds:
+                    type: array
+                    x-stoplight:
+                      id: qzx8gkr06rfko
+                    items:
+                      x-stoplight:
+                        id: v85bfl2jall1a
+                      title: funds_list_real_time_item
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          description: A unique identifier that is used to identify and reference an instance of this resource. It is generated by Global Payments to identify the transaction and must be used to action that transaction in future.
+                          example: FND_ZkGPrJiuVRMCh10VEyInhn0fbTKdfT
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: ar2dce50g9f2z
+                        time_created:
+                          type: string
+                          description: GP API specific created time indicating when the instance of the resource was created.
+                          example: '2023-03-10T13:14:48.386Z'
+                          format: date-time
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: vxed9i1hj4gr4
+                        time_last_updated:
+                          type: string
+                          description: GP API specific last updated time when the instance of the resource was last updated.
+                          example: '2023-03-10T13:14:48.386Z'
+                          format: date-time
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: f4ao9lv44mo6r
+                        type:
+                          type: string
+                          description: 'Indicates whether to debit the amount to a bank account/payout card, or credit the amount to the Global Funds Management account.'
+                          example: DEBIT
+                          enum:
+                            - DEBIT
+                            - CREDIT
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: i1f5oqfkllf6w
+                        status:
+                          type: string
+                          description: Indicates where a resource object is in its life-cycle.
+                          example: CAPTURED
+                          enum:
+                            - CAPTURED
+                            - DECLINE
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: 0ulkfu9309jcx
+                        initiation_mode:
+                          x-stoplight:
+                            id: ama179uorukch
+                          type: string
+                          description: |
+                            Indicates how the funds movement was initiated.
+                            * `AUTO` - Funds were automatically transferred by Global Payments
+                            * `MANUAL` - Funds were transferred via a request to Global Payments
+                          example: MANUAL
+                          enum:
+                            - AUTO
+                            - MANUAL
+                          minLength: 1
+                          maxLength: 50
+                        amount:
+                          type: string
+                          description: The amount that should be credited or debited. It is always represented in the lowest denomination of the related currency.
+                          example: '100'
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: e0i4gvmbbz46z
+                        currency:
+                          type: string
+                          description: The currency of the amount in ISO-4217(alpha-3)
+                          example: USD
+                          minLength: 3
+                          maxLength: 3
+                          x-stoplight:
+                            id: xhfhrvqvkhsby
+                        payment_method:
+                          type: string
+                          description: |
+                            The payment method available to create transactions with.
+                            * `BANK_TRANSFER` - Indicates to transfer funds to or from the connected payout bank account.
+                            * `CARD` - Indicates to transfer funds to the "Funds Payout Card."
+                          example: BANK_TRANSFER
+                          enum:
+                            - BANK_TRANSFER
+                            - CARD
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: 7aqfqxh491re7
+                        merchant_id:
+                          type: string
+                          description: A unique identifier for the merchant set by Global Payments.
+                          example: MER_880c34767b184d5e82b10e767201e648
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: 5dziuk84g7pjf
+                        merchant_name:
+                          type: string
+                          description: This is a label to identify the merchant
+                          example: Curtis_Douglas49
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: 1zmlzwhxnqhgw
+                        account_id:
+                          type: string
+                          description: The account identifier for the account that sent a transfer.
+                          example: FMA_bde109d70fb24d78b25fd364317dd9dc
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: wcvek69obydc1
+                        account_name:
+                          type: string
+                          description: The account name for the account that sent a transfer.
+                          example: '718556837_989567'
+                          minLength: 1
+                          maxLength: 50
+                          x-stoplight:
+                            id: 975f1iapd83yr
+                        provider:
+                          type: object
+                          x-stoplight:
+                            id: 5pgho9w4h7u2t
+                          properties:
+                            result:
+                              type: string
+                              description: Result code from the payment method provider.
+                              example: '00'
+                              minLength: 1
+                              maxLength: 50
+                              x-stoplight:
+                                id: yiwmmk0hbev49
+                            message:
+                              type: string
+                              description: Result message from the payment method provider corresponding to the result code.
+                              example: Successful
+                              minLength: 1
+                              maxLength: 50
+                              x-stoplight:
+                                id: ydsjy7mkuer71
+                        action_create_id:
+                          x-stoplight:
+                            id: z36el1w4hfrea
+                          type: string
+                          description: The action reference of the initial action related to the funding event.
+                          example: ACT_tec6AQFrGKEeFY1BLFDA3cz3wSG69u
+                          minLength: 1
+                          maxLength: 50
+                        parent_resource_id:
+                          x-stoplight:
+                            id: 6wtgisqilmb8h
+                          type: string
+                          description: The resource id of the initial funding action referenced.
+                          example: FND_zeSDfZ9OfM8IWgInQXImc8azdqE2es
+                          minLength: 1
+                          maxLength: 50
+                  action:
+                    type: object
+                    x-stoplight:
+                      id: my0yfbph7juc9
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        minLength: 1
+                        maxLength: 50
+                        x-stoplight:
+                          id: 0omrwvhj5gwz4
+                      type:
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: FUNDS
+                        enum:
+                          - FUNDS
+                          - FUNDS_SINGLE
+                          - FUNDS_LIST
+                          - BANK_TRANSFER_RETURN_NOTIFICATION
+                        minLength: 1
+                        maxLength: 50
+                        x-stoplight:
+                          id: 52tqon73jst47
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                        minLength: 1
+                        maxLength: 50
+                        x-stoplight:
+                          id: hsavg0pslohd3
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                        minLength: 1
+                        maxLength: 50
+                        x-stoplight:
+                          id: af2cyiz9i6k1m
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                        minLength: 1
+                        maxLength: 50
+                        x-stoplight:
+                          id: w9gsz4ya1cjdv
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+                        minLength: 1
+                        maxLength: 50
+                        x-stoplight:
+                          id: u6ckrvtn22yk2
+              examples: {}
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+      operationId: listFunds
+      x-stoplight:
+        id: e0pf0t32id52f
+      tags:
+        - List Funds
+      description: 'Get a list of Funds recently processed, using criteria passed in the query string. Page through the result set to access all records.'
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: X-GP-Idempotency
+          in: header
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+          description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+        - name: from_time_created
+          in: query
+          schema:
+            type: string
+            x-stoplight:
+              id: g3jamr1p7cqs4
+            example: '2022-05-01'
+            format: date
+            description: |
+              The start time to search for in a range, using the resource time_created value.
+        - name: to_time_created
+          in: query
+          schema:
+            type: string
+            x-stoplight:
+              id: 461e0zku4tbpa
+            example: '2023-05-01'
+            format: date
+            description: |
+              The end time to search for in a range, using the resource time_created value.
+        - name: id
+          in: path
+          required: true
+          example: MER_880c34767b184d5e82b10e767201e648
+          schema:
+            type: string
+            description: A unique identifier for the merchant set by Global Payments.
+            example: MER_880c34767b184d5e82b10e767201e648
+            minLength: 1
+            maxLength: 50
+        - name: FMA_id
+          in: path
+          required: true
+          example: FMA_bde109d70fb24d78b25fd364317dd9dc
+          schema:
+            type: string
+            description: The account identifier for the account that sent a transfer.
+            example: FMA_bde109d70fb24d78b25fd364317dd9dc
+            minLength: 1
+            maxLength: 50
+components:
+  schemas:
+    funds_create:
+      title: funds_create
+      x-stoplight:
+        id: kykuwxqnhku38
+      type: object
+      properties:
+        account_name:
+          type: string
+          description: The account name for the account that sent a transfer.
+          example: '718556837_989567'
+          minLength: 1
+          maxLength: 50
+        account_id:
+          type: string
+          description: The account identifier for the account that sent a transfer.
+          example: FMA_bde109d70fb24d78b25fd364317dd9dc
+          minLength: 1
+          maxLength: 50
+        type:
+          type: string
+          description: 'Indicates whether to debit the amount to a bank account/payout card, or credit the amount to the Global Funds Management account.'
+          example: DEBIT
+          enum:
+            - DEBIT
+            - CREDIT
+          minLength: 1
+          maxLength: 50
+        amount:
+          type: string
+          description: The amount that should be credited or debited. It is always represented in the lowest denomination of the related currency.
+          example: '100'
+          minLength: 1
+          maxLength: 50
+        currency:
+          type: string
+          description: The currency of the amount in ISO-4217(alpha-3)
+          example: USD
+          minLength: 3
+          maxLength: 3
+        payment_method:
+          type: string
+          description: |
+            The payment method available to create transactions with.
+            * `BANK_TRANSFER` - Indicates to transfer funds to or from the connected payout bank account.
+            * `CARD` - Indicates to transfer funds to the "Funds Payout Card."
+          example: BANK_TRANSFER
+          enum:
+            - BANK_TRANSFER
+            - CARD
+          minLength: 1
+          maxLength: 50
+    funds_response:
+      title: funds_response
+      x-stoplight:
+        id: ubdkdc5nle60h
+      type: object
+      properties:
+        id:
+          type: string
+          description: A unique identifier that is used to identify and reference an instance of this resource. It is generated by Global Payments to identify the transaction and must be used to action that transaction in future.
+          example: FND_ZkGPrJiuVRMCh10VEyInhn0fbTKdfT
+          minLength: 1
+          maxLength: 50
+        time_created:
+          type: string
+          description: GP API specific created time indicating when the instance of the resource was created.
+          example: '2023-03-10T13:14:48.386Z'
+          format: date-time
+          minLength: 1
+          maxLength: 50
+        time_last_updated:
+          type: string
+          description: GP API specific last updated time when the instance of the resource was last updated.
+          example: '2023-03-10T13:14:48.386Z'
+          format: date-time
+          minLength: 1
+          maxLength: 50
+        type:
+          type: string
+          description: 'Indicates whether to debit the amount to a bank account/payout card, or credit the amount to the Global Funds Management account.'
+          example: DEBIT
+          enum:
+            - DEBIT
+            - CREDIT
+          minLength: 1
+          maxLength: 50
+        status:
+          type: string
+          description: Indicates where a resource object is in its life-cycle.
+          example: CAPTURED
+          enum:
+            - CAPTURED
+            - DECLINE
+          minLength: 1
+          maxLength: 50
+        amount:
+          type: string
+          description: The amount that should be credited or debited. It is always represented in the lowest denomination of the related currency.
+          example: '100'
+          minLength: 1
+          maxLength: 50
+        currency:
+          type: string
+          description: The currency of the amount in ISO-4217(alpha-3)
+          example: USD
+          minLength: 3
+          maxLength: 3
+        payment_method:
+          type: string
+          description: |
+            The payment method available to create transactions with.
+            * `BANK_TRANSFER` - Indicates to transfer funds to or from the connected payout bank account.
+            * `CARD` - Indicates to transfer funds to the "Funds Payout Card."
+          example: BANK_TRANSFER
+          enum:
+            - BANK_TRANSFER
+            - CARD
+          minLength: 1
+          maxLength: 50
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_880c34767b184d5e82b10e767201e648
+          minLength: 1
+          maxLength: 50
+        merchant_name:
+          type: string
+          description: This is a label to identify the merchant
+          example: Curtis_Douglas49
+          minLength: 1
+          maxLength: 50
+        account_id:
+          type: string
+          description: The account identifier for the account that sent a transfer.
+          example: FMA_bde109d70fb24d78b25fd364317dd9dc
+          minLength: 1
+          maxLength: 50
+        account_name:
+          type: string
+          description: The account name for the account that sent a transfer.
+          example: '718556837_989567'
+          minLength: 1
+          maxLength: 50
+        provider:
+          type: object
+          x-stoplight:
+            id: jwrxruprzjn6f
+          properties:
+            result:
+              type: string
+              description: Result code from the payment method provider.
+              example: '00'
+              minLength: 1
+              maxLength: 50
+            message:
+              type: string
+              description: Result message from the payment method provider corresponding to the result code.
+              example: Successful
+              minLength: 1
+              maxLength: 50
+        action_create_id:
+          x-stoplight:
+            id: hmkyngnizrki6
+          type: string
+          description: The action reference of the initial action related to the funding event.
+          example: ACT_tec6AQFrGKEeFY1BLFDA3cz3wSG69u
+          minLength: 1
+          maxLength: 50
+        parent_resource_id:
+          x-stoplight:
+            id: t4oarsd1tgzvs
+          type: string
+          description: The resource id of the initial funding action referenced.
+          example: FND_zeSDfZ9OfM8IWgInQXImc8azdqE2es
+          minLength: 1
+          maxLength: 50
+        action:
+          type: object
+          x-stoplight:
+            id: f0tm90zcfha5j
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              minLength: 1
+              maxLength: 50
+            type:
+              type: string
+              description: Indicates the specific action taken.
+              example: FUNDS
+              enum:
+                - FUNDS
+                - FUNDS_SINGLE
+                - FUNDS_LIST
+                - BANK_TRANSFER_RETURN_NOTIFICATION
+              minLength: 1
+              maxLength: 50
+            time_created:
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+              minLength: 1
+              maxLength: 50
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+              minLength: 1
+              maxLength: 50
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              minLength: 1
+              maxLength: 50
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+              minLength: 1
+              maxLength: 50
+    list_funds_response:
+      title: list_funds_response
+      x-stoplight:
+        id: 3k2nt2sz00rqo
+      type: object
+      properties:
+        total_record_count:
+          x-stoplight:
+            id: nfoio7duxag4h
+          type: number
+          description: 'The total number of records across all pages for the search filter. When searching for a collection of resources, this is returned on the first page only and when the date range is a month or less.'
+          example: 1000
+        current_page_size:
+          x-stoplight:
+            id: xq2rdn64w91vl
+          type: number
+          description: The total number of records returned on the current page. If current_page_size is less than the page_size using in the querystring then this is the final page for that search.
+          example: 564
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_880c34767b184d5e82b10e767201e648
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: k8i8v4a8tuz6k
+        merchant_name:
+          type: string
+          description: This is a label to identify the merchant
+          example: Curtis_Douglas49
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: 3995rflq8vfd7
+        account_id:
+          type: string
+          description: The account identifier for the account that sent a transfer.
+          example: FMA_bde109d70fb24d78b25fd364317dd9dc
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: nibu6r5p0rpey
+        account_name:
+          type: string
+          description: The account name for the account that sent a transfer.
+          example: '718556837_989567'
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: ziiamc9mqxx0t
+        filter:
+          type: object
+          x-stoplight:
+            id: mvr69fhmtrsdi
+          properties:
+            from_time_created:
+              x-stoplight:
+                id: ooee3rhcsmpbs
+              type: string
+              example: '2022-05-01'
+              format: date
+              description: |
+                The start time to search for in a range, using the resource time_created value.
+            to_time_created:
+              x-stoplight:
+                id: 3yf6t1b4m44ps
+              type: string
+              example: '2023-05-01'
+              format: date
+              description: |
+                The end time to search for in a range, using the resource time_created value.
+        paging:
+          type: object
+          x-stoplight:
+            id: jkebb2ifj1hxb
+          properties:
+            page_size:
+              x-stoplight:
+                id: zbro63rcunbvk
+              type: number
+              description: 'The total number of records to return in a single page for a list. The maximum this value can be is 1000, meaning that the maximum number of records to return in a single request is 1000.'
+              example: 5
+              default: 5
+              minimum: 1
+              maximum: 1000
+            page:
+              x-stoplight:
+                id: bcpy85bzqvwr7
+              type: number
+              description: 'Indicates the page sequence to return in the response. The number of records presented on each page is determined by page_size field.1 means the first page, 2 the second and so on.'
+              minLength: 1
+              maxLength: 1000
+              default: 1
+              example: 1
+            order:
+              x-stoplight:
+                id: d8tn49s7mu11g
+              type: string
+              description: 'The direction of the ordering of the entire list, ASC or DESC'
+              example: ASC
+              enum:
+                - ASC
+                - DESC
+            order_by:
+              x-stoplight:
+                id: ruezfrmxnwnwf
+              type: string
+              description: The field to order the list by.
+              example: TIME_CREATED
+              default: TIME_CREATED
+        funds:
+          type: array
+          x-stoplight:
+            id: qzx8gkr06rfko
+          items:
+            x-stoplight:
+              id: v85bfl2jall1a
+            title: funds_list_real_time_item
+            type: object
+            properties:
+              id:
+                type: string
+                description: A unique identifier that is used to identify and reference an instance of this resource. It is generated by Global Payments to identify the transaction and must be used to action that transaction in future.
+                example: FND_ZkGPrJiuVRMCh10VEyInhn0fbTKdfT
+                minLength: 1
+                maxLength: 50
+                x-stoplight:
+                  id: ar2dce50g9f2z
+              time_created:
+                type: string
+                description: GP API specific created time indicating when the instance of the resource was created.
+                example: '2023-03-10T13:14:48.386Z'
+                format: date-time
+                minLength: 1
+                maxLength: 50
+                x-stoplight:
+                  id: vxed9i1hj4gr4
+              time_last_updated:
+                type: string
+                description: GP API specific last updated time when the instance of the resource was last updated.
+                example: '2023-03-10T13:14:48.386Z'
+                format: date-time
+                minLength: 1
+                maxLength: 50
+                x-stoplight:
+                  id: f4ao9lv44mo6r
+              type:
+                type: string
+                description: 'Indicates whether to debit the amount to a bank account/payout card, or credit the amount to the Global Funds Management account.'
+                example: DEBIT
+                enum:
+                  - DEBIT
+                  - CREDIT
+                minLength: 1
+                maxLength: 50
+                x-stoplight:
+                  id: i1f5oqfkllf6w
+              status:
+                type: string
+                description: Indicates where a resource object is in its life-cycle.
+                example: CAPTURED
+                enum:
+                  - CAPTURED
+                  - DECLINE
+                minLength: 1
+                maxLength: 50
+                x-stoplight:
+                  id: 0ulkfu9309jcx
+              initiation_mode:
+                x-stoplight:
+                  id: ama179uorukch
+                type: string
+                description: |
+                  Indicates how the funds movement was initiated.
+                  * `AUTO` - Funds were automatically transferred by Global Payments
+                  * `MANUAL` - Funds were transferred via a request to Global Payments
+                example: MANUAL
+                enum:
+                  - AUTO
+                  - MANUAL
+                minLength: 1
+                maxLength: 50
+              amount:
+                type: string
+                description: The amount that should be credited or debited. It is always represented in the lowest denomination of the related currency.
+                example: '100'
+                minLength: 1
+                maxLength: 50
+                x-stoplight:
+                  id: e0i4gvmbbz46z
+              currency:
+                type: string
+                description: The currency of the amount in ISO-4217(alpha-3)
+                example: USD
+                minLength: 3
+                maxLength: 3
+                x-stoplight:
+                  id: xhfhrvqvkhsby
+              payment_method:
+                type: string
+                description: |
+                  The payment method available to create transactions with.
+                  * `BANK_TRANSFER` - Indicates to transfer funds to or from the connected payout bank account.
+                  * `CARD` - Indicates to transfer funds to the "Funds Payout Card."
+                example: BANK_TRANSFER
+                enum:
+                  - BANK_TRANSFER
+                  - CARD
+                minLength: 1
+                maxLength: 50
+                x-stoplight:
+                  id: 7aqfqxh491re7
+              merchant_id:
+                type: string
+                description: A unique identifier for the merchant set by Global Payments.
+                example: MER_880c34767b184d5e82b10e767201e648
+                minLength: 1
+                maxLength: 50
+                x-stoplight:
+                  id: 5dziuk84g7pjf
+              merchant_name:
+                type: string
+                description: This is a label to identify the merchant
+                example: Curtis_Douglas49
+                minLength: 1
+                maxLength: 50
+                x-stoplight:
+                  id: 1zmlzwhxnqhgw
+              account_id:
+                type: string
+                description: The account identifier for the account that sent a transfer.
+                example: FMA_bde109d70fb24d78b25fd364317dd9dc
+                minLength: 1
+                maxLength: 50
+                x-stoplight:
+                  id: wcvek69obydc1
+              account_name:
+                type: string
+                description: The account name for the account that sent a transfer.
+                example: '718556837_989567'
+                minLength: 1
+                maxLength: 50
+                x-stoplight:
+                  id: 975f1iapd83yr
+              provider:
+                type: object
+                x-stoplight:
+                  id: 5pgho9w4h7u2t
+                properties:
+                  result:
+                    type: string
+                    description: Result code from the payment method provider.
+                    example: '00'
+                    minLength: 1
+                    maxLength: 50
+                    x-stoplight:
+                      id: yiwmmk0hbev49
+                  message:
+                    type: string
+                    description: Result message from the payment method provider corresponding to the result code.
+                    example: Successful
+                    minLength: 1
+                    maxLength: 50
+                    x-stoplight:
+                      id: ydsjy7mkuer71
+              action_create_id:
+                x-stoplight:
+                  id: z36el1w4hfrea
+                type: string
+                description: The action reference of the initial action related to the funding event.
+                example: ACT_tec6AQFrGKEeFY1BLFDA3cz3wSG69u
+                minLength: 1
+                maxLength: 50
+              parent_resource_id:
+                x-stoplight:
+                  id: 6wtgisqilmb8h
+                type: string
+                description: The resource id of the initial funding action referenced.
+                example: FND_zeSDfZ9OfM8IWgInQXImc8azdqE2es
+                minLength: 1
+                maxLength: 50
+        action:
+          type: object
+          x-stoplight:
+            id: my0yfbph7juc9
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: 0omrwvhj5gwz4
+            type:
+              type: string
+              description: Indicates the specific action taken.
+              example: FUNDS
+              enum:
+                - FUNDS
+                - FUNDS_SINGLE
+                - FUNDS_LIST
+                - BANK_TRANSFER_RETURN_NOTIFICATION
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: 52tqon73jst47
+            time_created:
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: hsavg0pslohd3
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: af2cyiz9i6k1m
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: w9gsz4ya1cjdv
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: u6ckrvtn22yk2
+    funds_list_real_time_item:
+      title: funds_list_real_time_item
+      x-stoplight:
+        id: ojvn2o6iz7wnn
+      type: object
+      properties:
+        id:
+          type: string
+          description: A unique identifier that is used to identify and reference an instance of this resource. It is generated by Global Payments to identify the transaction and must be used to action that transaction in future.
+          example: FND_ZkGPrJiuVRMCh10VEyInhn0fbTKdfT
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: ar2dce50g9f2z
+        time_created:
+          type: string
+          description: GP API specific created time indicating when the instance of the resource was created.
+          example: '2023-03-10T13:14:48.386Z'
+          format: date-time
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: vxed9i1hj4gr4
+        time_last_updated:
+          type: string
+          description: GP API specific last updated time when the instance of the resource was last updated.
+          example: '2023-03-10T13:14:48.386Z'
+          format: date-time
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: f4ao9lv44mo6r
+        type:
+          type: string
+          description: 'Indicates whether to debit the amount to a bank account/payout card, or credit the amount to the Global Funds Management account.'
+          example: DEBIT
+          enum:
+            - DEBIT
+            - CREDIT
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: i1f5oqfkllf6w
+        status:
+          type: string
+          description: Indicates where a resource object is in its life-cycle.
+          example: CAPTURED
+          enum:
+            - CAPTURED
+            - DECLINE
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: 0ulkfu9309jcx
+        initiation_mode:
+          x-stoplight:
+            id: ama179uorukch
+          type: string
+          description: |
+            Indicates how the funds movement was initiated.
+            * `AUTO` - Funds were automatically transferred by Global Payments
+            * `MANUAL` - Funds were transferred via a request to Global Payments
+          example: MANUAL
+          enum:
+            - AUTO
+            - MANUAL
+          minLength: 1
+          maxLength: 50
+        amount:
+          type: string
+          description: The amount that should be credited or debited. It is always represented in the lowest denomination of the related currency.
+          example: '100'
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: e0i4gvmbbz46z
+        currency:
+          type: string
+          description: The currency of the amount in ISO-4217(alpha-3)
+          example: USD
+          minLength: 3
+          maxLength: 3
+          x-stoplight:
+            id: xhfhrvqvkhsby
+        payment_method:
+          type: string
+          description: |
+            The payment method available to create transactions with.
+            * `BANK_TRANSFER` - Indicates to transfer funds to or from the connected payout bank account.
+            * `CARD` - Indicates to transfer funds to the "Funds Payout Card."
+          example: BANK_TRANSFER
+          enum:
+            - BANK_TRANSFER
+            - CARD
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: 7aqfqxh491re7
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_880c34767b184d5e82b10e767201e648
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: 5dziuk84g7pjf
+        merchant_name:
+          type: string
+          description: This is a label to identify the merchant
+          example: Curtis_Douglas49
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: 1zmlzwhxnqhgw
+        account_id:
+          type: string
+          description: The account identifier for the account that sent a transfer.
+          example: FMA_bde109d70fb24d78b25fd364317dd9dc
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: wcvek69obydc1
+        account_name:
+          type: string
+          description: The account name for the account that sent a transfer.
+          example: '718556837_989567'
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: 975f1iapd83yr
+        provider:
+          type: object
+          x-stoplight:
+            id: 5pgho9w4h7u2t
+          properties:
+            result:
+              type: string
+              description: Result code from the payment method provider.
+              example: '00'
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: yiwmmk0hbev49
+            message:
+              type: string
+              description: Result message from the payment method provider corresponding to the result code.
+              example: Successful
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: ydsjy7mkuer71
+        action_create_id:
+          x-stoplight:
+            id: z36el1w4hfrea
+          type: string
+          description: The action reference of the initial action related to the funding event.
+          example: ACT_tec6AQFrGKEeFY1BLFDA3cz3wSG69u
+          minLength: 1
+          maxLength: 50
+        parent_resource_id:
+          x-stoplight:
+            id: 6wtgisqilmb8h
+          type: string
+          description: The resource id of the initial funding action referenced.
+          example: FND_zeSDfZ9OfM8IWgInQXImc8azdqE2es
+          minLength: 1
+          maxLength: 50
+    bank_transfer_return_notification:
+      title: bank_transfer_return_notification
+      x-stoplight:
+        id: 9dlfiaznpcf1m
+      type: object
+      properties:
+        id:
+          type: string
+          description: A unique identifier that is used to identify and reference an instance of this resource. It is generated by Global Payments to identify the transaction and must be used to action that transaction in future.
+          example: FND_ZkGPrJiuVRMCh10VEyInhn0fbTKdfT
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: nbtez61zpqalw
+        time_created:
+          type: string
+          description: GP API specific created time indicating when the instance of the resource was created.
+          example: '2023-03-10T13:14:48.386Z'
+          format: date-time
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: y70qe36400sk9
+        time_last_updated:
+          type: string
+          description: GP API specific last updated time when the instance of the resource was last updated.
+          example: '2023-03-10T13:14:48.386Z'
+          format: date-time
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: vgpb8adsxejd3
+        type:
+          type: string
+          description: 'Indicates whether to debit the amount to a bank account/payout card, or credit the amount to the Global Funds Management account.'
+          example: DEBIT
+          enum:
+            - DEBIT
+            - CREDIT
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: g710irdnhiqyv
+        status:
+          type: string
+          description: Indicates where a resource object is in its life-cycle.
+          example: CAPTURED
+          enum:
+            - CAPTURED
+            - DECLINE
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: ketd4if5xls4s
+        amount:
+          type: string
+          description: The amount that should be credited or debited. It is always represented in the lowest denomination of the related currency.
+          example: '100'
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: 4ff2qvf4omcen
+        currency:
+          type: string
+          description: The currency of the amount in ISO-4217(alpha-3)
+          example: USD
+          minLength: 3
+          maxLength: 3
+          x-stoplight:
+            id: liz2bc576z9d9
+        payment_method:
+          type: string
+          description: |
+            The payment method available to create transactions with.
+            * `BANK_TRANSFER` - Indicates to transfer funds to or from the connected payout bank account.
+            * `CARD` - Indicates to transfer funds to the "Funds Payout Card."
+          example: BANK_TRANSFER
+          enum:
+            - BANK_TRANSFER
+            - CARD
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: sjvyy6v0hg9l1
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_880c34767b184d5e82b10e767201e648
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: hn0pjs2jlpcl1
+        merchant_name:
+          type: string
+          description: This is a label to identify the merchant
+          example: Curtis_Douglas49
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: iyap9gie8a4j9
+        account_id:
+          type: string
+          description: The account identifier for the account that sent a transfer.
+          example: FMA_bde109d70fb24d78b25fd364317dd9dc
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: 1d44otj6o7sj1
+        account_name:
+          type: string
+          description: The account name for the account that sent a transfer.
+          example: '718556837_989567'
+          minLength: 1
+          maxLength: 50
+          x-stoplight:
+            id: p5mz3ujdr9fja
+        return_fee_amount:
+          x-stoplight:
+            id: t00dtabagoj7p
+          type: string
+          description: Indicates the fee charged to the merchant for the return
+          example: '100'
+          minLength: 1
+          maxLength: 50
+        reason_description:
+          x-stoplight:
+            id: 6ew5qslouuhmi
+          type: string
+          description: |
+            Reason for the bank transfer return. Possible responses include:
+            *R01 Insufficient Funds
+            *R02 Account Closed
+            *R03 No Account/Unable To Locate Account
+            *R04 Invalid Account Number
+            *R05 Unauthorized Debit to Consumer Account Using Corporate SEC Code
+            *R06 Returned per ODFIs Request
+            *R07 Authorization Revoked by Customer
+            *R08 Payment Stopped
+            *R09 Uncollected Funds
+            *R10 Customer Advises Not Authorized, Improper, or Ineligible
+            *R12 Account sold to another DFI
+            *R13 Invalid ACH Routing Number
+            *R14 Representment payee deceased or unable to continue in that capacity
+            *R15 Beneficiary of account holder deceased
+            *R16 Account Frozen
+            *R17 File Record Edit Criteria
+            *R20 Non-Transaction Account
+            *R23 Credit entry refused by receiver
+            *R24 Duplicate entry
+            *R25 Incorrect Individual Name/Receiving Company Name
+            *R27 Trace Number Error
+            *R29 Corporate customer advises not authorized
+            *R34 Limited participation DFI
+            *R45 Invalid Individual Name/Company Name
+            *R82 Invalid Foreign Receiving DFI Identification
+            *R83 Foreign Receiving DFI Unable to Settle
+          example: R01 Insufficient Funds
+          minLength: 1
+          maxLength: 50
+        action_create_id:
+          x-stoplight:
+            id: 4y3avddl1enlt
+          type: string
+          description: The action reference of the initial action related to the funding event.
+          example: ACT_tec6AQFrGKEeFY1BLFDA3cz3wSG69u
+          minLength: 1
+          maxLength: 50
+        action:
+          type: object
+          x-stoplight:
+            id: grnckm6pcgsz5
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: 907j4rzodncx7
+            type:
+              type: string
+              description: Indicates the specific action taken.
+              example: FUNDS
+              enum:
+                - FUNDS
+                - FUNDS_SINGLE
+                - FUNDS_LIST
+                - BANK_TRANSFER_RETURN_NOTIFICATION
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: u4kcbwzqents0
+            time_created:
+              type: string
+              description: GP API specific created time indicating when the instance of the resource was created.
+              example: '2023-03-10T13:14:48.386Z'
+              format: date-time
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: o0jrmxex0kz7t
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: qnwbkc7ztxbk7
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: mxs0t1xo6rdq9
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+              minLength: 1
+              maxLength: 50
+              x-stoplight:
+                id: ot7tr8yqzql9n

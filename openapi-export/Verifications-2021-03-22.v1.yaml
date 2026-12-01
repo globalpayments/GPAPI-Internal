@@ -1,0 +1,3745 @@
+openapi: 3.1.0
+x-stoplight:
+  id: 839tlfg54mxd3
+info:
+  x-gp-yaml-file-version: 1
+  title: Verifications
+  description: Verifications represent the validation of a payment method to ensure it can be used in the creation of a Transaction.
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+  summary: ''
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Verify
+    description: Verify a payment method to ensure it can be used to create a Transaction at a later time.
+paths:
+  /verifications:
+    post:
+      operationId: createVerification
+      tags:
+        - Verify
+      description: Verify a payment method to ensure it can be used to create a Transaction at a later time.
+      parameters:
+        - name: Authorization
+          in: header
+          schema:
+            type: string
+            example: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+            default: Bearer HoMMVWfRuhrB00wdTifFeMErGGWx
+          description: Bearer access token value used to authorize and access the API.  Must always begin with the string "Bearer".
+          required: true
+        - name: X-GP-Idempotency
+          in: header
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+          description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: Accept
+          in: header
+          required: false
+          schema:
+            type: string
+            default: application/json
+          description: Indicates the expected format of the message response.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              x-stoplight:
+                id: gdwwazqbitx2u
+              required:
+                - account_name
+                - channel
+                - currency
+                - reference
+                - country
+                - payment_method
+              properties:
+                account_name:
+                  type: string
+                  description: A meaningful label for the merchant account set by Global Payments.
+                  example: transaction_processing
+                  minLength: 1
+                  maxLength: 50
+                account_id:
+                  x-stoplight:
+                    id: mhuorah2695as
+                  type: string
+                  description: A unique identifier for the merchant account set by Global Payments.
+                  example: TRA_86920f927028745yt34d077d88beb29b
+                  minLength: 1
+                  maxLength: 50
+                channel:
+                  type: string
+                  description: |
+                    Describes whether the transaction was processed in a face to face(CP) scenario or a Customer Not Present (CNP) scenario.
+                    * `CP` - A Customer Present transaction is when the payer and the merchant are in direct face to face contact when exchanging payment method information to fulfill a transaction. e.g. in a store and paying at the counter that is attended by a clerk
+                    * `CNP` - A Customer NOT Present transaction is when the payer and the merchant are not together when exchanging payment method information to fulfill a transaction. e.g. a transaction executed from a merchant's website or over the phone
+                  example: CP
+                  enum:
+                    - CP
+                    - CNP
+                currency:
+                  type: string
+                  description: The currency of the amount in ISO-4217(alpha-3).
+                  example: USD
+                  enum:
+                    - USD
+                    - EUR
+                    - CAD
+                    - AFN
+                    - DZD
+                    - ARS
+                    - AMD
+                    - AWG
+                    - AUD
+                    - AZN
+                    - BSD
+                    - BHD
+                    - THB
+                    - PAB
+                    - BBD
+                    - BYN
+                    - BZD
+                    - BMD
+                    - VEF
+                    - BOB
+                    - BRL
+                    - BND
+                    - BGN
+                    - BIF
+                    - CVE
+                    - CLP
+                    - COP
+                    - KMF
+                    - CDF
+                    - NIO
+                    - CRC
+                    - CUP
+                    - CZK
+                    - GMD
+                    - DKK
+                    - MKD
+                    - DJF
+                    - STD
+                    - DOP
+                    - VND
+                    - XCD
+                    - EGP
+                    - SVC
+                    - ETB
+                    - FKP
+                    - FJD
+                    - HUF
+                    - GHS
+                    - GIP
+                    - HTG
+                    - PYG
+                    - GNF
+                    - GYD
+                    - HKD
+                    - UAH
+                    - ISK
+                    - INR
+                    - IRR
+                    - IQD
+                    - JMD
+                    - JOD
+                    - KES
+                    - PGK
+                    - HRK
+                    - KWD
+                    - AOA
+                    - MMK
+                    - LAK
+                    - GEL
+                    - LBP
+                    - ALL
+                    - HNL
+                    - SLL
+                    - LRD
+                    - LYD
+                    - SZL
+                    - LSL
+                    - MGA
+                    - MWK
+                    - MYR
+                    - MUR
+                    - MXN
+                    - MDL
+                    - MAD
+                    - MZN
+                    - BOV
+                    - NGN
+                    - ERN
+                    - NAD
+                    - NPR
+                    - ANG
+                    - ILS
+                    - TWD
+                    - NZD
+                    - BTN
+                    - KPW
+                    - NOK
+                    - MRO
+                    - TOP
+                    - PKR
+                    - MOP
+                    - CUC
+                    - UYU
+                    - PHP
+                    - GBP
+                    - BWP
+                    - QAR
+                    - GTQ
+                    - ZAR
+                    - OMR
+                    - KHR
+                    - RON
+                    - MVR
+                    - IDR
+                    - RUB
+                    - RWF
+                    - SHP
+                    - SAR
+                    - RSD
+                    - SCR
+                    - SGD
+                    - PEN
+                    - SBD
+                    - KGS
+                    - SOS
+                    - TJS
+                    - SSP
+                    - LKR
+                    - XSU
+                    - SDG
+                    - SRD
+                    - SEK
+                    - CHF
+                    - SYP
+                    - BDT
+                    - WST
+                    - TZS
+                    - KZT
+                    - TTD
+                    - MNT
+                    - TND
+                    - TRY
+                    - TMT
+                    - AED
+                    - UGX
+                    - CLF
+                    - COU
+                    - UZS
+                    - VUV
+                    - KRW
+                    - YER
+                    - JPY
+                    - CNY
+                    - ZMW
+                    - ZWL
+                    - PLN
+                  minLength: 3
+                  maxLength: 3
+                reference:
+                  type: string
+                  description: Merchant defined field to reference the transaction.
+                  example: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                  minLength: 8
+                  maxLength: 50
+                country:
+                  type: string
+                  description: The country in ISO-3166-1(alpha-2 code) format.
+                  example: US
+                capture_mode:
+                  x-stoplight:
+                    id: o37s0cidhjnw9
+                  type: string
+                  description: |
+                    "Indicates whether the transaction is to be captured automatically, later or later using more than 1 partial capture.
+                    * `AUTO` - If a transaction is authorized, funds will exchange between the payer and merchant automatically and as soon as possible.
+                    * `LATER` - If a transaction is authorized, funds will not exchange between the payer and merchant automatically and will require a subsequent separate action to capture that transaction and start the funding process. Only one successful capture is permitted.
+                  example: AUTO
+                  enum:
+                    - AUTO
+                    - LATER
+                stored_credential:
+                  type: object
+                  x-stoplight:
+                    id: gq5jnjh7ah55g
+                  properties:
+                    model:
+                      x-stoplight:
+                        id: ftnw7vah8lvrw
+                      type: string
+                      description: |
+                        Indicates the transaction processing model being executed when using stored credentials for merchant initiated transactions.
+                        * `UNSCHEDULED` - the transaction is ad hoc or unscheduled. For example a payer visiting a merchant to make purchase using the payment method stored with the merchant.
+                        * `RECURRING` - The transaction is a repeat transaction initiated by the merchant and taken using the payment method stored with the merchant, as part of an agreed schedule of transactions.
+                        * `SUBSCRIPTION` - The transaction is a repeat transaction initiated by the merchant and taken using the payment method stored with the merchant, as part of an agreed schedule of transactions. The amount taken is based on the usage by the payer of the good or service. for example a monthly mobile phone bill.
+                        * `INSTALLMENT` - The transaction is a repeat transaction initiated by the merchant and taken using the payment method stored with the merchant, as part of an agreed schedule of transactions and where the amount is known and agreed in advanced. For example the payment in full of a good in fixed installments over a defined period of time.
+                        * `PARTIAL_SHIPMENT` - the transaction is initiated by the merchant to capture payment for a portion of the order that is shipped or fulfilled. Multiple transactions may occur against the same original authorization as goods or services are delivered in parts.
+                        * `THIRD_PARTY_INSTALLMENT` - The transaction is initiated by the merchant as part of an installment payment plan administered by a third party provider.
+                        * `ISSUER_INSTALLMENT` - The transaction is initiated by the merchant for a payment that has been converted into an installment plan by the card issuer. The merchant processes transactions according to installment terms defined by the issuer.
+                      example: RECURRING
+                      enum:
+                        - UNSCHEDULED
+                        - RECURRING
+                        - SUBSCRIPTION
+                        - INSTALLMENT
+                        - PARTIAL_SHIPMENT
+                        - THIRD_PARTY
+                        - ISSUER_INSTALMENT
+                      minLength: 1
+                      maxLength: 50
+                    reason:
+                      x-stoplight:
+                        id: dhv2e4ahhd93s
+                      type: string
+                      description: The reason stored credentials are being used to to create a transaction.
+                      example: INCREMENTAL
+                      enum:
+                        - INCREMENTAL
+                        - RESUBMISSION
+                        - REAUTHORIZATION
+                        - DELAYED
+                        - NO_SHOW
+                      minLength: 1
+                      maxLength: 50
+                    sequence:
+                      x-stoplight:
+                        id: oa79gmeibt9iu
+                      type: string
+                      description: 'Indicates the order of this transaction in the sequence of a planned, repeating transaction processing model.'
+                      example: SUBSEQUENT
+                      enum:
+                        - FIRST
+                        - SUBSEQUENT
+                        - LAST
+                      minLength: 1
+                      maxLength: 50
+                payment_method:
+                  type: object
+                  x-stoplight:
+                    id: a7rzc1bomjn1e
+                  properties:
+                    id:
+                      type: string
+                      description: Unique platform generated id used to reference a stored payment method on the platform. Often referred to as the payment method token. This value can be used instead of payment method details such as a card number and expiry date.
+                      example: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+                      minLength: 1
+                      maxLength: 50
+                    first_name:
+                      type: string
+                      description: Specify the first name of the owner of the payment method.
+                      example: James
+                      maxLength: 50
+                    last_name:
+                      type: string
+                      description: Specify the surname of the owner of the payment method.
+                      example: Mason
+                      maxLength: 50
+                    name:
+                      type: string
+                      description: The name of the payment method
+                      example: John's payment method
+                      maxLength: 100
+                    entry_mode:
+                      type: string
+                      description: |
+                        Indicates how the payment method information was obtained by the Merchant for this transaction.
+                        * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail.
+                        * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser.
+                        * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only.
+                        * `CHIP` - A CP channel entry mode where the payment method information was obtained from a chip. E.g. card is inserted into a device to read the chip.
+                        * `SWIPE` - A CP channel entry mode where the payment method information was obtained from swiping a magnetic strip. E.g. card's magnetic strip is swiped through a device to read the card information.
+                        * `MANUAL` - A CP channel entry mode where the payment method information was obtained by manually keying the payment method information into the device.
+                        * `CONTACTLESS_CHIP` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device. E.g. tap a card on or near a device to exchange card information.
+                        * `CONTACTLESS_SWIPE` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device and also swiping the card. E.g. tap a card on or near a device and swipe it through device to exchange card information
+                        * `PHONE` - A CNP channel entry mode where the payment method was obtained over the phone.
+                        * `MAIL` - A CNP channel entry mode where the payment method was obtained via postal mail.
+                        * `PRESENT`- The entry mode cannot be determined but it is a Customer Present transaction.
+                        * `UNKNOWN` - The entry mode for this transaction cannot be determined.
+                      example: MOTO
+                      enum:
+                        - MOTO
+                        - ECOM
+                        - IN_APP
+                        - CHIP
+                        - SWIPE
+                        - MANUAL
+                        - CONTACTLESS_CHIP
+                        - CONTACTLESS_SWIPE
+                        - PHONE
+                        - MAIL
+                    fingerprint_mode:
+                      type: string
+                      description: |
+                        Indicates whether to execute the fingerprint signature functionality.
+                        *`ALWAYS` - Always check and create the fingerprint value regardless of the result of the card authorization.
+                        *`ON_SUCCESS` - Always check and create the fingerprint value when the card authorization is successful.
+                      enum:
+                        - ALWAYS
+                        - ON_SUCCESS
+                      minLength: 1
+                      maxLength: 50
+                    storage_mode:
+                      x-stoplight:
+                        id: ex52g531hasfv
+                      type: string
+                      description: |
+                        Indicates whether to store the card as part of a transaction.
+                        * `ALWAYS` - The card information is always stored irrespective of whether the payment method authorization was successful or not.
+                        * `ON_SUCCESS` - The card information is only stored if the payment method authorization was successful.
+                      example: ALWAYS
+                      enum:
+                        - ALWAYS
+                        - ON_SUCCESS
+                      minLength: 1
+                      maxLength: 50
+                    encryption:
+                      x-stoplight:
+                        id: v1swl7wldsdm8
+                      type: object
+                      properties:
+                        method:
+                          type: string
+                          description: |
+                            Indicates the encryption method used when sending encrypted card data.
+                            *`KTB` - Indicates Key Transmission Block is being used
+                            *`KSN` - Indicates Key Serial Number is being used
+                            *`RSA_2048_OAEP_SHA_512` - Indicates RSA algorithm is being used with OAEP SHA 512 padding.
+                          example: KTB
+                          enum:
+                            - KTB
+                            - KSN
+                            - RSA_2048_OAEP_SHA_512
+                          minLength: 1
+                          maxLength: 50
+                        version:
+                          type: string
+                          description: The version of encryption being used. It is in the form of a two digit value. For example 05 or 06.
+                          example: '06'
+                          minLength: 1
+                          maxLength: 50
+                        info:
+                          type: string
+                          description: |
+                            The encryption key id info used when sending encrypted data.
+                            If encryption.method is
+                            *`KTB` then it is the Key Transmission Block key id value,
+                            *`KSN` then it is the Key Serial Number key id value,
+                            *`RSA` then it is the RSA key id value base64 encoded.
+                          minLength: 1
+                          maxLength: 2000
+                        type:
+                          x-stoplight:
+                            id: 3lmw49m6d7hf9
+                          type: string
+                          description: |
+                            Indicates the encryption encoding format used to encrypt the data.
+                            *`BINARY` - Indicates data is binary encoded.
+                            *`ASCII` - Indicates data is encoded as ASCII.
+                          example: ASCII
+                          enum:
+                            - BINARY
+                            - ASCII
+                    authentication:
+                      type: object
+                      x-stoplight:
+                        id: 0452dkxn7ew19
+                      properties:
+                        id:
+                          type: string
+                          description: A unique identifier that is used to identify and reference an instance of this resource. It is generated by Global Payments to identify the authentication details (3DS data) used with this transaction.
+                          example: AUT_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
+                          minLength: 1
+                          maxLength: 50
+                        three_ds:
+                          type: object
+                          x-stoplight:
+                            id: e736rjtscd2z1
+                          properties:
+                            message_version:
+                              type: string
+                              description: Indicates the version of 3D Secure used.
+                              minLength: 1
+                              maxLength: 50
+                            eci:
+                              type: string
+                              description: An indication of the degree of the authentication and liability shift obtained for this transaction. It is returned after the 3D Secure process has completed.
+                              minLength: 1
+                              maxLength: 5
+                            value:
+                              type: string
+                              description: The authentication value created as part of the 3D Secure process.
+                              minLength: 1
+                              maxLength: 50
+                            server_trans_ref:
+                              type: string
+                              description: The reference created by the 3DSecure provider to identify the specific authentication attempt.
+                              minLength: 1
+                              maxLength: 50
+                            ds_trans_ref:
+                              type: string
+                              description: The reference created by the 3DSecure Directory Server to identify the specific authentication attempt.
+                              minLength: 1
+                              maxLength: 50
+                            exempt_status:
+                              type: string
+                              description: Indicates if any exemptions apply to this transaction.
+                              example: LOW_VALUE
+                              enum:
+                                - LOW_VALUE
+                                - TRANSACTION_RISK_ANALYSIS
+                                - TRUSTED_MERCHANT
+                                - SECURE_CORPORATE_PAYMENT
+                                - SCA_DELEGATION
+                              minLength: 1
+                              maxLength: 50
+                    card:
+                      type: object
+                      x-stoplight:
+                        id: joxqc4s2a2yn2
+                      properties:
+                        funding:
+                          x-stoplight:
+                            id: a43g3aptjpfep
+                          type: string
+                          description: |
+                            Indicates how the card is funded:
+                            * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount.
+                            * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
+                            * `FOOD_STAMP` - indicates the card is an, Electronic Benefits Transfer, for food stamps.
+                            * `CASH_BENEFITS` - indicates the card is an, Electronic Benefits Transfer, for cash benefits.
+                            * `PREPAID` - indicates the card is a prepaid card where the funds are loaded to the card account to fulfill the transaction amount. Unlike a debit card, a prepaid is not linked to a bank account.
+                          example: CREDIT
+                          enum:
+                            - DEBIT
+                            - CREDIT
+                            - CASH_BENEFITS
+                            - FOOD_STAMP
+                            - PREPAID
+                          minLength: 1
+                          maxLength: 50
+                        number:
+                          type: string
+                          description: The card account number used to authorize the transaction. Also known as PAN.
+                          example: '4263970000005262'
+                          minLength: 1
+                          maxLength: 50
+                        expiry_month:
+                          type: string
+                          description: The 2 digit expiry date month of the card.
+                          example: '05'
+                          minLength: 2
+                          maxLength: 2
+                        expiry_year:
+                          type: string
+                          description: The 2 digit expiry date year of the card.
+                          example: '25'
+                          minLength: 2
+                          maxLength: 2
+                        track:
+                          type: string
+                          description: Data from magnetic stripe of a card
+                          minLength: 1
+                          maxLength: 1000
+                        pin_block:
+                          x-stoplight:
+                            id: v9hplpuq4x05i
+                          type: string
+                          description: 'Contains the pin block info, relating to the pin code the Payer entered.'
+                          minLength: 1
+                          maxLength: 50
+                        cvv:
+                          type: string
+                          description: The numeric value printed on the physical card.
+                          example: '852'
+                          minLength: 3
+                          maxLength: 4
+                        cvv_indicator:
+                          type: string
+                          description: |
+                            Card Verification Value Indicator sent by the Merchant indicating the CVV availability.
+                            *`ILLEGIBLE` - indicates the cvv is present but cannot be read.
+                            *`NOT_PRESENT` - indicates the cvv is not present on the card.
+                            *`PRESENT` - indicates the cvv is present.
+                          example: PRESENT
+                          enum:
+                            - ILLEGIBLE
+                            - NOT_PRESENT
+                            - PRESENT
+                          maxLength: 50
+                        avs_address:
+                          type: string
+                          description: First line of the address associated with the card.
+                          example: Apt 123
+                          maxLength: 50
+                        avs_postal_code:
+                          type: string
+                          description: Postal code of the address associated with the card.
+                          example: TGX562
+                          maxLength: 50
+                        decryption_required:
+                          x-stoplight:
+                            id: 4p9o51wy8jv3l
+                          type: string
+                          description: Indicates whether Global Payments must decrypt the merchant’s encrypted data to process the transaction.
+                          example: 'YES'
+                          enum:
+                            - 'YES'
+                            - 'NO'
+                        network_token:
+                          x-stoplight:
+                            id: nh0h4tbd3y3kq
+                          type: string
+                          description: 'The network token,provided by the brands as a more secure alternative to the card number.'
+                        network_token_expiry_month:
+                          x-stoplight:
+                            id: ej1eudxdsm063
+                          type: string
+                          description: The 2 digit expiry date month of the network token.
+                          example: '12'
+                        network_token_expiry_year:
+                          x-stoplight:
+                            id: 5rxcmm7gfsvog
+                          type: string
+                          description: The 2 digit expiry date year of the network token.
+                          example: '27'
+                        eci:
+                          x-stoplight:
+                            id: qdo9dg0wnr4vz
+                          type: string
+                          description: This is the cryptogram eci that is needed to process a CIT Network Tokenization request with 3DSecure
+                          example: '5'
+                          maxLength: 5
+                        cryptogram:
+                          x-stoplight:
+                            id: hvmdz2zreotvd
+                          type: string
+                          description: This is the cryptogram that is needed to process a CIT Network Tokenization request
+                          example: AwAAAAABI3p6kP8AAABMgkwAAAA=
+                        brand_reference:
+                          x-stoplight:
+                            id: 0e7mcfvemhrli
+                          type: string
+                          description: The unique reference created by the brands/schemes to uniquely identify the transaction.
+                          example: '000000321000010'
+                          maxLength: 50
+                    bank_transfer:
+                      type: object
+                      x-stoplight:
+                        id: ihchh3m2o6vxn
+                      properties:
+                        account_number:
+                          x-stoplight:
+                            id: 5cdshdpwp64f3
+                          type: string
+                          description: The number or reference for the payer's bank account.
+                          example: '23452423'
+                        account_type:
+                          x-stoplight:
+                            id: udavy6yxdh5z6
+                          type: string
+                          description: The type of bank account associated with the payer's bank account.
+                          example: CHECKING
+                          enum:
+                            - CHECKING
+                            - SAVING
+                        check_reference:
+                          x-stoplight:
+                            id: 4z1x9hxl6obnf
+                          type: string
+                          description: The number or reference for the check.
+                          example: '879987767'
+                        verification_level:
+                          x-stoplight:
+                            id: 2x1phibvs08zb
+                          type: string
+                          description: Determines the level at which the ACH account is verified by the host system.
+                          example: LEVEL_1
+                          enum:
+                            - LEVEL_1
+                            - LEVEL_2
+                            - LEVEL_3
+                        bank:
+                          type: object
+                          x-stoplight:
+                            id: ahgrba9yno2ww
+                          properties:
+                            code:
+                              x-stoplight:
+                                id: hsajsafy8009x
+                              type: string
+                              description: The local identifier code for the bank.
+                            name:
+                              x-stoplight:
+                                id: 3359vruuqfs8v
+                              type: string
+                              description: The name of the bank.
+                payer:
+                  type: object
+                  x-stoplight:
+                    id: nt7k95w6nmh56
+                  properties:
+                    first_name:
+                      x-stoplight:
+                        id: m9kbkjd0xoqqh
+                      type: string
+                      description: The first name of the Payer
+                      example: John
+                      minLength: 1
+                      maxLength: 50
+                    last_name:
+                      x-stoplight:
+                        id: cnol5fft0vt9b
+                      type: string
+                      description: The last name of the Payer
+                      example: James
+                      minLength: 1
+                      maxLength: 50
+                    name:
+                      x-stoplight:
+                        id: h5abv4up1b71k
+                      type: string
+                      description: The full name of the payer.
+                      example: John Doe
+                      minLength: 1
+                      maxLength: 50
+                    reference:
+                      x-stoplight:
+                        id: 61uz3x9lp517e
+                      type: string
+                      description: An integrator's reference to the payer.
+                      example: 45yt34d077d88beb29b
+                      minLength: 1
+                      maxLength: 50
+                    email:
+                      x-stoplight:
+                        id: eg4pzzheorf6w
+                      type: string
+                      description: The email address of the payer.
+                      example: abc@globalpayments.com
+                      minLength: 1
+                      maxLength: 50
+                    'landline_phone ':
+                      x-stoplight:
+                        id: cuwoegqh71tb8
+                      type: string
+                      description: The landline phone number.
+                      example: 1234567890
+                    mobile_phone:
+                      x-stoplight:
+                        id: i5bys7hz6fswk
+                      type: string
+                      description: The mobile phone number.
+                      example: '1234567890'
+                    home_phone:
+                      type: object
+                      x-stoplight:
+                        id: w7n0dramijd1n
+                      properties:
+                        country_code:
+                          x-stoplight:
+                            id: j2kkdhhgpwaxw
+                          type: string
+                          description: The country in ISO-3166-1(alpha-2 code) format.
+                          example: US
+                          minLength: 1
+                          maxLength: 255
+                        subscriber_number:
+                          x-stoplight:
+                            id: hggfiy7c1q25e
+                          type: string
+                          description: The phone number.
+                          minLength: 1
+                          maxLength: 50
+                    work_phone:
+                      type: object
+                      x-stoplight:
+                        id: a4p73kwzagls0
+                      properties:
+                        country_code:
+                          x-stoplight:
+                            id: 1gvxjpv29uxpo
+                          type: string
+                          description: The country in ISO-3166-1(alpha-2 code) format.
+                          example: US
+                          minLength: 1
+                          maxLength: 255
+                        subscriber_number:
+                          x-stoplight:
+                            id: rw76y36oukdw3
+                          type: string
+                          description: The phone number.
+                          minLength: 1
+                          maxLength: 50
+                    date_of_birth:
+                      x-stoplight:
+                        id: 4tfkkv33q29ev
+                      type: string
+                      description: The date of birth of the payer
+                    billing_address:
+                      type: object
+                      x-stoplight:
+                        id: ya9ktk3vt9ddn
+                      properties:
+                        line_1:
+                          x-stoplight:
+                            id: 5akdfdlz6h5pi
+                          type: string
+                          description: First line of the address.
+                          example: 123 Merchant Street
+                          minLength: 1
+                          maxLength: 255
+                        line_2:
+                          x-stoplight:
+                            id: fszhtmz92f9oy
+                          type: string
+                          description: Second line of the address.
+                          example: Suite 2
+                          maxLength: 255
+                        line_3:
+                          x-stoplight:
+                            id: q1gzywb4wuyqk
+                          type: string
+                          description: Third line of the address.
+                          example: foyer
+                          maxLength: 255
+                        city:
+                          x-stoplight:
+                            id: vuzvi0ynkp2z2
+                          type: string
+                          description: The city associated with the address.
+                          example: Beverly Hills
+                          minLength: 1
+                          maxLength: 255
+                        state:
+                          x-stoplight:
+                            id: 9e4abjbcnfhew
+                          type: string
+                          description: 'The state or region of the address. ISO 3166-2 minus the country code itself. For example, US Illinois = IL, or in the case of GB counties Wiltshire = WI or Aberdeenshire = ABD'
+                          example: CA
+                          minLength: 1
+                          maxLength: 255
+                        postal_code:
+                          x-stoplight:
+                            id: b6bp48qapbw6n
+                          type: string
+                          description: The postal code of the address.
+                          example: '90210'
+                          minLength: 1
+                          maxLength: 255
+                        country:
+                          x-stoplight:
+                            id: pziuurhq3a5nb
+                          type: string
+                          description: The country in ISO-3166-1(alpha-2 code) format.
+                          example: US
+                          minLength: 1
+                          maxLength: 255
+                device:
+                  type: object
+                  x-stoplight:
+                    id: pxnuwlz9w2t9v
+                  properties:
+                    type:
+                      x-stoplight:
+                        id: jj91znmtcrrpc
+                      type: string
+                      description: |
+                        Indicates the type of physical device used to process the transaction.
+                        * `MOBILE_POS` - Mobile device with no add-on hardware.
+                        * `MOBILE_POS_PLUS_HARDWARE` - Mobile device with add-on hardware.
+                        * `MOBILE_POS_PLUS_DONGLE` - Dedicated mPOS Terminal with PCI compliant dongle.
+                        * `DONGLE_PIN` - Dongle with software-based application that supports PIN entry on glass.
+                        * `MOBILE_POS_PIN` - Off the shelf mobile device with software-based application that supports PIN entry on glass.
+                        * 'OFF_THE_SHELF' - Off the shelf mobile device"
+                      example: MOBILE_POS
+                      enum:
+                        - MOBILE_POS
+                        - MOBILE_POS_PLUS_HARDWARE
+                        - MOBILE_POS_PLUS_DONGLE
+                        - DONGLE_PIN
+                        - MOBILE_POS_PIN
+                        - OFF_THE_SHELF
+                    reference:
+                      x-stoplight:
+                        id: ew1vz6tf7x1d0
+                      type: string
+                      description: The integrator submitted reference or identifier for the device.
+                      example: DEVICE-001
+                    capabilities:
+                      x-stoplight:
+                        id: dqat1pjol5xoc
+                      type: object
+                      properties:
+                        entry_modes:
+                          x-stoplight:
+                            id: 3jh40kjzv5xno
+                          type: array
+                          description: Describes the entry mode capabilities a device has.
+                          example:
+                            - CHIP
+                          items:
+                            type: string
+                            enum:
+                              - CHIP
+                              - CONTACTLESS
+                              - MANUAL
+                              - SWIPE
+                              - CONTACTLESS_SWIPE
+                              - OPTICAL_CHARACTER_READER
+                              - UNKNOWN
+                          minLength: 1
+                          maxLength: 50
+                        payer_verifications:
+                          x-stoplight:
+                            id: eg002inywnp9w
+                          type: array
+                          description: Describes the capabilities a device has to verify a payer.
+                          example:
+                            - PINPAD
+                          items:
+                            type: string
+                            enum:
+                              - NONE
+                              - PINPAD
+                              - SIGNATURE_ANALYSIS
+                              - NO_SINGATURE_ANALYSIS
+                              - PAYER_DEVICE
+                              - CONTACTLESS_SIGNATURE
+                              - OTHER
+                              - UNKNOWN
+                          minLength: 1
+                          maxLength: 50
+                        mobile:
+                          x-stoplight:
+                            id: 8jnggzlc427bb
+                          type: array
+                          description: Describes the mobile features a device has.
+                          example:
+                            - INTEGRATED_CARD_READER
+                          items:
+                            type: string
+                            enum:
+                              - INTEGRATED_CARD_READER
+                              - SEPARATE_CARD_READER
+                              - OFF_THE_SHELF
+                              - SOFTWARE_BASED_PIN_ENTRY
+                          minLength: 1
+                          maxLength: 50
+                        enabled_response:
+                          x-stoplight:
+                            id: lg25tp7qwkc10
+                          type: array
+                          description: Describes the data the device can process when it receives a response for a card authorization.
+                          example:
+                            - AVS
+                          items:
+                            type: string
+                            enum:
+                              - AVS
+                              - CVV
+                              - BRAND_REFERENCE
+                              - MASKED_NUMBER_LAST4
+                          minLength: 1
+                          maxLength: 50
+                        authorization_modes:
+                          x-stoplight:
+                            id: bb2crontioh8x
+                          type: array
+                          description: Describes whether the device can process partial authorizations.
+                          example:
+                            - PARTIAL
+                          items:
+                            type: string
+                            enum:
+                              - PARTIAL
+                              - ALTERNATIVE
+                          minLength: 1
+                          maxLength: 50
+                        attendance_modes:
+                          x-stoplight:
+                            id: 4vjw3haqwzou0
+                          type: array
+                          description: Indicates whether the device is attended or not.
+                          example:
+                            - ATTENDED
+                          items:
+                            type: string
+                            enum:
+                              - ATTENDED
+                              - UNATTENDED
+                          minLength: 1
+                          maxLength: 50
+                        fraud:
+                          x-stoplight:
+                            id: 35hbzpeert885
+                          type: array
+                          description: Describes the instruction a device can indicate to the clerk in the case of fraud.
+                          example:
+                            - PICK_UP_CARD
+                          items:
+                            type: string
+                            enum:
+                              - PICK_UP_CARD
+                          minLength: 1
+                          maxLength: 50
+                        display_line_count:
+                          x-stoplight:
+                            id: 5gsja3qtv6iem
+                          type: number
+                          description: The number of lines that can be used to display information on the device.
+                          minimum: 1
+                          maximum: 50
+                        location:
+                          x-stoplight:
+                            id: p9zvlenckqxju
+                          type: array
+                          description: |
+                            Describes the location where the device is being used.
+                            * `ON_MERCHANT_PREMISIS` - The transaction took place on the merchant's premesis. This value should be used for EMV contact transactions and must be provided in conjuction with an attendance_mode.
+                            * `OFF_MERCHANT_PREMISIS` - The transaction took place away from the merchant's premesis. This value should be used for EMV contact transactions and must be provided in conjuction with an attendance_mode.
+                            * `ON_PAYER_PREMISIS` - The transaction took place on the payer's premesis. This value can be used for EMV contact or EMV contactless transactions and must be provided in conjuction with an attendance_mode.
+                            * `OFF_PAYER_PREMISIS` - The transaction took place away from the payer's premesis. This value can be used for EMV contact or EMV contactless transactions and must be provided in conjuction with an attendance_mode.
+                            * `ON_MERCHANT_PREMISES_MPOS` - The transaction took place on the merchant's premesis, using the merchant's mobile POS solution. Attendance_mode should not be sent when providing this location.
+                            * `OFF_MERCHANT_PREMISES_MPOS` - The transaction took place away from the merchant's premesis, and used the merchant's mobile POS solution. Attendance_mode should not be sent when providing this location.
+                            * `ON_MERCHANT_PREMISES_PAYER_POS` - The transaction took place away from the merchant's premesis, and used the merchant's mobile POS solution. Attendance_mode should not be sent when providing this location.
+                            * `OFF_MERCHANT_PREMISES_PAYER_POS` - The transaction took place away from the merchant's premesis, and used the merchant's mobile POS solution. Attendance_mode should not be sent when providing this location.
+                            * `UNKNOWN` - The transaction took place at an unknown location.
+                          example:
+                            - ON_MERCHANT_PREMISIS
+                          items:
+                            type: string
+                            enum:
+                              - ON_MERCHANT_PREMISES
+                              - OFF_MERCHANT_PREMISES
+                              - UNKNOWN
+                              - ON_PAYER_PREMISES
+                              - OFF_PAYER_PREMISES
+                              - OFF_MERCHANT_PREMISES_MPOS
+                              - ON_MERCHANT_PREMISES_MPOS
+                              - OFF_MERCHANT_PREMISES_PAYER_POS
+                          minLength: 1
+                          maxLength: 50
+                        output:
+                          x-stoplight:
+                            id: knc3v78ae136e
+                          type: string
+                          description: |
+                            Indicates the output capabilities of the device.
+                            * `NONE` - The device has no output capability.
+                            * `PRINT` - The device has the ability to print.
+                            * `DISPLAY` - The device has display capability.
+                            * `PRINT_AND_DISPLAY` - The device has print and display capability.
+                            * `UNKNOWN` - The device's output capability is unknown.
+                          example: PRINT
+                          enum:
+                            - NONE
+                            - PRINT
+                            - DISPLAY
+                            - PRINT_AND_DISPLAY
+                            - UNKNOWN
+                          minLength: 1
+                          maxLength: 50
+                        card_capture:
+                          x-stoplight:
+                            id: 7yozhrt4yvvzi
+                          type: string
+                          description: Indicates if the device is capable of pulling the card into the device while the transaction is taking place
+                          example: 'NO'
+                          enum:
+                            - 'YES'
+                            - 'NO'
+                          minLength: 1
+                          maxLength: 50
+                        max_pin_count:
+                          x-stoplight:
+                            id: gj752w33kue33
+                          type: string
+                          description: Indicates the maximum accepted length for PIN number.
+                          example: NOT_SUPPORTED
+                          enum:
+                            - UNKNOWN
+                            - NOT_SUPPORTED
+                            - '4'
+                            - '5'
+                            - '6'
+                            - '7'
+                            - '8'
+                            - '9'
+                            - '10'
+                            - '11'
+                            - '12'
+                          minLength: 1
+                          maxLength: 50
+                        card_update:
+                          x-stoplight:
+                            id: dhzo5k68ddv52
+                          type: string
+                          description: This field indicates the ability of the device and software to update or change the card information
+                          example: 'NO'
+                          enum:
+                            - 'YES'
+                            - 'NO'
+                          minLength: 1
+                          maxLength: 50
+                initiator:
+                  x-stoplight:
+                    id: qrs8d73epihfw
+                  type: string
+                  description: |
+                    Indicates whether the Merchant or the Payer initiated the creation of a transaction.
+                    * `PAYER` - The transaction was initiated by the customer who is paying the merchant.
+                    * `MERCHANT` - The transaction was initiated by the merchant, who is getting paid by the payer.
+                  example: PAYER
+                  enum:
+                    - PAYER
+                    - MERCHANT
+                  minLength: 1
+                  maxLength: 50
+                additional_merchant_details:
+                  type: object
+                  x-stoplight:
+                    id: 3fjy5kudtv2fo
+                  properties:
+                    address:
+                      type: object
+                      x-stoplight:
+                        id: x9wzf0rm2u621
+                      properties:
+                        line_1:
+                          x-stoplight:
+                            id: e3ihibxxm4f4a
+                          type: string
+                          description: 'Merchant''s street address, including street number, street name, and location identifiers (e.g., building or unit number).'
+                          example: '123 Rose St, ABC Towers'
+                          minLength: 1
+                          maxLength: 25
+                    business_phone:
+                      x-stoplight:
+                        id: h5u7cyjbyxshj
+                      type: string
+                      description: The phone number of the Merchant.
+                      example: '9876548710'
+                      minLength: 1
+                      maxLength: 16
+                    inquiry_phone:
+                      x-stoplight:
+                        id: diisrvcd6fyhp
+                      type: string
+                      description: The customer care number of the Merchant.
+                      example: '1800888888'
+                      minLength: 1
+                      maxLength: 16
+                    url:
+                      x-stoplight:
+                        id: 91we417vf6vk2
+                      type: string
+                      description: The url address of the Merchant.
+                      example: www.xyz.com
+                      minLength: 1
+                      maxLength: 30
+            examples:
+              Verify a Card:
+                value:
+                  account_name: Transaction_Processing
+                  channel: CNP
+                  currency: USD
+                  reference: MY_TRANS_REF_12345
+                  country: US
+                  payment_method:
+                    name: James Mason
+                    entry_mode: ECOM
+                    card:
+                      number: '4263970000005262'
+                      expiry_month: '05'
+                      expiry_year: '30'
+              Perform a Balance Inquiry - Prepaid Card:
+                value:
+                  account_name: Transaction_Processing
+                  type: SALE
+                  channel: CP
+                  amount: '156'
+                  currency: CAD
+                  country: CA
+                  capture_mode: AUTO
+                  reference: testreference
+                  payment_method:
+                    name: Jane Doe
+                    entry_mode: MANUAL
+                    card:
+                      funding: PREPAID
+                      number: '4003000123456781'
+                      expiry_month: '12'
+                      expiry_year: '30'
+              Verify a Card with Encrypted card details:
+                value:
+                  channel: CNP
+                  country: CA
+                  currency: CAD
+                  reference: myuniquereference
+                  account_name: transaction_processing
+                  payment_method:
+                    first_name: John
+                    last_name: Doe
+                    entry_mode: ECOM
+                    card:
+                      number: DGYTNKBU67JHACYA==
+                      cvv: '123'
+                      expiry_month: '12'
+                      expiry_year: '26'
+                      cvv_indicator: PRESENT
+                      avs_address: string
+                      avs_postal_code: string
+                      decryption_required: 'YES'
+                    encryption:
+                      version: '05'
+                      method: KSN
+                      info: RVNRGvbAEkHI=
+                      type: ASCII
+              Perform ACH verification to validate bank account details:
+                value:
+                  merchant_id: MER_7a20bd695b6c4ca8b5cedb8300b40e66
+                  account_id: TRA_ae0784fab6f246c0b676f66f7c9c434a
+                  channel: CNP
+                  currency: USD
+                  country: US
+                  capture_mode: AUTO
+                  reference: TRANS-20180114123459878
+                  lane_id: '2272338'
+                  payment_method:
+                    first_name: Jane
+                    last_name: Doe
+                    entry_mode: ECOM
+                    narrative: '123'
+                    bank_transfer:
+                      account_number: '123456678'
+                      account_type: SAVING
+                      bank:
+                        code: 083908420
+                        name: First Union
+                  payer:
+                    name: ANGELA SMITH
+                    reference: '123'
+                    date_of_birth: '1967-08-13'
+                    landline_phone: '235555'
+                    mobile_phone: '222222'
+                    home_phone:
+                      country_code: '44'
+                      subscriber_number: '1234512346'
+                    work_phone:
+                      country_code: '44'
+                      subscriber_number: '1234512346'
+                    billing_address:
+                      line_1: line_1
+                      line_2: line_2
+                      city: test
+                      state: AZ
+                      postal_code: '22114'
+                      country: USA
+        required: true
+      responses:
+        '200':
+          description: OK
+          headers:
+            Content-Type:
+              schema:
+                name: Content-type
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: application/json
+                  example: application/json
+                description: Format of the message body.
+            Content-Encoding:
+              schema:
+                name: Content-Encoding
+                in: header
+                required: false
+                schema:
+                  type: string
+                  default: gzip
+                  example: gzip
+                description: Indicates the message compression algorithm
+            X-GP-Idempotency:
+              schema:
+                name: X-GP-Idempotency
+                in: header
+                required: false
+                schema:
+                  type: string
+                  minLength: 1
+                  maxLength: 50
+                description: Integrator generated value submitted in the request header that is checked to ensure the same value has not been seen in the last 24 hours. It is used to ensure idempotency is maintained with this action.
+            X-GP-Version:
+              schema:
+                name: X-GP-Version
+                in: header
+                required: true
+                schema:
+                  type: string
+                  default: '2021-03-22'
+                  example: '2021-03-22'
+                  minLength: 1
+                  maxLength: 50
+                description: The version of the API to execute the request.
+          content:
+            application/json:
+              schema:
+                type: object
+                x-stoplight:
+                  id: 2ejczafkfp0s5
+                properties:
+                  id:
+                    type: string
+                    description: A unique identifier generated by Global Payments to identify a verification
+                    example: VER_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                    minLength: 1
+                    maxLength: 50
+                  time_created:
+                    type: string
+                    description: Time indicating when the object was created in ISO-8601 format.
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                  status:
+                    type: string
+                    description: Indicates where a resource object is in its life-cycle.
+                    example: VERIFIED
+                    enum:
+                      - VERIFIED
+                      - NOT_VERIFIED
+                  channel:
+                    type: string
+                    description: |
+                      Describes whether the transaction was processed in a face to face(CP) scenario or a Customer Not Present (CNP) scenario.
+                      * `CP` - A Customer Present transaction is when the payer and the merchant are in direct face to face contact when exchanging payment method information to fulfill a transaction. e.g. in a store and paying at the counter that is attended by a clerk
+                      * `CNP` - A Customer NOT Present transaction is when the payer and the merchant are not together when exchanging payment method information to fulfill a transaction. e.g. a transaction executed from a merchant's website or over the phone
+                    example: CP
+                    enum:
+                      - CP
+                      - CNP
+                  type:
+                    x-stoplight:
+                      id: 03k6ecyw2u69d
+                    type: string
+                    description: |
+                      Indicates the type of transaction.
+                      `VERIFICATION` - An attempt to verify a payment method without moving funds.
+                    example: VERIFICATION
+                    default: VERIFICATION
+                    enum:
+                      - VERIFICATION
+                    minLength: 1
+                    maxLength: 50
+                  currency:
+                    type: string
+                    description: The currency of the amount in ISO-4217(alpha-3).
+                    example: USD
+                    enum:
+                      - USD
+                      - EUR
+                      - CAD
+                      - AFN
+                      - DZD
+                      - ARS
+                      - AMD
+                      - AWG
+                      - AUD
+                      - AZN
+                      - BSD
+                      - BHD
+                      - THB
+                      - PAB
+                      - BBD
+                      - BYN
+                      - BZD
+                      - BMD
+                      - VEF
+                      - BOB
+                      - BRL
+                      - BND
+                      - BGN
+                      - BIF
+                      - CVE
+                      - CLP
+                      - COP
+                      - KMF
+                      - CDF
+                      - NIO
+                      - CRC
+                      - CUP
+                      - CZK
+                      - GMD
+                      - DKK
+                      - MKD
+                      - DJF
+                      - STD
+                      - DOP
+                      - VND
+                      - XCD
+                      - EGP
+                      - SVC
+                      - ETB
+                      - FKP
+                      - FJD
+                      - HUF
+                      - GHS
+                      - GIP
+                      - HTG
+                      - PYG
+                      - GNF
+                      - GYD
+                      - HKD
+                      - UAH
+                      - ISK
+                      - INR
+                      - IRR
+                      - IQD
+                      - JMD
+                      - JOD
+                      - KES
+                      - PGK
+                      - HRK
+                      - KWD
+                      - AOA
+                      - MMK
+                      - LAK
+                      - GEL
+                      - LBP
+                      - ALL
+                      - HNL
+                      - SLL
+                      - LRD
+                      - LYD
+                      - SZL
+                      - LSL
+                      - MGA
+                      - MWK
+                      - MYR
+                      - MUR
+                      - MXN
+                      - MDL
+                      - MAD
+                      - MZN
+                      - BOV
+                      - NGN
+                      - ERN
+                      - NAD
+                      - NPR
+                      - ANG
+                      - ILS
+                      - TWD
+                      - NZD
+                      - BTN
+                      - KPW
+                      - NOK
+                      - MRO
+                      - TOP
+                      - PKR
+                      - MOP
+                      - CUC
+                      - UYU
+                      - PHP
+                      - GBP
+                      - BWP
+                      - QAR
+                      - GTQ
+                      - ZAR
+                      - OMR
+                      - KHR
+                      - RON
+                      - MVR
+                      - IDR
+                      - RUB
+                      - RWF
+                      - SHP
+                      - SAR
+                      - RSD
+                      - SCR
+                      - SGD
+                      - PEN
+                      - SBD
+                      - KGS
+                      - SOS
+                      - TJS
+                      - SSP
+                      - LKR
+                      - XSU
+                      - SDG
+                      - SRD
+                      - SEK
+                      - CHF
+                      - SYP
+                      - BDT
+                      - WST
+                      - TZS
+                      - KZT
+                      - TTD
+                      - MNT
+                      - TND
+                      - TRY
+                      - TMT
+                      - AED
+                      - UGX
+                      - CLF
+                      - COU
+                      - UZS
+                      - VUV
+                      - KRW
+                      - YER
+                      - JPY
+                      - CNY
+                      - ZMW
+                      - ZWL
+                      - PLN
+                    minLength: 3
+                    maxLength: 3
+                  country:
+                    type: string
+                    description: The country in ISO-3166-1(alpha-2 code) format.
+                    example: US
+                  merchant_id:
+                    type: string
+                    description: A unique identifier for the merchant set by Global Payments.
+                    example: MER_c4c0df11039c48a9b63701adeaa296c3
+                    minLength: 1
+                    maxLength: 50
+                  merchant_name:
+                    type: string
+                    description: A meaningful label for the merchant set by Global Payments.
+                    example: Sandbox_merchant_2
+                    minLength: 1
+                    maxLength: 50
+                  account_id:
+                    type: string
+                    description: A unique identifier for the merchant account set by Global Payments.
+                    example: TRA_86920f927028745yt34d077d88beb29b
+                    minLength: 1
+                    maxLength: 50
+                  account_name:
+                    type: string
+                    description: A meaningful label for the merchant account set by Global Payments.
+                    example: transaction_processing
+                    minLength: 1
+                    maxLength: 50
+                  reference:
+                    type: string
+                    description: Merchant defined field to reference the transaction.
+                    example: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+                    minLength: 8
+                    maxLength: 50
+                  stored_credential:
+                    type: object
+                    x-stoplight:
+                      id: y9dl6yy5uiioe
+                    properties:
+                      model:
+                        x-stoplight:
+                          id: 2y0ep2261p5g8
+                        type: string
+                        description: |
+                          Indicates the transaction processing model being executed when using stored credentials for merchant initiated transactions.
+                          * `UNSCHEDULED` - the transaction is ad hoc or unscheduled. For example a payer visiting a merchant to make purchase using the payment method stored with the merchant.
+                          * `RECURRING` - The transaction is a repeat transaction initiated by the merchant and taken using the payment method stored with the merchant, as part of an agreed schedule of transactions.
+                          * `SUBSCRIPTION` - The transaction is a repeat transaction initiated by the merchant and taken using the payment method stored with the merchant, as part of an agreed schedule of transactions. The amount taken is based on the usage by the payer of the good or service. for example a monthly mobile phone bill.
+                          * `INSTALLMENT` - The transaction is a repeat transaction initiated by the merchant and taken using the payment method stored with the merchant, as part of an agreed schedule of transactions and where the amount is known and agreed in advanced. For example the payment in full of a good in fixed installments over a defined period of time.
+                          * `PARTIAL_SHIPMENT` - the transaction is initiated by the merchant to capture payment for a portion of the order that is shipped or fulfilled. Multiple transactions may occur against the same original authorization as goods or services are delivered in parts.
+                          * `THIRD_PARTY_INSTALLMENT` - The transaction is initiated by the merchant as part of an installment payment plan administered by a third party provider.
+                          * `ISSUER_INSTALLMENT` - The transaction is initiated by the merchant for a payment that has been converted into an installment plan by the card issuer. The merchant processes transactions according to installment terms defined by the issuer.
+                        example: RECURRING
+                        enum:
+                          - UNSCHEDULED
+                          - RECURRING
+                          - SUBSCRIPTION
+                          - INSTALLMENT
+                          - PARTIAL_SHIPMENT
+                          - THIRD_PARTY
+                          - ISSUER_INSTALMENT
+                        minLength: 1
+                        maxLength: 50
+                      reason:
+                        x-stoplight:
+                          id: zqiu62qnwrkdd
+                        type: string
+                        description: The reason stored credentials are being used to to create a transaction.
+                        example: INCREMENTAL
+                        enum:
+                          - INCREMENTAL
+                          - RESUBMISSION
+                          - REAUTHORIZATION
+                          - DELAYED
+                          - NO_SHOW
+                        minLength: 1
+                        maxLength: 50
+                      sequence:
+                        x-stoplight:
+                          id: pubj0k95clk51
+                        type: string
+                        description: 'Indicates the order of this transaction in the sequence of a planned, repeating transaction processing model.'
+                        example: SUBSEQUENT
+                        enum:
+                          - FIRST
+                          - SUBSEQUENT
+                          - LAST
+                        minLength: 1
+                        maxLength: 50
+                  payment_method:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        description: Unique platform generated id used to reference a stored payment method on the platform. Often referred to as the payment method token. This value can be used instead of payment method details such as a card number and expiry date.
+                        example: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+                        minLength: 1
+                        maxLength: 50
+                      result:
+                        type: string
+                        description: Result code from the payment method provider
+                      message:
+                        type: string
+                        description: Result message from the payment method provider corresponding to the result code.
+                      entry_mode:
+                        type: string
+                        description: |
+                          Indicates how the payment method information was obtained by the Merchant for this transaction.
+                          * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail.
+                          * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser.
+                          * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only.
+                          * `CHIP` - A CP channel entry mode where the payment method information was obtained from a chip. E.g. card is inserted into a device to read the chip.
+                          * `SWIPE` - A CP channel entry mode where the payment method information was obtained from swiping a magnetic strip. E.g. card's magnetic strip is swiped through a device to read the card information.
+                          * `MANUAL` - A CP channel entry mode where the payment method information was obtained by manually keying the payment method information into the device.
+                          * `CONTACTLESS_CHIP` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device. E.g. tap a card on or near a device to exchange card information.
+                          * `CONTACTLESS_SWIPE` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device and also swiping the card. E.g. tap a card on or near a device and swipe it through device to exchange card information
+                          * `PHONE` - A CNP channel entry mode where the payment method was obtained over the phone.
+                          * `MAIL` - A CNP channel entry mode where the payment method was obtained via postal mail.
+                          * `PRESENT`- The entry mode cannot be determined but it is a Customer Present transaction.
+                          * `UNKNOWN` - The entry mode for this transaction cannot be determined.
+                        example: MOTO
+                        enum:
+                          - MOTO
+                          - ECOM
+                          - IN_APP
+                          - CHIP
+                          - SWIPE
+                          - MANUAL
+                          - CONTACTLESS_CHIP
+                          - CONTACTLESS_SWIPE
+                          - PHONE
+                          - MAIL
+                      fingerprint_presence_indicator:
+                        type: string
+                        description: |
+                          If enabled, this field indicates whether the payment method has been seen before or is new.
+                          *`EXISTS` - Indicates that the payment method was seen on the platform before by this merchant.
+                          *`NEW `- Indicates that the payment method was not seen on the platform before by this merchant.
+                        enum:
+                          - EXISTS
+                          - NEW
+                      fingerprint:
+                        type: string
+                        description: 'If enabled, this field contains the unique fingerprint signature for that payment method for that merchant. If the payment method is seen again this same value is generated. For cards the primary account number is checked only. The expiry date or the CVV is not used for this check.'
+                      card:
+                        type: object
+                        x-stoplight:
+                          id: 3e8qjnhpg38rv
+                        properties:
+                          funding:
+                            type: string
+                            description: |
+                              Indicates how the card is funded:
+                              * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount.
+                              * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
+                              * `FOOD_STAMP` - indicates the card is an, Electronic Benefits Transfer, for food stamps.
+                              * `CASH_BENEFITS` - indicates the card is an, Electronic Benefits Transfer, for cash benefits.
+                              * `PREPAID` - indicates the card is a prepaid card where the funds are loaded to the card account to fulfill the transaction amount. Unlike a debit card, a prepaid is not linked to a bank account.
+                            example: CREDIT
+                            enum:
+                              - DEBIT
+                              - CREDIT
+                              - CASH_BENEFITS
+                              - FOOD_STAMP
+                              - PREPAID
+                            minLength: 1
+                            maxLength: 50
+                          masked_number_last4:
+                            type: string
+                            description: Masked card number with last 4 digits.
+                            example: XXXXXXXXXXXX7025
+                            minLength: 12
+                            maxLength: 50
+                          brand:
+                            type: string
+                            description: Indicates the card brand that issued the card.
+                            example: VISA
+                            enum:
+                              - VISA
+                              - MASTERCARD
+                              - AMEX
+                              - DINERS
+                              - DISCOVER
+                              - JCB
+                              - CUP
+                          brand_reference:
+                            type: string
+                            description: The unique reference created by the brands/schemes to uniquely identify the transaction.
+                            example: '000000321000010'
+                            maxLength: 50
+                          cvv_result:
+                            type: string
+                            description: The result of the CVV check.
+                            example: MATCHED
+                            enum:
+                              - MATCHED
+                              - NOT_MATCHED
+                              - NOT_CHECKED
+                          avs_address_result:
+                            type: string
+                            description: The result of the AVS address check.
+                            example: MATCHED
+                            enum:
+                              - MATCHED
+                              - NOT_MATCHED
+                              - NOT_CHECKED
+                          avs_postal_code_result:
+                            type: string
+                            description: The result of the AVS postal code check.
+                            example: MATCHED
+                            enum:
+                              - MATCHED
+                              - NOT_MATCHED
+                              - NOT_CHECKED
+                          authcode:
+                            type: string
+                            description: Code generated by the card provider when the card is successfully authorized.
+                            minLength: 1
+                            maxLength: 50
+                          avs_action:
+                            type: string
+                            description: The recommended AVS action to be taken by the agent processing the card transaction.
+                            example: PROMPT
+                            enum:
+                              - PROMPT
+                              - DECLINE
+                              - ACCEPT
+                            maxLength: 50
+                          available_balance:
+                            type: string
+                            description: The available currency amount on the payment method that can be used for a purchase
+                            example: '10000'
+                          tag_response:
+                            x-stoplight:
+                              id: zt6h1pd9b185x
+                            type: string
+                            description: The card EMV tag response data from the card issuer for a contactless or chip card transaction.
+                            minLength: 1
+                            maxLength: 500
+                          masked_network_token_last4:
+                            x-stoplight:
+                              id: hjqjgoy7jqb1h
+                            type: string
+                            description: Masked network token but last 4 digits of the network token are visible.
+                            example: XXXXXXXXXXXX1234
+                          network_token_expiry_month:
+                            x-stoplight:
+                              id: xvgki8u47iqog
+                            type: string
+                            description: The 2 digit expiry date month of the network token.
+                            example: '12'
+                          network_token_expiry_year:
+                            x-stoplight:
+                              id: k561st3yspckn
+                            type: string
+                            description: The 2 digit expiry date year of the network token.
+                            example: '27'
+                      bank_transfer:
+                        type: object
+                        x-stoplight:
+                          id: e3lmo5mxjejr2
+                        properties:
+                          account_number:
+                            x-stoplight:
+                              id: u2nqwi39gdzvo
+                            type: string
+                            description: The number or reference for the payer's bank account.
+                            example: '23452423'
+                          account_type:
+                            x-stoplight:
+                              id: zc0m3zf9h7afq
+                            type: string
+                            description: The type of bank account associated with the payer's bank account.
+                            example: CHECKING
+                            enum:
+                              - CHECKING
+                              - SAVING
+                          bank:
+                            type: object
+                            x-stoplight:
+                              id: xo3z87zl0jpaq
+                            properties:
+                              name:
+                                x-stoplight:
+                                  id: oz13yjo8jdqaa
+                                type: string
+                                description: The name of the bank.
+                  batch_id:
+                    type: string
+                    description: A Global Payments created reference that uniquely identifies the batch.
+                    example: BAT_234234234
+                  action:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        description: A unique identifier generated by the platform to identify an action.
+                        example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      type:
+                        type: string
+                        description: Indicates the specific action taken.
+                        example: VERIFY
+                        enum:
+                          - VERIFY
+                      time_created:
+                        type: string
+                        description: Time indicating when the object was created in ISO-8601 format.
+                        example: '2021-05-03T21:23:39.718Z'
+                        format: date-time
+                      result_code:
+                        type: string
+                        description: The result of the action executed.
+                        example: SUCCESS
+                        enum:
+                          - SUCCESS
+                          - NOT_VERIFIED
+                      app_id:
+                        type: string
+                        description: The id of the app that was used to create the token.
+                        example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+                      app_name:
+                        type: string
+                        description: The name of the app the user gave to the application.
+                        example: my_lovely_app
+              examples:
+                Perform a Balance Inquiry - Prepaid Card:
+                  value:
+                    id: VER_NBTL2Kihd8Z878oaF764RQECrizXMK
+                    time_created: '2026-03-03T20:22:32.503Z'
+                    type: VERIFICATION
+                    status: VERIFIED
+                    channel: CP
+                    country: CA
+                    merchant_id: MER_c5d37eaf0e3841e083c232b2318af55c
+                    merchant_name: Sandbox_Merchant_4
+                    account_id: TRA_27c901760029495f813afbb0dab197ef
+                    account_name: transaction_processing
+                    reference: '99439631'
+                    payment_method:
+                      result: '00'
+                      message: APPROVAL
+                      entry_mode: MANUAL
+                      card:
+                        funding: PREPAID
+                        brand: VISA
+                        masked_number_last4: XXXXXXXXXXXX6781
+                        authcode: VI0000
+                        brand_reference: '006062400006552'
+                        available_balance: '-123456789011'
+                    batch_id: ''
+                    action:
+                      id: ACT_NBTL2Kihd8Z878oaF764RQECrizXMK
+                      type: VERIFY
+                      time_created: '2026-03-03T20:22:32.503Z'
+                      result_code: SUCCESS
+                      app_id: T6og1tbECpHFeO104qUM383oq5bOJ12r
+                      app_name: Postman_Collection_Test
+                Perform ACH verification to validate bank account details:
+                  value:
+                    id: VER_2GjnPZynN2bciMlcApl0GSkme7U5xj
+                    time_created: '2026-05-27T10:53:55.134Z'
+                    type: VERIFICATION
+                    status: VERIFIED
+                    channel: CNP
+                    country: US
+                    merchant_id: MER_7a20bd695b6c4ca8b5cedb8300b40e66
+                    merchant_name: internet2
+                    account_id: TRA_ae0784fab6f246c0b676f66f7c9c434a
+                    account_name: Mindbody_Processing
+                    reference: TRANS-20180114123459878
+                    payment_method:
+                      result: A0000
+                      message: Success
+                      bank_transfer:
+                        account_number: XXXXX6678
+                        account_type: SAVING
+                        bank:
+                          name: First Union
+                    action:
+                      id: ACT_2GjnPZynN2bciMlcApl0GSkme7U5xj
+                      type: VERIFY
+                      time_created: '2026-05-27T10:53:55.134Z'
+                      result_code: SUCCESS
+                      app_id: VuT4qLPs98hwVMnGAPkWz3KDIuAumlwz
+                      app_name: ecom_transit_app
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+      summary: Verify
+components:
+  schemas:
+    create_request:
+      type: object
+      x-stoplight:
+        id: gdwwazqbitx2u
+      required:
+        - account_name
+        - channel
+        - currency
+        - reference
+        - country
+        - payment_method
+      properties:
+        account_name:
+          type: string
+          description: A meaningful label for the merchant account set by Global Payments.
+          example: transaction_processing
+          minLength: 1
+          maxLength: 50
+        account_id:
+          x-stoplight:
+            id: mhuorah2695as
+          type: string
+          description: A unique identifier for the merchant account set by Global Payments.
+          example: TRA_86920f927028745yt34d077d88beb29b
+          minLength: 1
+          maxLength: 50
+        channel:
+          type: string
+          description: |
+            Describes whether the transaction was processed in a face to face(CP) scenario or a Customer Not Present (CNP) scenario.
+            * `CP` - A Customer Present transaction is when the payer and the merchant are in direct face to face contact when exchanging payment method information to fulfill a transaction. e.g. in a store and paying at the counter that is attended by a clerk
+            * `CNP` - A Customer NOT Present transaction is when the payer and the merchant are not together when exchanging payment method information to fulfill a transaction. e.g. a transaction executed from a merchant's website or over the phone
+          example: CP
+          enum:
+            - CP
+            - CNP
+        currency:
+          type: string
+          description: The currency of the amount in ISO-4217(alpha-3).
+          example: USD
+          enum:
+            - USD
+            - EUR
+            - CAD
+            - AFN
+            - DZD
+            - ARS
+            - AMD
+            - AWG
+            - AUD
+            - AZN
+            - BSD
+            - BHD
+            - THB
+            - PAB
+            - BBD
+            - BYN
+            - BZD
+            - BMD
+            - VEF
+            - BOB
+            - BRL
+            - BND
+            - BGN
+            - BIF
+            - CVE
+            - CLP
+            - COP
+            - KMF
+            - CDF
+            - NIO
+            - CRC
+            - CUP
+            - CZK
+            - GMD
+            - DKK
+            - MKD
+            - DJF
+            - STD
+            - DOP
+            - VND
+            - XCD
+            - EGP
+            - SVC
+            - ETB
+            - FKP
+            - FJD
+            - HUF
+            - GHS
+            - GIP
+            - HTG
+            - PYG
+            - GNF
+            - GYD
+            - HKD
+            - UAH
+            - ISK
+            - INR
+            - IRR
+            - IQD
+            - JMD
+            - JOD
+            - KES
+            - PGK
+            - HRK
+            - KWD
+            - AOA
+            - MMK
+            - LAK
+            - GEL
+            - LBP
+            - ALL
+            - HNL
+            - SLL
+            - LRD
+            - LYD
+            - SZL
+            - LSL
+            - MGA
+            - MWK
+            - MYR
+            - MUR
+            - MXN
+            - MDL
+            - MAD
+            - MZN
+            - BOV
+            - NGN
+            - ERN
+            - NAD
+            - NPR
+            - ANG
+            - ILS
+            - TWD
+            - NZD
+            - BTN
+            - KPW
+            - NOK
+            - MRO
+            - TOP
+            - PKR
+            - MOP
+            - CUC
+            - UYU
+            - PHP
+            - GBP
+            - BWP
+            - QAR
+            - GTQ
+            - ZAR
+            - OMR
+            - KHR
+            - RON
+            - MVR
+            - IDR
+            - RUB
+            - RWF
+            - SHP
+            - SAR
+            - RSD
+            - SCR
+            - SGD
+            - PEN
+            - SBD
+            - KGS
+            - SOS
+            - TJS
+            - SSP
+            - LKR
+            - XSU
+            - SDG
+            - SRD
+            - SEK
+            - CHF
+            - SYP
+            - BDT
+            - WST
+            - TZS
+            - KZT
+            - TTD
+            - MNT
+            - TND
+            - TRY
+            - TMT
+            - AED
+            - UGX
+            - CLF
+            - COU
+            - UZS
+            - VUV
+            - KRW
+            - YER
+            - JPY
+            - CNY
+            - ZMW
+            - ZWL
+            - PLN
+          minLength: 3
+          maxLength: 3
+        reference:
+          type: string
+          description: Merchant defined field to reference the transaction.
+          example: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+          minLength: 8
+          maxLength: 50
+        country:
+          type: string
+          description: The country in ISO-3166-1(alpha-2 code) format.
+          example: US
+        capture_mode:
+          x-stoplight:
+            id: o37s0cidhjnw9
+          type: string
+          description: |
+            "Indicates whether the transaction is to be captured automatically, later or later using more than 1 partial capture.
+            * `AUTO` - If a transaction is authorized, funds will exchange between the payer and merchant automatically and as soon as possible.
+            * `LATER` - If a transaction is authorized, funds will not exchange between the payer and merchant automatically and will require a subsequent separate action to capture that transaction and start the funding process. Only one successful capture is permitted.
+          example: AUTO
+          enum:
+            - AUTO
+            - LATER
+        stored_credential:
+          type: object
+          x-stoplight:
+            id: gq5jnjh7ah55g
+          properties:
+            model:
+              x-stoplight:
+                id: ftnw7vah8lvrw
+              type: string
+              description: |
+                Indicates the transaction processing model being executed when using stored credentials for merchant initiated transactions.
+                * `UNSCHEDULED` - the transaction is ad hoc or unscheduled. For example a payer visiting a merchant to make purchase using the payment method stored with the merchant.
+                * `RECURRING` - The transaction is a repeat transaction initiated by the merchant and taken using the payment method stored with the merchant, as part of an agreed schedule of transactions.
+                * `SUBSCRIPTION` - The transaction is a repeat transaction initiated by the merchant and taken using the payment method stored with the merchant, as part of an agreed schedule of transactions. The amount taken is based on the usage by the payer of the good or service. for example a monthly mobile phone bill.
+                * `INSTALLMENT` - The transaction is a repeat transaction initiated by the merchant and taken using the payment method stored with the merchant, as part of an agreed schedule of transactions and where the amount is known and agreed in advanced. For example the payment in full of a good in fixed installments over a defined period of time.
+                * `PARTIAL_SHIPMENT` - the transaction is initiated by the merchant to capture payment for a portion of the order that is shipped or fulfilled. Multiple transactions may occur against the same original authorization as goods or services are delivered in parts.
+                * `THIRD_PARTY_INSTALLMENT` - The transaction is initiated by the merchant as part of an installment payment plan administered by a third party provider.
+                * `ISSUER_INSTALLMENT` - The transaction is initiated by the merchant for a payment that has been converted into an installment plan by the card issuer. The merchant processes transactions according to installment terms defined by the issuer.
+              example: RECURRING
+              enum:
+                - UNSCHEDULED
+                - RECURRING
+                - SUBSCRIPTION
+                - INSTALLMENT
+                - PARTIAL_SHIPMENT
+                - THIRD_PARTY
+                - ISSUER_INSTALMENT
+              minLength: 1
+              maxLength: 50
+            reason:
+              x-stoplight:
+                id: dhv2e4ahhd93s
+              type: string
+              description: The reason stored credentials are being used to to create a transaction.
+              example: INCREMENTAL
+              enum:
+                - INCREMENTAL
+                - RESUBMISSION
+                - REAUTHORIZATION
+                - DELAYED
+                - NO_SHOW
+              minLength: 1
+              maxLength: 50
+            sequence:
+              x-stoplight:
+                id: oa79gmeibt9iu
+              type: string
+              description: 'Indicates the order of this transaction in the sequence of a planned, repeating transaction processing model.'
+              example: SUBSEQUENT
+              enum:
+                - FIRST
+                - SUBSEQUENT
+                - LAST
+              minLength: 1
+              maxLength: 50
+        payment_method:
+          type: object
+          x-stoplight:
+            id: a7rzc1bomjn1e
+          properties:
+            id:
+              type: string
+              description: Unique platform generated id used to reference a stored payment method on the platform. Often referred to as the payment method token. This value can be used instead of payment method details such as a card number and expiry date.
+              example: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+              minLength: 1
+              maxLength: 50
+            first_name:
+              type: string
+              description: Specify the first name of the owner of the payment method.
+              example: James
+              maxLength: 50
+            last_name:
+              type: string
+              description: Specify the surname of the owner of the payment method.
+              example: Mason
+              maxLength: 50
+            name:
+              type: string
+              description: The name of the payment method
+              example: John's payment method
+              maxLength: 100
+            entry_mode:
+              type: string
+              description: |
+                Indicates how the payment method information was obtained by the Merchant for this transaction.
+                * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail.
+                * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser.
+                * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only.
+                * `CHIP` - A CP channel entry mode where the payment method information was obtained from a chip. E.g. card is inserted into a device to read the chip.
+                * `SWIPE` - A CP channel entry mode where the payment method information was obtained from swiping a magnetic strip. E.g. card's magnetic strip is swiped through a device to read the card information.
+                * `MANUAL` - A CP channel entry mode where the payment method information was obtained by manually keying the payment method information into the device.
+                * `CONTACTLESS_CHIP` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device. E.g. tap a card on or near a device to exchange card information.
+                * `CONTACTLESS_SWIPE` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device and also swiping the card. E.g. tap a card on or near a device and swipe it through device to exchange card information
+                * `PHONE` - A CNP channel entry mode where the payment method was obtained over the phone.
+                * `MAIL` - A CNP channel entry mode where the payment method was obtained via postal mail.
+                * `PRESENT`- The entry mode cannot be determined but it is a Customer Present transaction.
+                * `UNKNOWN` - The entry mode for this transaction cannot be determined.
+              example: MOTO
+              enum:
+                - MOTO
+                - ECOM
+                - IN_APP
+                - CHIP
+                - SWIPE
+                - MANUAL
+                - CONTACTLESS_CHIP
+                - CONTACTLESS_SWIPE
+                - PHONE
+                - MAIL
+            fingerprint_mode:
+              type: string
+              description: |
+                Indicates whether to execute the fingerprint signature functionality.
+                *`ALWAYS` - Always check and create the fingerprint value regardless of the result of the card authorization.
+                *`ON_SUCCESS` - Always check and create the fingerprint value when the card authorization is successful.
+              enum:
+                - ALWAYS
+                - ON_SUCCESS
+              minLength: 1
+              maxLength: 50
+            storage_mode:
+              x-stoplight:
+                id: ex52g531hasfv
+              type: string
+              description: |
+                Indicates whether to store the card as part of a transaction.
+                * `ALWAYS` - The card information is always stored irrespective of whether the payment method authorization was successful or not.
+                * `ON_SUCCESS` - The card information is only stored if the payment method authorization was successful.
+              example: ALWAYS
+              enum:
+                - ALWAYS
+                - ON_SUCCESS
+              minLength: 1
+              maxLength: 50
+            encryption:
+              x-stoplight:
+                id: v1swl7wldsdm8
+              type: object
+              properties:
+                method:
+                  type: string
+                  description: |
+                    Indicates the encryption method used when sending encrypted card data.
+                    *`KTB` - Indicates Key Transmission Block is being used
+                    *`KSN` - Indicates Key Serial Number is being used
+                    *`RSA_2048_OAEP_SHA_512` - Indicates RSA algorithm is being used with OAEP SHA 512 padding.
+                  example: KTB
+                  enum:
+                    - KTB
+                    - KSN
+                    - RSA_2048_OAEP_SHA_512
+                  minLength: 1
+                  maxLength: 50
+                version:
+                  type: string
+                  description: The version of encryption being used. It is in the form of a two digit value. For example 05 or 06.
+                  example: '06'
+                  minLength: 1
+                  maxLength: 50
+                info:
+                  type: string
+                  description: |
+                    The encryption key id info used when sending encrypted data.
+                    If encryption.method is
+                    *`KTB` then it is the Key Transmission Block key id value,
+                    *`KSN` then it is the Key Serial Number key id value,
+                    *`RSA` then it is the RSA key id value base64 encoded.
+                  minLength: 1
+                  maxLength: 2000
+                type:
+                  x-stoplight:
+                    id: 3lmw49m6d7hf9
+                  type: string
+                  description: |
+                    Indicates the encryption encoding format used to encrypt the data.
+                    *`BINARY` - Indicates data is binary encoded.
+                    *`ASCII` - Indicates data is encoded as ASCII.
+                  example: ASCII
+                  enum:
+                    - BINARY
+                    - ASCII
+            authentication:
+              type: object
+              x-stoplight:
+                id: 0452dkxn7ew19
+              properties:
+                id:
+                  type: string
+                  description: A unique identifier that is used to identify and reference an instance of this resource. It is generated by Global Payments to identify the authentication details (3DS data) used with this transaction.
+                  example: AUT_6a061b51-6e7a-4200-9d8c-01be5e26a5bb
+                  minLength: 1
+                  maxLength: 50
+                three_ds:
+                  type: object
+                  x-stoplight:
+                    id: e736rjtscd2z1
+                  properties:
+                    message_version:
+                      type: string
+                      description: Indicates the version of 3D Secure used.
+                      minLength: 1
+                      maxLength: 50
+                    eci:
+                      type: string
+                      description: An indication of the degree of the authentication and liability shift obtained for this transaction. It is returned after the 3D Secure process has completed.
+                      minLength: 1
+                      maxLength: 5
+                    value:
+                      type: string
+                      description: The authentication value created as part of the 3D Secure process.
+                      minLength: 1
+                      maxLength: 50
+                    server_trans_ref:
+                      type: string
+                      description: The reference created by the 3DSecure provider to identify the specific authentication attempt.
+                      minLength: 1
+                      maxLength: 50
+                    ds_trans_ref:
+                      type: string
+                      description: The reference created by the 3DSecure Directory Server to identify the specific authentication attempt.
+                      minLength: 1
+                      maxLength: 50
+                    exempt_status:
+                      type: string
+                      description: Indicates if any exemptions apply to this transaction.
+                      example: LOW_VALUE
+                      enum:
+                        - LOW_VALUE
+                        - TRANSACTION_RISK_ANALYSIS
+                        - TRUSTED_MERCHANT
+                        - SECURE_CORPORATE_PAYMENT
+                        - SCA_DELEGATION
+                      minLength: 1
+                      maxLength: 50
+            card:
+              type: object
+              x-stoplight:
+                id: joxqc4s2a2yn2
+              properties:
+                funding:
+                  x-stoplight:
+                    id: a43g3aptjpfep
+                  type: string
+                  description: |
+                    Indicates how the card is funded:
+                    * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount.
+                    * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
+                    * `FOOD_STAMP` - indicates the card is an, Electronic Benefits Transfer, for food stamps.
+                    * `CASH_BENEFITS` - indicates the card is an, Electronic Benefits Transfer, for cash benefits.
+                    * `PREPAID` - indicates the card is a prepaid card where the funds are loaded to the card account to fulfill the transaction amount. Unlike a debit card, a prepaid is not linked to a bank account.
+                  example: CREDIT
+                  enum:
+                    - DEBIT
+                    - CREDIT
+                    - CASH_BENEFITS
+                    - FOOD_STAMP
+                    - PREPAID
+                  minLength: 1
+                  maxLength: 50
+                number:
+                  type: string
+                  description: The card account number used to authorize the transaction. Also known as PAN.
+                  example: '4263970000005262'
+                  minLength: 1
+                  maxLength: 50
+                expiry_month:
+                  type: string
+                  description: The 2 digit expiry date month of the card.
+                  example: '05'
+                  minLength: 2
+                  maxLength: 2
+                expiry_year:
+                  type: string
+                  description: The 2 digit expiry date year of the card.
+                  example: '25'
+                  minLength: 2
+                  maxLength: 2
+                track:
+                  type: string
+                  description: Data from magnetic stripe of a card
+                  minLength: 1
+                  maxLength: 1000
+                pin_block:
+                  x-stoplight:
+                    id: v9hplpuq4x05i
+                  type: string
+                  description: 'Contains the pin block info, relating to the pin code the Payer entered.'
+                  minLength: 1
+                  maxLength: 50
+                cvv:
+                  type: string
+                  description: The numeric value printed on the physical card.
+                  example: '852'
+                  minLength: 3
+                  maxLength: 4
+                cvv_indicator:
+                  type: string
+                  description: |
+                    Card Verification Value Indicator sent by the Merchant indicating the CVV availability.
+                    *`ILLEGIBLE` - indicates the cvv is present but cannot be read.
+                    *`NOT_PRESENT` - indicates the cvv is not present on the card.
+                    *`PRESENT` - indicates the cvv is present.
+                  example: PRESENT
+                  enum:
+                    - ILLEGIBLE
+                    - NOT_PRESENT
+                    - PRESENT
+                  maxLength: 50
+                avs_address:
+                  type: string
+                  description: First line of the address associated with the card.
+                  example: Apt 123
+                  maxLength: 50
+                avs_postal_code:
+                  type: string
+                  description: Postal code of the address associated with the card.
+                  example: TGX562
+                  maxLength: 50
+                decryption_required:
+                  x-stoplight:
+                    id: 4p9o51wy8jv3l
+                  type: string
+                  description: Indicates whether Global Payments must decrypt the merchant’s encrypted data to process the transaction.
+                  example: 'YES'
+                  enum:
+                    - 'YES'
+                    - 'NO'
+                network_token:
+                  x-stoplight:
+                    id: nh0h4tbd3y3kq
+                  type: string
+                  description: 'The network token,provided by the brands as a more secure alternative to the card number.'
+                network_token_expiry_month:
+                  x-stoplight:
+                    id: ej1eudxdsm063
+                  type: string
+                  description: The 2 digit expiry date month of the network token.
+                  example: '12'
+                network_token_expiry_year:
+                  x-stoplight:
+                    id: 5rxcmm7gfsvog
+                  type: string
+                  description: The 2 digit expiry date year of the network token.
+                  example: '27'
+                eci:
+                  x-stoplight:
+                    id: qdo9dg0wnr4vz
+                  type: string
+                  description: This is the cryptogram eci that is needed to process a CIT Network Tokenization request with 3DSecure
+                  example: '5'
+                  maxLength: 5
+                cryptogram:
+                  x-stoplight:
+                    id: hvmdz2zreotvd
+                  type: string
+                  description: This is the cryptogram that is needed to process a CIT Network Tokenization request
+                  example: AwAAAAABI3p6kP8AAABMgkwAAAA=
+                brand_reference:
+                  x-stoplight:
+                    id: 0e7mcfvemhrli
+                  type: string
+                  description: The unique reference created by the brands/schemes to uniquely identify the transaction.
+                  example: '000000321000010'
+                  maxLength: 50
+            bank_transfer:
+              type: object
+              x-stoplight:
+                id: ihchh3m2o6vxn
+              properties:
+                account_number:
+                  x-stoplight:
+                    id: 5cdshdpwp64f3
+                  type: string
+                  description: The number or reference for the payer's bank account.
+                  example: '23452423'
+                account_type:
+                  x-stoplight:
+                    id: udavy6yxdh5z6
+                  type: string
+                  description: The type of bank account associated with the payer's bank account.
+                  example: CHECKING
+                  enum:
+                    - CHECKING
+                    - SAVING
+                check_reference:
+                  x-stoplight:
+                    id: 4z1x9hxl6obnf
+                  type: string
+                  description: The number or reference for the check.
+                  example: '879987767'
+                verification_level:
+                  x-stoplight:
+                    id: 2x1phibvs08zb
+                  type: string
+                  description: Determines the level at which the ACH account is verified by the host system.
+                  example: LEVEL_1
+                  enum:
+                    - LEVEL_1
+                    - LEVEL_2
+                    - LEVEL_3
+                bank:
+                  type: object
+                  x-stoplight:
+                    id: ahgrba9yno2ww
+                  properties:
+                    code:
+                      x-stoplight:
+                        id: hsajsafy8009x
+                      type: string
+                      description: The local identifier code for the bank.
+                    name:
+                      x-stoplight:
+                        id: 3359vruuqfs8v
+                      type: string
+                      description: The name of the bank.
+        payer:
+          type: object
+          x-stoplight:
+            id: nt7k95w6nmh56
+          properties:
+            first_name:
+              x-stoplight:
+                id: m9kbkjd0xoqqh
+              type: string
+              description: The first name of the Payer
+              example: John
+              minLength: 1
+              maxLength: 50
+            last_name:
+              x-stoplight:
+                id: cnol5fft0vt9b
+              type: string
+              description: The last name of the Payer
+              example: James
+              minLength: 1
+              maxLength: 50
+            name:
+              x-stoplight:
+                id: h5abv4up1b71k
+              type: string
+              description: The full name of the payer.
+              example: John Doe
+              minLength: 1
+              maxLength: 50
+            reference:
+              x-stoplight:
+                id: 61uz3x9lp517e
+              type: string
+              description: An integrator's reference to the payer.
+              example: 45yt34d077d88beb29b
+              minLength: 1
+              maxLength: 50
+            email:
+              x-stoplight:
+                id: eg4pzzheorf6w
+              type: string
+              description: The email address of the payer.
+              example: abc@globalpayments.com
+              minLength: 1
+              maxLength: 50
+            'landline_phone ':
+              x-stoplight:
+                id: cuwoegqh71tb8
+              type: string
+              description: The landline phone number.
+              example: 1234567890
+            mobile_phone:
+              x-stoplight:
+                id: i5bys7hz6fswk
+              type: string
+              description: The mobile phone number.
+              example: '1234567890'
+            home_phone:
+              type: object
+              x-stoplight:
+                id: w7n0dramijd1n
+              properties:
+                country_code:
+                  x-stoplight:
+                    id: j2kkdhhgpwaxw
+                  type: string
+                  description: The country in ISO-3166-1(alpha-2 code) format.
+                  example: US
+                  minLength: 1
+                  maxLength: 255
+                subscriber_number:
+                  x-stoplight:
+                    id: hggfiy7c1q25e
+                  type: string
+                  description: The phone number.
+                  minLength: 1
+                  maxLength: 50
+            work_phone:
+              type: object
+              x-stoplight:
+                id: a4p73kwzagls0
+              properties:
+                country_code:
+                  x-stoplight:
+                    id: 1gvxjpv29uxpo
+                  type: string
+                  description: The country in ISO-3166-1(alpha-2 code) format.
+                  example: US
+                  minLength: 1
+                  maxLength: 255
+                subscriber_number:
+                  x-stoplight:
+                    id: rw76y36oukdw3
+                  type: string
+                  description: The phone number.
+                  minLength: 1
+                  maxLength: 50
+            date_of_birth:
+              x-stoplight:
+                id: 4tfkkv33q29ev
+              type: string
+              description: The date of birth of the payer
+            billing_address:
+              type: object
+              x-stoplight:
+                id: ya9ktk3vt9ddn
+              properties:
+                line_1:
+                  x-stoplight:
+                    id: 5akdfdlz6h5pi
+                  type: string
+                  description: First line of the address.
+                  example: 123 Merchant Street
+                  minLength: 1
+                  maxLength: 255
+                line_2:
+                  x-stoplight:
+                    id: fszhtmz92f9oy
+                  type: string
+                  description: Second line of the address.
+                  example: Suite 2
+                  maxLength: 255
+                line_3:
+                  x-stoplight:
+                    id: q1gzywb4wuyqk
+                  type: string
+                  description: Third line of the address.
+                  example: foyer
+                  maxLength: 255
+                city:
+                  x-stoplight:
+                    id: vuzvi0ynkp2z2
+                  type: string
+                  description: The city associated with the address.
+                  example: Beverly Hills
+                  minLength: 1
+                  maxLength: 255
+                state:
+                  x-stoplight:
+                    id: 9e4abjbcnfhew
+                  type: string
+                  description: 'The state or region of the address. ISO 3166-2 minus the country code itself. For example, US Illinois = IL, or in the case of GB counties Wiltshire = WI or Aberdeenshire = ABD'
+                  example: CA
+                  minLength: 1
+                  maxLength: 255
+                postal_code:
+                  x-stoplight:
+                    id: b6bp48qapbw6n
+                  type: string
+                  description: The postal code of the address.
+                  example: '90210'
+                  minLength: 1
+                  maxLength: 255
+                country:
+                  x-stoplight:
+                    id: pziuurhq3a5nb
+                  type: string
+                  description: The country in ISO-3166-1(alpha-2 code) format.
+                  example: US
+                  minLength: 1
+                  maxLength: 255
+        device:
+          type: object
+          x-stoplight:
+            id: pxnuwlz9w2t9v
+          properties:
+            type:
+              x-stoplight:
+                id: jj91znmtcrrpc
+              type: string
+              description: |
+                Indicates the type of physical device used to process the transaction.
+                * `MOBILE_POS` - Mobile device with no add-on hardware.
+                * `MOBILE_POS_PLUS_HARDWARE` - Mobile device with add-on hardware.
+                * `MOBILE_POS_PLUS_DONGLE` - Dedicated mPOS Terminal with PCI compliant dongle.
+                * `DONGLE_PIN` - Dongle with software-based application that supports PIN entry on glass.
+                * `MOBILE_POS_PIN` - Off the shelf mobile device with software-based application that supports PIN entry on glass.
+                * 'OFF_THE_SHELF' - Off the shelf mobile device"
+              example: MOBILE_POS
+              enum:
+                - MOBILE_POS
+                - MOBILE_POS_PLUS_HARDWARE
+                - MOBILE_POS_PLUS_DONGLE
+                - DONGLE_PIN
+                - MOBILE_POS_PIN
+                - OFF_THE_SHELF
+            reference:
+              x-stoplight:
+                id: ew1vz6tf7x1d0
+              type: string
+              description: The integrator submitted reference or identifier for the device.
+              example: DEVICE-001
+            capabilities:
+              x-stoplight:
+                id: dqat1pjol5xoc
+              type: object
+              properties:
+                entry_modes:
+                  x-stoplight:
+                    id: 3jh40kjzv5xno
+                  type: array
+                  description: Describes the entry mode capabilities a device has.
+                  example:
+                    - CHIP
+                  items:
+                    type: string
+                    enum:
+                      - CHIP
+                      - CONTACTLESS
+                      - MANUAL
+                      - SWIPE
+                      - CONTACTLESS_SWIPE
+                      - OPTICAL_CHARACTER_READER
+                      - UNKNOWN
+                  minLength: 1
+                  maxLength: 50
+                payer_verifications:
+                  x-stoplight:
+                    id: eg002inywnp9w
+                  type: array
+                  description: Describes the capabilities a device has to verify a payer.
+                  example:
+                    - PINPAD
+                  items:
+                    type: string
+                    enum:
+                      - NONE
+                      - PINPAD
+                      - SIGNATURE_ANALYSIS
+                      - NO_SINGATURE_ANALYSIS
+                      - PAYER_DEVICE
+                      - CONTACTLESS_SIGNATURE
+                      - OTHER
+                      - UNKNOWN
+                  minLength: 1
+                  maxLength: 50
+                mobile:
+                  x-stoplight:
+                    id: 8jnggzlc427bb
+                  type: array
+                  description: Describes the mobile features a device has.
+                  example:
+                    - INTEGRATED_CARD_READER
+                  items:
+                    type: string
+                    enum:
+                      - INTEGRATED_CARD_READER
+                      - SEPARATE_CARD_READER
+                      - OFF_THE_SHELF
+                      - SOFTWARE_BASED_PIN_ENTRY
+                  minLength: 1
+                  maxLength: 50
+                enabled_response:
+                  x-stoplight:
+                    id: lg25tp7qwkc10
+                  type: array
+                  description: Describes the data the device can process when it receives a response for a card authorization.
+                  example:
+                    - AVS
+                  items:
+                    type: string
+                    enum:
+                      - AVS
+                      - CVV
+                      - BRAND_REFERENCE
+                      - MASKED_NUMBER_LAST4
+                  minLength: 1
+                  maxLength: 50
+                authorization_modes:
+                  x-stoplight:
+                    id: bb2crontioh8x
+                  type: array
+                  description: Describes whether the device can process partial authorizations.
+                  example:
+                    - PARTIAL
+                  items:
+                    type: string
+                    enum:
+                      - PARTIAL
+                      - ALTERNATIVE
+                  minLength: 1
+                  maxLength: 50
+                attendance_modes:
+                  x-stoplight:
+                    id: 4vjw3haqwzou0
+                  type: array
+                  description: Indicates whether the device is attended or not.
+                  example:
+                    - ATTENDED
+                  items:
+                    type: string
+                    enum:
+                      - ATTENDED
+                      - UNATTENDED
+                  minLength: 1
+                  maxLength: 50
+                fraud:
+                  x-stoplight:
+                    id: 35hbzpeert885
+                  type: array
+                  description: Describes the instruction a device can indicate to the clerk in the case of fraud.
+                  example:
+                    - PICK_UP_CARD
+                  items:
+                    type: string
+                    enum:
+                      - PICK_UP_CARD
+                  minLength: 1
+                  maxLength: 50
+                display_line_count:
+                  x-stoplight:
+                    id: 5gsja3qtv6iem
+                  type: number
+                  description: The number of lines that can be used to display information on the device.
+                  minimum: 1
+                  maximum: 50
+                location:
+                  x-stoplight:
+                    id: p9zvlenckqxju
+                  type: array
+                  description: |
+                    Describes the location where the device is being used.
+                    * `ON_MERCHANT_PREMISIS` - The transaction took place on the merchant's premesis. This value should be used for EMV contact transactions and must be provided in conjuction with an attendance_mode.
+                    * `OFF_MERCHANT_PREMISIS` - The transaction took place away from the merchant's premesis. This value should be used for EMV contact transactions and must be provided in conjuction with an attendance_mode.
+                    * `ON_PAYER_PREMISIS` - The transaction took place on the payer's premesis. This value can be used for EMV contact or EMV contactless transactions and must be provided in conjuction with an attendance_mode.
+                    * `OFF_PAYER_PREMISIS` - The transaction took place away from the payer's premesis. This value can be used for EMV contact or EMV contactless transactions and must be provided in conjuction with an attendance_mode.
+                    * `ON_MERCHANT_PREMISES_MPOS` - The transaction took place on the merchant's premesis, using the merchant's mobile POS solution. Attendance_mode should not be sent when providing this location.
+                    * `OFF_MERCHANT_PREMISES_MPOS` - The transaction took place away from the merchant's premesis, and used the merchant's mobile POS solution. Attendance_mode should not be sent when providing this location.
+                    * `ON_MERCHANT_PREMISES_PAYER_POS` - The transaction took place away from the merchant's premesis, and used the merchant's mobile POS solution. Attendance_mode should not be sent when providing this location.
+                    * `OFF_MERCHANT_PREMISES_PAYER_POS` - The transaction took place away from the merchant's premesis, and used the merchant's mobile POS solution. Attendance_mode should not be sent when providing this location.
+                    * `UNKNOWN` - The transaction took place at an unknown location.
+                  example:
+                    - ON_MERCHANT_PREMISIS
+                  items:
+                    type: string
+                    enum:
+                      - ON_MERCHANT_PREMISES
+                      - OFF_MERCHANT_PREMISES
+                      - UNKNOWN
+                      - ON_PAYER_PREMISES
+                      - OFF_PAYER_PREMISES
+                      - OFF_MERCHANT_PREMISES_MPOS
+                      - ON_MERCHANT_PREMISES_MPOS
+                      - OFF_MERCHANT_PREMISES_PAYER_POS
+                  minLength: 1
+                  maxLength: 50
+                output:
+                  x-stoplight:
+                    id: knc3v78ae136e
+                  type: string
+                  description: |
+                    Indicates the output capabilities of the device.
+                    * `NONE` - The device has no output capability.
+                    * `PRINT` - The device has the ability to print.
+                    * `DISPLAY` - The device has display capability.
+                    * `PRINT_AND_DISPLAY` - The device has print and display capability.
+                    * `UNKNOWN` - The device's output capability is unknown.
+                  example: PRINT
+                  enum:
+                    - NONE
+                    - PRINT
+                    - DISPLAY
+                    - PRINT_AND_DISPLAY
+                    - UNKNOWN
+                  minLength: 1
+                  maxLength: 50
+                card_capture:
+                  x-stoplight:
+                    id: 7yozhrt4yvvzi
+                  type: string
+                  description: Indicates if the device is capable of pulling the card into the device while the transaction is taking place
+                  example: 'NO'
+                  enum:
+                    - 'YES'
+                    - 'NO'
+                  minLength: 1
+                  maxLength: 50
+                max_pin_count:
+                  x-stoplight:
+                    id: gj752w33kue33
+                  type: string
+                  description: Indicates the maximum accepted length for PIN number.
+                  example: NOT_SUPPORTED
+                  enum:
+                    - UNKNOWN
+                    - NOT_SUPPORTED
+                    - '4'
+                    - '5'
+                    - '6'
+                    - '7'
+                    - '8'
+                    - '9'
+                    - '10'
+                    - '11'
+                    - '12'
+                  minLength: 1
+                  maxLength: 50
+                card_update:
+                  x-stoplight:
+                    id: dhzo5k68ddv52
+                  type: string
+                  description: This field indicates the ability of the device and software to update or change the card information
+                  example: 'NO'
+                  enum:
+                    - 'YES'
+                    - 'NO'
+                  minLength: 1
+                  maxLength: 50
+        initiator:
+          x-stoplight:
+            id: qrs8d73epihfw
+          type: string
+          description: |
+            Indicates whether the Merchant or the Payer initiated the creation of a transaction.
+            * `PAYER` - The transaction was initiated by the customer who is paying the merchant.
+            * `MERCHANT` - The transaction was initiated by the merchant, who is getting paid by the payer.
+          example: PAYER
+          enum:
+            - PAYER
+            - MERCHANT
+          minLength: 1
+          maxLength: 50
+        additional_merchant_details:
+          type: object
+          x-stoplight:
+            id: 3fjy5kudtv2fo
+          properties:
+            address:
+              type: object
+              x-stoplight:
+                id: x9wzf0rm2u621
+              properties:
+                line_1:
+                  x-stoplight:
+                    id: e3ihibxxm4f4a
+                  type: string
+                  description: 'Merchant''s street address, including street number, street name, and location identifiers (e.g., building or unit number).'
+                  example: '123 Rose St, ABC Towers'
+                  minLength: 1
+                  maxLength: 25
+            business_phone:
+              x-stoplight:
+                id: h5u7cyjbyxshj
+              type: string
+              description: The phone number of the Merchant.
+              example: '9876548710'
+              minLength: 1
+              maxLength: 16
+            inquiry_phone:
+              x-stoplight:
+                id: diisrvcd6fyhp
+              type: string
+              description: The customer care number of the Merchant.
+              example: '1800888888'
+              minLength: 1
+              maxLength: 16
+            url:
+              x-stoplight:
+                id: 91we417vf6vk2
+              type: string
+              description: The url address of the Merchant.
+              example: www.xyz.com
+              minLength: 1
+              maxLength: 30
+    create_response:
+      type: object
+      x-stoplight:
+        id: 2ejczafkfp0s5
+      properties:
+        id:
+          type: string
+          description: A unique identifier generated by Global Payments to identify a verification
+          example: VER_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+          minLength: 1
+          maxLength: 50
+        time_created:
+          type: string
+          description: Time indicating when the object was created in ISO-8601 format.
+          example: '2021-05-03T21:23:39.718Z'
+          format: date-time
+        status:
+          type: string
+          description: Indicates where a resource object is in its life-cycle.
+          example: VERIFIED
+          enum:
+            - VERIFIED
+            - NOT_VERIFIED
+        channel:
+          type: string
+          description: |
+            Describes whether the transaction was processed in a face to face(CP) scenario or a Customer Not Present (CNP) scenario.
+            * `CP` - A Customer Present transaction is when the payer and the merchant are in direct face to face contact when exchanging payment method information to fulfill a transaction. e.g. in a store and paying at the counter that is attended by a clerk
+            * `CNP` - A Customer NOT Present transaction is when the payer and the merchant are not together when exchanging payment method information to fulfill a transaction. e.g. a transaction executed from a merchant's website or over the phone
+          example: CP
+          enum:
+            - CP
+            - CNP
+        type:
+          x-stoplight:
+            id: 03k6ecyw2u69d
+          type: string
+          description: |
+            Indicates the type of transaction.
+            `VERIFICATION` - An attempt to verify a payment method without moving funds.
+          example: VERIFICATION
+          default: VERIFICATION
+          enum:
+            - VERIFICATION
+          minLength: 1
+          maxLength: 50
+        currency:
+          type: string
+          description: The currency of the amount in ISO-4217(alpha-3).
+          example: USD
+          enum:
+            - USD
+            - EUR
+            - CAD
+            - AFN
+            - DZD
+            - ARS
+            - AMD
+            - AWG
+            - AUD
+            - AZN
+            - BSD
+            - BHD
+            - THB
+            - PAB
+            - BBD
+            - BYN
+            - BZD
+            - BMD
+            - VEF
+            - BOB
+            - BRL
+            - BND
+            - BGN
+            - BIF
+            - CVE
+            - CLP
+            - COP
+            - KMF
+            - CDF
+            - NIO
+            - CRC
+            - CUP
+            - CZK
+            - GMD
+            - DKK
+            - MKD
+            - DJF
+            - STD
+            - DOP
+            - VND
+            - XCD
+            - EGP
+            - SVC
+            - ETB
+            - FKP
+            - FJD
+            - HUF
+            - GHS
+            - GIP
+            - HTG
+            - PYG
+            - GNF
+            - GYD
+            - HKD
+            - UAH
+            - ISK
+            - INR
+            - IRR
+            - IQD
+            - JMD
+            - JOD
+            - KES
+            - PGK
+            - HRK
+            - KWD
+            - AOA
+            - MMK
+            - LAK
+            - GEL
+            - LBP
+            - ALL
+            - HNL
+            - SLL
+            - LRD
+            - LYD
+            - SZL
+            - LSL
+            - MGA
+            - MWK
+            - MYR
+            - MUR
+            - MXN
+            - MDL
+            - MAD
+            - MZN
+            - BOV
+            - NGN
+            - ERN
+            - NAD
+            - NPR
+            - ANG
+            - ILS
+            - TWD
+            - NZD
+            - BTN
+            - KPW
+            - NOK
+            - MRO
+            - TOP
+            - PKR
+            - MOP
+            - CUC
+            - UYU
+            - PHP
+            - GBP
+            - BWP
+            - QAR
+            - GTQ
+            - ZAR
+            - OMR
+            - KHR
+            - RON
+            - MVR
+            - IDR
+            - RUB
+            - RWF
+            - SHP
+            - SAR
+            - RSD
+            - SCR
+            - SGD
+            - PEN
+            - SBD
+            - KGS
+            - SOS
+            - TJS
+            - SSP
+            - LKR
+            - XSU
+            - SDG
+            - SRD
+            - SEK
+            - CHF
+            - SYP
+            - BDT
+            - WST
+            - TZS
+            - KZT
+            - TTD
+            - MNT
+            - TND
+            - TRY
+            - TMT
+            - AED
+            - UGX
+            - CLF
+            - COU
+            - UZS
+            - VUV
+            - KRW
+            - YER
+            - JPY
+            - CNY
+            - ZMW
+            - ZWL
+            - PLN
+          minLength: 3
+          maxLength: 3
+        country:
+          type: string
+          description: The country in ISO-3166-1(alpha-2 code) format.
+          example: US
+        merchant_id:
+          type: string
+          description: A unique identifier for the merchant set by Global Payments.
+          example: MER_c4c0df11039c48a9b63701adeaa296c3
+          minLength: 1
+          maxLength: 50
+        merchant_name:
+          type: string
+          description: A meaningful label for the merchant set by Global Payments.
+          example: Sandbox_merchant_2
+          minLength: 1
+          maxLength: 50
+        account_id:
+          type: string
+          description: A unique identifier for the merchant account set by Global Payments.
+          example: TRA_86920f927028745yt34d077d88beb29b
+          minLength: 1
+          maxLength: 50
+        account_name:
+          type: string
+          description: A meaningful label for the merchant account set by Global Payments.
+          example: transaction_processing
+          minLength: 1
+          maxLength: 50
+        reference:
+          type: string
+          description: Merchant defined field to reference the transaction.
+          example: becf9f3e-4d33-459c-8ed2-0c4affc9555e
+          minLength: 8
+          maxLength: 50
+        stored_credential:
+          type: object
+          x-stoplight:
+            id: y9dl6yy5uiioe
+          properties:
+            model:
+              x-stoplight:
+                id: 2y0ep2261p5g8
+              type: string
+              description: |
+                Indicates the transaction processing model being executed when using stored credentials for merchant initiated transactions.
+                * `UNSCHEDULED` - the transaction is ad hoc or unscheduled. For example a payer visiting a merchant to make purchase using the payment method stored with the merchant.
+                * `RECURRING` - The transaction is a repeat transaction initiated by the merchant and taken using the payment method stored with the merchant, as part of an agreed schedule of transactions.
+                * `SUBSCRIPTION` - The transaction is a repeat transaction initiated by the merchant and taken using the payment method stored with the merchant, as part of an agreed schedule of transactions. The amount taken is based on the usage by the payer of the good or service. for example a monthly mobile phone bill.
+                * `INSTALLMENT` - The transaction is a repeat transaction initiated by the merchant and taken using the payment method stored with the merchant, as part of an agreed schedule of transactions and where the amount is known and agreed in advanced. For example the payment in full of a good in fixed installments over a defined period of time.
+                * `PARTIAL_SHIPMENT` - the transaction is initiated by the merchant to capture payment for a portion of the order that is shipped or fulfilled. Multiple transactions may occur against the same original authorization as goods or services are delivered in parts.
+                * `THIRD_PARTY_INSTALLMENT` - The transaction is initiated by the merchant as part of an installment payment plan administered by a third party provider.
+                * `ISSUER_INSTALLMENT` - The transaction is initiated by the merchant for a payment that has been converted into an installment plan by the card issuer. The merchant processes transactions according to installment terms defined by the issuer.
+              example: RECURRING
+              enum:
+                - UNSCHEDULED
+                - RECURRING
+                - SUBSCRIPTION
+                - INSTALLMENT
+                - PARTIAL_SHIPMENT
+                - THIRD_PARTY
+                - ISSUER_INSTALMENT
+              minLength: 1
+              maxLength: 50
+            reason:
+              x-stoplight:
+                id: zqiu62qnwrkdd
+              type: string
+              description: The reason stored credentials are being used to to create a transaction.
+              example: INCREMENTAL
+              enum:
+                - INCREMENTAL
+                - RESUBMISSION
+                - REAUTHORIZATION
+                - DELAYED
+                - NO_SHOW
+              minLength: 1
+              maxLength: 50
+            sequence:
+              x-stoplight:
+                id: pubj0k95clk51
+              type: string
+              description: 'Indicates the order of this transaction in the sequence of a planned, repeating transaction processing model.'
+              example: SUBSEQUENT
+              enum:
+                - FIRST
+                - SUBSEQUENT
+                - LAST
+              minLength: 1
+              maxLength: 50
+        payment_method:
+          type: object
+          properties:
+            id:
+              type: string
+              description: Unique platform generated id used to reference a stored payment method on the platform. Often referred to as the payment method token. This value can be used instead of payment method details such as a card number and expiry date.
+              example: PMT_31087d9c-e68c-4389-9f13-39378e166ea5
+              minLength: 1
+              maxLength: 50
+            result:
+              type: string
+              description: Result code from the payment method provider
+            message:
+              type: string
+              description: Result message from the payment method provider corresponding to the result code.
+            entry_mode:
+              type: string
+              description: |
+                Indicates how the payment method information was obtained by the Merchant for this transaction.
+                * `MOTO` - A CNP channel entry mode where the payment method information was obtained over the phone or via postal mail.
+                * `ECOM` - A CNP channel entry mode where the payment method was obtained via a browser.
+                * `IN_APP` - A CNP channel entry mode where the payment method was obtained via an application and applies to digital wallets only.
+                * `CHIP` - A CP channel entry mode where the payment method information was obtained from a chip. E.g. card is inserted into a device to read the chip.
+                * `SWIPE` - A CP channel entry mode where the payment method information was obtained from swiping a magnetic strip. E.g. card's magnetic strip is swiped through a device to read the card information.
+                * `MANUAL` - A CP channel entry mode where the payment method information was obtained by manually keying the payment method information into the device.
+                * `CONTACTLESS_CHIP` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device. E.g. tap a card on or near a device to exchange card information.
+                * `CONTACTLESS_SWIPE` - A CP channel entry mode where the payment method information was obtained by bringing the payment method to close proximity of a device and also swiping the card. E.g. tap a card on or near a device and swipe it through device to exchange card information
+                * `PHONE` - A CNP channel entry mode where the payment method was obtained over the phone.
+                * `MAIL` - A CNP channel entry mode where the payment method was obtained via postal mail.
+                * `PRESENT`- The entry mode cannot be determined but it is a Customer Present transaction.
+                * `UNKNOWN` - The entry mode for this transaction cannot be determined.
+              example: MOTO
+              enum:
+                - MOTO
+                - ECOM
+                - IN_APP
+                - CHIP
+                - SWIPE
+                - MANUAL
+                - CONTACTLESS_CHIP
+                - CONTACTLESS_SWIPE
+                - PHONE
+                - MAIL
+            fingerprint_presence_indicator:
+              type: string
+              description: |
+                If enabled, this field indicates whether the payment method has been seen before or is new.
+                *`EXISTS` - Indicates that the payment method was seen on the platform before by this merchant.
+                *`NEW `- Indicates that the payment method was not seen on the platform before by this merchant.
+              enum:
+                - EXISTS
+                - NEW
+            fingerprint:
+              type: string
+              description: 'If enabled, this field contains the unique fingerprint signature for that payment method for that merchant. If the payment method is seen again this same value is generated. For cards the primary account number is checked only. The expiry date or the CVV is not used for this check.'
+            card:
+              type: object
+              x-stoplight:
+                id: 3e8qjnhpg38rv
+              properties:
+                funding:
+                  type: string
+                  description: |
+                    Indicates how the card is funded:
+                    * `DEBIT` - indicates the card is a debit card where the funds may be present in an account to fulfill the transaction amount.
+                    * `CREDIT` - indicates the card is a credit card where the funds may be available on credit to the payer to fulfill the transaction amount.
+                    * `FOOD_STAMP` - indicates the card is an, Electronic Benefits Transfer, for food stamps.
+                    * `CASH_BENEFITS` - indicates the card is an, Electronic Benefits Transfer, for cash benefits.
+                    * `PREPAID` - indicates the card is a prepaid card where the funds are loaded to the card account to fulfill the transaction amount. Unlike a debit card, a prepaid is not linked to a bank account.
+                  example: CREDIT
+                  enum:
+                    - DEBIT
+                    - CREDIT
+                    - CASH_BENEFITS
+                    - FOOD_STAMP
+                    - PREPAID
+                  minLength: 1
+                  maxLength: 50
+                masked_number_last4:
+                  type: string
+                  description: Masked card number with last 4 digits.
+                  example: XXXXXXXXXXXX7025
+                  minLength: 12
+                  maxLength: 50
+                brand:
+                  type: string
+                  description: Indicates the card brand that issued the card.
+                  example: VISA
+                  enum:
+                    - VISA
+                    - MASTERCARD
+                    - AMEX
+                    - DINERS
+                    - DISCOVER
+                    - JCB
+                    - CUP
+                brand_reference:
+                  type: string
+                  description: The unique reference created by the brands/schemes to uniquely identify the transaction.
+                  example: '000000321000010'
+                  maxLength: 50
+                cvv_result:
+                  type: string
+                  description: The result of the CVV check.
+                  example: MATCHED
+                  enum:
+                    - MATCHED
+                    - NOT_MATCHED
+                    - NOT_CHECKED
+                avs_address_result:
+                  type: string
+                  description: The result of the AVS address check.
+                  example: MATCHED
+                  enum:
+                    - MATCHED
+                    - NOT_MATCHED
+                    - NOT_CHECKED
+                avs_postal_code_result:
+                  type: string
+                  description: The result of the AVS postal code check.
+                  example: MATCHED
+                  enum:
+                    - MATCHED
+                    - NOT_MATCHED
+                    - NOT_CHECKED
+                authcode:
+                  type: string
+                  description: Code generated by the card provider when the card is successfully authorized.
+                  minLength: 1
+                  maxLength: 50
+                avs_action:
+                  type: string
+                  description: The recommended AVS action to be taken by the agent processing the card transaction.
+                  example: PROMPT
+                  enum:
+                    - PROMPT
+                    - DECLINE
+                    - ACCEPT
+                  maxLength: 50
+                available_balance:
+                  type: string
+                  description: The available currency amount on the payment method that can be used for a purchase
+                  example: '10000'
+                tag_response:
+                  x-stoplight:
+                    id: zt6h1pd9b185x
+                  type: string
+                  description: The card EMV tag response data from the card issuer for a contactless or chip card transaction.
+                  minLength: 1
+                  maxLength: 500
+                masked_network_token_last4:
+                  x-stoplight:
+                    id: hjqjgoy7jqb1h
+                  type: string
+                  description: Masked network token but last 4 digits of the network token are visible.
+                  example: XXXXXXXXXXXX1234
+                network_token_expiry_month:
+                  x-stoplight:
+                    id: xvgki8u47iqog
+                  type: string
+                  description: The 2 digit expiry date month of the network token.
+                  example: '12'
+                network_token_expiry_year:
+                  x-stoplight:
+                    id: k561st3yspckn
+                  type: string
+                  description: The 2 digit expiry date year of the network token.
+                  example: '27'
+            bank_transfer:
+              type: object
+              x-stoplight:
+                id: e3lmo5mxjejr2
+              properties:
+                account_number:
+                  x-stoplight:
+                    id: u2nqwi39gdzvo
+                  type: string
+                  description: The number or reference for the payer's bank account.
+                  example: '23452423'
+                account_type:
+                  x-stoplight:
+                    id: zc0m3zf9h7afq
+                  type: string
+                  description: The type of bank account associated with the payer's bank account.
+                  example: CHECKING
+                  enum:
+                    - CHECKING
+                    - SAVING
+                bank:
+                  type: object
+                  x-stoplight:
+                    id: xo3z87zl0jpaq
+                  properties:
+                    name:
+                      x-stoplight:
+                        id: oz13yjo8jdqaa
+                      type: string
+                      description: The name of the bank.
+        batch_id:
+          type: string
+          description: A Global Payments created reference that uniquely identifies the batch.
+          example: BAT_234234234
+        action:
+          type: object
+          properties:
+            id:
+              type: string
+              description: A unique identifier generated by the platform to identify an action.
+              example: ACT_uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            type:
+              type: string
+              description: Indicates the specific action taken.
+              example: VERIFY
+              enum:
+                - VERIFY
+            time_created:
+              type: string
+              description: Time indicating when the object was created in ISO-8601 format.
+              example: '2021-05-03T21:23:39.718Z'
+              format: date-time
+            result_code:
+              type: string
+              description: The result of the action executed.
+              example: SUCCESS
+              enum:
+                - SUCCESS
+                - NOT_VERIFIED
+            app_id:
+              type: string
+              description: The id of the app that was used to create the token.
+              example: uzFr7t4VOqxdLDI44hHmXIjHtOOE8d
+            app_name:
+              type: string
+              description: The name of the app the user gave to the application.
+              example: my_lovely_app
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []

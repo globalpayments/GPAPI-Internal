@@ -1,0 +1,807 @@
+openapi: 3.1.0
+x-stoplight:
+  id: 236npehhvomkz
+info:
+  x-gp-yaml-file-version: 1.3
+  title: Access Token
+  description: 'Access Tokens are required to execute all API actions, you can use this resource to obtain one. The authority of the bearer token; the actions it can execute, is determined by the associated Merchant ID, Accounts and Permissions of the app used to create it.'
+  contact:
+    name: API Integrations
+    url: 'https://developer.globalpay.com/?gp-api=true'
+    email: api.integrations@globalpay.com
+  version: 2021 03 22
+servers:
+  - url: 'https://apis.sandbox.globalpay.com/ucp'
+    description: Sandbox Environment
+  - url: 'https://apis.globalpay.com/ucp'
+    description: Production Environment
+tags:
+  - name: Create Access Token
+    description: Authenticate using app credentials to use GP API.
+    externalDocs:
+      url: 'https://developer.globalpay.com/authentication'
+paths:
+  /accesstoken:
+    post:
+      operationId: getAccessToken
+      tags:
+        - Create Access Token
+      summary: Create a bearer access token.
+      description: 'Using your app credentials, send a request to create a bearer access token that can be used to execute subsequent API actions. The actions  that the token can execute are determined by the permissions the app has.'
+      parameters:
+        - name: Content-type
+          in: header
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+          description: Format of the message body.
+        - name: X-GP-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            default: '2021-03-22'
+            example: '2021-03-22'
+            minLength: 1
+            maxLength: 50
+          description: The version of the API to execute the request.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              x-stoplight:
+                id: 5igkw0gaxy3pk
+              x-examples: {}
+              required:
+                - app_id
+                - nonce
+                - secret
+                - grant_type
+              properties:
+                app_id:
+                  type: string
+                  description: The id of the app that was used to create the token.
+                  example: i9R0byBBor6RqTQNj3g4MuVBwH5rd7yR
+                  minLength: 1
+                  maxLength: 50
+                nonce:
+                  type: string
+                  description: A unique random value used to create the secret. The integrator must ensure this is unique and different for every request to create an access token.
+                  example: random_string
+                  minLength: 1
+                  maxLength: 50
+                secret:
+                  type: string
+                  description: |
+                    A unique string created using the nonce and app-key that is used to authenticate the request. It is created by creating a SHA512 digest, using the concatenated value of the nonce and app_key.
+                    e.g.
+                    1) nonce=2023-09-13T13:34:23.444Z
+                    2) app_key=mUJvvbN1DsG2r3RY
+                    3) SHA512(2023-09-13T13:34:23.444ZmUJvvbN1DsG2r3RY)=212af0653a857a69a387ba4e39415d11d1d80f527601338ec9b5d833f034fa02477fc08df4746a2db569fb2bfa622d7873d098e90c3a3044f57b7f15ff5c02ed
+                    4) secret=212af0653a857a69a387ba4e39415d11d1d80f527601338ec9b5d833f034fa02477fc08df4746a2db569fb2bfa622d7873d098e90c3a3044f57b7f15ff5c02ed
+                  example: 212af0653a857a69a387ba4e39415d11d1d80f527601338ec9b5d833f034fa02477fc08df4746a2db569fb2bfa622d7873d098e90c3a3044f57b7f15ff5c02ed
+                  minLength: 1
+                  maxLength: 2000
+                grant_type:
+                  type: string
+                  description: |
+                    This is an Oauth specific field that must be set to client_credentials. This indicates to the platform to give access to the apps own resources.
+                    * `client_credentials`
+                  example: client_credentials
+                  enum:
+                    - client_credentials
+                  minLength: 1
+                  maxLength: 50
+                seconds_to_expire:
+                  type: number
+                  description: The time in seconds that the access token will expire and can no longer be used.
+                  minimum: 60
+                  maximum: 604800
+                restricted_token:
+                  x-stoplight:
+                    id: n7m258oxpvkml
+                  type: string
+                  description: |
+                    Masks the account, merchant and app details that is returned in the response to a tokenisation request.
+                    * `YES` - A restricted access token will be created. Restricted access token is used when integrating with Drop-in UI or Hosted Fields to create a single-use payment token.
+                    * `NO` - A restricted access token will not be created.
+                  example: 'NO'
+                  enum:
+                    - 'YES'
+                    - 'NO'
+                  minLength: 1
+                  maxLength: 50
+                interval_to_expire:
+                  type: string
+                  description: |
+                    The time interval set for when the token will expire.
+                    * `WEEK`
+                    * `DAY`
+                    * `12_HOURS`
+                    * `6_HOURS`
+                    * `3_HOURS`
+                    * `1_HOUR`
+                    * `30_MINUTES`
+                    * `10_MINUTES`
+                    * `5_MINUTES`
+                  example: 1_HOUR
+                  enum:
+                    - WEEK
+                    - DAY
+                    - 12_HOURS
+                    - 6_HOURS
+                    - 3_HOURS
+                    - 1_HOUR
+                    - 30_MINUTES
+                    - 10_MINUTES
+                    - 5_MINUTES
+                permissions:
+                  type: array
+                  description: All of the permissions or activities that may be performed by the account.
+                  example:
+                    - TRN_POST_Authorize
+                  items:
+                    type: string
+                    enum:
+                      - TRN_POST_Authorize
+                      - TRN_POST_Refund
+                      - TRN_POST_Capture
+                      - TRN_POST_Reverse
+                      - VER_POST_Verify
+                      - TRN_GET_Single
+                      - TRN_GET_List
+                      - AUT_POST_Initiate
+                      - AUT_POST_Results
+                      - AUT_POST_Check_Availability
+            examples:
+              Get Access Token:
+                value:
+                  app_id: i9R0byBBor6RqTQNj3g4MuVBwH5rd7yR
+                  nonce: random_string
+                  secret: e776ce1d9e94d5072ee132258e446cd92668d7c28b2e475a345319b475ba601956c16e3983926ce279db6301d78b7f47cfb729e41b4169814e373f0a0bf38716
+                  grant_type: client_credentials
+              Get Access Token - Set Permissions:
+                value:
+                  app_id: i9R0byBBor6RqTQNj3g4MuVBwH5rd7yR
+                  nonce: random_string
+                  secret: e776ce1d9e94d5072ee132258e446cd92668d7c28b2e475a345319b475ba601956c16e3983926ce279db6301d78b7f47cfb729e41b4169814e373f0a0bf38716
+                  grant_type: client_credentials
+                  seconds_to_expire: 6400
+                  permissions:
+                    - TRN_POST_Authorize
+        required: true
+      responses:
+        '200':
+          description: OK
+          headers: {}
+          content:
+            application/json:
+              schema:
+                type: object
+                x-stoplight:
+                  id: srrmix52qzhz6
+                properties:
+                  token:
+                    type: string
+                    description: The access token that can be used to execute API actions. A unique identifier generated by Global Payments to identify the merchant.
+                    example: AEI2ptJfKM1Wb5TFZxBDWFZA7Se7
+                    minLength: 1
+                    maxLength: 50
+                  type:
+                    type: string
+                    description: |
+                      The type of token created.
+                      * `Bearer` - Indicates that the holder or bearer of this access token can access the API.
+                    example: Bearer
+                    enum:
+                      - Bearer
+                    minLength: 1
+                    maxLength: 50
+                  scope:
+                    type: object
+                    x-stoplight:
+                      id: 6kdjyslkq8owo
+                    properties:
+                      merchant_id:
+                        type: string
+                        description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.'
+                        example: MER_A6A1EC44522F96630ABEA17A
+                        minLength: 1
+                        maxLength: 50
+                      merchant_name:
+                        type: string
+                        description: A meaningful label that better identifies the merchant.
+                        example: ABC INDUSTRIES
+                        minLength: 1
+                        maxLength: 50
+                      accounts:
+                        type: array
+                        x-stoplight:
+                          id: lty1a6h63osmr
+                        items:
+                          x-stoplight:
+                            id: 7uu05cn6ghwwq
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              description: |
+                                A unique identifier that is used to identify and reference an instance of this resource. It can begin with one of the following the three letters combinations. Each one representing a different account type and capability.
+                                TRA - Transaction Processing
+                                TKA - Tokenization
+                                DIA - Dispute Management
+                                DAA - Data Services
+                                MMA - Merchant Management
+                                FPA - File Processing
+                                FMA - Funds Management
+                                RAA - Risk Assessment
+                              example: TRA_be83259a-455e-4ce6-a53a-6d5d31c79d41
+                              minLength: 1
+                              maxLength: 50
+                            name:
+                              type: string
+                              description: A meaningful label that better identifies the account.
+                              example: North American Website
+                              minLength: 1
+                              maxLength: 50
+                            permissions:
+                              type: array
+                              description: All of the permissions or activities that may be performed by the account.
+                              example:
+                                - TRN_POST_Authorize
+                              items:
+                                type: string
+                                enum:
+                                  - TRN_POST_Authorize
+                                  - TRN_POST_Refund
+                                  - TRN_POST_Capture
+                                  - TRN_POST_Reverse
+                                  - VER_POST_Verify
+                                  - TRN_GET_Single
+                                  - TRN_GET_List
+                                  - AUT_POST_Initiate
+                                  - AUT_POST_Results
+                                  - AUT_POST_Check_Availability
+                  app_id:
+                    type: string
+                    description: The id of the app that was used to create the token.
+                    example: i9R0byBBor6RqTQNj3g4MuVBwH5rd7yR
+                    minLength: 1
+                    maxLength: 50
+                  app_name:
+                    type: string
+                    description: A meaningful label that better identifies the app.
+                    example: my_lovely_app
+                    minLength: 1
+                    maxLength: 50
+                  time_created:
+                    type: string
+                    description: Time indicating when the object was created in ISO-8601 format. Provided in UTC.
+                    example: '2021-05-03T21:23:39.718Z'
+                    format: date-time
+                  seconds_to_expire:
+                    type: number
+                    description: The time in seconds that the access token will expire and can no longer be used.
+                    minimum: 60
+                    maximum: 604800
+                  interval_to_expire:
+                    type: string
+                    description: |
+                      The time interval set for when the token will expire.
+                      * `WEEK`
+                      * `DAY`
+                      * `12_HOURS`
+                      * `6_HOURS`
+                      * `3_HOURS`
+                      * `1_HOUR`
+                      * `30_MINUTES`
+                      * `10_MINUTES`
+                      * `5_MINUTES`
+                    example: 1_HOUR
+                    enum:
+                      - WEEK
+                      - DAY
+                      - 12_HOURS
+                      - 6_HOURS
+                      - 3_HOURS
+                      - 1_HOUR
+                      - 30_MINUTES
+                      - 10_MINUTES
+                      - 5_MINUTES
+                  email:
+                    type: string
+                    description: Email registered with the app that was used to create the access token
+                    example: james.mason@example.com
+                    minLength: 1
+                    maxLength: 50
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                description: Bad Request
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an issue with the API request.
+                    example: MANDATORY_DATA_MISSING
+                    enum:
+                      - DUPLICATE_TRANSACTION
+                      - INVALID_BATCH_ACTION
+                      - INVALID_REQUEST_DATA
+                      - INVALID_TRANSACTION_ACTION
+                      - MANDATORY_DATA_MISSING
+                      - TRANSACTION_NOT_FOUND
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40016'
+                    enum:
+                      - '40016'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Bad track data
+                x-stoplight:
+                  id: 4bq8e4zmuh5ef
+        '401':
+          description: Not Authenticated
+          content:
+            application/json:
+              schema:
+                description: Not Authenticated
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action failed as token in the request is not valid.
+                    example: NOT_AUTHENTICATED
+                    enum:
+                      - NOT_AUTHENTICATED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40001'
+                    enum:
+                      - '40001'
+                      - '40002'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Invalid Access Token
+                x-stoplight:
+                  id: xz7ijn9g6wuhp
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                description: Forbidden
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This action is not authorized with the credentials being used.
+                    example: ACTION_NOT_AUTHORIZED
+                    enum:
+                      - ACTION_NOT_AUTHORIZED
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '40003'
+                    enum:
+                      - '40003'
+                      - '40004'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Permission not enabled to execute action
+                x-stoplight:
+                  id: klomm831n3xe4
+        '404':
+          description: Resource Not Found
+          content: {}
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                description: Internal Server Error
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This indicates an unexpected issue occurred on the Global Payments system.
+                    example: SYSTEM_ERROR_DOWNSTREAM
+                    enum:
+                      - SYSTEM_ERROR_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50011'
+                    enum:
+                      - '50011'
+                  detailed_error_description:
+                    type: string
+                    description: Unique Text describing the specific error.
+                    example: Processor Configuration error
+                x-stoplight:
+                  id: 9h5t2qirsa09t
+        '501':
+          description: Not implemented
+          content:
+            application/json:
+              schema:
+                description: Not implemented
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error not yet handled or mapped properly.
+                    example: UNKNOWN_RESPONSE
+                    enum:
+                      - UNKNOWN_RESPONSE
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50012'
+                    enum:
+                      - '50012'
+                  detailed_error_description:
+                    type: string
+                    description: 'Unique Text describing the specific error not yet handled.      '
+                x-stoplight:
+                  id: bbg3lue873fk0
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                description: Bad Gateway
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was an issue connecting to a partner system..
+                    example: UNAUTHORIZED_DOWNSTREAM
+                    enum:
+                      - UNAUTHORIZED_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50002'
+                    enum:
+                      - '50002'
+                  detailed_error_description:
+                    type: string
+                    description: Authentication error—Verify and correct credentials.
+                x-stoplight:
+                  id: af8ttv0haa7zk
+        '504':
+          description: Timeout
+          content:
+            application/json:
+              schema:
+                description: Timeout
+                type: object
+                properties:
+                  error_code:
+                    type: string
+                    description: This is an error indicating there was a timeout issue to another  system.
+                    example: TIMEOUT_DOWNSTREAM
+                    enum:
+                      - TIMEOUT_DOWNSTREAM
+                  detailed_error_code:
+                    type: string
+                    description: Unique reference to identify the error.
+                    example: '50008'
+                    enum:
+                      - '50008'
+                  detailed_error_description:
+                    type: string
+                    description: No response from payment method provider.
+                x-stoplight:
+                  id: urr7utebg8ys7
+      x-gp-partner-permissions-enum:
+        - MER_TRN
+        - MER_TRN_POST_Refund_Standalone
+        - MER_TRN_POST_Force
+        - MER_VER
+        - MER_BAT
+        - MER_INS
+        - MER_PMT
+        - MER_PMT_POST_Detokenize
+        - MER_PMT_SINGLE_USE
+        - MER_ACT
+        - MER_ACT_GET_Single_Logs
+        - MER_ACT_POST_Multiple
+        - MER_DEV
+        - MER_GET_Single
+        - MER_GET_List
+        - MER_ACC
+        - MER_CCS
+        - MER_ACC_GET_Single_Platform
+        - MER_AUT
+        - ACC_GET_Single
+        - ACC_GET_List
+        - GET_Single
+        - ACC_GET_Single_Platform
+        - ACT_GET_Single
+        - ACT_GET_List
+        - ACT_GET_Single_Logs
+        - ACT_POST_Multiple
+        - MER_APP
+        - APP_GET_Single
+        - APP_GET_List
+        - MER_PFC
+        - MER_POST_Create
+        - PFC_PATCH_Edit
+        - MER_PATCH_Edit
+        - PFC_GET_Single
+        - PFC_GET_List
+        - APP_GET_Single_Key
+        - MER_APP_GET_Single_Key
+        - MER_ACC_POST_Create
+        - MER_ACC_PATCH_Edit
+        - MER_RAS
+        - ACT_POST_Auto_Action
+        - MER_TRF
+        - MER_LNK
+        - MER_FND
+        - MER_TRN_GET_Platform_References
+        - MER_BIN
+        - MER_HLD
+        - MER_REL
+        - MER_DOC
+        - MER_DEC
+components:
+  schemas:
+    request:
+      type: object
+      x-stoplight:
+        id: 5igkw0gaxy3pk
+      x-examples: {}
+      required:
+        - app_id
+        - nonce
+        - secret
+        - grant_type
+      properties:
+        app_id:
+          type: string
+          description: The id of the app that was used to create the token.
+          example: i9R0byBBor6RqTQNj3g4MuVBwH5rd7yR
+          minLength: 1
+          maxLength: 50
+        nonce:
+          type: string
+          description: A unique random value used to create the secret. The integrator must ensure this is unique and different for every request to create an access token.
+          example: random_string
+          minLength: 1
+          maxLength: 50
+        secret:
+          type: string
+          description: |
+            A unique string created using the nonce and app-key that is used to authenticate the request. It is created by creating a SHA512 digest, using the concatenated value of the nonce and app_key.
+            e.g.
+            1) nonce=2023-09-13T13:34:23.444Z
+            2) app_key=mUJvvbN1DsG2r3RY
+            3) SHA512(2023-09-13T13:34:23.444ZmUJvvbN1DsG2r3RY)=212af0653a857a69a387ba4e39415d11d1d80f527601338ec9b5d833f034fa02477fc08df4746a2db569fb2bfa622d7873d098e90c3a3044f57b7f15ff5c02ed
+            4) secret=212af0653a857a69a387ba4e39415d11d1d80f527601338ec9b5d833f034fa02477fc08df4746a2db569fb2bfa622d7873d098e90c3a3044f57b7f15ff5c02ed
+          example: 212af0653a857a69a387ba4e39415d11d1d80f527601338ec9b5d833f034fa02477fc08df4746a2db569fb2bfa622d7873d098e90c3a3044f57b7f15ff5c02ed
+          minLength: 1
+          maxLength: 2000
+        grant_type:
+          type: string
+          description: |
+            This is an Oauth specific field that must be set to client_credentials. This indicates to the platform to give access to the apps own resources.
+            * `client_credentials`
+          example: client_credentials
+          enum:
+            - client_credentials
+          minLength: 1
+          maxLength: 50
+        seconds_to_expire:
+          type: number
+          description: The time in seconds that the access token will expire and can no longer be used.
+          minimum: 60
+          maximum: 604800
+        restricted_token:
+          x-stoplight:
+            id: n7m258oxpvkml
+          type: string
+          description: |
+            Masks the account, merchant and app details that is returned in the response to a tokenisation request.
+            * `YES` - A restricted access token will be created. Restricted access token is used when integrating with Drop-in UI or Hosted Fields to create a single-use payment token.
+            * `NO` - A restricted access token will not be created.
+          example: 'NO'
+          enum:
+            - 'YES'
+            - 'NO'
+          minLength: 1
+          maxLength: 50
+        interval_to_expire:
+          type: string
+          description: |
+            The time interval set for when the token will expire.
+            * `WEEK`
+            * `DAY`
+            * `12_HOURS`
+            * `6_HOURS`
+            * `3_HOURS`
+            * `1_HOUR`
+            * `30_MINUTES`
+            * `10_MINUTES`
+            * `5_MINUTES`
+          example: 1_HOUR
+          enum:
+            - WEEK
+            - DAY
+            - 12_HOURS
+            - 6_HOURS
+            - 3_HOURS
+            - 1_HOUR
+            - 30_MINUTES
+            - 10_MINUTES
+            - 5_MINUTES
+        permissions:
+          type: array
+          description: All of the permissions or activities that may be performed by the account.
+          example:
+            - TRN_POST_Authorize
+          items:
+            type: string
+            enum:
+              - TRN_POST_Authorize
+              - TRN_POST_Refund
+              - TRN_POST_Capture
+              - TRN_POST_Reverse
+              - VER_POST_Verify
+              - TRN_GET_Single
+              - TRN_GET_List
+              - AUT_POST_Initiate
+              - AUT_POST_Results
+              - AUT_POST_Check_Availability
+    response:
+      type: object
+      x-stoplight:
+        id: srrmix52qzhz6
+      properties:
+        token:
+          type: string
+          description: The access token that can be used to execute API actions. A unique identifier generated by Global Payments to identify the merchant.
+          example: AEI2ptJfKM1Wb5TFZxBDWFZA7Se7
+          minLength: 1
+          maxLength: 50
+        type:
+          type: string
+          description: |
+            The type of token created.
+            * `Bearer` - Indicates that the holder or bearer of this access token can access the API.
+          example: Bearer
+          enum:
+            - Bearer
+          minLength: 1
+          maxLength: 50
+        scope:
+          type: object
+          x-stoplight:
+            id: 6kdjyslkq8owo
+          properties:
+            merchant_id:
+              type: string
+              description: 'A unique identifier that is used to identify and reference an instance of this resource. This id is used when actioning or referencing a specific merchant. Begins with the three letters, MER.'
+              example: MER_A6A1EC44522F96630ABEA17A
+              minLength: 1
+              maxLength: 50
+            merchant_name:
+              type: string
+              description: A meaningful label that better identifies the merchant.
+              example: ABC INDUSTRIES
+              minLength: 1
+              maxLength: 50
+            accounts:
+              type: array
+              x-stoplight:
+                id: lty1a6h63osmr
+              items:
+                x-stoplight:
+                  id: 7uu05cn6ghwwq
+                type: object
+                properties:
+                  id:
+                    type: string
+                    description: |
+                      A unique identifier that is used to identify and reference an instance of this resource. It can begin with one of the following the three letters combinations. Each one representing a different account type and capability.
+                      TRA - Transaction Processing
+                      TKA - Tokenization
+                      DIA - Dispute Management
+                      DAA - Data Services
+                      MMA - Merchant Management
+                      FPA - File Processing
+                      FMA - Funds Management
+                      RAA - Risk Assessment
+                    example: TRA_be83259a-455e-4ce6-a53a-6d5d31c79d41
+                    minLength: 1
+                    maxLength: 50
+                  name:
+                    type: string
+                    description: A meaningful label that better identifies the account.
+                    example: North American Website
+                    minLength: 1
+                    maxLength: 50
+                  permissions:
+                    type: array
+                    description: All of the permissions or activities that may be performed by the account.
+                    example:
+                      - TRN_POST_Authorize
+                    items:
+                      type: string
+                      enum:
+                        - TRN_POST_Authorize
+                        - TRN_POST_Refund
+                        - TRN_POST_Capture
+                        - TRN_POST_Reverse
+                        - VER_POST_Verify
+                        - TRN_GET_Single
+                        - TRN_GET_List
+                        - AUT_POST_Initiate
+                        - AUT_POST_Results
+                        - AUT_POST_Check_Availability
+        app_id:
+          type: string
+          description: The id of the app that was used to create the token.
+          example: i9R0byBBor6RqTQNj3g4MuVBwH5rd7yR
+          minLength: 1
+          maxLength: 50
+        app_name:
+          type: string
+          description: A meaningful label that better identifies the app.
+          example: my_lovely_app
+          minLength: 1
+          maxLength: 50
+        time_created:
+          type: string
+          description: Time indicating when the object was created in ISO-8601 format. Provided in UTC.
+          example: '2021-05-03T21:23:39.718Z'
+          format: date-time
+        seconds_to_expire:
+          type: number
+          description: The time in seconds that the access token will expire and can no longer be used.
+          minimum: 60
+          maximum: 604800
+        interval_to_expire:
+          type: string
+          description: |
+            The time interval set for when the token will expire.
+            * `WEEK`
+            * `DAY`
+            * `12_HOURS`
+            * `6_HOURS`
+            * `3_HOURS`
+            * `1_HOUR`
+            * `30_MINUTES`
+            * `10_MINUTES`
+            * `5_MINUTES`
+          example: 1_HOUR
+          enum:
+            - WEEK
+            - DAY
+            - 12_HOURS
+            - 6_HOURS
+            - 3_HOURS
+            - 1_HOUR
+            - 30_MINUTES
+            - 10_MINUTES
+            - 5_MINUTES
+        email:
+          type: string
+          description: Email registered with the app that was used to create the access token
+          example: james.mason@example.com
+          minLength: 1
+          maxLength: 50
+  parameters: {}
