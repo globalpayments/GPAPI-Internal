@@ -1,7 +1,7 @@
 type: string
 description: |
-  Indications this is a VERIFICATION.
-  * `VERIFICATION`
+  Indicates the type of transaction.
+  `VERIFICATION` - An attempt to verify a payment method without moving funds.
 example: VERIFICATION
 default: VERIFICATION
 enum:
